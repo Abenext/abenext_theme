@@ -159,3 +159,61 @@
     content: none !important;
     display: none !important;
 }
+
+
+/* Soft moving light + glass sheen for all six navbar themes.
+   Preserves individual base gradients, branding and 2px lower border. */
+[data-theme="water"]     { --ab-nav-sheen: rgba(220, 251, 255, .16); --ab-nav-speed: 14s; }
+[data-theme="abenext"]   { --ab-nav-sheen: rgba(225, 224, 255, .15); --ab-nav-speed: 15s; }
+[data-theme="amna"]      { --ab-nav-sheen: rgba(255, 230, 236, .14); --ab-nav-speed: 15s; }
+[data-theme="royal"]     { --ab-nav-sheen: rgba(245, 226, 255, .15); --ab-nav-speed: 16s; }
+[data-theme="emerald"]   { --ab-nav-sheen: rgba(225, 255, 243, .15); --ab-nav-speed: 14s; }
+[data-theme="titanium"]  { --ab-nav-sheen: rgba(237, 246, 255, .16); --ab-nav-speed: 17s; }
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
+    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
+    position: relative;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+    border-bottom: 2px solid var(--abenext-navbar-line) !important;
+}
+
+/* A non-clickable highlight travels across the navbar behind all controls. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
+    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255, 255, 255, .02) 42%,
+        var(--ab-nav-sheen) 51%,
+        rgba(255, 255, 255, .02) 60%,
+        transparent 78%
+    );
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    animation: ab-navbar-light-sweep var(--ab-nav-speed) ease-in-out infinite alternate;
+    z-index: 0;
+}
+
+/* Keep navbar content and controls above the sheen. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
+    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar > :is(.container, .container-fluid) {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes ab-navbar-light-sweep {
+    from { background-position: 100% 0; }
+    to   { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
+    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
+        animation: none;
+        background-position: 50% 0;
+    }
+}
