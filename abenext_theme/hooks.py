@@ -1,6 +1,6 @@
 app_name = "abenext_theme"
 app_title = "Abenext Theme"
-app_publisher = "Venture Force Global"
+app_publisher = "Abenext"
 app_description = "Abenext ERP Desk Themes"
 app_email = "shahrukh@ventureforceglobal.com"
 app_license = "MIT"
