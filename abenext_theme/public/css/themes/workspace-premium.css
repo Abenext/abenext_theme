@@ -106,6 +106,17 @@
     background: rgba(var(--ab-workspace-rgb), .13) !important;
 }
 
+/* Ensure older theme rules do not make SVG icons white on pale hover. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(.selected):hover .sidebar-item-icon svg {
+    color: var(--ab-workspace-accent) !important;
+    stroke: currentColor !important;
+    fill: none !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon svg {
+    stroke: #ffffff !important;
+    fill: none !important;
+}
+
 /* Workspace canvas, not all ERP pages. */
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) {
     background: rgba(255,255,255,.95) !important;
