@@ -35,3 +35,32 @@
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section-wrapper {
     background-color: var(--abenext-page-bg) !important;
 }
+
+/*
+ * Frappe v15 navbar breadcrumbs: the separator (Stock › Item) is
+ * rendered via breadcrumb link pseudo-elements / svg icons.
+ * The default dark ink disappears on the six dark/animated navbars.
+ * Only recolor existing glyphs; never add an extra arrow.
+ */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a::before,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li::before,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li::after,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .breadcrumb-divider,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .breadcrumb-separator,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .es-breadcrumbs__separator {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a:hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a:focus {
+    color: #ffffff !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg.icon,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg.es-icon {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    opacity: 1 !important;
+}
