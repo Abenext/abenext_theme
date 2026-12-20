@@ -154,66 +154,134 @@
     border-bottom: 2px solid var(--abenext-navbar-line) !important;
     box-shadow: none !important;
 }
-/* Remove any old decorative edge; thin 2px line replaces it. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
-    content: none !important;
-    display: none !important;
+
+/* Premium AI navbar motion: restrained ambient mesh / ribbons / aurora.
+   Each theme has a distinct texture while preserving its clean base gradient
+   and the existing two-pixel light brand line. No images or JS required. */
+[data-theme="water"] {
+    --ab-nav-fx-pattern: radial-gradient(ellipse at 50% 105%, rgba(235,255,255,.22), transparent 72%), repeating-linear-gradient(174deg, transparent 0 43px, rgba(255,255,255,.075) 45px 47px, transparent 49px 94px);
+    --ab-nav-fx-size: 250px 115%, 360px 100%;
+    --ab-nav-fx-aura: rgba(146,244,255,.19);
+    --ab-nav-fx-sheen: rgba(229,255,255,.20);
+    --ab-nav-fx-speed: 13s;
 }
 
+[data-theme="abenext"] {
+    --ab-nav-fx-pattern: radial-gradient(circle, rgba(239,241,255,.24) 1px, transparent 1.9px), linear-gradient(150deg, transparent 43%, rgba(223,230,255,.10) 44%, transparent 45%);
+    --ab-nav-fx-size: 40px 40px, 180px 100%;
+    --ab-nav-fx-aura: rgba(172,171,255,.22);
+    --ab-nav-fx-sheen: rgba(231,230,255,.21);
+    --ab-nav-fx-speed: 15s;
+}
 
-/* Soft moving light + glass sheen for all six navbar themes.
-   Preserves individual base gradients, branding and 2px lower border. */
-[data-theme="water"]     { --ab-nav-sheen: rgba(220, 251, 255, .16); --ab-nav-speed: 14s; }
-[data-theme="abenext"]   { --ab-nav-sheen: rgba(225, 224, 255, .15); --ab-nav-speed: 15s; }
-[data-theme="amna"]      { --ab-nav-sheen: rgba(255, 230, 236, .14); --ab-nav-speed: 15s; }
-[data-theme="royal"]     { --ab-nav-sheen: rgba(245, 226, 255, .15); --ab-nav-speed: 16s; }
-[data-theme="emerald"]   { --ab-nav-sheen: rgba(225, 255, 243, .15); --ab-nav-speed: 14s; }
-[data-theme="titanium"]  { --ab-nav-sheen: rgba(237, 246, 255, .16); --ab-nav-speed: 17s; }
+[data-theme="amna"] {
+    --ab-nav-fx-pattern: repeating-linear-gradient(135deg, transparent 0 82px, rgba(255,228,235,.12) 85px 87px, transparent 92px 178px), radial-gradient(ellipse at 22% 80%, rgba(255,220,230,.14), transparent 68%);
+    --ab-nav-fx-size: 350px 100%, 320px 100%;
+    --ab-nav-fx-aura: rgba(255,128,162,.17);
+    --ab-nav-fx-sheen: rgba(255,230,237,.20);
+    --ab-nav-fx-speed: 16s;
+}
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
-    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
-    position: relative;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18) !important;
+[data-theme="royal"] {
+    --ab-nav-fx-pattern: linear-gradient(120deg, transparent 24%, rgba(248,229,255,.13) 49%, transparent 71%), radial-gradient(ellipse at 78% -15%, rgba(249,221,255,.16), transparent 73%);
+    --ab-nav-fx-size: 300px 100%, 340px 100%;
+    --ab-nav-fx-aura: rgba(214,169,255,.21);
+    --ab-nav-fx-sheen: rgba(247,224,255,.20);
+    --ab-nav-fx-speed: 17s;
+}
+
+[data-theme="emerald"] {
+    --ab-nav-fx-pattern: radial-gradient(ellipse at 55% 115%, rgba(206,255,234,.23), transparent 72%), linear-gradient(164deg, transparent 34%, rgba(225,255,235,.11) 50%, transparent 68%);
+    --ab-nav-fx-size: 290px 100%, 340px 100%;
+    --ab-nav-fx-aura: rgba(137,255,208,.20);
+    --ab-nav-fx-sheen: rgba(226,255,242,.22);
+    --ab-nav-fx-speed: 15s;
+}
+
+[data-theme="titanium"] {
+    --ab-nav-fx-pattern: repeating-linear-gradient(101deg, transparent 0 54px, rgba(242,249,255,.11) 55px 56px, transparent 57px 111px), linear-gradient(110deg, transparent 33%, rgba(236,247,255,.14) 51%, transparent 67%);
+    --ab-nav-fx-size: 220px 100%, 350px 100%;
+    --ab-nav-fx-aura: rgba(194,217,241,.20);
+    --ab-nav-fx-sheen: rgba(236,246,255,.22);
+    --ab-nav-fx-speed: 18s;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
+    position: relative !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.20) !important;
     border-bottom: 2px solid var(--abenext-navbar-line) !important;
 }
 
-/* A non-clickable highlight travels across the navbar behind all controls. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
-    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-        110deg,
-        transparent 25%,
-        rgba(255, 255, 255, .02) 42%,
-        var(--ab-nav-sheen) 51%,
-        rgba(255, 255, 255, .02) 60%,
-        transparent 78%
-    );
-    background-size: 240% 100%;
-    background-position: 100% 0;
-    animation: ab-navbar-light-sweep var(--ab-nav-speed) ease-in-out infinite alternate;
-    z-index: 0;
+/* Four coordinated light layers: two theme-specific textures, soft aura,
+   and a travelling glass beam. Always behind the real navbar content. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    background-image:
+        var(--ab-nav-fx-pattern),
+        radial-gradient(ellipse 55% 140% at 50% 100%, var(--ab-nav-fx-aura), transparent 80%),
+        linear-gradient(112deg,
+            transparent 29%,
+            rgba(255,255,255,.01) 39%,
+            var(--ab-nav-fx-sheen) 50%,
+            rgba(255,255,255,.03) 58%,
+            transparent 72%) !important;
+    background-size: var(--ab-nav-fx-size), 180% 140%, 240% 100% !important;
+    background-repeat: repeat, repeat, no-repeat, no-repeat !important;
+    background-position: 0 0, 0 0, 0% 50%, 120% 0;
+    animation: abenext-ai-ambient var(--ab-nav-fx-speed) ease-in-out infinite alternate !important;
+    opacity: .80;
 }
 
-/* Keep navbar content and controls above the sheen. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
-    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar > :is(.container, .container-fluid) {
+/* Moving highlight follows the 2px bottom line without changing its color. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: -1px !important;
+    width: 100% !important;
+    height: 2px !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+    background: linear-gradient(90deg, transparent 15%, rgba(255,255,255,.02) 33%, rgba(255,255,255,.85) 50%, rgba(255,255,255,.02) 67%, transparent 85%) !important;
+    background-size: 260% 100% !important;
+    animation: abenext-ai-line-pulse 8s linear infinite !important;
+}
+
+/* Real navbar buttons, logo and search stay above decorative effects. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar > :is(.container, .container-fluid) {
     position: relative;
-    z-index: 1;
+    z-index: 3;
 }
 
-@keyframes ab-navbar-light-sweep {
-    from { background-position: 100% 0; }
-    to   { background-position: 0% 0; }
+@keyframes abenext-ai-ambient {
+    0% {
+        background-position: 0px 0px, 0px 0px, 0% 50%, 120% 0;
+        opacity: .70;
+    }
+    50% {
+        background-position: 100px 8px, -55px 4px, 65% 48%, 0% 0;
+        opacity: .88;
+    }
+    100% {
+        background-position: 210px 0px, -110px 0px, 100% 54%, -120% 0;
+        opacity: .74;
+    }
+}
+@keyframes abenext-ai-line-pulse {
+    0%   { background-position: 140% 0; }
+    100% { background-position: -140% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"],
-    [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
-        animation: none;
-        background-position: 50% 0;
+    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before,
+    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
+        animation: none !important;
     }
 }
