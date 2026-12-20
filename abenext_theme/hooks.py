@@ -22,8 +22,15 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/navbar-drip.css",
     "/assets/abenext_theme/css/themes/form-status-badges.css",
     "/assets/abenext_theme/css/themes/splash-image-motion.css",
+    "/assets/abenext_theme/css/themes/company-splash.css",
 ]
-app_include_js = "/assets/abenext_theme/js/abenext_theme_switcher.js"
+app_include_js = [
+    "/assets/abenext_theme/js/abenext_theme_switcher.js",
+    "/assets/abenext_theme/js/company_splash.js",
+]
+
+# Add the user's active Company display name/logo to the serialized desk boot.
+boot_session = "abenext_theme.boot.set_splash_company"
 # Optional: Override the whitelisted method to ensure the theme saves correctly to the User DocType
 override_whitelisted_methods = {
     "frappe.core.doctype.user.user.switch_theme": "abenext_theme.utils.switch_theme"
