@@ -137,10 +137,18 @@
     transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) :is(.widget.shortcut-widget-box, .widget.links-widget-box, .widget.number-widget-box):not(.edit-mode):is(:hover, :focus-within) {
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) :is(.widget.shortcut-widget-box, .widget.number-widget-box):not(.edit-mode):is(:hover, :focus-within) {
     background: var(--ab-workspace-soft) !important;
     border-color: var(--ab-workspace-stroke) !important;
     box-shadow: 0 2px 6px rgba(var(--ab-workspace-rgb), .055) !important;
+    transform: none !important;
+}
+
+/* Keep link cards white so the hovered link, not its entire card, stands out. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode):is(:hover, :focus-within) {
+    background: #fff !important;
+    border-color: var(--ab-workspace-border) !important;
+    box-shadow: 0 2px 5px rgba(30,42,57,.035) !important;
     transform: none !important;
 }
 
@@ -338,11 +346,19 @@
 
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item {
     border-radius: 6px !important;
-    padding: 5px 6px !important;
+    padding: 5px 8px !important;
+    border-inline-start: 3px solid transparent !important;
+    width: 100%;
+    box-sizing: border-box;
     min-height: 26px;
     margin: 0 !important;
     line-height: 1.4;
-    transition: color .18s ease, background-color .18s ease !important;
+    transition: color .10s ease, background-color .10s ease, border-color .10s ease !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]),
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]) :is(.link-content, .link-text, a, svg, use) {
+    cursor: pointer !important;
 }
 
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item .link-content:has(> .link-text) {
@@ -367,14 +383,33 @@
     color: var(--ab-workspace-muted) !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):is(:hover, :focus-visible) {
+/* Visible full-row pointer/keyboard feedback, using the active theme color. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, :focus-within) {
     color: var(--ab-workspace-accent) !important;
-    background: var(--ab-workspace-soft) !important;
+    background: rgba(var(--ab-workspace-rgb), .16) !important;
+    border-inline-start-color: var(--ab-workspace-accent) !important;
     transform: none !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):is(:hover, :focus-visible) .link-content > svg {
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, :focus-within) :is(.link-content, .link-text, a) {
     color: var(--ab-workspace-accent) !important;
+    background: transparent !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, :focus-within) .link-text {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, :focus-within) .link-content > svg {
+    color: var(--ab-workspace-accent) !important;
+    stroke: currentColor !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]):focus-visible,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.links-widget-box:not(.edit-mode) .link-item:not(.disabled-link):not(.disabled):not([aria-disabled="true"]):has(:focus-visible) {
+    outline: 2px solid var(--ab-workspace-accent);
+    outline-offset: -2px;
 }
 
 @media (max-width: 767px) {
