@@ -87,7 +87,7 @@
     stroke: currentColor !important;
 }
 
-/* Small icon tiles increase navigation scanability. */
+/* Plain navigation icons: no separate colored tile in any row state. */
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item .sidebar-item-icon {
     flex: 0 0 27px;
     height: 27px;
@@ -95,15 +95,13 @@
     align-items: center;
     justify-content: center;
     margin-right: 8px;
-    background: rgba(var(--ab-workspace-rgb), .065);
-    border-radius: 8px;
-    transition: background-color .20s ease;
+    background: transparent !important;
+    box-shadow: none !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon {
-    background: rgba(255,255,255,.17) !important;
-}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon,
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(.selected):hover .sidebar-item-icon {
-    background: rgba(var(--ab-workspace-rgb), .13) !important;
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
 /* Ensure older theme rules do not make SVG icons white on pale hover. */
