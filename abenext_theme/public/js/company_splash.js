@@ -58,10 +58,6 @@
     mark.appendChild(logo);
     orbit.appendChild(mark);
 
-    const subtitle = document.createElement("div");
-    subtitle.className = "ab-company-subtitle";
-    subtitle.textContent = "Enterprise Workspace";
-
     const progress = document.createElement("div");
     progress.className = "ab-company-progress";
     progress.setAttribute("role", "progressbar");
@@ -71,7 +67,7 @@
     message.className = "ab-company-loading-text";
     message.textContent = "Preparing your workspace…";
 
-    panel.append(orbit, subtitle, progress, message);
+    panel.append(orbit, progress, message);
     splash.appendChild(panel);
     splash.classList.add("abenext-company-splash");
 })();

@@ -69,15 +69,15 @@ html[data-theme="titanium"] {
 }
 .splash.abenext-company-splash .ab-company-panel {
     position: relative;
-    width: min(100%, 240px);
-    padding: 16px 14px 14px;
+    width: min(100%, 200px);
+    padding: 12px 10px 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
     box-sizing: border-box;
     text-align: center;
     border: 1px solid rgba(var(--ab-company-glow), .22);
-    border-radius: 16px;
+    border-radius: 14px;
     background: rgba(255, 255, 255, .82);
     box-shadow: 0 22px 70px rgba(34, 45, 65, .09), inset 0 1px rgba(255,255,255,.95);
     animation: ab-company-panel-enter .62s ease-out both;
@@ -93,13 +93,13 @@ html[data-theme="titanium"] {
     opacity: .72;
 }
 .splash.abenext-company-splash .ab-company-orbit {
-    width: 76px;
-    height: 76px;
+    width: 64px;
+    height: 64px;
     position: relative;
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 .splash.abenext-company-splash .ab-company-orbit::before,
 .splash.abenext-company-splash .ab-company-orbit::after {
@@ -116,22 +116,22 @@ html[data-theme="titanium"] {
     animation: ab-company-ring-breathe 4.5s ease-in-out infinite;
 }
 .splash.abenext-company-splash .ab-company-orbit::after {
-    inset: 4px;
+    inset: 3px;
     border: 2px solid transparent;
     border-top-color: rgba(var(--ab-company-glow), .8);
     border-bottom-color: rgba(var(--ab-company-glow), .32);
     animation: ab-company-ring-spin 8s linear infinite;
 }
 .splash.abenext-company-splash .ab-company-mark {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    padding: 5px;
+    padding: 4px;
     border: 1px solid rgba(var(--ab-company-glow), .17);
-    border-radius: 12px;
+    border-radius: 10px;
     box-sizing: border-box;
     background: radial-gradient(circle at 30% 20%, #ffffff 3%, rgba(var(--ab-company-glow), .07));
     box-shadow: 0 10px 34px rgba(var(--ab-company-glow), .14);
@@ -141,21 +141,13 @@ html[data-theme="titanium"] {
     width: auto;
     height: auto;
     max-width: 100% !important;
-    max-height: 44px !important;
+    max-height: 36px !important;
     object-fit: contain;
     filter: none !important;
     animation: ab-company-logo-in .8s ease-out both;
 }
-.splash.abenext-company-splash .ab-company-subtitle {
-    font-size: 10px;
-    color: #66758a;
-    margin: 6px 0 12px;
-    letter-spacing: .15em;
-    text-transform: uppercase;
-    font-weight: 600;
-}
 .splash.abenext-company-splash .ab-company-progress {
-    width: min(100%, 130px);
+    width: min(100%, 110px);
     height: 3px;
     border-radius: 999px;
     position: relative;
@@ -174,9 +166,9 @@ html[data-theme="titanium"] {
 }
 .splash.abenext-company-splash .ab-company-loading-text {
     color: #6a7685;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: .025em;
-    margin-top: 8px;
+    margin-top: 6px;
 }
 @keyframes ab-company-panel-enter {
     from { opacity: 0; transform: translateY(12px) scale(.975); }
@@ -199,8 +191,8 @@ html[data-theme="titanium"] {
 }
 @media (max-width: 575px) {
     .splash.abenext-company-splash .ab-company-panel {
-        padding: 14px 12px 12px;
-        border-radius: 14px;
+        padding: 10px 8px 8px;
+        border-radius: 12px;
     }
 }
 @media (prefers-reduced-motion: reduce) {
