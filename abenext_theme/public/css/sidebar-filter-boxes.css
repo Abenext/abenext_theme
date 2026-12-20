@@ -18,16 +18,9 @@
     border-radius: 12px !important;
     box-shadow: 0 2px 5px rgba(20, 33, 49, .09) !important;
     font-weight: 500 !important;
-    min-height: 44px;
 }
 
-/* Match the white inner text and control chrome where Frappe nests elements. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section select,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar select,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
-    padding: 8px 14px !important;
-}
+/* Keep native Frappe input padding and sizing. */
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .form-control::placeholder,
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar .form-control::placeholder {
     color: #9099a4 !important;
@@ -73,8 +66,6 @@
     border: 1px solid #c6cdd5 !important;
     border-radius: 12px !important;
     box-shadow: 0 2px 5px rgba(20, 33, 49, .09) !important;
-    min-height: 44px;
-    padding: 9px 14px !important;
     font-weight: 500 !important;
 }
 /* Button label, chevron and inline span inherit Nelson-style dark ink. */
@@ -86,33 +77,3 @@
     stroke: currentColor !important;
 }
 /* Keep dropdown menus untouched; only style the visible trigger boxes. */
-
-/* Compact sidebar filter boxes (all six themes).
-   Reduce both height and width; preserve the white, rounded style. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-group-by .list-sidebar-button,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-stats > a.list-sidebar-button,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:focus,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn[aria-expanded="true"] {
-    width: 90% !important;
-    max-width: 100%;
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 5px 12px !important;
-    border-radius: 9px !important;
-    font-size: 13px !important;
-    line-height: 24px !important;
-    box-sizing: border-box !important;
-}
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters .form-control {
-    width: 90% !important;
-    max-width: 100%;
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 5px 12px !important;
-    border-radius: 9px !important;
-    font-size: 13px !important;
-    box-sizing: border-box !important;
-}
