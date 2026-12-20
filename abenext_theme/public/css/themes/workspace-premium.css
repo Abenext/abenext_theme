@@ -170,8 +170,8 @@
     --ab-workspace-card-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3C%2Fsvg%3E");
     position: relative !important;
     height: auto !important;
-    min-height: 76px !important;
-    padding: 12px 13px 10px !important;
+    min-height: 58px !important;
+    padding: 7px 10px 6px !important;
     border: 1px solid rgba(var(--ab-workspace-rgb), .16) !important;
     border-radius: 10px !important;
     background: linear-gradient(150deg, #fff 70%, rgba(var(--ab-workspace-rgb), .025) 100%) !important;
@@ -190,10 +190,10 @@
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode)::after {
     content: "";
     position: absolute;
-    inset-block-start: 13px;
-    inset-inline-start: 13px;
-    width: 19px;
-    height: 19px;
+    inset-block-start: 8px;
+    inset-inline-start: 10px;
+    width: 16px;
+    height: 16px;
     pointer-events: none;
     background: rgba(var(--ab-workspace-rgb), .70);
     -webkit-mask: var(--ab-workspace-card-icon) center / contain no-repeat;
@@ -204,7 +204,7 @@
     display: flex !important;
     align-items: flex-start !important;
     flex-wrap: wrap;
-    gap: 4px 6px;
+    gap: 2px 6px;
     margin: 0 !important;
     min-width: 0;
     width: 100%;
@@ -221,7 +221,7 @@
     justify-content: flex-end;
     flex-wrap: wrap;
     column-gap: 7px;
-    row-gap: 7px;
+    row-gap: 3px;
     min-width: 0;
     width: 100%;
     font-size: 13px !important;
@@ -230,10 +230,10 @@
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-title > span:first-child:not(.indicator-pill):not(:has(svg, .indicator-pill)) {
     flex: 1 0 100%;
     min-width: 0;
-    min-height: 22px;
+    min-height: 18px;
     box-sizing: border-box;
-    padding-inline-start: 28px !important;
-    padding-block: 2px;
+    padding-inline-start: 23px !important;
+    padding-block: 0;
     white-space: normal;
     overflow-wrap: anywhere;
     text-align: start;
@@ -253,7 +253,7 @@
     color: #475467 !important;
     border: 0 !important;
     border-radius: 6px !important;
-    padding: 3px 7px !important;
+    padding: 1px 6px !important;
     font-size: 11px !important;
     font-weight: 600 !important;
     font-variant-numeric: tabular-nums;
@@ -460,7 +460,7 @@
 
 @media (max-width: 767px) {
     :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) {
-        min-height: 74px !important;
+        min-height: 58px !important;
     }
 }
 
