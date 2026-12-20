@@ -164,23 +164,36 @@
     line-height: 1.35 !important;
 }
 
-/* Shortcuts: outline icon above the title, compact native action/count row. */
+/* Compact shortcut cards: soft outline icon beside title, fixed right-aligned native actions.
+ * Keep existing counts, click targets, saved column widths and semantic icon mappings. */
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) {
     --ab-workspace-card-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.2%22%2F%3E%3C%2Fsvg%3E");
     position: relative !important;
     height: auto !important;
-    min-height: 88px !important;
-    padding: 34px 12px 10px !important;
+    min-height: 76px !important;
+    padding: 12px 13px 10px !important;
+    border: 1px solid rgba(var(--ab-workspace-rgb), .16) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(150deg, #fff 70%, rgba(var(--ab-workspace-rgb), .025) 100%) !important;
+    box-shadow: 0 2px 5px rgba(30,42,57,.045) !important;
     text-align: start;
+    cursor: pointer;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover, :focus-within) {
+    background: linear-gradient(150deg, #fff 24%, var(--ab-workspace-soft) 100%) !important;
+    border-color: rgba(var(--ab-workspace-rgb), .48) !important;
+    box-shadow: 0 3px 10px rgba(var(--ab-workspace-rgb), .10) !important;
+    transform: none !important;
 }
 
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode)::after {
     content: "";
     position: absolute;
-    inset-block-start: 11px;
-    inset-inline-start: 12px;
-    width: 18px;
-    height: 18px;
+    inset-block-start: 13px;
+    inset-inline-start: 13px;
+    width: 19px;
+    height: 19px;
     pointer-events: none;
     background: rgba(var(--ab-workspace-rgb), .70);
     -webkit-mask: var(--ab-workspace-card-icon) center / contain no-repeat;
@@ -191,9 +204,10 @@
     display: flex !important;
     align-items: flex-start !important;
     flex-wrap: wrap;
-    gap: 5px 8px;
+    gap: 4px 6px;
     margin: 0 !important;
     min-width: 0;
+    width: 100%;
 }
 
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-label {
@@ -204,8 +218,10 @@
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-title {
     display: flex !important;
     align-items: center;
+    justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 5px;
+    column-gap: 7px;
+    row-gap: 7px;
     min-width: 0;
     width: 100%;
     font-size: 13px !important;
@@ -214,13 +230,19 @@
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-title > span:first-child:not(.indicator-pill):not(:has(svg, .indicator-pill)) {
     flex: 1 0 100%;
     min-width: 0;
+    min-height: 22px;
+    box-sizing: border-box;
+    padding-inline-start: 28px !important;
+    padding-block: 2px;
     white-space: normal;
     overflow-wrap: anywhere;
+    text-align: start;
 }
 
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) :is(.widget-control, .widget-actions, .widget-action) {
     display: inline-flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 6px;
     margin-inline-start: auto;
     min-width: 0;
@@ -231,25 +253,49 @@
     color: #475467 !important;
     border: 0 !important;
     border-radius: 6px !important;
-    padding: 2px 6px !important;
+    padding: 3px 7px !important;
     font-size: 11px !important;
     font-weight: 600 !important;
+    font-variant-numeric: tabular-nums;
     line-height: 1.35 !important;
     min-height: 0 !important;
     max-width: 100%;
-    margin-inline-start: auto;
+    margin-inline-start: 0 !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) :is(.widget-title, .widget-control, .widget-actions, .widget-action) > svg:has(use[href*='arrow-up-']) {
-    order: 2;
-    flex-shrink: 0;
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-title > .indicator-pill,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-title > :has(> .indicator-pill) {
+    order: 1;
+    flex: 0 0 auto;
     margin-inline-start: auto !important;
+}
+
+/* Support native arrow icons, including direct and wrapped SVG variants. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-title > :is(svg, i, .icon, span:has(> svg)):not(.indicator-pill):not(:has(.indicator-pill)) {
+    order: 2;
+    flex: 0 0 auto;
+    margin-inline-start: 0 !important;
     color: var(--ab-workspace-muted) !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):focus-visible {
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .widget-title:not(:has(.indicator-pill)) > :is(svg, i, .icon, span:has(> svg)):not(.indicator-pill):not(:has(.indicator-pill)) {
+    margin-inline-start: auto !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) :is(.widget-control, .widget-actions, .widget-action) > svg {
+    flex-shrink: 0;
+    color: var(--ab-workspace-muted) !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover, :focus-within) .widget-title > :is(svg, i, .icon, span:has(> svg)):not(.indicator-pill):not(:has(.indicator-pill)),
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover, :focus-within) :is(.widget-control, .widget-actions, .widget-action) svg {
+    color: var(--ab-workspace-accent) !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):focus-visible,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):has(:focus-visible) {
     outline: 2px solid var(--ab-workspace-accent);
-    outline-offset: 2px;
+    outline-offset: -2px;
 }
 
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) :is(.widget-body, .widget-footer):empty {
@@ -414,7 +460,7 @@
 
 @media (max-width: 767px) {
     :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) {
-        min-height: 82px !important;
+        min-height: 74px !important;
     }
 }
 
