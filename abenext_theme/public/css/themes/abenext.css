@@ -623,3 +623,38 @@
 @keyframes abenext-abenext-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
 [data-theme="abenext"] .navbar .navbar-brand img {filter:drop-shadow(0 2px 2px #0005);object-fit:contain;max-height:50px;}
 @media(prefers-reduced-motion:reduce){[data-theme="abenext"] .navbar{animation:none}}
+
+/* Shared: TMC-inspired form palette, scoped to this theme. */
+[data-theme="abenext"] .form-control,
+[data-theme="abenext"] .form-control.bold {
+    background-color: #e8f7f8;
+    border-color: #cbd5e0;
+}
+[data-theme="abenext"] .awesomplete .input-with-feedback,
+[data-theme="abenext"] .frappe-control[data-fieldtype="Link"] input,
+[data-theme="abenext"] .frappe-control[data-fieldtype="Dynamic Link"] input,
+[data-theme="abenext"] .frappe-control[data-fieldtype="Select"] select {
+    background-color: #e9e9e9;
+    border-right: 3.5px solid #ccdda9;
+}
+[data-theme="abenext"] .like-disabled-input,
+[data-theme="abenext"] .form-control:disabled {
+    background-color: #e9e9e9;
+}
+[data-theme="abenext"] .form-tabs-list,
+[data-theme="abenext"] .form-tabs-list .form-tabs,
+[data-theme="abenext"] .form-tabs-list .form-tabs .nav-item .nav-link {
+    background-color: #eff7fc;
+}
+[data-theme="abenext"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    color: #6550f5;
+    border-bottom-color: #6550f5;
+}
+[data-theme="abenext"] .section-head,
+[data-theme="abenext"] .comment-input-header {
+    background-color: #f6f8f9;
+    color: #6550f5;
+}
+[data-theme="abenext"] .grid-heading-row {
+    background-color: #eff7fc;
+}
