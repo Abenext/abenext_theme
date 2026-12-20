@@ -349,3 +349,284 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
         padding-inline: 7px !important;
     }
 }
+
+/* Test preview v2: Image 2, visual styling only.
+ * Do not change the six production themes or introduce fake fields/buttons.
+ * Frappe keeps ownership of layout columns, control visibility, validation,
+ * popovers, grid editing, workflow actions and document data. */
+html[data-theme="test"] {
+    --ab-test-header: #fbedf1;
+    --ab-test-grid-head: #f9e9ee;
+    --ab-test-border: #dfe3e9;
+    --ab-test-radius: 8px;
+}
+
+/* Tabs and section cards: compact spacing, soft burgundy header bands. */
+html[data-theme="test"] .std-form-layout .form-tabs-list, html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs {
+    background-color: #fff !important;
+    border-bottom: 1px solid var(--ab-test-border);
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link {
+    padding: 9px 12px !important;
+    margin: 0 3px;
+    font-weight: 600;
+    font-size: 12px;
+    border-radius: 6px 6px 0 0;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    background-color: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+    border-bottom: 2px solid var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *):not(.hide-border) {
+    background: #fff;
+    border: 1px solid #e4e7ec;
+    border-radius: var(--ab-test-radius);
+    box-shadow: 0 1px 3px rgba(31,41,55,.025);
+    margin: 6px 0 9px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head {
+    background: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+    border-bottom: 1px solid #f0dce2;
+    padding: 7px 12px 7px 33px !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    line-height: 1.45;
+}
+
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head.collapsible:hover {
+    background-color: #f4dce4 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head.collapsed {
+    border-bottom-color: transparent;
+}
+
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *):is([data-fieldname*="item" i], [data-fieldname*="product" i], :has(> .section-body .frappe-control[data-fieldname="items"])) > .section-head::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5Z%22%2F%3E%3Cpath%20d%3D%22m3%208%209%205%209-5M12%2013v8M7.5%205.5l9%205%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5Z%22%2F%3E%3Cpath%20d%3D%22m3%208%209%205%209-5M12%2013v8M7.5%205.5l9%205%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *):is([data-fieldname*="accounting_dimension" i], [data-fieldname*="accounting_dimensions" i], :has(> .section-body .frappe-control[data-fieldname="cost_center"])) > .section-head::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5ZM3%2012l9%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5ZM3%2012l9%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body {
+    padding: 8px 10px 5px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *) {
+    padding-inline: 9px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-column .frappe-control:not(.grid-form *, .form-grid *) {
+    margin-bottom: 8px;
+}
+
+/* Fields retain their existing type and native controls; no fixed text-area heights. */
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) :is(input.form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]), select.form-control) {
+    min-height: 32px;
+    height: auto;
+    box-sizing: border-box;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    background-color: #fff;
+    border: 1px solid var(--ab-test-border);
+    color: var(--ab-test-ink);
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) select.form-control {
+    padding-inline-end: 25px;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) .control-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) .control-label.reqd::after, html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) .control-label .reqd {
+    color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) .description {
+    color: var(--ab-test-muted);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) :is(.like-disabled-input, input.form-control[readonly], input.form-control:disabled, select.form-control:disabled, textarea.form-control[readonly], textarea.form-control:disabled) {
+    background-color: #f0f2f5 !important;
+    color: #526074 !important;
+    border-color: #e1e5ec !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) :is(input.form-control:not([type="checkbox"]):not([type="radio"]), textarea.form-control, select.form-control):not(:disabled):not([readonly]):focus {
+    border-color: var(--ab-test-accent) !important;
+    box-shadow: 0 0 0 2px rgba(163,13,38,.10) !important;
+}
+
+/* Use the native checkbox state, not an always-on decorative tick. */
+html[data-theme="test"] .std-form-layout input[type="checkbox"]:not([role="switch"]) {
+    -webkit-appearance: auto !important;
+    appearance: auto !important;
+    accent-color: var(--ab-test-accent);
+    background: none !important;
+    background-image: none !important;
+    border: revert !important;
+    box-shadow: none;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    vertical-align: middle;
+}
+
+html[data-theme="test"] .std-form-layout input[type="checkbox"]:not([role="switch"]):not(:disabled), html[data-theme="test"] .std-form-layout .checkbox label {
+    cursor: pointer;
+}
+
+html[data-theme="test"] .std-form-layout input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--ab-test-accent);
+    outline-offset: 2px;
+}
+
+/* Native Link search results: visible hover and keyboard selection, no positioning changes. */
+html[data-theme="test"] .std-form-layout .awesomplete > ul {
+    background: #fff;
+    border: 1px solid var(--ab-test-border);
+    border-radius: 7px;
+    box-shadow: 0 6px 18px rgba(31,41,55,.10);
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul > li {
+    border-radius: 4px;
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul > li:is(:hover, [aria-selected="true"]) {
+    background: var(--ab-test-soft) !important;
+    color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul > li:is(:hover, [aria-selected="true"]) :is(a, span, mark) {
+    color: var(--ab-test-accent) !important;
+}
+
+/* Child tables: retain native widths, editable cells, row controls and horizontal scrolling. */
+html[data-theme="test"] .std-form-layout .form-grid {
+    border: 1px solid var(--ab-test-border);
+    border-radius: 7px;
+    box-shadow: none;
+    background-color: #fff;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row, html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row .data-row {
+    background-color: var(--ab-test-grid-head) !important;
+    color: var(--ab-test-accent) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row .static-area {
+    color: inherit;
+    font-weight: 650 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-row > .data-row .static-area {
+    padding-block: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row:nth-child(even) > .data-row {
+    background-color: #fafbfc;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row:is(:hover, :focus-within) {
+    background-color: var(--ab-test-soft);
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row:has(input.grid-row-check:checked) > .data-row {
+    background-color: #f5e3e8;
+}
+
+html[data-theme="test"] .std-form-layout :is(.grid-add-row, .grid-add-multiple-rows, .grid-upload) {
+    background: #fff;
+    border: 1px solid #d8dee7;
+    color: var(--ab-test-accent);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 28px;
+    padding: 4px 10px;
+}
+
+html[data-theme="test"] .std-form-layout :is(.grid-add-row, .grid-add-multiple-rows, .grid-upload):not(:disabled):hover {
+    background: var(--ab-test-soft) !important;
+    color: var(--ab-test-accent) !important;
+    border-color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .grid-add-row {
+    border-color: rgba(163,13,38,.45);
+}
+
+/* Emphasize existing totals, without moving them or adding calculation logic. */
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *):is([data-fieldname="grand_total"], [data-fieldname="rounded_total"]) .control-label {
+    color: var(--ab-test-accent) !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *):is([data-fieldname="grand_total"], [data-fieldname="rounded_total"]) :is(.like-disabled-input, .form-control[readonly], .form-control:disabled) {
+    background: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums;
+    border-color: #edd0d9 !important;
+}
+
+/* Form action buttons, retaining original Save/Submit/Cancel behavior. */
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary {
+    background: var(--ab-test-accent) !important;
+    color: #fff !important;
+    border-color: var(--ab-test-accent) !important;
+    border-radius: 7px !important;
+    min-height: 34px;
+    padding: 6px 16px;
+    font-weight: 650;
+    box-shadow: 0 2px 5px rgba(163,13,38,.13);
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary:not(:disabled):hover {
+    background: var(--ab-test-accent-dark) !important;
+    border-color: var(--ab-test-accent-dark) !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info) {
+    border-radius: 7px !important;
+    min-height: 30px;
+    font-weight: 550;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):not(:disabled):hover {
+    background-color: var(--ab-test-soft) !important;
+    border-color: rgba(163,13,38,.3) !important;
+    color: var(--ab-test-accent) !important;
+}
+
+@media (max-width: 767px) {
+    html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body {
+        padding-inline: 7px !important;
+    }
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *) {
+        padding-inline: 7px !important;
+    }
+}
