@@ -1,21 +1,21 @@
 /* Inter Font Import */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* Main Theme Variables - Dual Tone Palette (Red/Pink & Purple) */
+/* Elastic: deep burgundy and crimson palette sampled from AMNA logo */
 [data-theme="amna"] {
-    --amna-red: #008e99;
-    --amna-purple: #414fc5;
+    --amna-red: #a30d26;
+    --amna-purple: #641020;
 
     --amna-main: var(--amna-red);
     --amna-second: var(--amna-purple);
-    --amna-bg-light: #eff8fa;
+    --amna-bg-light: #fff1f3;
     --amna-widget-bg: #ffffff;
 
     /* Modern Dual-Tone Linear Gradient */
     --amna-spectrum-gradient: linear-gradient(
         135deg,
-        #008e99 0%,
-        #414fc5 100%
+        #5d0c1b 0%,
+        #a30d26 100%
     );
 }
 
@@ -37,7 +37,7 @@
     --blue-avatar-bg: var(--amna-main);
     --blue-avatar-color: var(--amna-main);
     --blue: var(--amna-main);
-    --border-color: rgba(0, 142, 153, 0.2) !important;
+    --border-color: rgba(163, 13, 38, 0.2) !important;
 }
 
 [data-theme="amna"] body {
@@ -110,7 +110,7 @@
 }
 
 [data-theme="amna"] .page-container {
-    background-color: #eff8fa;
+    background-color: #fff1f3;
 }
 
 /* Fix Editor.js Layout Structure */
@@ -130,7 +130,7 @@
 [data-theme="amna"] .number-widget-box,
 [data-theme="amna"] .widget.number-widget-box {
     background: #ffffff !important;
-    border: 1px solid rgba(0, 142, 153, 0.15) !important;
+    border: 1px solid rgba(163, 13, 38, 0.15) !important;
     border-radius: 12px !important;
     padding: 10px !important;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02) !important;
@@ -160,9 +160,9 @@
 [data-theme="amna"] .widget:hover,
 [data-theme="amna"] .links-widget-box:hover,
 [data-theme="amna"] .number-widget-box:hover {
-    background: linear-gradient(135deg, #ffffff 0%, #fcf3f6 60%, var(--amna-bg-light) 100%) !important;
-    border-color: rgba(0, 142, 153, 0.3) !important;
-    box-shadow: 0 6px 16px rgba(0, 142, 153, 0.12) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fff0f3 60%, var(--amna-bg-light) 100%) !important;
+    border-color: rgba(163, 13, 38, 0.3) !important;
+    box-shadow: 0 6px 16px rgba(163, 13, 38, 0.12) !important;
     transform: translateY(-2px);
 }
 
@@ -197,7 +197,7 @@
 
 [data-theme="amna"] .widget-body .link-item:hover {
     color: var(--amna-main);
-    background: #eff8fa;
+    background: #fff1f3;
     border-radius: 6px;
 }
 
@@ -305,8 +305,8 @@
 [data-theme="amna"] .list-sidebar input,
 [data-theme="amna"] .list-sidebar .form-control,
 [data-theme="amna"] .list-sidebar .filter-selector {
-    background-color: #fcf3f6 !important;
-    border: 1px solid rgba(0, 142, 153, 0.25) !important;
+    background-color: #fff0f3 !important;
+    border: 1px solid rgba(163, 13, 38, 0.25) !important;
     color: #1f272e !important;
     border-radius: 6px !important;
     font-weight: 500 !important;
@@ -319,7 +319,7 @@
 [data-theme="amna"] .list-sidebar select:focus,
 [data-theme="amna"] .list-sidebar input:focus {
     border-color: var(--amna-main) !important;
-    box-shadow: 0 0 0 2px rgba(0, 142, 153, 0.2) !important;
+    box-shadow: 0 0 0 2px rgba(163, 13, 38, 0.2) !important;
     background-color: #ffffff !important;
 }
 
@@ -363,7 +363,7 @@
 /* Page Heading */
 [data-theme="amna"] .page-head {
     border-bottom: none !important;
-    box-shadow: 0 1px 10px 1px rgba(0, 142, 153, 0.12);
+    box-shadow: 0 1px 10px 1px rgba(163, 13, 38, 0.12);
 }
 
 [data-theme="amna"] .page-title .title-text {
@@ -377,7 +377,7 @@
     font-size: 13px;
     font-weight: 600 !important;
     color: var(--amna-main);
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
 }
 
 /* Buttons & Tabs */
@@ -397,7 +397,7 @@
     color: var(--text-muted);
     padding: 8px 0;
     margin: 0 var(--margin-md);
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
     border: 0;
     font-weight: 500;
 }
@@ -413,7 +413,7 @@
     font-weight: 500;
     border-bottom: 1px solid var(--table-border-color);
     color: var(--text-muted);
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
 }
 
 [data-theme="amna"] .btn-default:hover,
@@ -459,25 +459,25 @@
 
 [data-theme="amna"] .form-control.bold {
     font-weight: 600;
-    background-color: rgba(0, 142, 153, 0.08);
+    background-color: rgba(163, 13, 38, 0.08);
 }
 
 [data-theme="amna"] .awesomplete .input-with-feedback {
     color: var(--text-color);
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
     padding: 6px 12px;
     border-radius: 6px;
     border-right: 3.5px solid var(--amna-second);
 }
 
 [data-theme="amna"] .form-tabs-list .form-tabs {
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
     font-weight: 500;
 }
 
 [data-theme="amna"] .form-control {
     font-weight: 500;
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
     border: 1px solid #cbd5e0;
     font-size: 13px;
 }
@@ -491,7 +491,7 @@
 
 /* General List Row Styling */
 [data-theme="amna"] .list-row-head {
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
     border-bottom: 1px solid #cbd5e0;
     font-weight: 600;
 }
@@ -561,10 +561,10 @@
 [data-theme="amna"] .like-disabled-input {
     color: var(--disabled-text-color);
     font-weight: 500;
-    background-color: #fcf3f6;
+    background-color: #fff0f3;
     padding: 6px 12px;
     border-radius: 6px;
-    border-right: 2px solid rgba(0, 142, 153, 0.3);
+    border-right: 2px solid rgba(163, 13, 38, 0.3);
 }
 
 [data-theme="amna"] .input[type=checkbox],
@@ -614,12 +614,12 @@
     position: sticky;
     top: 0;
     z-index: 3;
-    background: #fcf3f6;
+    background: #fff0f3;
     padding: var(--padding-md) var(--padding-lg);
     border-bottom: 1px solid var(--border-color);
 }
 /* Animated desk navbar */
-[data-theme="amna"] .navbar { background-image: repeating-linear-gradient(165deg,transparent 0 25px,#ffffff20 28px,#ffffff08 48px,transparent 65px),radial-gradient(ellipse at 55% 120%,#ffffff44 0 30%,transparent 31%), linear-gradient(105deg,#008e99,#414fc5) !important; background-size: 180% 100%, 180% 100%, 100% 100%; animation: abenext-amna-flow 12s ease-in-out infinite alternate; }
+[data-theme="amna"] .navbar { background-image: repeating-linear-gradient(165deg,transparent 0 25px,#ffffff20 28px,#ffffff08 48px,transparent 65px),radial-gradient(ellipse at 55% 120%,#ffffff44 0 30%,transparent 31%), linear-gradient(105deg,#320710,#a3102b) !important; background-size: 180% 100%, 180% 100%, 100% 100%; animation: abenext-amna-flow 12s ease-in-out infinite alternate; }
 @keyframes abenext-amna-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
 [data-theme="amna"] .navbar .navbar-brand img {filter:drop-shadow(0 2px 2px #0005);object-fit:contain;max-height:50px;}
 @media(prefers-reduced-motion:reduce){[data-theme="amna"] .navbar{animation:none}}
@@ -657,4 +657,26 @@
 }
 [data-theme="amna"] .grid-heading-row {
     background-color: #eff7fc;
+}
+
+/* Elastic logo-matched animated burgundy ribbons; navbar text remains white. */
+[data-theme="amna"] .navbar {
+    background-image:
+        repeating-linear-gradient(166deg, transparent 0 38px, rgba(255,255,255,.10) 41px, rgba(255,255,255,.04) 60px, transparent 82px),
+        radial-gradient(ellipse at 60% 130%, rgba(255,210,219,.18) 0%, transparent 52%),
+        linear-gradient(112deg, #2f0710 0%, #5f0d20 48%, #9b142b 100%) !important;
+    background-size: 180% 100%, 155% 100%, 100% 100%;
+}
+[data-theme="amna"] .navbar .navbar-brand img,
+[data-theme="amna"] .navbar .navbar-home img {
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.60));
+}
+/* Retain the shared field fills; use Elastic crimson for active accents. */
+[data-theme="amna"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    color: #9b1129;
+    border-bottom-color: #9b1129;
+}
+[data-theme="amna"] .section-head,
+[data-theme="amna"] .comment-input-header {
+    color: #9b1129;
 }
