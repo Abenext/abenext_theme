@@ -57,3 +57,21 @@
     box-shadow: 0 1px 3px rgba(25, 40, 55, .05) !important;
     opacity: 1 !important;
 }
+
+
+/* Gentle pulse for the unsaved form status only.
+ * Do not blink the text off or animate confirmed workflow statuses. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange:not(.hide) {
+    transform-origin: center;
+    animation: ab-unsaved-pulse 3.6s ease-in-out infinite;
+}
+@keyframes ab-unsaved-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: .83; transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}
