@@ -146,17 +146,6 @@ html[data-theme="titanium"] {
     filter: none !important;
     animation: ab-company-logo-in .8s ease-out both;
 }
-.splash.abenext-company-splash .ab-company-name {
-    width: 100%;
-    margin: 0;
-    color: var(--ab-company-ink);
-    font-family: inherit;
-    font-size: clamp(16px, 3.5vw, 18px);
-    font-weight: 750;
-    line-height: 1.28;
-    letter-spacing: -.025em;
-    overflow-wrap: anywhere;
-}
 .splash.abenext-company-splash .ab-company-subtitle {
     font-size: 10px;
     color: #66758a;
