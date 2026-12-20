@@ -132,3 +132,20 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="clock"] {
     --ab-form-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%206v6l4%202%22%2F%3E%3C%2Fsvg%3E");
 }
+
+/* Connection create-button contrast: Frappe's native #icon-add sprite uses
+ * inherited icon tokens. Keep the theme-colored background and all existing
+ * permission, visibility and click behavior; make only the plus glyph white. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .form-dashboard-wrapper .document-link button.btn-new {
+    --icon-stroke: #fff !important;
+    --icon-fill: none !important;
+    color: #fff !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .form-dashboard-wrapper .document-link button.btn-new svg.icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .form-dashboard-wrapper .document-link button.btn-new svg.icon use {
+    --icon-stroke: #fff !important;
+    --icon-fill: none !important;
+    color: #fff !important;
+    stroke: #fff !important;
+    fill: none !important;
+}
