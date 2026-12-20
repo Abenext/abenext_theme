@@ -1,0 +1,602 @@
+/* Test form preview v4 - compact forms and semantic section icons.
+ * Image 2 visual styling, Test theme only. Native Frappe v15 form, tab,
+ * section and grid markup remains intact; no DocType or data changes. */
+html[data-theme="test"] {
+    --ab-test-preview-build: v4;
+    --ab-test-accent: #a30d26;
+    --ab-test-header: #f9e6ec;
+    --ab-test-soft: #fff1f4;
+    --ab-test-grid-head: #f7e4ea;
+    --ab-test-border: #dfe3e9;
+    --ab-test-ink: #273345;
+    --ab-test-readonly: #f0f2f5;
+}
+
+html[data-theme="test"] .layout-main-section:has(.std-form-layout) {
+    background: #f5f6f8 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="test"] .std-form-layout > .form-layout > .form-page {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list {
+    background: #fff !important;
+    border: 1px solid #e4e7ec !important;
+    border-radius: 8px 8px 0 0;
+    padding-inline: 6px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs {
+    background: #fff !important;
+    border: 0 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link {
+    padding: 8px 11px !important;
+    margin: 0 3px !important;
+    border-radius: 6px 6px 0 0 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+    color: #475467 !important;
+    border-bottom: 2px solid transparent !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link:is(.active,[aria-selected="true"]) {
+    background: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+    border-bottom-color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link:not(.active):hover {
+    background: var(--ab-test-soft) !important;
+    color: var(--ab-test-accent) !important;
+}
+
+/* Section cards: eliminate native card padding and extra head/body gaps. */
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *):not(.hide-border) {
+    background: #fff !important;
+    border: 1px solid #e1e5ec !important;
+    border-radius: 8px !important;
+    margin: 5px 0 !important;
+    padding: 0 !important;
+    box-shadow: 0 1px 3px rgba(31,41,55,.025) !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+    border-bottom: 1px solid #efd9e1 !important;
+    border-radius: 7px 7px 0 0 !important;
+    font-size: 13px !important;
+    font-weight: 650 !important;
+    line-height: 1.45 !important;
+    padding: 5px 10px 5px 30px !important;
+    min-height: 28px;
+    margin: 0 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 11px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    background: #bf5667;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%209h8M8%2013h8M8%2017h5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%209h8M8%2013h8M8%2017h5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *):is([data-fieldname*="item" i], [data-fieldname*="product" i], :has(> .section-body .frappe-control[data-fieldname="items"])) > .section-head::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5Z%22%2F%3E%3Cpath%20d%3D%22m3%208%209%205%209-5M12%2013v8M7.5%205.5l9%205%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5Z%22%2F%3E%3Cpath%20d%3D%22m3%208%209%205%209-5M12%2013v8M7.5%205.5l9%205%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *):is([data-fieldname*="accounting_dimension" i], :has(> .section-body .frappe-control[data-fieldname="cost_center"])) > .section-head::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5ZM3%2012l9%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5ZM3%2012l9%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *):is([data-fieldname*="tax" i], [data-fieldname*="charge" i]) > .section-head::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%207h8M8%2011h2m4%200h2M8%2015h2m4%200h2M8%2018h2m4%200h2%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%207h8M8%2011h2m4%200h2M8%2015h2m4%200h2M8%2018h2m4%200h2%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *):is([data-fieldname*="payment" i], [data-fieldname*="bank" i]) > .section-head::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M21%2011h-6a2%202%200%200%200%200%204h6%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M21%2011h-6a2%202%200%200%200%200%204h6%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *):is([data-fieldname*="address" i], [data-fieldname*="contact" i]) > .section-head::before {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s7-6%207-12a7%207%200%201%200-14%200c0%206%207%2012%207%2012Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s7-6%207-12a7%207%200%201%200-14%200c0%206%207%2012%207%2012Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head.collapsible:hover {
+    background: #f4dce5 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head.collapsed {
+    border-radius: 7px !important;
+    border-bottom-color: transparent !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body {
+    margin: 0 !important;
+    padding: 7px 10px 3px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *) {
+    padding-inline: 8px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-column > .frappe-control:not(.grid-form *, .form-grid *), html[data-theme="test"] .std-form-layout .form-column .frappe-control:not(.grid-form *, .form-grid *) {
+    margin-bottom: 5px !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) .control-label {
+    color: var(--ab-test-ink) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    margin-bottom: 3px !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) .control-label.reqd::after, html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) .control-label .reqd {
+    color: #bc243e !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input.form-control:where(:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"], [type="color"])), select.form-control) {
+    min-height: 32px !important;
+    height: auto !important;
+    box-sizing: border-box;
+    padding: 5px 9px !important;
+    border: 1px solid var(--ab-test-border) !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+    color: var(--ab-test-ink) !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) select.form-control {
+    padding-inline-end: 25px !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) textarea.form-control {
+    border: 1px solid var(--ab-test-border) !important;
+    background: #fff !important;
+    border-radius: 6px !important;
+    padding: 7px 9px;
+    color: var(--ab-test-ink) !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(.like-disabled-input, .form-control:disabled, .form-control[readonly]) {
+    background: var(--ab-test-readonly) !important;
+    border-color: #e1e5ec !important;
+    color: #526074 !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input.form-control:not([type="checkbox"]):not([type="radio"]),select.form-control,textarea.form-control):not(:disabled):not([readonly]):focus {
+    border-color: var(--ab-test-accent) !important;
+    box-shadow: 0 0 0 2px rgba(163,13,38,.12) !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input,select,textarea).form-control[aria-invalid="true"] {
+    border-color: #bc243e !important;
+}
+
+html[data-theme="test"] .std-form-layout input[type="checkbox"]:not([role="switch"]) {
+    appearance: auto !important;
+    -webkit-appearance: auto !important;
+    accent-color: var(--ab-test-accent) !important;
+    background: none !important;
+    border: revert !important;
+    width: 15px;
+    height: 15px;
+    box-shadow: none !important;
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul > li:is(:hover, [aria-selected="true"]) {
+    background: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid {
+    border: 1px solid var(--ab-test-border) !important;
+    background: #fff !important;
+    border-radius: 7px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row, html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row .data-row, html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row .grid-static-col, html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row .static-area {
+    background-color: var(--ab-test-grid-head) !important;
+    color: var(--ab-test-accent) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row .static-area {
+    padding-block: 5px !important;
+    font-size: 12px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row:nth-child(even) > .data-row {
+    background-color: #fafbfc !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row:is(:hover, :focus-within) {
+    background-color: var(--ab-test-soft) !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row:has(input.grid-row-check:checked) > .data-row {
+    background-color: #f5e3e8 !important;
+}
+
+html[data-theme="test"] .std-form-layout :is(.grid-add-row,.grid-add-multiple-rows,.grid-upload) {
+    background: #fff !important;
+    border: 1px solid #d8dee7 !important;
+    color: var(--ab-test-accent) !important;
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    min-height: 28px;
+}
+
+html[data-theme="test"] .std-form-layout .grid-add-row {
+    border-color: rgba(163,13,38,.45) !important;
+}
+
+html[data-theme="test"] .std-form-layout :is(.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(:disabled):hover {
+    background: var(--ab-test-soft) !important;
+    border-color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *):is([data-fieldname="grand_total"],[data-fieldname="rounded_total"]) :is(.like-disabled-input,.form-control[readonly],.form-control:disabled) {
+    background: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+    border-color: #edd0d9 !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary {
+    background: var(--ab-test-accent) !important;
+    border-color: var(--ab-test-accent) !important;
+    color: #fff !important;
+    min-height: 32px;
+    border-radius: 7px !important;
+    font-weight: 650 !important;
+}
+
+@media (max-width: 767px) {
+    html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body { padding-inline: 7px !important; }
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *) { padding-inline: 7px !important; }
+}
+
+/* V4: all ten polish changes; preserve native field visibility, widths and actions. */
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) > .form-group {
+    margin-bottom: 0 !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(.help-box, .description) {
+    font-size: 11px;
+    line-height: 1.35;
+    margin-top: 3px;
+    margin-bottom: 0;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head::before {
+    -webkit-mask: var(--ab-test-section-mask, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%209h8M8%2013h8M8%2017h5%22%2F%3E%3C%2Fsvg%3E")) center / contain no-repeat !important;
+    mask: var(--ab-test-section-mask, url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%209h8M8%2013h8M8%2017h5%22%2F%3E%3C%2Fsvg%3E")) center / contain no-repeat !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="default"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M8%209h8M8%2013h8M8%2017h5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="description"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h10l4%204v14H5zM15%203v5h4M8%2012h8M8%2016h8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="units"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2016%2013-13%205%205L8%2021zM7%2012l3%203m0-6%203%203m0-6%203%203%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="items"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5Z%22%2F%3E%3Cpath%20d%3D%22m3%208%209%205%209-5M12%2013v8M7.5%205.5l9%205%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="dimensions"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5ZM3%2012l9%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="accounting"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%207h8M8%2011h2m4%200h2M8%2015h2m4%200h2M8%2018h2m4%200h2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="tax"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h14v18l-3-2-4%202-4-2-3%202zM9%2015l6-6%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%221%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2215%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="payment"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M21%2011h-6a2%202%200%200%200%200%204h6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="address"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2021s7-6%207-12a7%207%200%201%200-14%200c0%206%207%2012%207%2012Z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%229%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="people"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M5%2021v-2a7%207%200%200%201%2014%200v2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="stock"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h8v9H3zM13%2012h8v9h-8zM8%203h8v7H8zM6%2012v3m10-3v3M11%203v3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="warehouse"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%209%209-6%209%206v12H3zM7%2021V11h10v10M7%2014h10M7%2017h10%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="buying"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%204h3l2.5%2011h11L21%207H6%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2220%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2220%22%20r%3D%221.5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="selling"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16l1%2014H3L4%207ZM8%209V6a4%204%200%200%201%208%200v3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="manufacturing"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2021V11l6-4v5l6-4v5l6-3v11H3ZM7%2017h2m3%200h2m3%200h2M17%2011V3h3v7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="quality"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%206v6c0%205%204%208%208%2010%204-2%208-5%208-10V6l-8-3Z%22%2F%3E%3Cpath%20d%3D%22m8%2012%203%203%205-6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="pricing"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h8l10%2010-7%207L3%2010z%22%2F%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%228%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="totals"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%204H6l7%208-7%208h13%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="discount"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2019%2019%205%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%227%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="calendar"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%203v4m10-4v4M3%2010h18M8%2014h2m4%200h2m-8%203h2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="settings"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22M12%202v3M12%2019v3M2%2012h3m14%200h3M5%205l2%202m10%2010%202%202M5%2019l2-2M17%207l2-2%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="assets"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2021h18M5%2021V5h14v16M9%208h2m2%200h2M9%2012h2m2%200h2M10%2021v-5h4v5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="shipping"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205h11v12H3zM14%209h4l3%204v4h-7%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2218%22%20r%3D%222%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="links"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m10%2013%204-4m-6%208-1%201a4%204%200%200%201-6-6l5-5a4%204%200%200%201%206%200m0%2010a4%204%200%200%200%206%200l5-5a4%204%200%200%200-6-6l-1%201%22%20transform%3D%22translate(2%200)%20scale(.85)%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="notes"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%203h16v13l-5%205H4zM15%2021v-5h5M8%208h8M8%2012h8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="variants"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Cpath%20d%3D%22M14%206h7M17.5%202.5v7M3%2017.5h7%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="website"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203c3%203%204%206%204%209s-1%206-4%209c-3-3-4-6-4-9s1-6%204-9Z%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="health"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%205V3h8v2M12%209v8M8%2013h8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="project"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M9%204v16M15%204v16M6%208v5m6-4v7m6-8v3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="security"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%2214%22%20height%3D%2211%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%2010V6a4%204%200%200%201%208%200v4M12%2014v3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *)[data-ab-test-section-icon="clock"] {
+    --ab-test-section-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%206v6l4%202%22%2F%3E%3C%2Fsvg%3E");
+}
+
+html[data-theme="test"] .form-sidebar :is(.sidebar-section, .form-sidebar-section, .form-sidebar-items) {
+    margin-bottom: 7px;
+}
+html[data-theme="test"] .form-sidebar :is(svg,.icon,.octicon-plus) {
+    color: #bf5667 !important;
+    stroke: #bf5667 !important;
+}
+
+html[data-theme="test"] .form-sidebar :is(.sidebar-section-head,.sidebar-label,.form-sidebar-stats) {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+html[data-theme="test"] .form-sidebar :is(.sidebar-section-head, .sidebar-item, .sidebar-label, .add-assignment, .add-attachment, .add-tags, .add-share, .btn-add, .form-sidebar-stats) :is(svg,.icon), html[data-theme="test"] .form-sidebar :is(.octicon-plus, .add-assignment, .add-attachment, .add-tags, .add-share) :is(path,use) {
+    color: #bf5667 !important;
+    stroke: #bf5667 !important;
+}
+
+html[data-theme="test"] .form-sidebar :is(a,button):not(:disabled):hover :is(svg,.icon,path,use) {
+    color: var(--ab-test-accent) !important;
+    stroke: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .form-sidebar .sidebar-image-section {
+    margin-bottom: 10px;
+}
+
+html[data-theme="test"] .form-sidebar .sidebar-image-wrapper {
+    border-radius: 8px;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input.form-control:where(:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="hidden"],[type="color"])),select.form-control,textarea.form-control):not(:disabled):not([readonly]):hover {
+    border-color: #b7bec9 !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input.form-control:where(:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="hidden"],[type="color"])),select.form-control,textarea.form-control):not(:disabled):not([readonly]):focus {
+    border-color: var(--ab-test-accent) !important;
+    box-shadow: 0 0 0 2px rgba(163,13,38,.18) !important;
+    outline: none;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *):has(:is(input.form-control,select.form-control,textarea.form-control):not(:disabled):not([readonly]):focus) .control-label {
+    color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input,select,textarea).form-control[aria-invalid="true"] {
+    border-color: #bc243e !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row:not(.with-filter) {
+    min-height: 30px;
+    height: 30px;
+    padding: 0 !important;
+}
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row :is(.grid-static-col,.row-index,.row-check):not(.search) {
+    min-height: 30px;
+    height: 30px;
+    padding-block: 4px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row :is(.grid-static-col,.row-index,.row-check):not(.search):not(:has(.field-area:not(.hide) .form-control)) {
+    height: 32px;
+    min-height: 32px;
+    padding-block: 3px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row .static-area {
+    padding-block: 3px !important;
+    line-height: 1.4;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row:is(:hover,:focus-within) {
+    background-color: #f9e6ec !important;
+    box-shadow: inset 3px 0 0 rgba(163,13,38,.60);
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row:has(input.grid-row-check:checked) > .data-row {
+    background-color: #f4dce4 !important;
+    box-shadow: inset 3px 0 0 var(--ab-test-accent);
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-static-col:focus-visible {
+    outline: 2px solid var(--ab-test-accent);
+    outline-offset: -2px;
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul {
+    border: 1px solid #dfe3e9;
+    border-radius: 7px;
+    padding: 3px;
+    box-shadow: 0 5px 16px rgba(31,41,55,.13);
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul > li {
+    padding: 6px 9px;
+    border-radius: 5px;
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul > li:is(:hover,[aria-selected="true"]) {
+    background: #f9e6ec !important;
+    color: var(--ab-test-accent) !important;
+    box-shadow: inset 3px 0 0 var(--ab-test-accent);
+}
+
+html[data-theme="test"] .std-form-layout .awesomplete > ul > li:is(:hover,[aria-selected="true"]) :is(a,span,mark,p) {
+    color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) :is(.page-head,.std-form-layout) .dropdown-menu,
+html[data-theme="test"] .navbar .dropdown-menu {
+    border-radius: 8px;
+    border: 1px solid #dfe3e9;
+    padding: 4px;
+    box-shadow: 0 6px 18px rgba(31,41,55,.12);
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) :is(.page-head,.std-form-layout) .dropdown-menu :is(.dropdown-item,li > a):not(.disabled):not([aria-disabled="true"]):is(:hover,:focus-visible),
+html[data-theme="test"] .navbar .dropdown-menu :is(.dropdown-item,li > a):not(.disabled):not([aria-disabled="true"]):is(:hover,:focus-visible) {
+    background: #f9e6ec !important;
+    color: var(--ab-test-accent) !important;
+    border-radius: 5px;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions :is(button,a).btn {
+    min-height: 30px;
+    padding-block: 5px;
+    border-radius: 7px !important;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions :is(button,a).btn.btn-primary {
+    min-height: 32px;
+    padding-inline: 14px;
+    font-weight: 650;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):not(:disabled):hover {
+    background-color: #f9e6ec !important;
+    border-color: #e6b8c5 !important;
+    color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout :is(.grid-add-row,.grid-add-multiple-rows,.grid-upload,.grid-download) {
+    min-height: 28px;
+    padding: 4px 9px !important;
+    font-size: 12px;
+}
+
+html[data-theme="test"] #alert-container .desk-alert.ab-test-save-success {
+    min-width: min(320px,calc(100vw - 40px));
+    max-width: min(420px,calc(100vw - 40px));
+    background: #fff !important;
+    color: #14532d !important;
+    border: 1px solid #a9d8ba !important;
+    border-inline-start: 5px solid #16803c !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(21,83,45,.18) !important;
+    margin-bottom: 10px;
+}
+
+html[data-theme="test"] #alert-container .desk-alert.ab-test-save-success .alert-message {
+    padding: 17px 40px 17px 16px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1.4;
+}
+
+html[data-theme="test"] #alert-container .desk-alert.ab-test-save-success .alert-message :is(.indicator,.indicator-pill) {
+    color: #14532d !important;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+@media (max-width: 767px) {
+    html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body { padding-inline: 7px !important; }
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *) { padding-inline: 7px !important; }
+}
