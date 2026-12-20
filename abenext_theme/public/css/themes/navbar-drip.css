@@ -112,3 +112,50 @@
     color: var(--abenext-box-hover-ink) !important;
     stroke: currentColor !important;
 }
+
+
+/* Navbar cleanup: remove pronounced texture / diagonal ribbons and use
+ * a simple smooth two-color gradient. Keep each theme's brand identity. */
+[data-theme="water"] {
+    --abenext-navbar-base-start: #007ca8;
+    --abenext-navbar-base-end: #24b9df;
+    --abenext-navbar-line: #9eeafa;
+}
+[data-theme="abenext"] {
+    --abenext-navbar-base-start: #243c79;
+    --abenext-navbar-base-end: #6955d8;
+    --abenext-navbar-line: #bfc8ff;
+}
+[data-theme="amna"] {
+    --abenext-navbar-base-start: #320710;
+    --abenext-navbar-base-end: #a3102b;
+    --abenext-navbar-line: #f0a4b3;
+}
+[data-theme="royal"] {
+    --abenext-navbar-base-start: #49267c;
+    --abenext-navbar-base-end: #8654cb;
+    --abenext-navbar-line: #dac1ff;
+}
+[data-theme="emerald"] {
+    --abenext-navbar-base-start: #087657;
+    --abenext-navbar-base-end: #10a879;
+    --abenext-navbar-line: #9de8cd;
+}
+[data-theme="titanium"] {
+    --abenext-navbar-base-start: #303b4b;
+    --abenext-navbar-base-end: #65768a;
+    --abenext-navbar-line: #c3d0df;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
+    background-image: linear-gradient(105deg, var(--abenext-navbar-base-start), var(--abenext-navbar-base-end)) !important;
+    background-size: 160% 100% !important;
+    border: none !important;
+    border-bottom: 2px solid var(--abenext-navbar-line) !important;
+    box-shadow: none !important;
+}
+/* Remove any old decorative edge; thin 2px line replaces it. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
+    content: none !important;
+    display: none !important;
+}
