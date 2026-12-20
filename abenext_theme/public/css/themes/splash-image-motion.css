@@ -9,7 +9,7 @@
 :root { --ab-splash-rgb: 154, 167, 193; }
 html[data-theme="water"], body[data-theme="water"] { --ab-splash-rgb: 67, 191, 229; }
 html[data-theme="abenext"], body[data-theme="abenext"] { --ab-splash-rgb: 138, 143, 242; }
-html[data-theme="amna"], body[data-theme="amna"] { --ab-splash-rgb: 230, 90, 120; }
+html:is([data-theme="amna"], [data-theme="test"]), body:is([data-theme="amna"], [data-theme="test"]) { --ab-splash-rgb: 230, 90, 120; }
 html[data-theme="royal"], body[data-theme="royal"] { --ab-splash-rgb: 183, 127, 240; }
 html[data-theme="emerald"], body[data-theme="emerald"] { --ab-splash-rgb: 77, 212, 163; }
 html[data-theme="titanium"], body[data-theme="titanium"] { --ab-splash-rgb: 163, 184, 212; }

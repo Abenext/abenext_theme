@@ -5,9 +5,9 @@
  */
 
 /* Retain the requested transparent page heading, not a solid white bar. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-head-content,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .container {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-head-content,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .container {
     background: transparent !important;
     background-color: transparent !important;
     box-shadow: none !important;
@@ -15,16 +15,16 @@
 }
 
 /* On scroll, provide translucent backing so heading labels stay readable. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head.drop-shadow {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head.drop-shadow {
     background-color: rgba(245, 247, 249, .90) !important;
     backdrop-filter: blur(8px);
 }
 
 /* List View selector, Reload and More: white boxes like the reference.
    Exclude primary Add/Save and destructive/action buttons. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info),
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="subtle"],
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="outline"] {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="subtle"],
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="outline"] {
     background: #fff !important;
     background-color: #fff !important;
     background-image: none !important;
@@ -33,13 +33,13 @@
     border-radius: 8px !important;
     box-shadow: 0 1px 3px rgba(20, 33, 49, .08) !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):focus {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):focus {
     background: #fff !important;
     border-color: #bfc8d3 !important;
     color: #27313b !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info) :is(svg, .icon, .es-icon) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info) :is(svg, .icon, .es-icon) {
     color: #27313b !important;
     stroke: currentColor !important;
 }
@@ -47,7 +47,7 @@
 
 /* Explicitly draw white breadcrumb arrows in the legacy Frappe v15 navbar.
    Its built-in ::before icon has an independent dark color in some themes. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a::before {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a::before {
     content: "›" !important;
     font-family: Arial, Helvetica, sans-serif !important;
     font-style: normal !important;
@@ -69,17 +69,17 @@
 /* Six independent hover palettes, matched to navbar theme accents. */
 [data-theme="water"] { --abenext-box-hover-bg: #e7f9ff; --abenext-box-hover-ink: #0085b0; }
 [data-theme="abenext"] { --abenext-box-hover-bg: #eef0ff; --abenext-box-hover-ink: #3f4d9c; }
-[data-theme="amna"] { --abenext-box-hover-bg: #fff0f3; --abenext-box-hover-ink: #a30d26; }
+:is([data-theme="amna"], [data-theme="test"]) { --abenext-box-hover-bg: #fff0f3; --abenext-box-hover-ink: #a30d26; }
 [data-theme="royal"] { --abenext-box-hover-bg: #f5edff; --abenext-box-hover-ink: #7040ae; }
 [data-theme="emerald"] { --abenext-box-hover-bg: #e7fbf2; --abenext-box-hover-ink: #087657; }
 [data-theme="titanium"] { --abenext-box-hover-bg: #e9eff5; --abenext-box-hover-ink: #45576a; }
 
 /* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
    Target real Frappe anchors (Assigned To, Created By, Tags). */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:focus-visible,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-stats > a.list-sidebar-button:hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-group-by a.list-sidebar-button:hover {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:focus-visible,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-stats > a.list-sidebar-button:hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-group-by a.list-sidebar-button:hover {
     background: var(--abenext-box-hover-bg) !important;
     background-color: var(--abenext-box-hover-bg) !important;
     background-image: none !important;
@@ -89,17 +89,17 @@
 }
 
 /* Filter Name input should respond when hovered or keyboard-focused too. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control:not(:disabled):hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control:focus-visible {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control:not(:disabled):hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control:focus-visible {
     background: var(--abenext-box-hover-bg) !important;
     border-color: var(--abenext-box-hover-ink) !important;
 }
 
 /* List View / Reload / More buttons: theme tint on hover, no change to Add. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):focus-visible,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="subtle"]:hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="outline"]:hover {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):focus-visible,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="subtle"]:hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="outline"]:hover {
     background: var(--abenext-box-hover-bg) !important;
     background-color: var(--abenext-box-hover-bg) !important;
     background-image: none !important;
@@ -107,8 +107,8 @@
     color: var(--abenext-box-hover-ink) !important;
     box-shadow: 0 3px 9px rgba(28,37,52,.11) !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):hover :is(svg, .icon, .es-icon),
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:hover svg {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):hover :is(svg, .icon, .es-icon),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:hover svg {
     color: var(--abenext-box-hover-ink) !important;
     stroke: currentColor !important;
 }
@@ -126,7 +126,7 @@
     --abenext-navbar-base-end: #6955d8;
     --abenext-navbar-line: #bfc8ff;
 }
-[data-theme="amna"] {
+:is([data-theme="amna"], [data-theme="test"]) {
     --abenext-navbar-base-start: #320710;
     --abenext-navbar-base-end: #a3102b;
     --abenext-navbar-line: #f0a4b3;
@@ -147,7 +147,7 @@
     --abenext-navbar-line: #c3d0df;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
     background-image: linear-gradient(105deg, var(--abenext-navbar-base-start), var(--abenext-navbar-base-end)) !important;
     background-size: 160% 100% !important;
     border: none !important;
@@ -174,7 +174,7 @@
     --ab-nav-fx-speed: 15s;
 }
 
-[data-theme="amna"] {
+:is([data-theme="amna"], [data-theme="test"]) {
     --ab-nav-fx-pattern: repeating-linear-gradient(135deg, transparent 0 82px, rgba(255,228,235,.12) 85px 87px, transparent 92px 178px), radial-gradient(ellipse at 22% 80%, rgba(255,220,230,.14), transparent 68%);
     --ab-nav-fx-size: 350px 100%, 320px 100%;
     --ab-nav-fx-aura: rgba(255,128,162,.17);
@@ -206,7 +206,7 @@
     --ab-nav-fx-speed: 18s;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
     position: relative !important;
     box-shadow: inset 0 1px 0 rgba(255,255,255,.20) !important;
     border-bottom: 2px solid var(--abenext-navbar-line) !important;
@@ -214,7 +214,7 @@
 
 /* Four coordinated light layers: two theme-specific textures, soft aura,
    and a travelling glass beam. Always behind the real navbar content. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
     content: "" !important;
     display: block !important;
     position: absolute !important;
@@ -238,7 +238,7 @@
 }
 
 /* Moving highlight follows the 2px bottom line without changing its color. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
     content: "" !important;
     display: block !important;
     position: absolute !important;
@@ -255,7 +255,7 @@
 }
 
 /* Real navbar buttons, logo and search stay above decorative effects. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar > :is(.container, .container-fluid) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar > :is(.container, .container-fluid) {
     position: relative;
     z-index: 3;
 }
@@ -280,8 +280,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before,
-    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
+    :is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before,
+    :is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
         animation: none !important;
     }
 }

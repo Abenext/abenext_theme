@@ -1,0 +1,228 @@
+/* Test theme: opt-in form appearance preview on the existing Elastic base.
+ * All experimental rules require the actual Desk root data-theme="test".
+ * Do not alter DocType field definitions, column order, visibility, validation,
+ * document permissions, workflows, or grid event handlers.
+ */
+html[data-theme="test"] {
+    --ab-test-accent: #a30d26;
+    --ab-test-accent-dark: #781024;
+    --ab-test-soft: #fff1f3;
+    --ab-test-icon: #bf5667;
+    --ab-test-ink: #273345;
+    --ab-test-muted: #667085;
+    --ab-test-border: #d9dfe7;
+    --ab-test-readonly: #f2f4f7;
+    --ab-test-canvas: #f6f7f9;
+    --ab-test-radius: 8px;
+}
+
+/* A neutral canvas with clearly separated native sections. */
+html[data-theme="test"] .layout-main-section:has(.std-form-layout) {
+    background: var(--ab-test-canvas) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+html[data-theme="test"] .std-form-layout > .form-layout {
+    background: transparent;
+}
+html[data-theme="test"] .std-form-layout .form-layout .form-section:not(.hide-border):not(.grid-form .form-section) {
+    background: #fff;
+    border: 1px solid var(--ab-test-border);
+    border-radius: var(--ab-test-radius);
+    box-shadow: 0 1px 4px rgba(31,41,55,.035);
+    margin: 8px 0 10px !important;
+}
+html[data-theme="test"] .std-form-layout .form-layout .form-section > .section-head {
+    position: relative;
+    color: var(--ab-test-accent) !important;
+    font-weight: 650 !important;
+    font-size: 13px !important;
+    background: #fafbfc !important;
+    border-bottom: 1px solid #e7eaf0;
+    border-radius: var(--ab-test-radius) var(--ab-test-radius) 0 0;
+    padding: 9px 12px 9px 34px !important;
+}
+html[data-theme="test"] .std-form-layout .form-layout .form-section > .section-head::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 12px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    background: var(--ab-test-icon);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%3E%3Crect%20x='4'%20y='4'%20width='16'%20height='16'%20rx='3'/%3E%3Cpath%20d='M8%209h8M8%2013h8M8%2017h5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='black'%20stroke-width='1.8'%3E%3Crect%20x='4'%20y='4'%20width='16'%20height='16'%20rx='3'/%3E%3Cpath%20d='M8%209h8M8%2013h8M8%2017h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+html[data-theme="test"] .std-form-layout .form-layout .form-section > .section-head.collapsible {
+    cursor: pointer;
+}
+html[data-theme="test"] .std-form-layout .form-layout .form-section > .section-head.collapsible:hover {
+    background: var(--ab-test-soft) !important;
+}
+html[data-theme="test"] .std-form-layout .form-layout .form-section > .section-head.collapsed {
+    border-bottom-color: transparent;
+    border-radius: var(--ab-test-radius);
+}
+html[data-theme="test"] .std-form-layout .form-layout .form-section > .section-body {
+    padding: 8px 12px 6px !important;
+}
+html[data-theme="test"] .std-form-layout .form-column {
+    padding-inline: 10px !important;
+}
+html[data-theme="test"] .std-form-layout .form-column .frappe-control {
+    margin-bottom: 9px;
+}
+html[data-theme="test"] .std-form-layout .frappe-control .control-label {
+    color: var(--ab-test-ink) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+html[data-theme="test"] .std-form-layout .frappe-control .control-label.reqd::after,
+html[data-theme="test"] .std-form-layout .frappe-control .control-label .reqd {
+    color: #bc243e !important;
+}
+html[data-theme="test"] .std-form-layout .frappe-control .description {
+    color: var(--ab-test-muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Editable controls: white surface, compact but accessible height.
+ * Preserve native dimensions of multiline controls, checkboxes, file
+ * pickers, rich text, signatures and other specialist field types. */
+html[data-theme="test"] .std-form-layout .frappe-control :is(input.form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]), select.form-control) {
+    min-height: 32px;
+    height: auto;
+    padding: 5px 9px;
+    border: 1px solid var(--ab-test-border);
+    border-radius: 6px;
+    background-color: #fff;
+    color: var(--ab-test-ink);
+    font-size: 13px;
+    box-shadow: none;
+}
+html[data-theme="test"] .std-form-layout .frappe-control textarea.form-control {
+    background-color: #fff;
+    border: 1px solid var(--ab-test-border);
+    border-radius: 6px;
+    color: var(--ab-test-ink);
+    padding: 7px 9px;
+}
+html[data-theme="test"] .std-form-layout .frappe-control[data-fieldtype="Link"] input.form-control,
+html[data-theme="test"] .std-form-layout .frappe-control[data-fieldtype="Dynamic Link"] input.form-control,
+html[data-theme="test"] .std-form-layout .frappe-control[data-fieldtype="Select"] select.form-control {
+    background-color: #fff;
+    border-right: 1px solid var(--ab-test-border);
+}
+html[data-theme="test"] .std-form-layout .frappe-control :is(input.form-control:not([type="checkbox"]):not([type="radio"]), textarea.form-control, select.form-control):not(:disabled):not([readonly]):focus {
+    border-color: var(--ab-test-accent) !important;
+    box-shadow: 0 0 0 2px rgba(163,13,38,.12) !important;
+    background-color: #fff;
+    color: var(--ab-test-ink);
+}
+html[data-theme="test"] .std-form-layout .frappe-control :is(.like-disabled-input, .form-control:disabled, .form-control[readonly]) {
+    color: #566274 !important;
+    background-color: var(--ab-test-readonly) !important;
+    border: 1px solid #e1e5ec !important;
+    border-radius: 6px;
+    box-shadow: none !important;
+}
+html[data-theme="test"] .std-form-layout .frappe-control .like-disabled-input {
+    min-height: 32px;
+    padding: 5px 9px;
+}
+html[data-theme="test"] .std-form-layout .frappe-control :is(input, textarea, select).form-control[aria-invalid="true"] {
+    border-color: #bc243e !important;
+}
+
+/* Tabs: native scrolling, stickiness, click behavior and active state remain. */
+html[data-theme="test"] .std-form-layout .form-tabs-list,
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs {
+    background-color: #fff !important;
+    border-bottom: 1px solid var(--ab-test-border);
+}
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link {
+    background-color: transparent !important;
+    color: var(--ab-test-muted);
+    padding: 9px 10px;
+    margin: 0 3px;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 2px solid transparent;
+    font-size: 12px;
+    font-weight: 600;
+}
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    color: var(--ab-test-accent) !important;
+    background-color: var(--ab-test-soft) !important;
+    border-bottom-color: var(--ab-test-accent) !important;
+}
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link:not(.active):hover {
+    color: var(--ab-test-accent);
+    background-color: #faf3f5 !important;
+}
+
+/* Compact child-table look without changing column widths or grid layout. */
+html[data-theme="test"] .std-form-layout .form-grid {
+    border: 1px solid var(--ab-test-border);
+    border-radius: var(--ab-test-radius);
+    background: #fff;
+}
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row {
+    background: #f7f0f2 !important;
+    color: var(--ab-test-accent) !important;
+    font-weight: 600;
+    border-bottom: 1px solid var(--ab-test-border);
+}
+html[data-theme="test"] .std-form-layout .form-grid .grid-row > .data-row .static-area {
+    padding-block: 5px;
+    font-size: 12px;
+}
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row:nth-child(even) > .data-row {
+    background-color: #fafbfc;
+}
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row:hover {
+    background-color: var(--ab-test-soft);
+}
+html[data-theme="test"] .std-form-layout .grid-add-row {
+    border: 1px solid rgba(163,13,38,.25);
+    color: var(--ab-test-accent);
+    border-radius: 6px;
+    background: #fff;
+}
+html[data-theme="test"] .std-form-layout .grid-add-row:hover {
+    background: var(--ab-test-accent) !important;
+    color: #fff !important;
+}
+
+/* Existing primary action: style only, no changes to Save/Submit handling. */
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary {
+    background: var(--ab-test-accent) !important;
+    border-color: var(--ab-test-accent) !important;
+    color: #fff !important;
+    border-radius: 7px;
+    font-weight: 600;
+    padding-inline: 16px;
+    min-height: 32px;
+    box-shadow: 0 2px 6px rgba(163,13,38,.14);
+}
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary:not(:disabled):hover {
+    background: var(--ab-test-accent-dark) !important;
+    border-color: var(--ab-test-accent-dark) !important;
+}
+html[data-theme="test"] .std-form-layout :is(button, a, [tabindex]):focus-visible {
+    outline: 2px solid var(--ab-test-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+    html[data-theme="test"] .std-form-layout .form-layout .form-section > .section-body {
+        padding-inline: 7px !important;
+    }
+    html[data-theme="test"] .std-form-layout .form-column {
+        padding-inline: 7px !important;
+    }
+}

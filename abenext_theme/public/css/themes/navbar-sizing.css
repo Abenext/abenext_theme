@@ -1,38 +1,38 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
     --navbar-height: 72px;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
     height: var(--navbar-height) !important;
     min-height: var(--navbar-height) !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-home img,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-brand img {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-home img,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-brand img {
     max-height: 58px !important;
     width: auto;
     object-fit: contain;
 }
 @media (max-width: 767px) {
-    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
+    :is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
         --navbar-height: 62px;
     }
-    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-home img,
-    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-brand img {
+    :is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-home img,
+    :is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-brand img {
         max-height: 49px !important;
     }
 }
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
     --abenext-page-bg: #d9dfe62b;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) body,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-container,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-body,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section-wrapper {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) body,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-container,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-body,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section-wrapper {
     background-color: var(--abenext-page-bg) !important;
 }
 
@@ -42,24 +42,24 @@
  * The default dark ink disappears on the six dark/animated navbars.
  * Only recolor existing glyphs; never add an extra arrow.
  */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a::before,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li::before,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li::after,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .breadcrumb-divider,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .breadcrumb-separator,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .es-breadcrumbs__separator {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a::before,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li::before,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li::after,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .breadcrumb-divider,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .breadcrumb-separator,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs .es-breadcrumbs__separator {
     color: #ffffff !important;
     opacity: 1 !important;
     text-shadow: 0 1px 2px rgba(0,0,0,.35);
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a:hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a:focus {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a:hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a:focus {
     color: #ffffff !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg.icon,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg.es-icon {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg.icon,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs svg.es-icon {
     color: #ffffff !important;
     stroke: #ffffff !important;
     opacity: 1 !important;
@@ -69,23 +69,23 @@
 /* Make the actual breadcrumb trail and its chevrons legible across navbar variants.
    Support both legacy Frappe (#navbar-breadcrumbs) and newer (.navbar-breadcrumbs)
    markup. Do not inject a duplicate separator. */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) {
     --text-color: #ffffff;
     --text-muted: #ffffff;
     --icon-stroke: #ffffff;
     color: #ffffff !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) :is(li, a, span, .breadcrumb-item, .es-breadcrumbs__item, .es-breadcrumbs__separator) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) :is(li, a, span, .breadcrumb-item, .es-breadcrumbs__item, .es-breadcrumbs__separator) {
     color: #ffffff !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) li::before,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) li::after,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) a::after {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) li::before,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) li::after,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) a::after {
     color: #ffffff !important;
     opacity: 1 !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) svg,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) svg :is(path, polyline, line, use) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) svg,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) svg :is(path, polyline, line, use) {
     color: #ffffff !important;
     stroke: #ffffff !important;
     opacity: 1 !important;

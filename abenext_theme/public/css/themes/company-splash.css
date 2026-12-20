@@ -18,7 +18,7 @@ html[data-theme="abenext"] {
     --ab-company-ink: #243c79;
     --ab-company-glow: 105, 85, 216;
 }
-html[data-theme="amna"] {
+html:is([data-theme="amna"], [data-theme="test"]) {
     --ab-company-accent: #a30d26;
     --ab-company-ink: #641020;
     --ab-company-glow: 195, 39, 75;
