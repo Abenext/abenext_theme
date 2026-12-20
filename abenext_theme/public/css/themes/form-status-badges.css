@@ -1,0 +1,59 @@
+/*
+ * Frappe v15 page heading status indicator ("Not Saved" / dirty form).
+ * Frappe uses .page-head .title-area .indicator-pill.orange for Not Saved;
+ * restrict theme colors to the unsaved (orange) pill and do not change
+ * semantic red/cancelled or green/submitted status colors.
+ */
+[data-theme="water"] {
+    --ab-status-unsaved-bg: #e3f7ff;
+    --ab-status-unsaved-color: #087aa0;
+    --ab-status-unsaved-border: #b8e7f7;
+}
+
+[data-theme="abenext"] {
+    --ab-status-unsaved-bg: #edf0ff;
+    --ab-status-unsaved-color: #384a9f;
+    --ab-status-unsaved-border: #cbd3fd;
+}
+
+[data-theme="amna"] {
+    --ab-status-unsaved-bg: #ffedf0;
+    --ab-status-unsaved-color: #a30d26;
+    --ab-status-unsaved-border: #efb7c2;
+}
+
+[data-theme="royal"] {
+    --ab-status-unsaved-bg: #f4ecff;
+    --ab-status-unsaved-color: #67409d;
+    --ab-status-unsaved-border: #dbc4f5;
+}
+
+[data-theme="emerald"] {
+    --ab-status-unsaved-bg: #e6f8f0;
+    --ab-status-unsaved-color: #087657;
+    --ab-status-unsaved-border: #b7e8d3;
+}
+
+[data-theme="titanium"] {
+    --ab-status-unsaved-bg: #eaf0f6;
+    --ab-status-unsaved-color: #40546d;
+    --ab-status-unsaved-border: #c6d3e1;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill {
+    border-radius: 999px !important;
+    font-weight: 600 !important;
+    letter-spacing: .01em;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange > span {
+    color: var(--ab-status-unsaved-color) !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange {
+    background: var(--ab-status-unsaved-bg) !important;
+    background-color: var(--ab-status-unsaved-bg) !important;
+    border: 1px solid var(--ab-status-unsaved-border) !important;
+    box-shadow: 0 1px 3px rgba(25, 40, 55, .05) !important;
+    opacity: 1 !important;
+}
