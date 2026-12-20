@@ -1,8 +1,8 @@
-/* Consistent, roomier navigation across the six Abenext desk themes.
+/* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
-    --navbar-height: 78px;
+    --navbar-height: 65px;
 }
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
     height: var(--navbar-height) !important;
@@ -16,7 +16,7 @@
 }
 @media (max-width: 767px) {
     :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
-        --navbar-height: 68px;
+        --navbar-height: 56px;
     }
     :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-home img,
     :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar .navbar-brand img {
