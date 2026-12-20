@@ -1,0 +1,52 @@
+/*
+ * Workspace EditorJS Add Block (+) / Templates popover layering fix.
+ * Scope to the workspace edit canvas so normal views and other popovers remain untouched.
+ */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .editor-js-container,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .codex-editor,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .codex-editor__redactor,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-toolbar {
+    overflow: visible !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-block:hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-block:focus-within,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-block--focused {
+    z-index: 60 !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-toolbar,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-toolbar__content,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-toolbar__actions {
+    z-index: 150 !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-toolbar__plus {
+    z-index: 151 !important;
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-popover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-toolbox {
+    z-index: 500 !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
+#page-Workspaces .layout-main-section.edit-mode .ce-popover--opened {
+    overflow: visible !important;
+    pointer-events: auto !important;
+}
