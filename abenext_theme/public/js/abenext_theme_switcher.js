@@ -10,3 +10,128 @@ frappe.ui.ThemeSwitcher = class AbenextThemeSwitcher extends frappe.ui.ThemeSwit
         ]);
     }
 };
+
+// Desk theme enhancement: resolve icons from actual Workspace widget labels.
+(function installWorkspaceIcons(classifyIcon) {
+    "use strict";
+    const routeSelector = '[data-page-route="Workspaces"]';
+    const widgetSelector = ".widget.shortcut-widget-box, .widget.links-widget-box";
+    const label = (element) => {
+        if (!element) return "";
+        const copy = element.cloneNode(true);
+        copy.querySelectorAll("svg, button, .indicator-pill, .widget-control, .widget-actions").forEach((node) => node.remove());
+        return (copy.textContent || "").trim();
+    };
+    function applyIcons() {
+        document.querySelectorAll(routeSelector).forEach((page) => {
+            const moduleLabel = label(page.querySelector(".desk-sidebar .standard-sidebar-item.selected .sidebar-item-label"));
+            const moduleIcon = classifyIcon(moduleLabel);
+            page.querySelectorAll(".layout-main-section").forEach((canvas) => {
+                canvas.querySelectorAll(widgetSelector).forEach((widget) => {
+                    const block = widget.closest(".ce-block");
+                    const labels = [
+                        widget.getAttribute("aria-label"),
+                        label(widget.querySelector(".widget-title")),
+                        widget.getAttribute("data-widget-name"),
+                        widget.getAttribute("data-widget-label"),
+                        widget.getAttribute("shortcut_name"),
+                        widget.getAttribute("card_name"),
+                        block && block.getAttribute("shortcut_name"),
+                        block && block.getAttribute("card_name"),
+                    ];
+                    const icon = labels.map(classifyIcon).find(Boolean) ||
+                        (moduleIcon !== "home" && moduleIcon) ||
+                        (widget.classList.contains("shortcut-widget-box") ? "shortcut" : "masters");
+                    if (widget.getAttribute("data-ab-workspace-icon") !== icon) {
+                        widget.setAttribute("data-ab-workspace-icon", icon);
+                    }
+                });
+            });
+        });
+    }
+    let scheduled = false;
+    function schedule() {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(() => {
+            scheduled = false;
+            applyIcons();
+        });
+    }
+    function isWorkspaceNode(node) {
+        const element = node.nodeType === 1 ? node : node.parentElement;
+        return !!(element && (element.closest(routeSelector) || element.querySelector(routeSelector)));
+    }
+    function start() {
+        schedule();
+        const observer = new MutationObserver((records) => {
+            if (records.some((record) => {
+                if (record.type === "attributes") {
+                    if (record.attributeName === "class" &&
+                        !record.target.matches(".standard-sidebar-item, .layout-main-section, .widget")) return false;
+                    return isWorkspaceNode(record.target);
+                }
+                return isWorkspaceNode(record.target) ||
+                    Array.from(record.addedNodes || []).some(isWorkspaceNode);
+            })) schedule();
+        });
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["aria-label", "data-widget-name", "data-widget-label", "data-page-route", "class"],
+        });
+        const router = window.frappe && window.frappe.router;
+        if (router && typeof router.on === "function") router.on("change", schedule);
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+        start();
+    }
+})(function classifyIcon(label) {
+    const text = String(label || "").normalize("NFKC").toLowerCase().replace(/[_–—-]+/g, " ").replace(/\s+/g, " ").trim();
+    const groups = [
+        ["leaderboard", /\b(leaderboard|rankings?|performance|kpi)\b/],
+        ["invoice", /\b(invoices?|billing|bills?)\b/],
+        ["payment", /\b(payments?|receipts?|bank|banking|cash|reconciliation)\b/],
+        ["customer", /\b(customers?|clients?|contacts?)\b/],
+        ["supplier", /\b(suppliers?|vendors?)\b/],
+        ["warehouse", /\b(warehouses?|storage|bins?)\b/],
+        ["item", /\b(items?|products?|materials?|brands?|unit of measure|uom)\b/],
+        ["accounting", /\b(accounting|accounts?|finance|financial|ledger|tax|taxes|budget|cost center|costing|general ledger|chart of accounts)\b/],
+        ["stock", /\b(stock|inventory|reorder|batch|serial)\b/],
+        ["crm", /\b(crm|leads?|opportunities|prospects?|campaigns?|customer relationship)\b/],
+        ["buying", /\b(buying|purchas(e|ing)|procurement|material request|supplier quotation)\b/],
+        ["selling", /\b(selling|sales|quotations?|orders?|pos|point of sale|retail)\b/],
+        ["manufacturing", /\b(manufactur(e|ing)|production|bom|bill of materials|work orders?|workstations?|job cards?)\b/],
+        ["payroll", /\b(payroll|salary|salaries|wages?|compensation)\b/],
+        ["hr", /\b(hr|hrms|human resources|employees?|attendance|leave|recruitment|appraisals?|staff)\b/],
+        ["assets", /\b(assets?|equipment|depreciation|maintenance)\b/],
+        ["quality", /\b(quality|inspections?|testing|non conformity|compliance)\b/],
+        ["projects", /\b(projects?|tasks?|timesheets?|milestones?)\b/],
+        ["support", /\b(support|helpdesk|issues?|tickets?|service|warranty)\b/],
+        ["users", /\b(users?|roles?|permissions?|security|access)\b/],
+        ["website", /\b(websites?|web pages?|web forms?|ecommerce|e commerce|portal|blog)\b/],
+        ["loans", /\b(loans?|lending|credit|borrowers?)\b/],
+        ["import", /\b(import|export|upload|download|data migration|data import and settings)\b/],
+        ["settings", /\b(settings?|configuration|setup|preferences?|customization|tools?|automation|integrations?)\b/],
+        ["reports", /\b(reports?|analytics|dashboards?|charts?|statistics|analysis)\b/],
+        ["masters", /\b(masters?|reference|records?|lists?|documents?|doctype)\b/],
+        ["healthcare", /\b(healthcare|hospital|patients?|clinical|medical|appointments?|pharmacy)\b/],
+        ["education", /\b(education|students?|courses?|schools?|training)\b/],
+        ["company", /\b(company|companies|organization|organisation|branches?)\b/],
+        ["calendar", /\b(calendar|events?|meetings?|schedule)\b/],
+        ["delivery", /\b(delivery|shipment|shipping|logistics|transport)\b/],
+        ["home", /\b(home|overview|workspace)\b/],
+    ];
+    // Specific work orders must not be picked up by generic sales "orders".
+    if (/\b(work orders?|job cards?|bill of materials)\b/.test(text)) return "manufacturing";
+    if (/\b(customer groups?|customer relationship)\b/.test(text)) return "crm";
+    if (/\b(supplier quotation)\b/.test(text)) return "buying";
+    for (const [key, pattern] of groups) {
+        if (pattern.test(text)) return key;
+    }
+    return "";
+});
