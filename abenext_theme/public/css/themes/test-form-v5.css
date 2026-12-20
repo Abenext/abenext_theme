@@ -1,0 +1,392 @@
+/* Test V5: a more distinct, compact document workspace.
+ * Loaded after V4; retains its semantic heading icons and native save alerts.
+ * No DocType metadata, field order, document values, click handlers, or permissions
+ * are changed. The six production themes do not match these selectors. */
+html[data-theme="test"], html[data-theme="test"] body {
+    --ab-test-preview-build: v5;
+    --navbar-height: 56px;
+    --ab-test-accent: #a30d26;
+    --ab-test-header: #f9e9ee;
+    --ab-test-soft: #fff1f4;
+    --ab-test-border: #d9dfe7;
+    --ab-test-ink: #253044;
+    --ab-test-readonly: #f0f2f5;
+    --ab-test-grid-head: #f6e3e9;
+}
+
+/* Slimmer existing brand bar. Keep its real logo, navigation, search and user menu. */
+html[data-theme="test"] .navbar {
+    height: var(--navbar-height) !important;
+    min-height: var(--navbar-height) !important;
+    background-image: linear-gradient(110deg, #5d091b, #a30d26 75%, #851025) !important;
+    background-size: 100% 100% !important;
+    border-bottom: 1px solid rgba(255,255,255,.24) !important;
+    animation: none !important;
+    box-shadow: 0 2px 8px rgba(77,8,26,.12) !important;
+}
+
+html[data-theme="test"] .navbar::before, html[data-theme="test"] .navbar::after {
+    opacity: .16 !important;
+    animation: none !important;
+}
+
+html[data-theme="test"] .navbar :is(.navbar-home,.navbar-brand) img {
+    max-height: 42px !important;
+    object-fit: contain;
+}
+
+html[data-theme="test"] .navbar #navbar-breadcrumbs > li > a::before {
+    margin-inline: 5px 8px !important;
+    font-size: 18px !important;
+}
+
+html[data-theme="test"] .navbar #navbar-breadcrumbs a {
+    font-size: 12px;
+}
+
+html[data-theme="test"] .navbar :is(.search-bar,.navbar-search) input {
+    min-height: 30px;
+    border-radius: 7px !important;
+}
+
+/* Document toolbar: a compact white surface rather than a large blank grey band. */
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head {
+    margin-bottom: 8px !important;
+    background: #fff !important;
+    background-color: #fff !important;
+    border-bottom: 1px solid #e4e7ec !important;
+    box-shadow: 0 2px 5px rgba(31,41,55,.045) !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-head-content {
+    --page-head-height: 44px;
+    min-height: 44px;
+    height: auto !important;
+    padding-block: 5px !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-title .title-text {
+    color: var(--ab-test-accent) !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    letter-spacing: -.015em;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions :is(button,a).btn {
+    min-height: 30px !important;
+    padding-block: 5px !important;
+    border-radius: 6px !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary {
+    min-height: 32px !important;
+    padding-inline: 16px !important;
+    background: var(--ab-test-accent) !important;
+    box-shadow: 0 2px 5px rgba(163,13,38,.15) !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"]:not(:has(svg, .icon))::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-inline-end: 6px;
+    vertical-align: -2px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h12l4%204v14H3V3h2Z%22%2F%3E%3Cpath%20d%3D%22M7%203v7h10V3M7%2021v-7h10v7%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%203h12l4%204v14H3V3h2Z%22%2F%3E%3Cpath%20d%3D%22M7%203v7h10V3M7%2021v-7h10v7%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* Separate the document's native sidebar into a small, readable white card. */
+html[data-theme="test"] .form-sidebar {
+    background-color: #fff !important;
+    border: 1px solid #e1e5ec;
+    border-radius: 10px;
+    padding: 10px !important;
+    box-shadow: 0 2px 6px rgba(31,41,55,.04);
+    box-sizing: border-box;
+}
+
+html[data-theme="test"] .form-sidebar .sidebar-image-section {
+    margin-bottom: 9px !important;
+    text-align: center;
+}
+
+html[data-theme="test"] .form-sidebar .sidebar-image-wrapper {
+    width: min(112px,100%) !important;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 1;
+    margin-inline: auto !important;
+    border-radius: 9px !important;
+    border-color: #e1e5ec !important;
+    background-color: #f8f9fb !important;
+}
+
+html[data-theme="test"] .form-sidebar .sidebar-image-wrapper :is(img,.sidebar-image,.standard-image) {
+    max-width: 100% !important;
+    max-height: 112px !important;
+    object-fit: contain;
+}
+
+html[data-theme="test"] .form-sidebar .sidebar-image-wrapper .standard-image {
+    font-size: 35px !important;
+    border-radius: 8px;
+}
+
+html[data-theme="test"] .form-sidebar :is(.form-sidebar-section,.sidebar-section,.form-sidebar-items) {
+    margin-bottom: 6px !important;
+}
+
+html[data-theme="test"] .form-sidebar :is(.sidebar-section-head,.sidebar-item,.sidebar-label) {
+    font-size: 12px !important;
+    line-height: 1.4;
+}
+
+html[data-theme="test"] .form-sidebar :is(.sidebar-section-head,.sidebar-item):is(:hover,:focus-within) {
+    background-color: var(--ab-test-soft) !important;
+    border-radius: 5px;
+}
+
+/* Form canvas and tab strip, with clear separation between navigation and fields. */
+html[data-theme="test"] .page-container:has(.std-form-layout) .layout-main-section:has(.std-form-layout) {
+    background: #f5f6f8 !important;
+    padding: 0 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list {
+    background: #fff !important;
+    border: 1px solid #e1e5ec !important;
+    border-radius: 9px !important;
+    padding: 3px 5px !important;
+    margin-bottom: 8px !important;
+    box-shadow: 0 1px 4px rgba(31,41,55,.035);
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link {
+    padding: 7px 11px !important;
+    margin: 0 2px !important;
+    border-radius: 6px !important;
+    border-bottom: 2px solid transparent !important;
+    font-weight: 600 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link:is(.active,[aria-selected="true"]) {
+    background: #f9e6ec !important;
+    color: var(--ab-test-accent) !important;
+    border-bottom-color: var(--ab-test-accent) !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *):not(.hide-border) {
+    border: 1px solid #dfe3e9 !important;
+    border-radius: 9px !important;
+    box-shadow: 0 2px 6px rgba(31,41,55,.04) !important;
+    margin: 7px 0 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head {
+    min-height: 30px;
+    background: linear-gradient(90deg,#f7e3e9,#fdf4f6) !important;
+    border-inline-start: 3px solid #b84258 !important;
+    border-bottom: 1px solid #efdae0 !important;
+    padding: 6px 32px 6px 30px !important;
+    border-radius: 8px 8px 0 0 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head::before {
+    inset-inline-start: 8px;
+    width: 15px;
+    height: 15px;
+    background-color: #b84258;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head .collapse-indicator {
+    position: absolute;
+    inset-inline-end: 11px;
+    top: 50%;
+    translate: 0 -50%;
+    margin-inline: 0 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-head.collapsed {
+    border-radius: 8px !important;
+    border-bottom-color: transparent !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body {
+    padding: 7px 10px 5px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *) {
+    padding-inline: 8px !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-column .frappe-control:not(.grid-form *, .form-grid *) {
+    margin-bottom: 5px !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) .control-label {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #344054 !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input.form-control:where(:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="hidden"],[type="color"])),select.form-control) {
+    min-height: 32px !important;
+    height: auto !important;
+    border: 1px solid #d4dbe4 !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+    padding: 5px 9px !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) select.form-control {
+    padding-inline-end: 25px !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(.like-disabled-input,.form-control:disabled,.form-control[readonly]) {
+    background: var(--ab-test-readonly) !important;
+    color: #526074 !important;
+    border-color: #e0e4eb !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input.form-control:where(:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="hidden"],[type="color"])),select.form-control):not(:disabled):not([readonly]):focus {
+    border-color: var(--ab-test-accent) !important;
+    box-shadow: 0 0 0 2px rgba(163,13,38,.16) !important;
+}
+
+html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *):is([data-fieldname="grand_total"],[data-fieldname="rounded_total"]) :is(.like-disabled-input,.form-control[readonly],.form-control:disabled) {
+    background: var(--ab-test-header) !important;
+    color: var(--ab-test-accent) !important;
+    font-weight: 700 !important;
+}
+
+/* On genuinely wide standard columns, lay out the existing label and input
+ * wrapper side by side, like the reference. Only known simple fields with the
+ * expected native two-child markup qualify. Checkboxes, long text, grids,
+ * HTML, editors, file uploads and narrow/mobile columns retain native layout. */
+@media (min-width: 1280px) {
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *, .col-sm-1, .col-sm-2, .col-sm-3, .col-md-1, .col-md-2, .col-md-3, .col-lg-1, .col-lg-2, .col-lg-3, .col-xl-1, .col-xl-2, .col-xl-3) .frappe-control:is([data-fieldtype="Data"],[data-fieldtype="Link"],[data-fieldtype="Dynamic Link"],[data-fieldtype="Select"],[data-fieldtype="Date"],[data-fieldtype="Datetime"],[data-fieldtype="Time"],[data-fieldtype="Int"],[data-fieldtype="Float"],[data-fieldtype="Currency"],[data-fieldtype="Percent"],[data-fieldtype="Read Only"],[data-fieldtype="Autocomplete"]):not(.grid-form *, .form-grid *) > .form-group:has(> .clearfix:not(.hide):not([hidden]):not([style*="display: none"]) > .control-label:not(.hide):not([hidden]):not([style*="display: none"]):not(:empty)):has(> .control-input-wrapper):not(:has(> :not(.clearfix,.control-input-wrapper))) {
+        display: grid;
+        grid-template-columns: minmax(96px, 34%) minmax(0, 1fr);
+        align-items: start;
+        column-gap: 9px;
+        margin-bottom: 0 !important;
+    }
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *, .col-sm-1, .col-sm-2, .col-sm-3, .col-md-1, .col-md-2, .col-md-3, .col-lg-1, .col-lg-2, .col-lg-3, .col-xl-1, .col-xl-2, .col-xl-3) .frappe-control:is([data-fieldtype="Data"],[data-fieldtype="Link"],[data-fieldtype="Dynamic Link"],[data-fieldtype="Select"],[data-fieldtype="Date"],[data-fieldtype="Datetime"],[data-fieldtype="Time"],[data-fieldtype="Int"],[data-fieldtype="Float"],[data-fieldtype="Currency"],[data-fieldtype="Percent"],[data-fieldtype="Read Only"],[data-fieldtype="Autocomplete"]):not(.grid-form *, .form-grid *) > .form-group:has(> .clearfix:not(.hide):not([hidden]):not([style*="display: none"]) > .control-label:not(.hide):not([hidden]):not([style*="display: none"]):not(:empty)):has(> .control-input-wrapper):not(:has(> :not(.clearfix,.control-input-wrapper))) > .clearfix {
+        min-width: 0;
+        padding-block: 7px 3px;
+    }
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *, .col-sm-1, .col-sm-2, .col-sm-3, .col-md-1, .col-md-2, .col-md-3, .col-lg-1, .col-lg-2, .col-lg-3, .col-xl-1, .col-xl-2, .col-xl-3) .frappe-control:is([data-fieldtype="Data"],[data-fieldtype="Link"],[data-fieldtype="Dynamic Link"],[data-fieldtype="Select"],[data-fieldtype="Date"],[data-fieldtype="Datetime"],[data-fieldtype="Time"],[data-fieldtype="Int"],[data-fieldtype="Float"],[data-fieldtype="Currency"],[data-fieldtype="Percent"],[data-fieldtype="Read Only"],[data-fieldtype="Autocomplete"]):not(.grid-form *, .form-grid *) > .form-group:has(> .clearfix:not(.hide):not([hidden]):not([style*="display: none"]) > .control-label:not(.hide):not([hidden]):not([style*="display: none"]):not(:empty)):has(> .control-input-wrapper):not(:has(> :not(.clearfix,.control-input-wrapper))) > .clearfix .control-label {
+        display: inline;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        margin: 0 !important;
+    }
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *, .col-sm-1, .col-sm-2, .col-sm-3, .col-md-1, .col-md-2, .col-md-3, .col-lg-1, .col-lg-2, .col-lg-3, .col-xl-1, .col-xl-2, .col-xl-3) .frappe-control:is([data-fieldtype="Data"],[data-fieldtype="Link"],[data-fieldtype="Dynamic Link"],[data-fieldtype="Select"],[data-fieldtype="Date"],[data-fieldtype="Datetime"],[data-fieldtype="Time"],[data-fieldtype="Int"],[data-fieldtype="Float"],[data-fieldtype="Currency"],[data-fieldtype="Percent"],[data-fieldtype="Read Only"],[data-fieldtype="Autocomplete"]):not(.grid-form *, .form-grid *) > .form-group:has(> .clearfix:not(.hide):not([hidden]):not([style*="display: none"]) > .control-label:not(.hide):not([hidden]):not([style*="display: none"]):not(:empty)):has(> .control-input-wrapper):not(:has(> :not(.clearfix,.control-input-wrapper))) > .control-input-wrapper {
+        min-width: 0;
+    }
+}
+/* Child grids: remove V4's fixed header/cell heights; let native text and editing fit. */
+html[data-theme="test"] .std-form-layout .form-grid {
+    border: 1px solid #dce2ea !important;
+    border-radius: 8px !important;
+    background: #fff !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row:not(.with-filter), html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row .data-row {
+    height: auto !important;
+    min-height: 32px !important;
+    box-sizing: border-box;
+    background-color: var(--ab-test-grid-head) !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row :is(.grid-static-col,.row-index,.row-check):not(.search) {
+    height: auto !important;
+    min-height: 32px !important;
+    box-sizing: border-box;
+    padding-block: 0 !important;
+    border-color: #ead7de !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-heading-row .static-area {
+    padding-block: 6px !important;
+    line-height: 1.45;
+    font-weight: 700 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row :is(.grid-static-col,.row-index,.row-check):not(.search):not(:has(.field-area:not(.hide) .form-control)) {
+    height: auto !important;
+    min-height: 32px !important;
+    box-sizing: border-box;
+    padding-block: 0 !important;
+    border-color: #e9ecf0 !important;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row .static-area {
+    padding-block: 6px !important;
+    line-height: 1.45;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid :is(.grid-heading-row,.grid-body .grid-row > .data-row) :is(.row-index,.row-check):not(:has(.field-area)) {
+    align-items: center;
+    justify-content: center;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row > .data-row:is(:hover,:focus-within) {
+    background: #f9e6ec !important;
+    box-shadow: inset 3px 0 0 #b84258;
+}
+
+html[data-theme="test"] .std-form-layout .form-grid .grid-body .grid-row:has(input.grid-row-check:checked) > .data-row {
+    background: #f4dce4 !important;
+    box-shadow: inset 3px 0 0 var(--ab-test-accent);
+}
+
+html[data-theme="test"] .std-form-layout :is(.grid-add-row,.grid-add-multiple-rows,.grid-upload,.grid-download) {
+    min-height: 28px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+
+/* Existing comments and activity, retaining their actual timeline and editor. */
+html[data-theme="test"] .page-container:has(.std-form-layout) .form-footer {
+    margin-top: 12px;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) :is(.form-footer,.layout-main-section) .comment-input-wrapper, html[data-theme="test"] .page-container:has(.std-form-layout) .form-timeline {
+    background-color: #fff !important;
+    border: 1px solid #dfe3e9;
+    border-radius: 9px;
+    padding: 10px;
+    margin-block: 8px;
+    box-shadow: 0 1px 4px rgba(31,41,55,.035);
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .comment-input-header {
+    background: #f9e9ee !important;
+    color: var(--ab-test-accent) !important;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700 !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .form-timeline :is(.timeline-header,.timeline-title) {
+    color: var(--ab-test-accent) !important;
+    font-weight: 650 !important;
+}
+
+html[data-theme="test"] .page-container:has(.std-form-layout) .form-timeline .timeline-item .timeline-content {
+    border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+    html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-head-content { min-height: 44px; }
+    html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body { padding-inline: 7px !important; }
+    html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *) { padding-inline: 7px !important; }
+    html[data-theme="test"] .form-sidebar { padding: 8px !important; }
+}
