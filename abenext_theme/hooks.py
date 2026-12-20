@@ -25,6 +25,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/company-splash.css",
     "/assets/abenext_theme/css/themes/workspace-premium.css",
     "/assets/abenext_theme/css/themes/test-form.css",
+    "/assets/abenext_theme/css/themes/test-form-v3.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",
