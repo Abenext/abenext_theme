@@ -86,3 +86,33 @@
     stroke: currentColor !important;
 }
 /* Keep dropdown menus untouched; only style the visible trigger boxes. */
+
+/* Compact sidebar filter boxes (all six themes).
+   Reduce both height and width; preserve the white, rounded style. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-group-by .list-sidebar-button,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-stats > a.list-sidebar-button,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:focus,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn[aria-expanded="true"] {
+    width: 90% !important;
+    max-width: 100%;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 5px 12px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    line-height: 24px !important;
+    box-sizing: border-box !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters .form-control {
+    width: 90% !important;
+    max-width: 100%;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 5px 12px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    box-sizing: border-box !important;
+}
