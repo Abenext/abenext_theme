@@ -18,6 +18,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/titanium.css",
     "/assets/abenext_theme/css/themes/navbar-sizing.css",
     "/assets/abenext_theme/css/workspace-editor-fix.css",
+    "/assets/abenext_theme/css/sidebar-filter-boxes.css",
 ]
 app_include_js = "/assets/abenext_theme/js/abenext_theme_switcher.js"
 # Optional: Override the whitelisted method to ensure the theme saves correctly to the User DocType
