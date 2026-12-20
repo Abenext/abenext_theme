@@ -23,3 +23,15 @@
         max-height: 49px !important;
     }
 }
+
+/* Unified desk page background for all six themes.
+   Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) {
+    --abenext-page-bg: #d9dfe62b;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) body,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-container,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-body,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section-wrapper {
+    background-color: var(--abenext-page-bg) !important;
+}
