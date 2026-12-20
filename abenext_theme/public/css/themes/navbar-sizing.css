@@ -64,3 +64,29 @@
     stroke: #ffffff !important;
     opacity: 1 !important;
 }
+
+
+/* Make the actual breadcrumb trail and its chevrons legible across navbar variants.
+   Support both legacy Frappe (#navbar-breadcrumbs) and newer (.navbar-breadcrumbs)
+   markup. Do not inject a duplicate separator. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) {
+    --text-color: #ffffff;
+    --text-muted: #ffffff;
+    --icon-stroke: #ffffff;
+    color: #ffffff !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) :is(li, a, span, .breadcrumb-item, .es-breadcrumbs__item, .es-breadcrumbs__separator) {
+    color: #ffffff !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) li::before,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) li::after,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) a::after {
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) svg,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar :is(#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .es-breadcrumbs) svg :is(path, polyline, line, use) {
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+    opacity: 1 !important;
+}
