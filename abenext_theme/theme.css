@@ -1,0 +1,341 @@
+/* Works on Chrome, Edge, and Safari */
+/* Taken from https://github.com/tahir-zaqout/sundae_theme/tree/master/sundae_theme/public/css */
+
+
+:root{
+    --main-color: #1d7cf3;
+    --second-color: #9308ac;
+    --third-color: #9308ac;
+    --widget-bg:  #ffffff;
+}
+[data-theme=dgtx_theme]{
+    --primary: var(--main-color);
+    --dt-primary-color: var(--main-color);
+    --blue-avatar-bg: var(--main-color);
+    --blue-avatar-color: var(--main-color);
+    --blue: var(--main-color)
+}
+
+[data-theme=dgtx_theme] .page-container,
+[data-theme=dgtx_theme] .layout-main-section {
+    background-color: background-color: #d9dfe62b;
+}
+[data-theme=dgtx_theme] ul li a:hover {
+    background-color: var(--second-color);
+    color: #fff;
+}
+/* Main */
+[data-theme=dgtx_theme] body {
+    font-size: 14px;
+    background-color: #ffffff;
+}
+[data-theme=dgtx_theme]a {
+    color: #666;
+    font-weight: 500;
+}
+[data-theme=dgtx_theme] .small, small {
+    font-size: 95%;
+}
+[data-theme=dgtx_theme] .h6.uppercase, h6.uppercase {
+    font-weight: 600;
+    font-size: 11.5px;
+}
+
+/* Navigation Bar */
+[data-theme=dgtx_theme] .standard-sidebar-item.selected{
+    background: linear-gradient(to right, var(--main-color), var(--second-color));
+}
+[data-theme=dgtx_theme] .standard-sidebar-item.selected a{
+    color: #fff;
+}
+[data-theme=dgtx_theme] .standard-sidebar-item.selected a svg{
+    fill: #fff;
+}
+[data-theme=dgtx_theme] .standard-sidebar-item:hover{
+    background-color: var(--second-color);
+}
+[data-theme=dgtx_theme] .standard-sidebar-item:hover a,
+[data-theme=dgtx_theme] .standard-sidebar-item:hover svg{
+    color: #fff;
+    fill: #fff;
+}
+
+
+
+[data-theme=dgtx_theme] .navbar {
+    background: linear-gradient(
+    to right,
+    var(--main-color) 0%,
+    var(--main-color) 30%,
+    var(--second-color) 100%
+) !important;
+    border: none !important;
+    height: 65px;
+}
+[data-theme=dgtx_theme] .navbar-nav>li>a{
+    color:#fff !important;
+}
+[data-theme=dgtx_theme] .navbar-nav>li>a:hover{
+    color:#ddd !important;
+}
+[data-theme=dgtx_theme] .navbar-brand:hover {
+    color:#ddd !important;
+}
+
+[data-theme=dgtx_theme] .navbar-home img {
+        max-height: 50px;
+}
+
+[data-theme=dgtx_theme] .page-container {
+        background-color: #f2f5fa;
+}
+
+/* Widgets */
+[data-theme=dgtx_theme] .widget {
+    background-color: var(--widget-bg);
+    border: none;
+    box-shadow: 0px 3px 12px 0px var(--widget-bg), 0 3px 3px -2px #461a7714;
+}
+[data-theme=dgtx_theme] .widget.shortcut-widget-box .widget-head .widget-title i {
+    color: var(--third-color);
+}
+[data-theme=dgtx_theme] .widget.shortcut-widget-box .widget-head .widget-title:hover span{
+    color: var(--main-color);
+}
+[data-theme=dgtx_theme] .widget-body .link-item:hover{
+    color: #fff;
+    background: var(--third-color);
+}
+/* Sidebar */
+[data-theme=dgtx_theme] .desk-sidebar .desk-sidebar-item {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--widget-bg);
+
+}
+
+[data-theme=dgtx_theme] .sidebar-item-icon{
+
+
+}
+[data-theme=dgtx_theme] .layout-side-section {
+    font-size: 14px;
+}
+[data-theme=dgtx_theme] .uppercase {
+    color:var(--third-color);
+}
+
+/* Dropdowns */
+[data-theme=dgtx_theme] .dropdown-menu>li>a {
+    font-size: 13px;
+    color:#666;
+    font-weight: 500;
+}
+[data-theme=dgtx_theme] .awesomplete > ul > li[aria-selected=true]{
+    background-color: transparent;
+}
+[data-theme=dgtx_theme] .awesomplete > ul > li:hover{
+    background: linear-gradient(to right, var(--main-color), var(--second-color));
+}
+[data-theme=dgtx_theme] .awesomplete > ul > li:hover a{
+    color: #fff;
+}
+/* Page Heading */
+[data-theme=dgtx_theme] .page-head {
+    border-bottom: none !important;
+    box-shadow: 0 1px 10px 1px rgba(115, 108, 203, 0.1);
+}
+[data-theme=dgtx_theme] .page-title .title-text {
+    color: var(--third-color);
+    font-size: 22px;
+}
+[data-theme=dgtx_theme] .widget .widget-head .widget-title,
+[data-theme=dgtx_theme] .section-head,
+[data-theme=dgtx_theme] .comment-input-header {
+    font-size: 14px;
+    color: var(--third-color);
+    background-color: #eff2f45c;
+}
+
+/*Main Section */
+[data-theme=dgtx_theme] .list-row-head {
+    background-color: #f3f6f9;
+    border-bottom: 1px solid #e4e4e4 !important;
+}
+
+/* Buttons */
+[data-theme=dgtx_theme] .btn-primary {
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+}
+[data-theme=dgtx_theme] .control-label, .grid-heading-row {
+    font-size:13px;
+}
+[data-theme=dgtx_theme] .btn-default:hover,
+[data-theme=dgtx_theme] .btn-default:focus, .btn-default.focus,
+[data-theme=dgtx_theme] .btn-default:active, .btn-default.active,
+[data-theme=dgtx_theme] .open > .dropdown-toggle.btn-default {
+    background-color: var(--third-color) !important;
+    color: #fff !important;
+}
+[data-theme=dgtx_theme] .btn-default:hover svg{
+    stroke: #fff !important;
+    fill: #fff !important;
+    color: #fff !important;
+}
+[data-theme=dgtx_theme] .btn-primary:hover,
+[data-theme=dgtx_theme] .btn-primary:focus, .btn-primary.focus,
+[data-theme=dgtx_theme] .btn-primary:active, .btn-primary.active,
+[data-theme=dgtx_theme] .open > .dropdown-toggle.btn-primary {
+    background-color: var(--main-color) !important;
+    border-color: var(--main-color) !important;
+}
+[data-theme=dgtx_theme] .btn-secondary,
+[data-theme=dgtx_theme] .btn-secondary:focus, .btn-secondary.focus,
+[data-theme=dgtx_theme] .btn-secondary:active, .btn-secondary.active,
+[data-theme=dgtx_theme] .open > .dropdown-toggle.btn-secondary {
+    background-color: var(--third-color);
+    color: #fff;
+}
+
+[data-theme=dgtx_theme] .btn-secondary:hover{
+    background-color: var(--main-color);
+    color: #fff;
+}
+[data-theme=dgtx_theme] .indicator-right.blue:after, .indicator.blue:before {
+    background: var(--third-color);
+}
+
+/*Other Components*/
+}
+[data-theme=dgtx_theme] .frappe-control .ql-editor:not(.read-mode){
+    background: var(--widget-bg);
+}
+[data-theme=dgtx_theme] .form-control.bold {
+    font-weight: 700;
+    background-color: #8e000114
+}
+[data-theme=dgtx_theme] .awesomplete .input-with-feedback {
+    color: var(--text-color);
+    background-color: #dde0e0ab;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-right: 3.5px solid #cfddb1;
+}
+[data-theme=dgtx_theme] .form-tabs-list .form-tabs {
+    background-color: #d3e9fc59;
+    font-weight: 600;
+}
+[data-theme=dgtx_theme] .form-control {
+    font-weight: 700;
+    background-color: #f0f8fe;
+    border: 2px solid #a9a9a9;
+}
+[data-theme=dgtx_theme] .form-control:focus {
+    color: #2d2c2d;
+    outline: 0;
+    1-border: 2px solid #59359a;
+    2-box-shadow: 0 0 2px #a5488a
+}
+[data-theme=dgtx_theme] .list-row-head {
+    background-color: #eff2f4;
+    border-bottom: 1.0px solid #e0e0e0;
+    font-weight: 700;
+}
+[data-theme=dgtx_theme] .grid-heading-row {
+   border-bottom: 1px solid var(--table-border-color);
+   color: var(--text-muted);
+   font-size: var(--text-md);
+   background-color: #eff2f475;
+   font-weight: 700;
+}
+[data-theme=dgtx_theme] .document-link-badge span{
+    background-color: var(--main-color) !important;
+    color: #fff;
+}
+
+[data-theme=dgtx_theme] .document-link-badge{
+    background-color: var(--widget-bg)!important;
+}
+[data-theme=dgtx_theme] .document-link button{
+    background: var(--third-color) !important;
+    color: #fff !important;
+}
+
+[data-theme=dgtx_theme] .document-link button svg{
+    fill: white;
+    stroke: white;
+}
+[data-theme=dgtx_theme] .indicator-pill.gray,
+[data-theme=dgtx_theme] .indicator-pill-right.gray,
+[data-theme=dgtx_theme] .indicator-pill-round.gray {
+    background: #fef4e2;
+    color: #1f272e;
+}
+[data-theme=dgtx_theme] .indicator-pill.green,
+[data-theme=dgtx_theme] .indicator-pill-right.green,
+[data-theme=dgtx_theme] .indicator-pill-round.green {
+    color: var(--main-color);
+}
+
+[data-theme=dgtx_theme] .notifications-icon svg{
+    stroke: #fff;
+    fill: #fff;
+}
+
+[data-theme=dgtx_theme] #page-Workspaces .page-head{
+    background: var(--widget-bg);
+}
+
+[data-theme=dgtx_theme] .like-disabled-input {
+    color: var(--disabled-text-color);
+    font-weight: 600;
+    background-color: #dde0e07a;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-right: 3.5px solid #009345;
+}
+
+}
+
+[data-theme=dgtx_theme] .awesomplete .input-with-feedback {
+    color: var(--text-color);
+    background-color: #dde0e0ab;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-right: 3.5px solid #cfddb1;
+
+}
+[data-theme=dgtx_theme] .list-row:last-child, .list-row-head:last-child {
+    border-bottom: 1.0px solid #e0e0e0;
+ }
+[data-theme=dgtx_theme] .layout-main-section .frappe-list {
+    background-color: #ffffff;
+ }
+[data-theme=dgtx_theme] [data-page-route=Workspaces] .layout-main .layout-main-section  {
+    background-color: #ffffff;
+}
+[data-theme=dgtx_theme] .input[type=checkbox] ,
+[data-theme=dgtx_theme] .input[type=checkbox]:checked {
+    border: 1px #a5488a;
+    box-sizing: border-box;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    background-color: var(--primary);
+    background-image: url(data:image/svg+xml, <svg viewBox='0 0 8 7' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1 4.00001L2.66667 5.80001L7 1.20001' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>), var(--checkbox-gradient);
+    background-size: 57%, 100%;
+    box-shadow: none;
+    border: none;
+
+ }
+[data-theme=dgtx_theme] .widget .widget-head .widget-label .widget-title {
+    display: flex;
+    align-items: center;
+    font-size: var(--text-lg);
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.3em;
+    color: var(--heading-color);
+    cursor: default;
+}
+

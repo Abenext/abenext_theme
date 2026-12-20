@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Login Form Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+      integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css"
+      integrity="sha512-1PKOgIY59xJ8Co8+NE6FZ+LOAZKjy+KY8iq0G4B3CyeY6wYHN3yt9PW0XpSriVlkMXe40PTKnXrLnZ9+fkDaog=="
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      body {
+        background-image: url(./assets/dgtx_theme/Images/gred.png);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 100vh;
+        overflow: hidden;
+      }
+      img.mainlogo {
+        width: 67%;
+        position: absolute;
+        bottom: 26px;
+        right: 60px;
+      }
+      ul li {
+        list-style: none;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .container {
+        position: absolute;
+        max-width: 400px;
+        height: 530px;
+        margin: auto;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .myCard {
+        position: relative;
+        background: #fff;
+        height: 100%;
+        border-radius: 25px;
+        -webkit-box-shadow: 0px 10px 40px -10px rgba(0, 0, 0, 0.7);
+        -moz-box-shadow: 0px 10px 40px -10px rgba(0, 0, 0, 0.7);
+        box-shadow: 0px 10px 40px -10px rgba(0, 0, 0, 0.7);
+      }
+
+      .row {
+        height: 100%;
+      }
+
+
+
+      .cont {
+        position: absolute;
+        bottom: 62px;
+        left: 50px;
+        font-weight: 700;
+      }
+
+      .social {
+        position: absolute;
+        bottom: 15px;
+        width: 280px;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        justify-content: center;
+      }
+
+      ul.social i {
+        font-size: 33px;
+      }
+      ul.social img {
+        width: 33px;
+      }
+
+      ul.social li {
+        /* border: 2px solid #fff; */
+        width: 100%;
+        padding: 1px 0;
+        text-align: center;
+        border-radius: 12px;
+      }
+
+      p.apprv {
+        position: absolute;
+        top: 75%;
+        left: 40px;
+        color: #000000ad;
+        font-weight: 500;
+        margin: 0;
+        font-size: 19px;
+      }
+      img.loginimg {
+        width: 150px;
+        position: relative;
+        top: 23px;
+        left: 40px;
+      }
+
+      img.star {
+        width: 100%;
+        padding: 60px 10px 0;
+        object-fit: contain;
+      }
+
+      ul.tob-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 40px;
+      }
+
+      ul.tob-bar img {
+        width: 130px;
+      }
+
+      .contact-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 10px 20px;
+        color: #000;
+        font-size: 14px;
+        flex-wrap: wrap;
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+      }
+
+      .contact-item span {
+        font-size: 21px;
+        font-weight: 600;
+        color: #000;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: bold;
+      }
+
+      .contact-item i {
+        font-size: 16px;
+      }
+
+      /* login Section start  */
+      #login-container,
+      #forgot-container {
+        width: 380px;
+        padding: 40px 30px;
+        border-radius: 12px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .input-group {
+        position: relative;
+        margin-bottom: 20px;
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 12px 40px;
+        border: 1px solid transparent;
+        border-radius: 23px;
+        background-color: #f3d5fa;
+        font-size: 14px;
+        outline: none;
+        transition: border 0.2s ease;
+      }
+
+      .input-group input:focus {
+        border-color: #d548f0;
+        background-color: #fff;
+      }
+
+      .input-group i {
+        position: absolute;
+        top: 23px;
+        left: 12px;
+        transform: translateY(-50%);
+        color: #d548f0;
+        font-size: 13px;
+      }
+
+      .show-toggle {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #00a7ff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .forgot {
+        text-align: right;
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+
+      .forgot a {
+        color: #00a7ff;
+        text-decoration: none;
+      }
+
+      .forgot a:hover {
+        text-decoration: underline;
+      }
+
+      .btn {
+        width: 250px;
+        display: inline-block;
+        color: #fff;
+        font-weight: 600;
+        border: none;
+        border-radius: 23px;
+        padding: 12px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: background 0.2s ease;
+        background: #d548f0;
+      }
+
+      .btn:hover {
+        background-color: #00b0ff;
+      }
+      /* Hide forgot password container initially */
+      #forgot-container {
+        display: none;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 20px;
+        color: #111;
+      }
+
+      /* Error message styling */
+      .error-message {
+        color: #e53e3e;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+      /* login Section end */
+      .mob-icons {
+        display: none;
+      }
+      @media only screen and (max-width: 376px) {
+        .myRightCtn {
+          display: none;
+        }
+        .contact-item span {
+          font-size: 16px;
+        }
+        img.loginimg {
+          width: 110px;
+        }
+        ul.tob-bar img {
+          width: 70px;
+        }
+        #login-container,
+        #forgot-container {
+          padding: 20px 10px;
+          width: 330px;
+          margin: 10px auto;
+        }
+        img.loginimg {
+          width: 110px;
+        }
+        .myCard {
+          height: 80%;
+          margin: 40px 0 0 0;
+        }
+        .mob-icons {
+          display: block;
+        }
+        .mob-icons .social {
+          bottom: 0;
+        }
+        p.apprv {
+          top: 60%;
+          font-size: 15px;
+        }
+        img.mainlogo {
+          bottom: 86px !important;
+        }
+        .input-group input {
+          padding: 8px 40px;
+        }
+        .input-group {
+          margin-bottom: 8px;
+        }
+        .btn {
+          width: 200px;
+          padding: 9px;
+        }
+      }
+      @media only screen and (max-width: 575px) {
+        img.loginimg {
+          width: 110px;
+        }
+        img.mainlogo {
+          bottom: 106px;
+        }
+        p.apprv {
+          top: 60%;
+          font-size: 15px;
+        }
+        .myRightCtn {
+          display: none;
+        }
+        .contact-item span {
+          font-size: 15px;
+        }
+        ul.tob-bar img {
+          width: 90px;
+        }
+        .mob-icons {
+          display: block;
+        }
+      }
+      @media only screen and (max-width: 768px) {
+        .social {
+          left: 190px;
+        }
+      }
+      @media only screen and (max-width: 992px) {
+      }
+      @media only screen and (max-width: 1200px) {
+      }
+    </style>
+  </head>
+
+  <body>
+    <ul class="tob-bar">
+    </ul>
+    <div class="container">
+      <div class="myCard">
+        <div class="row login-sec">
+          <div class="col-md-6 p-0" style="height: 100%">
+            <div>
+              <img
+                src="./assets/dgtx_theme/Images/login1.png"
+                alt=""
+                class="loginimg"
+              />
+              <form onsubmit="return loginUser(event)" id="login-container">
+                <!-- LOGIN FORM -->
+                <div>
+                  <div class="input-group">
+                    <i class="fa fa-user"></i>
+                    <input
+                      type="text"
+                      placeholder="jane@example.com"
+                      id="email"
+                      required
+                    />
+                    <div
+                      style="font-size: 11px; color: #718096; margin-top: 5px"
+                    ></div>
+                  </div>
+
+                  <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input
+                      type="password"
+                      id="password"
+                      placeholder="Password"
+                      required
+                    />
+                    <span class="show-toggle" onclick="togglePassword()"
+                      >Show</span
+                    >
+                  </div>
+
+                  <div class="error-message" id="login-error"></div>
+
+                  <div class="forgot">
+                    <a href="#" onclick="showForgot()">Forgot Password?</a>
+                  </div>
+
+                  <button class="btn" type="submit">Login</button>
+                </div>
+              </form>
+              <form
+                id="forgot-container"
+                onsubmit="return resetPassword(event)"
+              >
+                <!-- FORGOT PASSWORD FORM -->
+                <div>
+                  <h2>Forgot Password</h2>
+                  <div class="input-group">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input
+                      type="text"
+                      placeholder="Username or Email Address"
+                      id="forgot-email"
+                      required
+                    />
+                  </div>
+
+                  <div class="error-message" id="forgot-error"></div>
+
+                  <button class="btn" type="submit">Reset Password</button>
+
+                  <div class="text-center">
+                    <a href="#" onclick="showLogin()">Back to Login</a>
+                  </div>
+                </div>
+              </form>
+
+            </div>
+          </div>
+          <div class="col-md-6 p-0" style="height: 100%">
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <script>
+      function togglePassword() {
+        const pwd = document.getElementById("password");
+        const toggle = document.querySelector(".show-toggle");
+        if (pwd.type === "password") {
+          pwd.type = "text";
+          toggle.textContent = "Hide";
+        } else {
+          pwd.type = "password";
+          toggle.textContent = "Show";
+        }
+      }
+
+      function showForgot() {
+        document.getElementById("login-container").style.display = "none";
+        document.getElementById("forgot-container").style.display = "block";
+        document.getElementById("login-error").style.display = "none";
+      }
+
+      function showLogin() {
+        document.getElementById("forgot-container").style.display = "none";
+        document.getElementById("login-container").style.display = "block";
+        document.getElementById("forgot-error").style.display = "none";
+      }
+
+      function showError(elementId, message) {
+        const errorElement = document.getElementById(elementId);
+        errorElement.textContent = message;
+        errorElement.style.display = "block";
+      }
+    </script>
+
+    <script>
+      async function loginUser(event) {
+        event.preventDefault();
+
+        // Clear previous errors
+        document.getElementById("login-error").style.display = "none";
+
+        const username = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        // Basic validation
+        if (!username) {
+          showError("login-error", "Please enter username or email");
+          return false;
+        }
+
+        if (!password) {
+          showError("login-error", "Please enter password");
+          return false;
+        }
+
+        try {
+          const response = await fetch("/api/method/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+              "X-Frappe-CSRF-Token": getCSRFToken(),
+            },
+            body: new URLSearchParams({
+              usr: username,
+              pwd: password,
+              device: "desktop",
+            }),
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.message === "Logged In") {
+            window.location.href = "/app";
+          } else {
+            showError(
+              "login-error",
+              data.message || "Login failed! Please check your credentials."
+            );
+          }
+        } catch (err) {
+          showError(
+            "login-error",
+            "Network error: Please check your connection and try again."
+          );
+        }
+      }
+
+      // Get CSRF Token from meta tag
+      function getCSRFToken() {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        return meta ? meta.content : "";
+      }
+
+      // Add CSRF token meta tag if not exists
+      if (!document.querySelector('meta[name="csrf-token"]')) {
+        const meta = document.createElement("meta");
+        meta.name = "csrf-token";
+        meta.content = "";
+        document.head.appendChild(meta);
+      }
+    </script>
+
+    <script>
+      async function resetPassword(event) {
+        event.preventDefault();
+
+        // Clear previous errors
+        document.getElementById("forgot-error").style.display = "none";
+
+        const email = document.getElementById("forgot-email").value;
+
+        if (!email) {
+          showError("forgot-error", "Please enter username or email address");
+          return false;
+        }
+
+        try {
+          const res = await fetch(
+            "/api/method/frappe.core.doctype.user.user.reset_password",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Frappe-CSRF-Token": getCSRFToken(),
+              },
+              body: JSON.stringify({ user: email }),
+            }
+          );
+
+          const data = await res.json();
+          if (res.ok) {
+            alert("Password reset email sent successfully!");
+            document.getElementById("forgot-email").value = "";
+            showLogin();
+          } else {
+            showError(
+              "forgot-error",
+              data.message || "Error sending reset email"
+            );
+          }
+        } catch (e) {
+          showError(
+            "forgot-error",
+            "Network error: Please check your connection and try again."
+          );
+        }
+      }
+    </script>
+
+    <script
+      src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+      integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+      integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+      integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

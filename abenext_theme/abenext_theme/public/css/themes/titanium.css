@@ -1,0 +1,625 @@
+/* Inter Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Main Theme Variables - Dual Tone Palette (Red/Pink & Purple) */
+[data-theme="titanium"] {
+    --titanium-red: #303b4b;
+    --titanium-purple: #65768a;
+
+    --titanium-main: var(--titanium-red);
+    --titanium-second: var(--titanium-purple);
+    --titanium-bg-light: #f1f4f7;
+    --titanium-widget-bg: #ffffff;
+
+    /* Modern Dual-Tone Linear Gradient */
+    --titanium-spectrum-gradient: linear-gradient(
+        135deg,
+        #303b4b 0%,
+        #65768a 100%
+    );
+}
+
+/* Typography & Global Theme Setup */
+[data-theme="titanium"], 
+[data-theme="titanium"] body, 
+[data-theme="titanium"] input, 
+[data-theme="titanium"] button, 
+[data-theme="titanium"] select, 
+[data-theme="titanium"] textarea {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="titanium"] {
+    --primary: var(--titanium-main);
+    --dt-primary-color: var(--titanium-main);
+    --blue-avatar-bg: var(--titanium-main);
+    --blue-avatar-color: var(--titanium-main);
+    --blue: var(--titanium-main);
+    --border-color: rgba(48, 59, 75, 0.2) !important;
+}
+
+[data-theme="titanium"] body {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1f272e;
+    background-color: #ffffff;
+}
+
+[data-theme="titanium"] a {
+    color: #666;
+    font-weight: 500;
+}
+
+[data-theme="titanium"] .small, [data-theme="titanium"] small {
+    font-size: 85%;
+    font-weight: 400;
+}
+
+[data-theme="titanium"] .h6.uppercase, [data-theme="titanium"] h6.uppercase {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+/* Navigation Bar - Dual Tone Header */
+[data-theme="titanium"] .standard-sidebar-item.selected {
+    background: var(--titanium-spectrum-gradient);
+}
+
+[data-theme="titanium"] .standard-sidebar-item.selected a {
+    color: #fff;
+}
+
+[data-theme="titanium"] .standard-sidebar-item.selected a svg {
+    fill: #fff;
+}
+
+[data-theme="titanium"] .standard-sidebar-item:hover {
+    background-color: var(--titanium-second);
+}
+
+[data-theme="titanium"] .standard-sidebar-item:hover a,
+[data-theme="titanium"] .standard-sidebar-item:hover svg {
+    color: #ffffff;
+    fill: #ffffff;
+}
+
+[data-theme="titanium"] .navbar {
+    background: var(--titanium-spectrum-gradient) !important;
+    border: none !important;
+    height: 65px;
+}
+
+[data-theme="titanium"] .navbar-nav>li>a {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+[data-theme="titanium"] .navbar-nav>li>a:hover {
+    color: var(--titanium-bg-light) !important;
+}
+
+[data-theme="titanium"] .navbar-brand:hover {
+    color: var(--titanium-bg-light) !important;
+}
+
+[data-theme="titanium"] .navbar-home img {
+    max-height: 50px;
+}
+
+[data-theme="titanium"] .page-container {
+    background-color: #f1f4f7;
+}
+
+/* Fix Editor.js Layout Structure */
+[data-theme="titanium"] .ce-block,
+[data-theme="titanium"] .ce-block__content,
+[data-theme="titanium"] .widget-box {
+    overflow: visible !important;
+    position: relative !important;
+    margin-top: 0 !important;
+}
+
+/* Default Plain Clean Cards */
+[data-theme="titanium"] .widget,
+[data-theme="titanium"] .workspace-widget,
+[data-theme="titanium"] .widget-links,
+[data-theme="titanium"] .links-widget-box,
+[data-theme="titanium"] .number-widget-box,
+[data-theme="titanium"] .widget.number-widget-box {
+    background: #ffffff !important;
+    border: 1px solid rgba(48, 59, 75, 0.15) !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.3s ease-in-out !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Top Line Dual Tone Accent */
+[data-theme="titanium"] .widget::before,
+[data-theme="titanium"] .links-widget-box::before,
+[data-theme="titanium"] .number-widget-box::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 3px !important;
+    background: var(--titanium-spectrum-gradient) !important;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease-in-out !important;
+    display: block !important;
+}
+
+/* Hover Effect: Show Accent Line & Subtle Tint */
+[data-theme="titanium"] .widget:hover,
+[data-theme="titanium"] .links-widget-box:hover,
+[data-theme="titanium"] .number-widget-box:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #fcf3f6 60%, var(--titanium-bg-light) 100%) !important;
+    border-color: rgba(48, 59, 75, 0.3) !important;
+    box-shadow: 0 6px 16px rgba(48, 59, 75, 0.12) !important;
+    transform: translateY(-2px);
+}
+
+[data-theme="titanium"] .widget:hover::before,
+[data-theme="titanium"] .links-widget-box:hover::before,
+[data-theme="titanium"] .number-widget-box:hover::before {
+    opacity: 1 !important;
+}
+
+/* Number Widget Values & Labels Styling */
+[data-theme="titanium"] .number-widget-box .widget-title,
+[data-theme="titanium"] .number-widget-box .number-label {
+    color: #4a5568 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+[data-theme="titanium"] .number-widget-box .widget-num,
+[data-theme="titanium"] .number-widget-box .number-text {
+    color: var(--titanium-main) !important;
+    font-weight: 700 !important;
+    font-size: 26px !important;
+}
+
+[data-theme="titanium"] .widget.shortcut-widget-box .widget-head .widget-title i {
+    color: var(--titanium-second);
+}
+
+[data-theme="titanium"] .widget.shortcut-widget-box .widget-head .widget-title:hover span {
+    color: var(--titanium-main);
+}
+
+[data-theme="titanium"] .widget-body .link-item:hover {
+    color: var(--titanium-main);
+    background: #f1f4f7;
+    border-radius: 6px;
+}
+
+[data-theme="titanium"] .widget-head .widget-title {
+    color: var(--titanium-main) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px !important;
+}
+
+/* Force Spacer Box into Dual-Tone Gradient Line */
+[data-theme="titanium"] [data-widget-type="spacer"],
+[data-theme="titanium"] .spacer-widget-box,
+[data-theme="titanium"] .widget[data-widget-type="spacer"],
+[data-theme="titanium"] div[class*="spacer"],
+[data-theme="titanium"] .widget-box:has([data-widget-type="spacer"]) {
+    background: var(--titanium-spectrum-gradient) !important;
+    border: none !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    height: 3px !important;
+    min-height: 3px !important;
+    max-height: 3px !important;
+    padding: 0 !important;
+    margin: 20px 0 !important;
+    overflow: hidden !important;
+    opacity: 0.85 !important;
+}
+
+/* Hide Content & Labels Inside Spacer */
+[data-theme="titanium"] [data-widget-type="spacer"] *,
+[data-theme="titanium"] .spacer-widget-box *,
+[data-theme="titanium"] div[class*="spacer"] * {
+    display: none !important;
+    opacity: 0 !important;
+    height: 0 !important;
+}
+
+/* Sidebar Headings */
+[data-theme="titanium"] .desk-sidebar .desk-sidebar-item {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--titanium-widget-bg);
+}
+
+[data-theme="titanium"] .uppercase {
+    color: var(--titanium-main);
+    letter-spacing: 0.02em;
+}
+
+/* Form Sidebar Icons Styling */
+[data-theme="titanium"] .form-sidebar .icon,
+[data-theme="titanium"] .form-sidebar svg,
+[data-theme="titanium"] .form-sidebar .add-assignment svg,
+[data-theme="titanium"] .form-sidebar .add-attachment svg,
+[data-theme="titanium"] .form-sidebar .add-tags svg,
+[data-theme="titanium"] .form-sidebar .add-share svg,
+[data-theme="titanium"] .form-sidebar .sidebar-section-head svg,
+[data-theme="titanium"] .form-sidebar .btn-add svg,
+[data-theme="titanium"] .form-sidebar .octicon-plus,
+[data-theme="titanium"] .form-sidebar [data-action="add_assignment"] svg,
+[data-theme="titanium"] .form-sidebar [data-action="add_attachment"] svg,
+[data-theme="titanium"] .form-sidebar [data-action="add_tag"] svg,
+[data-theme="titanium"] .form-sidebar [data-action="share"] svg {
+    stroke: var(--titanium-main) !important;
+    color: var(--titanium-main) !important;
+    fill: none !important;
+}
+
+[data-theme="titanium"] .form-sidebar .octicon-plus path,
+[data-theme="titanium"] .form-sidebar .add-assignment path,
+[data-theme="titanium"] .form-sidebar .add-attachment path,
+[data-theme="titanium"] .form-sidebar .add-tags path,
+[data-theme="titanium"] .form-sidebar .add-share path {
+    stroke: var(--titanium-main) !important;
+}
+
+/* LIST VIEW SIDEBAR */
+[data-theme="titanium"] .layout-side-section .sidebar-section-head,
+[data-theme="titanium"] .layout-side-section .filter-label,
+[data-theme="titanium"] .layout-side-section .sidebar-label,
+[data-theme="titanium"] .layout-side-section .filter-title,
+[data-theme="titanium"] .layout-side-section .group-label,
+[data-theme="titanium"] .layout-side-section h6,
+[data-theme="titanium"] .layout-side-section .h6,
+[data-theme="titanium"] .layout-side-section label,
+[data-theme="titanium"] .list-sidebar .sidebar-section-head,
+[data-theme="titanium"] .list-sidebar .filter-label,
+[data-theme="titanium"] .list-sidebar h6,
+[data-theme="titanium"] .list-sidebar label {
+    color: var(--titanium-main) !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.03em !important;
+    background: transparent !important;
+}
+
+[data-theme="titanium"] .layout-side-section select,
+[data-theme="titanium"] .layout-side-section input,
+[data-theme="titanium"] .layout-side-section .form-control,
+[data-theme="titanium"] .layout-side-section .filter-field,
+[data-theme="titanium"] .layout-side-section .filter-selector select,
+[data-theme="titanium"] .layout-side-section .side-panel .form-control,
+[data-theme="titanium"] .list-sidebar select,
+[data-theme="titanium"] .list-sidebar input,
+[data-theme="titanium"] .list-sidebar .form-control,
+[data-theme="titanium"] .list-sidebar .filter-selector {
+    background-color: #fcf3f6 !important;
+    border: 1px solid rgba(48, 59, 75, 0.25) !important;
+    color: #1f272e !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+}
+
+[data-theme="titanium"] .layout-side-section select:focus,
+[data-theme="titanium"] .layout-side-section input:focus,
+[data-theme="titanium"] .layout-side-section .form-control:focus,
+[data-theme="titanium"] .list-sidebar select:focus,
+[data-theme="titanium"] .list-sidebar input:focus {
+    border-color: var(--titanium-main) !important;
+    box-shadow: 0 0 0 2px rgba(48, 59, 75, 0.2) !important;
+    background-color: #ffffff !important;
+}
+
+[data-theme="titanium"] .layout-side-section .btn-sidebar-action,
+[data-theme="titanium"] .layout-side-section .add-filter-button,
+[data-theme="titanium"] .layout-side-section .show-tags,
+[data-theme="titanium"] .layout-side-section .save-filter,
+[data-theme="titanium"] .layout-side-section .list-link,
+[data-theme="titanium"] .layout-side-section .list-sidebar-button,
+[data-theme="titanium"] .list-sidebar .btn-sidebar-action,
+[data-theme="titanium"] .list-sidebar .show-tags,
+[data-theme="titanium"] .list-sidebar .add-filter-button {
+    color: var(--titanium-main) !important;
+    font-weight: 600 !important;
+}
+
+[data-theme="titanium"] .layout-side-section .btn-sidebar-action:hover,
+[data-theme="titanium"] .layout-side-section .list-link:hover {
+    color: var(--titanium-second) !important;
+}
+
+/* Dropdowns */
+[data-theme="titanium"] .dropdown-menu>li>a {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+[data-theme="titanium"] .awesomplete > ul > li[aria-selected=true] {
+    background-color: transparent;
+}
+
+[data-theme="titanium"] .awesomplete > ul > li:hover {
+    background: var(--titanium-spectrum-gradient);
+}
+
+[data-theme="titanium"] .awesomplete > ul > li:hover a {
+    color: #fff;
+}
+
+/* Page Heading */
+[data-theme="titanium"] .page-head {
+    border-bottom: none !important;
+    box-shadow: 0 1px 10px 1px rgba(48, 59, 75, 0.12);
+}
+
+[data-theme="titanium"] .page-title .title-text {
+    color: var(--titanium-main);
+    font-size: 18px;
+    font-weight: 600 !important;
+}
+
+[data-theme="titanium"] .section-head,
+[data-theme="titanium"] .comment-input-header {
+    font-size: 13px;
+    font-weight: 600 !important;
+    color: var(--titanium-main);
+    background-color: #fcf3f6;
+}
+
+/* Buttons & Tabs */
+[data-theme="titanium"] .btn-primary {
+    background-color: var(--titanium-main);
+    border-color: var(--titanium-main);
+    font-weight: 500;
+}
+
+[data-theme="titanium"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid var(--titanium-main);
+    color: var(--titanium-main);
+}
+
+[data-theme="titanium"] .form-tabs-list .form-tabs .nav-item .nav-link {
+    color: var(--text-muted);
+    padding: 8px 0;
+    margin: 0 var(--margin-md);
+    background-color: #fcf3f6;
+    border: 0;
+    font-weight: 500;
+}
+
+[data-theme="titanium"] .control-label {
+    font-size: 12px;
+    font-weight: 500 !important;
+    color: #556068 !important;
+}
+
+[data-theme="titanium"] .grid-heading-row {
+    font-size: 12px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--table-border-color);
+    color: var(--text-muted);
+    background-color: #fcf3f6;
+}
+
+[data-theme="titanium"] .btn-default:hover,
+[data-theme="titanium"] .btn-default:focus,
+[data-theme="titanium"] .btn-default:active {
+    background-color: var(--titanium-main) !important;
+    color: #fff !important;
+}
+
+[data-theme="titanium"] .btn-default:hover svg {
+    stroke: #fff !important;
+    fill: #fff !important;
+    color: #fff !important;
+}
+
+[data-theme="titanium"] .btn-primary:hover,
+[data-theme="titanium"] .btn-primary:focus,
+[data-theme="titanium"] .btn-primary:active {
+    background-color: var(--titanium-second) !important;
+    border-color: var(--titanium-second) !important;
+}
+
+[data-theme="titanium"] .btn-secondary {
+    background-color: var(--titanium-second);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+[data-theme="titanium"] .btn-secondary:hover {
+    background-color: var(--titanium-main);
+    color: #fff;
+}
+
+[data-theme="titanium"] .indicator-right.blue:after, 
+[data-theme="titanium"] .indicator.blue:before {
+    background: var(--titanium-main);
+}
+
+/* Form Controls & Inputs */
+[data-theme="titanium"] .frappe-control .ql-editor:not(.read-mode) {
+    background: var(--titanium-widget-bg);
+}
+
+[data-theme="titanium"] .form-control.bold {
+    font-weight: 600;
+    background-color: rgba(48, 59, 75, 0.08);
+}
+
+[data-theme="titanium"] .awesomplete .input-with-feedback {
+    color: var(--text-color);
+    background-color: #fcf3f6;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-right: 3.5px solid var(--titanium-second);
+}
+
+[data-theme="titanium"] .form-tabs-list .form-tabs {
+    background-color: #fcf3f6;
+    font-weight: 500;
+}
+
+[data-theme="titanium"] .form-control {
+    font-weight: 500;
+    background-color: #fcf3f6;
+    border: 1px solid #cbd5e0;
+    font-size: 13px;
+}
+
+[data-theme="titanium"] .form-control:focus {
+    color: #2d2c2d;
+    outline: 0;
+    border-color: var(--titanium-main);
+    box-shadow: 0 0 2px var(--titanium-main);
+}
+
+/* General List Row Styling */
+[data-theme="titanium"] .list-row-head {
+    background-color: #fcf3f6;
+    border-bottom: 1px solid #cbd5e0;
+    font-weight: 600;
+}
+
+[data-theme="titanium"] .list-row:last-child, 
+[data-theme="titanium"] .list-row-head:last-child {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+[data-theme="titanium"] .layout-main-section .frappe-list {
+    background-color: #ffffff;
+}
+
+/* Document Badges & Badges Indicators */
+[data-theme="titanium"] .document-link-badge span {
+    background-color: var(--titanium-main) !important;
+    color: #fff;
+}
+
+[data-theme="titanium"] .document-link-badge {
+    background-color: var(--titanium-widget-bg) !important;
+}
+
+[data-theme="titanium"] .document-link button {
+    background: var(--titanium-main) !important;
+    color: #fff !important;
+}
+
+[data-theme="titanium"] .document-link button svg {
+    fill: white;
+    stroke: white;
+}
+
+[data-theme="titanium"] .indicator-pill.gray,
+[data-theme="titanium"] .indicator-pill-right.gray,
+[data-theme="titanium"] .indicator-pill-round.gray {
+    background: var(--titanium-bg-light);
+    color: #1f272e;
+}
+
+[data-theme="titanium"] .indicator-pill.green,
+[data-theme="titanium"] .indicator-pill-right.green,
+[data-theme="titanium"] .indicator-pill-round.green {
+    color: var(--titanium-main);
+}
+
+/* Bell Icon Size & Notification Indicator */
+[data-theme="titanium"] .notifications-icon svg,
+[data-theme="titanium"] .header-notifications svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: #ffffff !important;
+    fill: none !important;
+}
+
+[data-theme="titanium"] .notifications-icon .notifications-indicator,
+[data-theme="titanium"] .header-notifications .unread-indicator,
+[data-theme="titanium"] .notifications-icon .indicator-dot {
+    background-color: #ff3b30 !important;
+    border: 2px solid #ffffff !important;
+}
+
+[data-theme="titanium"] #page-Workspaces .page-head {
+    background: var(--titanium-widget-bg);
+}
+
+[data-theme="titanium"] .like-disabled-input {
+    color: var(--disabled-text-color);
+    font-weight: 500;
+    background-color: #fcf3f6;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-right: 2px solid rgba(48, 59, 75, 0.3);
+}
+
+[data-theme="titanium"] .input[type=checkbox],
+[data-theme="titanium"] .input[type=checkbox]:checked {
+    box-sizing: border-box;
+    border-radius: 4px;
+    background-color: var(--primary);
+    background-image: url("data:image/svg+xml,<svg viewBox='0 0 8 7' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1 4.00001L2.66667 5.80001L7 1.20001' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-size: 57%, 100%;
+    box-shadow: none;
+    border: none;
+}
+
+/* Full Width Layout Settings */
+[data-theme="titanium"] .page-container,
+[data-theme="titanium"] .container,
+[data-theme="titanium"] .layout-main-section-wrapper,
+[data-theme="titanium"] .page-body {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+[data-theme="titanium"] .layout-main-section {
+    max-width: 100% !important;
+}
+
+[data-theme="titanium"] .page-head {
+    z-index: 6;
+    position: sticky;
+    top: var(--navbar-height);
+    background: var(--bg-color);
+    margin-bottom: 20px;
+    transition: 0.5s top;
+}
+
+[data-theme="titanium"] .page-head .page-head-content {
+    --page-head-height: 50px;
+    height: var(--page-head-height);
+    padding: 8px;
+}
+
+/* Modal Header Styling */
+[data-theme="titanium"] .modal .modal-header,
+.modal .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #fcf3f6;
+    padding: var(--padding-md) var(--padding-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+/* Animated desk navbar */
+[data-theme="titanium"] .navbar { background-image: repeating-linear-gradient(115deg,transparent 0 35px,#ffffff15 36px 38px,transparent 39px 80px),linear-gradient(110deg,transparent 25%,#ffffff30 50%,transparent 75%), linear-gradient(105deg,#303b4b,#65768a) !important; background-size: 180% 100%, 180% 100%, 100% 100%; animation: abenext-titanium-flow 12s ease-in-out infinite alternate; }
+@keyframes abenext-titanium-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
+[data-theme="titanium"] .navbar .navbar-brand img {filter:drop-shadow(0 2px 2px #0005);object-fit:contain;max-height:50px;}
+@media(prefers-reduced-motion:reduce){[data-theme="titanium"] .navbar{animation:none}}
