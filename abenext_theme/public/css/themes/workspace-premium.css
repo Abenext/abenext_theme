@@ -1,0 +1,170 @@
+/* Workspace visual refinement (six themes).
+ * Frappe Workspace only: does not restyle List, Form or Report pages.
+ * Do not change Frappe's widget overflow or edit-mode popover behavior.
+ */
+[data-theme="water"] {
+    --ab-workspace-accent: #007ca8;
+    --ab-workspace-rgb: 0, 124, 168;
+    --ab-workspace-soft: #e6f8ff;
+    --ab-workspace-stroke: #b6e7f3;
+}
+
+[data-theme="abenext"] {
+    --ab-workspace-accent: #5546c4;
+    --ab-workspace-rgb: 84, 70, 196;
+    --ab-workspace-soft: #f0edff;
+    --ab-workspace-stroke: #d5ccfa;
+}
+
+[data-theme="amna"] {
+    --ab-workspace-accent: #a30d26;
+    --ab-workspace-rgb: 163, 13, 38;
+    --ab-workspace-soft: #fff0f3;
+    --ab-workspace-stroke: #f1c7cf;
+}
+
+[data-theme="royal"] {
+    --ab-workspace-accent: #7944bc;
+    --ab-workspace-rgb: 121, 68, 188;
+    --ab-workspace-soft: #f6efff;
+    --ab-workspace-stroke: #dfccf9;
+}
+
+[data-theme="emerald"] {
+    --ab-workspace-accent: #087657;
+    --ab-workspace-rgb: 8, 118, 87;
+    --ab-workspace-soft: #e8f8f1;
+    --ab-workspace-stroke: #c0e8d5;
+}
+
+[data-theme="titanium"] {
+    --ab-workspace-accent: #45566d;
+    --ab-workspace-rgb: 69, 86, 109;
+    --ab-workspace-soft: #eef2f7;
+    --ab-workspace-stroke: #ced8e2;
+}
+
+/* Light, readable navigation rail - keep sidebar scrolling native. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-side-section .desk-sidebar {
+    border-radius: 14px !important;
+    padding: 10px 8px 12px !important;
+    background: linear-gradient(145deg, rgba(255,255,255,.80), rgba(255,255,255,.35)) !important;
+    border: 1px solid rgba(var(--ab-workspace-rgb), .09) !important;
+    box-shadow: 0 4px 18px rgba(35, 47, 62, .035) !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-section .standard-sidebar-label {
+    color: var(--ab-workspace-accent) !important;
+    font-weight: 700 !important;
+    letter-spacing: .045em !important;
+}
+
+/* Navigation rows are calm by default with responsive hover/selection. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item {
+    border-radius: 10px !important;
+    min-height: 34px;
+    margin: 2px 0 !important;
+    transition: background-color .20s ease, box-shadow .20s ease, transform .20s ease !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(.selected):hover {
+    background: var(--ab-workspace-soft) !important;
+    box-shadow: 0 2px 8px rgba(var(--ab-workspace-rgb), .06) !important;
+    transform: translateX(2px);
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(.selected):hover .item-anchor,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(.selected):hover .sidebar-item-label {
+    color: var(--ab-workspace-accent) !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected {
+    border-radius: 10px !important;
+    box-shadow: inset 3px 0 0 rgba(255,255,255,.8), 0 3px 10px rgba(var(--ab-workspace-rgb), .17) !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .item-anchor,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-label,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected svg {
+    color: #ffffff !important;
+    stroke: currentColor !important;
+}
+
+/* Small icon tiles increase navigation scanability. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item .sidebar-item-icon {
+    flex: 0 0 27px;
+    height: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    background: rgba(var(--ab-workspace-rgb), .065);
+    border-radius: 8px;
+    transition: background-color .20s ease;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon {
+    background: rgba(255,255,255,.17) !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(.selected):hover .sidebar-item-icon {
+    background: rgba(var(--ab-workspace-rgb), .13) !important;
+}
+
+/* Workspace canvas, not all ERP pages. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) {
+    background: rgba(255,255,255,.95) !important;
+    border: 1px solid rgba(var(--ab-workspace-rgb), .15) !important;
+    border-radius: 17px !important;
+    box-shadow: 0 8px 28px rgba(28, 37, 54, .045) !important;
+}
+
+/* Feature cards: crisp white surfaces and subtle brand accents.
+   Excludes spacer, paragraph and editing widgets. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) :is(.widget.shortcut-widget-box, .widget.links-widget-box, .widget.number-widget-box) {
+    border: 1px solid rgba(var(--ab-workspace-rgb), .18) !important;
+    border-radius: 14px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 7px rgba(30, 42, 57, .035) !important;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) :is(.widget.shortcut-widget-box, .widget.links-widget-box, .widget.number-widget-box):is(:hover, :focus-within) {
+    background: linear-gradient(145deg, #ffffff 60%, var(--ab-workspace-soft) 100%) !important;
+    border-color: var(--ab-workspace-stroke) !important;
+    box-shadow: 0 8px 20px rgba(var(--ab-workspace-rgb), .10) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* A thin accent only on these actionable cards, without altering spacers. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) :is(.widget.shortcut-widget-box, .widget.links-widget-box)::before {
+    background: linear-gradient(90deg, var(--ab-workspace-accent), rgba(var(--ab-workspace-rgb), .05)) !important;
+    height: 2px !important;
+    opacity: .5 !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) :is(.widget.shortcut-widget-box, .widget.links-widget-box):hover::before {
+    opacity: .9 !important;
+}
+
+/* Shortcut names and list links: readable, with recognizable hover state. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .shortcut-widget-box .widget-title {
+    color: var(--ab-workspace-accent) !important;
+    font-weight: 650 !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .links-widget-box .widget-head .widget-title {
+    font-weight: 650 !important;
+    color: #273345 !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .links-widget-box .link-item {
+    border-radius: 8px !important;
+    padding: 5px 8px !important;
+    transition: color .18s ease, background-color .18s ease, transform .18s ease;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .links-widget-box .link-item:hover {
+    color: var(--ab-workspace-accent) !important;
+    background: var(--ab-workspace-soft) !important;
+    transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item,
+    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) :is(.widget.shortcut-widget-box, .widget.links-widget-box, .widget.number-widget-box),
+    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .links-widget-box .link-item {
+        transition: none !important;
+        transform: none !important;
+    }
+}
