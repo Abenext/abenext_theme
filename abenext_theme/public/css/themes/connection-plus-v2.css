@@ -1,0 +1,27 @@
+/* Connections plus icon V2.
+ * Scope to Frappe's existing create-related-document button, independent of
+ * dashboard wrappers. Preserve the native button, dimensions, tooltip,
+ * visibility, permissions, keyboard activation and all event handlers.
+ * The fallback filter whitens other native plus SVG variants. For the known
+ * icon-add sprite, draw two white CSS strokes on its original SVG canvas.
+ * This avoids any inherited or hard-coded color inside the SVG sprite. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new {
+    color: #fff !important;
+    --icon-stroke: #fff !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new svg {
+    color: #fff !important;
+    --icon-stroke: #fff !important;
+    filter: brightness(0) invert(1) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new svg:has(use[href="#icon-add"], use[xlink\:href="#icon-add"]) {
+    background-color: transparent !important;
+    background-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff) !important;
+    background-size: 2px 75%, 75% 2px !important;
+    background-position: center, center !important;
+    background-repeat: no-repeat !important;
+    filter: none !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new svg:has(use[href="#icon-add"], use[xlink\:href="#icon-add"]) > use {
+    opacity: 0 !important;
+}
