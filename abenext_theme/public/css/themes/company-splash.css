@@ -1,0 +1,223 @@
+/*
+ * Company-aware, theme-wise ERP desk splash.
+ * Only activates when desk startup JS adds .abenext-company-splash;
+ * existing website/login splash remains unchanged.
+ */
+:root {
+    --ab-company-accent: #6375d9;
+    --ab-company-ink: #273653;
+    --ab-company-glow: 99, 117, 217;
+}
+html[data-theme="water"] {
+    --ab-company-accent: #078fbf;
+    --ab-company-ink: #125474;
+    --ab-company-glow: 36, 185, 223;
+}
+html[data-theme="abenext"] {
+    --ab-company-accent: #6955d8;
+    --ab-company-ink: #243c79;
+    --ab-company-glow: 105, 85, 216;
+}
+html[data-theme="amna"] {
+    --ab-company-accent: #a30d26;
+    --ab-company-ink: #641020;
+    --ab-company-glow: 195, 39, 75;
+}
+html[data-theme="royal"] {
+    --ab-company-accent: #8654cb;
+    --ab-company-ink: #49267c;
+    --ab-company-glow: 134, 84, 203;
+}
+html[data-theme="emerald"] {
+    --ab-company-accent: #10a879;
+    --ab-company-ink: #087657;
+    --ab-company-glow: 16, 168, 121;
+}
+html[data-theme="titanium"] {
+    --ab-company-accent: #65768a;
+    --ab-company-ink: #303b4b;
+    --ab-company-glow: 101, 118, 138;
+}
+
+/* Override Frappe's .centered transform only for the branded desk splash. */
+.splash.centered.abenext-company-splash {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding: 24px !important;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse 46% 42% at 15% 16%, rgba(var(--ab-company-glow), .14), transparent 85%),
+        radial-gradient(ellipse 49% 47% at 86% 87%, rgba(var(--ab-company-glow), .12), transparent 86%),
+        linear-gradient(145deg, #f9fbff 0%, #f2f5fa 53%, #ffffff 100%) !important;
+}
+.splash.abenext-company-splash::before,
+.splash.abenext-company-splash::after {
+    content: none !important;
+    display: none !important;
+}
+.splash.abenext-company-splash .ab-company-panel {
+    position: relative;
+    width: min(100%, 490px);
+    padding: 42px 32px 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    text-align: center;
+    border: 1px solid rgba(var(--ab-company-glow), .22);
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .82);
+    box-shadow: 0 22px 70px rgba(34, 45, 65, .09), inset 0 1px rgba(255,255,255,.95);
+    animation: ab-company-panel-enter .62s ease-out both;
+}
+.splash.abenext-company-splash .ab-company-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0 20%;
+    height: 2px;
+    pointer-events: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--ab-company-accent), transparent);
+    opacity: .72;
+}
+.splash.abenext-company-splash .ab-company-orbit {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-bottom: 22px;
+}
+.splash.abenext-company-splash .ab-company-orbit::before,
+.splash.abenext-company-splash .ab-company-orbit::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.splash.abenext-company-splash .ab-company-orbit::before {
+    border: 1px solid rgba(var(--ab-company-glow), .23);
+    box-shadow: 0 0 38px rgba(var(--ab-company-glow), .08);
+    animation: ab-company-ring-breathe 4.5s ease-in-out infinite;
+}
+.splash.abenext-company-splash .ab-company-orbit::after {
+    inset: 8px;
+    border: 2px solid transparent;
+    border-top-color: rgba(var(--ab-company-glow), .8);
+    border-bottom-color: rgba(var(--ab-company-glow), .32);
+    animation: ab-company-ring-spin 8s linear infinite;
+}
+.splash.abenext-company-splash .ab-company-mark {
+    width: 126px;
+    height: 126px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 12px;
+    border: 1px solid rgba(var(--ab-company-glow), .17);
+    border-radius: 28px;
+    box-sizing: border-box;
+    background: radial-gradient(circle at 30% 20%, #ffffff 3%, rgba(var(--ab-company-glow), .07));
+    box-shadow: 0 10px 34px rgba(var(--ab-company-glow), .14);
+}
+.splash.abenext-company-splash .ab-company-mark img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100% !important;
+    max-height: 100px !important;
+    object-fit: contain;
+    filter: none !important;
+    animation: ab-company-logo-in .8s ease-out both;
+}
+.splash.abenext-company-splash .ab-company-name {
+    width: 100%;
+    margin: 0;
+    color: var(--ab-company-ink);
+    font-family: inherit;
+    font-size: clamp(21px, 3.5vw, 29px);
+    font-weight: 750;
+    line-height: 1.28;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+.splash.abenext-company-splash .ab-company-subtitle {
+    font-size: 12px;
+    color: #66758a;
+    margin: 12px 0 26px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.splash.abenext-company-splash .ab-company-progress {
+    width: min(100%, 270px);
+    height: 4px;
+    border-radius: 999px;
+    position: relative;
+    overflow: hidden;
+    background: rgba(var(--ab-company-glow), .13);
+}
+.splash.abenext-company-splash .ab-company-progress::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 42%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--ab-company-accent), rgba(var(--ab-company-glow), .55));
+    animation: ab-company-loading 1.8s ease-in-out infinite;
+}
+.splash.abenext-company-splash .ab-company-loading-text {
+    color: #6a7685;
+    font-size: 12px;
+    letter-spacing: .025em;
+    margin-top: 13px;
+}
+@keyframes ab-company-panel-enter {
+    from { opacity: 0; transform: translateY(12px) scale(.975); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ab-company-logo-in {
+    from { opacity: 0; transform: scale(.88); }
+    to   { opacity: 1; transform: scale(1); }
+}
+@keyframes ab-company-ring-spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes ab-company-ring-breathe {
+    0%, 100% { transform: scale(.97); opacity: .6; }
+    50%      { transform: scale(1.08); opacity: .95; }
+}
+@keyframes ab-company-loading {
+    from { transform: translateX(-110%); }
+    to   { transform: translateX(265%); }
+}
+@media (max-width: 575px) {
+    .splash.abenext-company-splash .ab-company-panel {
+        padding: 32px 20px 28px;
+        border-radius: 22px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .splash.abenext-company-splash *,
+    .splash.abenext-company-splash *::before,
+    .splash.abenext-company-splash *::after {
+        animation: none !important;
+    }
+}
