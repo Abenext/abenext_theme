@@ -1,52 +1,58 @@
 /*
- * Workspace EditorJS Add Block (+) / Templates popover layering fix.
- * Scope to the workspace edit canvas so normal views and other popovers remain untouched.
+ * Frappe v15 Workspace (EditorJS) block picker.
+ *
+ * The Templates picker is `.block-list-container.dropdown-list` inside
+ * `.widget.paragraph.edit-mode`, NOT the generic `.ce-popover`.
+ *
+ * Each Abenext theme sets `.widget { overflow: hidden !important; }`
+ * for workspace cards; that clips the paragraph's dropdown even when
+ * the underlying Frappe editor opens it correctly.
+ *
+ * Apply strictly to the Workspace edit canvas, not other ERP widgets.
  */
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .editor-js-container,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .codex-editor,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .codex-editor__redactor,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-toolbar {
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .codex-editor,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .codex-editor__redactor,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block__content,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode {
     overflow: visible !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-block:hover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-block:focus-within,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-block--focused {
-    z-index: 60 !important;
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode {
+    position: relative !important;
+    transform: none !important;
+    z-index: auto;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-toolbar,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-toolbar__content,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-toolbar__actions {
-    z-index: 150 !important;
+/* Frappe uses the paragraph's focus event to remove the hidden class.
+ * Elevate that block only while the picker is open or text focused. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block:has(.block-list-container:not(.hidden)),
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block:focus-within {
+    position: relative !important;
+    z-index: 120 !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-toolbar__plus {
-    z-index: 151 !important;
+/* Keep other cards from covering the opened picker. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container.dropdown-list:not(.hidden) {
+    position: absolute !important;
+    z-index: 1000 !important;
+    display: block !important;
+    overflow-y: auto !important;
+    max-height: min(380px, 65vh);
     pointer-events: auto !important;
+    transform: none !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container .block-list-item {
     cursor: pointer;
-}
-
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-popover,
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-toolbox {
-    z-index: 500 !important;
-}
-
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"])
-#page-Workspaces .layout-main-section.edit-mode .ce-popover--opened {
-    overflow: visible !important;
     pointer-events: auto !important;
 }
+
+/* Avoid Frappe EditorJS tool buttons being blocked by cards' hover effects. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode:hover {
+    overflow: visible !important;
+    transform: none !important;
+}
+
+/* Do not change Frappe's .hidden behavior when picker is closed. */
