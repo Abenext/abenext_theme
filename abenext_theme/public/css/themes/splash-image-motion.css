@@ -22,7 +22,7 @@ html[data-theme="titanium"], body[data-theme="titanium"] { --ab-splash-rgb: 163,
     position: absolute;
     top: 50%;
     left: 50%;
-    width: clamp(112px, 18vw, 150px);
+    width: clamp(82px, 18vw, 108px);
     aspect-ratio: 1;
     border-radius: 50%;
     z-index: -1;
@@ -39,7 +39,7 @@ html[data-theme="titanium"], body[data-theme="titanium"] { --ab-splash-rgb: 163,
     position: absolute;
     top: 50%;
     left: 50%;
-    width: clamp(92px, 15vw, 120px);
+    width: clamp(66px, 15vw, 86px);
     aspect-ratio: 1;
     border-radius: 50%;
     border: 1px solid rgba(var(--ab-splash-rgb), .20);
@@ -52,8 +52,8 @@ html[data-theme="titanium"], body[data-theme="titanium"] { --ab-splash-rgb: 163,
 .splash > img {
     width: auto;
     height: auto;
-    max-width: min(100px, 55vw) !important;
-    max-height: min(80px, 25vh) !important;
+    max-width: min(72px, 55vw) !important;
+    max-height: min(56px, 25vh) !important;
     object-fit: contain;
     position: relative;
     z-index: 1;
