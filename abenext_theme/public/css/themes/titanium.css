@@ -623,3 +623,38 @@
 @keyframes abenext-titanium-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
 [data-theme="titanium"] .navbar .navbar-brand img {filter:drop-shadow(0 2px 2px #0005);object-fit:contain;max-height:50px;}
 @media(prefers-reduced-motion:reduce){[data-theme="titanium"] .navbar{animation:none}}
+
+/* Shared: TMC-inspired form palette, scoped to this theme. */
+[data-theme="titanium"] .form-control,
+[data-theme="titanium"] .form-control.bold {
+    background-color: #e8f7f8;
+    border-color: #cbd5e0;
+}
+[data-theme="titanium"] .awesomplete .input-with-feedback,
+[data-theme="titanium"] .frappe-control[data-fieldtype="Link"] input,
+[data-theme="titanium"] .frappe-control[data-fieldtype="Dynamic Link"] input,
+[data-theme="titanium"] .frappe-control[data-fieldtype="Select"] select {
+    background-color: #e9e9e9;
+    border-right: 3.5px solid #ccdda9;
+}
+[data-theme="titanium"] .like-disabled-input,
+[data-theme="titanium"] .form-control:disabled {
+    background-color: #e9e9e9;
+}
+[data-theme="titanium"] .form-tabs-list,
+[data-theme="titanium"] .form-tabs-list .form-tabs,
+[data-theme="titanium"] .form-tabs-list .form-tabs .nav-item .nav-link {
+    background-color: #eff7fc;
+}
+[data-theme="titanium"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    color: #6550f5;
+    border-bottom-color: #6550f5;
+}
+[data-theme="titanium"] .section-head,
+[data-theme="titanium"] .comment-input-header {
+    background-color: #f6f8f9;
+    color: #6550f5;
+}
+[data-theme="titanium"] .grid-heading-row {
+    background-color: #eff7fc;
+}
