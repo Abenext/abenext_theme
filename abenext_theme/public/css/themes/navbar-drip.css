@@ -43,3 +43,72 @@
     color: #27313b !important;
     stroke: currentColor !important;
 }
+
+
+/* Explicitly draw white breadcrumb arrows in the legacy Frappe v15 navbar.
+   Its built-in ::before icon has an independent dark color in some themes. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar #navbar-breadcrumbs > li > a::before {
+    content: "›" !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    font-size: 22px !important;
+    line-height: 1 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 12px 0 5px !important;
+    vertical-align: middle !important;
+    background: transparent !important;
+    border: 0 !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+}
+
+/* Six independent hover palettes, matched to navbar theme accents. */
+[data-theme="water"] { --abenext-box-hover-bg: #e7f9ff; --abenext-box-hover-ink: #0085b0; }
+[data-theme="abenext"] { --abenext-box-hover-bg: #eef0ff; --abenext-box-hover-ink: #3f4d9c; }
+[data-theme="amna"] { --abenext-box-hover-bg: #fff0f3; --abenext-box-hover-ink: #a30d26; }
+[data-theme="royal"] { --abenext-box-hover-bg: #f5edff; --abenext-box-hover-ink: #7040ae; }
+[data-theme="emerald"] { --abenext-box-hover-bg: #e7fbf2; --abenext-box-hover-ink: #087657; }
+[data-theme="titanium"] { --abenext-box-hover-bg: #e9eff5; --abenext-box-hover-ink: #45576a; }
+
+/* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
+   Target real Frappe anchors (Assigned To, Created By, Tags). */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:focus-visible,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-stats > a.list-sidebar-button:hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-group-by a.list-sidebar-button:hover {
+    background: var(--abenext-box-hover-bg) !important;
+    background-color: var(--abenext-box-hover-bg) !important;
+    background-image: none !important;
+    border-color: var(--abenext-box-hover-ink) !important;
+    color: var(--abenext-box-hover-ink) !important;
+    box-shadow: 0 3px 9px rgba(28,37,52,.11) !important;
+}
+
+/* Filter Name input should respond when hovered or keyboard-focused too. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control:not(:disabled):hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-filters input.form-control:focus-visible {
+    background: var(--abenext-box-hover-bg) !important;
+    border-color: var(--abenext-box-hover-ink) !important;
+}
+
+/* List View / Reload / More buttons: theme tint on hover, no change to Add. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):focus-visible,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="subtle"]:hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="outline"]:hover {
+    background: var(--abenext-box-hover-bg) !important;
+    background-color: var(--abenext-box-hover-bg) !important;
+    background-image: none !important;
+    border-color: var(--abenext-box-hover-ink) !important;
+    color: var(--abenext-box-hover-ink) !important;
+    box-shadow: 0 3px 9px rgba(28,37,52,.11) !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button,a).btn:not(.btn-primary):hover :is(svg, .icon, .es-icon),
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar a.list-sidebar-button.btn:hover svg {
+    color: var(--abenext-box-hover-ink) !important;
+    stroke: currentColor !important;
+}
