@@ -1,39 +1,10 @@
-/* Abenext Theme - soft, theme-colored paint-drip edge under each navbar.
-   Pure CSS / inline SVG mask: no image downloads, no new animation loops. */
-[data-theme="water"] { --abenext-drip-start: #007ca8; --abenext-drip-end: #24b9df; }
-[data-theme="abenext"] { --abenext-drip-start: #243c79; --abenext-drip-end: #6955d8; }
-[data-theme="amna"] { --abenext-drip-start: #2f0710; --abenext-drip-end: #9b142b; }
-[data-theme="royal"] { --abenext-drip-start: #49267c; --abenext-drip-end: #8654cb; }
-[data-theme="emerald"] { --abenext-drip-start: #087657; --abenext-drip-end: #10a879; }
-[data-theme="titanium"] { --abenext-drip-start: #303b4b; --abenext-drip-end: #65768a; }
+/*
+ * Page heading refinements for six Abenext themes.
+ * Previous experimental paint-drip navbar edge is removed.
+ * Original per-theme navbar gradients and animations remain in theme CSS.
+ */
 
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
-    overflow: visible !important;
-}
-:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -32px;
-    width: 100%;
-    height: 34px;
-    pointer-events: none !important;
-    background: linear-gradient(110deg, var(--abenext-drip-start), var(--abenext-drip-end));
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%2042%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M0%200%20H1200%20V7%20C1174%206%201157%2017%201135%2011%20C1115%205%201108%2012%201103%2027%20C1099%2039%201092%2038%201093%2024%20C1094%2010%201083%208%201061%2010%20C1030%2013%201023%208%201005%2011%20C985%2015%20978%2025%20971%2024%20C964%2023%20971%2010%20955%2010%20C928%208%20919%2019%20899%2013%20C872%207%20841%2012%20822%2010%20C802%208%20791%2032%20783%2032%20C776%2032%20781%2012%20763%2011%20C740%2010%20731%2025%20716%2015%20C695%202%20676%2010%20650%2010%20C634%2010%20629%2040%20621%2040%20C612%2040%20621%2011%20603%2012%20C575%209%20555%2011%20532%2012%20C511%2014%20501%2027%20489%2026%20C476%2025%20485%2012%20468%2012%20C445%2011%20431%2023%20412%2018%20C389%2012%20389%2040%20379%2040%20C370%2040%20380%2010%20364%2012%20C341%2010%20329%2019%20305%209%20C286%204%20267%209%20249%208%20C229%208%20216%2015%20194%2010%20C165%204%20143%209%20120%2010%20C99%2010%2074%2010%2052%209%20C25%208%2012%2010%200%207%20Z%22%2F%3E%3C%2Fsvg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%2042%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M0%200%20H1200%20V7%20C1174%206%201157%2017%201135%2011%20C1115%205%201108%2012%201103%2027%20C1099%2039%201092%2038%201093%2024%20C1094%2010%201083%208%201061%2010%20C1030%2013%201023%208%201005%2011%20C985%2015%20978%2025%20971%2024%20C964%2023%20971%2010%20955%2010%20C928%208%20919%2019%20899%2013%20C872%207%20841%2012%20822%2010%20C802%208%20791%2032%20783%2032%20C776%2032%20781%2012%20763%2011%20C740%2010%20731%2025%20716%2015%20C695%202%20676%2010%20650%2010%20C634%2010%20629%2040%20621%2040%20C612%2040%20621%2011%20603%2012%20C575%209%20555%2011%20532%2012%20C511%2014%20501%2027%20489%2026%20C476%2025%20485%2012%20468%2012%20C445%2011%20431%2023%20412%2018%20C389%2012%20389%2040%20379%2040%20C370%2040%20380%2010%20364%2012%20C341%2010%20329%2019%20305%209%20C286%204%20267%209%20249%208%20C229%208%20216%2015%20194%2010%20C165%204%20143%209%20120%2010%20C99%2010%2074%2010%2052%209%20C25%208%2012%2010%200%207%20Z%22%2F%3E%3C%2Fsvg%3E");
-    -webkit-mask-position: center top;
-    mask-position: center top;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .12));
-    z-index: 1;
-}
-
-/* Nelson-style flat page heading: no white bar behind Item / Customer, etc.
-   The colored navbar and page background still use their existing theme values. */
+/* Retain the requested transparent page heading, not a solid white bar. */
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head,
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-head-content,
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .container {
@@ -42,15 +13,33 @@
     box-shadow: none !important;
     border-bottom-color: transparent !important;
 }
-/* When the sticky heading overlaps scrolling data, keep labels legible. */
+
+/* On scroll, provide translucent backing so heading labels stay readable. */
 :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head.drop-shadow {
     background-color: rgba(245, 247, 249, .90) !important;
     backdrop-filter: blur(8px);
 }
 
-@media (max-width: 767px) {
-    :is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
-        bottom: -24px;
-        height: 26px;
-    }
+/* List View selector, Reload and More: white boxes like the reference.
+   Exclude primary Add/Save and destructive/action buttons. */
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info),
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="subtle"],
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions .es-button[data-variant="outline"] {
+    background: #fff !important;
+    background-color: #fff !important;
+    background-image: none !important;
+    color: #27313b !important;
+    border: 1px solid #d4d9e0 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 1px 3px rgba(20, 33, 49, .08) !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):hover,
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info):focus {
+    background: #fff !important;
+    border-color: #bfc8d3 !important;
+    color: #27313b !important;
+}
+:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .page-actions :is(button, a).btn:not(.btn-primary):not(.btn-danger):not(.btn-success):not(.btn-info) :is(svg, .icon, .es-icon) {
+    color: #27313b !important;
+    stroke: currentColor !important;
 }
