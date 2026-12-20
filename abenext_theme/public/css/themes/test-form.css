@@ -311,3 +311,41 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
         padding-inline: 7px !important;
     }
 }
+
+/* Approved Test field dimensions: apply only to standard document forms.
+ * Match Test's compact spacing without promoting its colors, border styling,
+ * focus effects or child-table design. Keep specialist control sizes native.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .form-column:not(.form-grid *, .grid-form *) {
+    padding-inline: 10px !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .form-column:not(.form-grid *, .grid-form *) .frappe-control:not(.form-grid *, .grid-form *) {
+    margin-bottom: 9px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) .control-label {
+    font-size: 12px !important;
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) .description {
+    font-size: 11px;
+    margin-top: 3px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) :is(input.form-control:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):not([type="color"]), select.form-control):not(.form-grid *, .grid-form *) {
+    min-height: 32px;
+    height: auto;
+    padding: 5px 9px;
+    font-size: 13px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) textarea.form-control:not(.form-grid *, .grid-form *) {
+    padding: 7px 9px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .frappe-control:not(.form-grid *, .grid-form *) .like-disabled-input:not(.form-grid *, .grid-form *) {
+    min-height: 32px;
+    padding: 5px 9px;
+}
+@media (max-width: 767px) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .std-form-layout .form-column:not(.form-grid *, .grid-form *) {
+        padding-inline: 7px !important;
+    }
+}
