@@ -1,0 +1,87 @@
+/*
+ * Premium loading splash for Frappe Website Settings > Splash Image.
+ * Frappe renders <div class="centered splash"><img ...></div>
+ * on the desk boot screen and after login. No JS or image replacements.
+ *
+ * Keep Frappe's .centered absolute position/translate untouched.
+ * Animate only logo transform/opacity and the decorative halo.
+ */
+:root { --ab-splash-rgb: 154, 167, 193; }
+html[data-theme="water"], body[data-theme="water"] { --ab-splash-rgb: 67, 191, 229; }
+html[data-theme="abenext"], body[data-theme="abenext"] { --ab-splash-rgb: 138, 143, 242; }
+html[data-theme="amna"], body[data-theme="amna"] { --ab-splash-rgb: 230, 90, 120; }
+html[data-theme="royal"], body[data-theme="royal"] { --ab-splash-rgb: 183, 127, 240; }
+html[data-theme="emerald"], body[data-theme="emerald"] { --ab-splash-rgb: 77, 212, 163; }
+html[data-theme="titanium"], body[data-theme="titanium"] { --ab-splash-rgb: 163, 184, 212; }
+
+.splash {
+    isolation: isolate;
+}
+.splash::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(170px, 24vw, 250px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle,
+        rgba(var(--ab-splash-rgb), .24) 0%,
+        rgba(var(--ab-splash-rgb), .10) 38%,
+        rgba(var(--ab-splash-rgb), 0) 72%);
+    transform: translate(-50%, -50%) scale(.90);
+    animation: ab-splash-halo 5s ease-in-out infinite alternate;
+}
+.splash::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(145px, 19vw, 200px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(var(--ab-splash-rgb), .20);
+    box-sizing: border-box;
+    pointer-events: none;
+    z-index: -1;
+    transform: translate(-50%, -50%) scale(.88);
+    animation: ab-splash-ring 5s ease-in-out 350ms infinite alternate;
+}
+.splash > img {
+    position: relative;
+    z-index: 1;
+    transform-origin: center;
+    will-change: transform, opacity;
+    animation:
+        ab-splash-arrive .85s cubic-bezier(.2,.75,.22,1) both,
+        ab-splash-hover 4.8s ease-in-out 950ms infinite alternate;
+    filter: drop-shadow(0 6px 14px rgba(var(--ab-splash-rgb), .22));
+}
+
+@keyframes ab-splash-arrive {
+    from { opacity: 0; transform: translateY(11px) scale(.88); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ab-splash-hover {
+    from { transform: translateY(0) scale(1); }
+    to   { transform: translateY(-5px) scale(1.035); }
+}
+@keyframes ab-splash-halo {
+    from { opacity: .58; transform: translate(-50%, -50%) scale(.90); }
+    to   { opacity: .96; transform: translate(-50%, -50%) scale(1.13); }
+}
+@keyframes ab-splash-ring {
+    from { opacity: .28; transform: translate(-50%, -50%) scale(.88); }
+    to   { opacity: .60; transform: translate(-50%, -50%) scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .splash > img,
+    .splash::before,
+    .splash::after {
+        animation: none !important;
+        will-change: auto !important;
+    }
+    .splash > img { opacity: 1 !important; transform: none !important; }
+}
