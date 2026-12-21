@@ -605,3 +605,35 @@
         transform: none !important;
     }
 }
+
+/* Light active workspace navigation for the six production themes.
+ * Keep native selection, navigation, expansion, icon sizes and spacing.
+ * The Test theme retains its own existing appearance. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected {
+    background: rgba(var(--ab-workspace-rgb), .13) !important;
+    color: var(--ab-workspace-accent) !important;
+    box-shadow: inset 3px 0 0 rgba(var(--ab-workspace-rgb), .65) !important;
+    --icon-stroke: var(--ab-workspace-accent);
+    --icon-fill: none;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected :is(a, .item-anchor, .sidebar-item-label, .sidebar-item-icon) {
+    color: var(--ab-workspace-accent) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected :is(.item-anchor, .sidebar-item-icon) {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected :is(svg, .icon, .es-icon) {
+    --icon-stroke: var(--ab-workspace-accent) !important;
+    --icon-fill: none !important;
+    color: var(--ab-workspace-accent) !important;
+    stroke: var(--ab-workspace-accent) !important;
+    fill: none !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected :is(svg use, svg path, svg polyline, svg line) {
+    color: var(--ab-workspace-accent) !important;
+    stroke: var(--ab-workspace-accent) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-icon svg {
+    stroke: var(--ab-workspace-accent) !important;
+}
