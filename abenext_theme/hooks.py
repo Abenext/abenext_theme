@@ -29,6 +29,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/test-form-v5.css",
     "/assets/abenext_theme/css/themes/form-section-icons.css",
     "/assets/abenext_theme/css/themes/connection-plus-v2.css",
+    "/assets/abenext_theme/css/themes/navbar-identity-motion.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",

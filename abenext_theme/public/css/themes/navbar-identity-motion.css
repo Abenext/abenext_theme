@@ -1,0 +1,132 @@
+/* Theme identity navbar motion.
+ * Six theme-specific decorative patterns and timelines, no external assets
+ * or JavaScript. Preserve the existing base palette, navbar dimensions,
+ * logo, controls, dropdown stacking and all navigation behavior.
+ * Test theme keeps its existing compact navbar.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar {
+    animation: none !important;
+    background-size: 100% 100% !important;
+    background-position: center !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    opacity: 1 !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
+    /* The existing brand-color border remains; remove the generic pulsing line. */
+    animation: none !important;
+    background: transparent !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar > :is(.container, .container-fluid) {
+    position: relative;
+    z-index: 3;
+}
+
+/* Water: two counter-flowing surface waves and ripples. */
+html[data-theme="water"] .navbar::before {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22w%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%237eeaff%22%20stop-opacity%3D%22.32%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2314a6d9%22%20stop-opacity%3D%22.07%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2039C50%2013%20100%2013%20150%2039S250%2065%20300%2039S400%2013%20450%2039S550%2065%20600%2039V72H0Z%22%20fill%3D%22url(%23w)%22%2F%3E%3Cpath%20d%3D%22M0%2039C50%2013%20100%2013%20150%2039S250%2065%20300%2039S400%2013%20450%2039S550%2065%20600%2039%22%20fill%3D%22none%22%20stroke%3D%22%23b8f5ff%22%20stroke-opacity%3D%22.48%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M0%2046C50%2020%20100%2020%20150%2046S250%2072%20300%2046S400%2020%20450%2046S550%2072%20600%2046%22%20fill%3D%22none%22%20stroke%3D%22%23cff9ff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23bbf6ff%22%20stop-opacity%3D%22.25%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2328bde7%22%20stop-opacity%3D%22.02%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2024C75%2045%20150%2045%20225%2024S375%203%20450%2024S600%2045%20675%2024S825%203%20900%2024V72H0Z%22%20fill%3D%22url(%23r)%22%2F%3E%3Cpath%20d%3D%22M0%2024C75%2045%20150%2045%20225%2024S375%203%20450%2024S600%2045%20675%2024S825%203%20900%2024%22%20stroke%3D%22%23e2fbff%22%20stroke-width%3D%221.1%22%20stroke-opacity%3D%22.35%22%20fill%3D%22none%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23cbf7ff%22%20stroke-opacity%3D%22.20%22%3E%3Cellipse%20cx%3D%22105%22%20cy%3D%2252%22%20rx%3D%2234%22%20ry%3D%226%22%2F%3E%3Cellipse%20cx%3D%22105%22%20cy%3D%2252%22%20rx%3D%2221%22%20ry%3D%223.5%22%2F%3E%3Cellipse%20cx%3D%22510%22%20cy%3D%2216%22%20rx%3D%2225%22%20ry%3D%224%22%2F%3E%3Cellipse%20cx%3D%22730%22%20cy%3D%2253%22%20rx%3D%2246%22%20ry%3D%226.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+    background-size: 600px 100%, 900px 100% !important;
+    background-repeat: repeat-x, repeat-x !important;
+    background-position: 0px 50%, 0px 50%;
+    animation: ab-identity-water 18s linear infinite !important;
+}
+@keyframes ab-identity-water {
+    0% { background-position: 0px 50%, 0px 50%; }
+    100% { background-position: 600px 50%, -900px 50%; }
+}
+
+/* Abenext: digital circuit traces and traveling data signals. */
+html[data-theme="abenext"] .navbar::before {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%3E%3Cstop%20stop-color%3D%22%23b9cfff%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%23b9cfff%22%20stop-opacity%3D%22.22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23edf5ff%22%20stop-opacity%3D%22.88%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20stroke%3D%22url(%23s)%22%20stroke-width%3D%221.8%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M15%2014H70%22%2F%3E%3Cpath%20d%3D%22M185%2016H255%22%2F%3E%3Cpath%20d%3D%22M290%2055H350%22%2F%3E%3Cpath%20d%3D%22M95%2036H125%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23eff5ff%22%20fill-opacity%3D%22.7%22%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2214%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%22255%22%20cy%3D%2216%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%22350%22%20cy%3D%2255%22%20r%3D%222.3%22%2F%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%2236%22%20r%3D%222.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23b7ceff%22%20stroke-opacity%3D%22.23%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M0%2014H70L88%2032H170L186%2016H280L296%2032H390L408%2014H480%22%2F%3E%3Cpath%20d%3D%22M0%2055H46L65%2036H130L150%2056H242L261%2036H342L365%2055H480%22%2F%3E%3Cpath%20d%3D%22M88%2032V49M186%2016V4M296%2032V48M408%2014V4M150%2056V68M261%2036V12M365%2055V68%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23bcd1ff%22%20fill-opacity%3D%22.65%22%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2214%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2232%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%2216%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22390%22%20cy%3D%2232%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%2236%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22242%22%20cy%3D%2256%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22342%22%20cy%3D%2236%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22430%22%20cy%3D%2255%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+    background-size: 480px 100%, 480px 100% !important;
+    background-repeat: repeat-x, repeat-x !important;
+    background-position: 0px 50%, 0px 50%;
+    animation: ab-identity-abenext 13s linear infinite !important;
+}
+@keyframes ab-identity-abenext {
+    0% { background-position: 0px 50%, 0px 50%; }
+    100% { background-position: 960px 50%, 480px 50%; }
+}
+
+/* Elastic: woven ribbons gradually stretch and release. */
+@property --ab-identity-elastic-span {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 560px;
+}
+html[data-theme="amna"] .navbar::before {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22t%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffc3d3%22%20stop-opacity%3D%22.12%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23ffb5ca%22%20stop-opacity%3D%22.39%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff91b3%22%20stop-opacity%3D%22.08%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23t)%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M0%2020C100%2020%20105%2052%20160%2052S220%2020%20320%2020S425%2052%20480%2052S540%2020%20640%2020%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M0%2025C100%2025%20105%2047%20160%2047S220%2025%20320%2025S425%2047%20480%2047S540%2025%20640%2025%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M0%2030C100%2030%20105%2042%20160%2042S220%2030%20320%2030S425%2042%20480%2042S540%2030%20640%2030%22%20stroke-width%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M0%2047C100%2047%20105%2017%20160%2017S220%2047%20320%2047S425%2017%20480%2017S540%2047%20640%2047%22%20stroke-width%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M0%2052C100%2052%20105%2022%20160%2022S220%2052%20320%2052S425%2022%20480%2022S540%2052%20640%2052%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20640%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22e%22%3E%3Cstop%20stop-color%3D%22%23ffb8ca%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ffb8ca%22%20stop-opacity%3D%22.16%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ffb8ca%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2034C100%2034%20105%2042%20160%2042S220%2034%20320%2034S425%2042%20480%2042S540%2034%20640%2034%22%20fill%3D%22none%22%20stroke%3D%22url(%23e)%22%20stroke-width%3D%2216%22%2F%3E%3C%2Fsvg%3E") !important;
+    background-size: var(--ab-identity-elastic-span, 560px) 100%, var(--ab-identity-elastic-span, 560px) 100% !important;
+    background-repeat: repeat-x, repeat-x !important;
+    background-position: 0px 50%, 0px 50%;
+    animation: ab-identity-elastic 8s ease-in-out infinite alternate !important;
+}
+@keyframes ab-identity-elastic {
+    0% { --ab-identity-elastic-span: 560px; background-position: 0px 50%, 0px 50%; }
+    100% { --ab-identity-elastic-span: 900px; background-position: 130px 50%, 130px 50%; }
+}
+
+/* Royal: purple silk with fine champagne-gold ornament and gliding light. */
+html[data-theme="royal"] .navbar::before {
+    background-image: linear-gradient(112deg, transparent 28%, rgba(254,227,187,.03) 39%, rgba(255,234,203,.24) 50%, rgba(254,227,187,.03) 61%, transparent 72%),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20480%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%3E%3Cstop%20stop-color%3D%22%23e4b9ff%22%20stop-opacity%3D%22.07%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23f1d4ff%22%20stop-opacity%3D%22.25%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e4b9ff%22%20stop-opacity%3D%22.07%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%2012C80%2012%20140%2065%20240%2065S400%2012%20480%2012%22%20fill%3D%22none%22%20stroke%3D%22url(%23g)%22%20stroke-width%3D%2220%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ffe7b8%22%20stroke-opacity%3D%22.30%22%20stroke-width%3D%221.1%22%3E%3Cpath%20d%3D%22M0%2036C60%203%20120%203%20180%2036S300%2069%20360%2036S420%203%20480%2036%22%2F%3E%3Cpath%20d%3D%22M0%2036C60%2069%20120%2069%20180%2036S300%203%20360%2036S420%2069%20480%2036%22%2F%3E%3Cpath%20d%3D%22M120%2029L128%2036L120%2043L112%2036Z%20M300%2029L308%2036L300%2043L292%2036Z%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2236%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%2236%22%20r%3D%222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+    background-size: 220% 100%, 480px 100% !important;
+    background-repeat: no-repeat, repeat-x !important;
+    background-position: 100% 50%, 0px 50%;
+    animation: ab-identity-royal 17s ease-in-out infinite alternate !important;
+}
+@keyframes ab-identity-royal {
+    0% { background-position: 100% 50%, 0px 50%; }
+    100% { background-position: 0% 50%, 480px 50%; }
+}
+
+/* Emerald: softly drifting leaves and green light. */
+html[data-theme="emerald"] .navbar::before {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20520%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a8f3ce%22%20stroke-width%3D%221.3%22%20stroke-opacity%3D%22.30%22%3E%3Cpath%20d%3D%22M0%2052C60%2016%20115%2017%20170%2037S280%2066%20350%2034S460%2013%20520%2052%22%2F%3E%3Cpath%20d%3D%22M67%2025Q49%2010%2042%2013M139%2027Q162%207%20178%209M268%2051Q250%2025%20234%2022M369%2025Q391%206%20409%208M461%2025Q474%2012%20485%2010%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23b7f4d5%22%20fill-opacity%3D%22.19%22%20stroke%3D%22%23c3ffdf%22%20stroke-opacity%3D%22.25%22%20stroke-width%3D%22.8%22%3E%3Cpath%20d%3D%22M67%2025Q35%2032%2042%2013Q64%207%2067%2025Z%22%2F%3E%3Cpath%20d%3D%22M139%2027Q147%203%20178%209Q170%2027%20139%2027Z%22%2F%3E%3Cpath%20d%3D%22M268%2051Q230%2050%20234%2022Q262%2022%20268%2051Z%22%2F%3E%3Cpath%20d%3D%22M369%2025Q383%201%20409%208Q402%2028%20369%2025Z%22%2F%3E%3Cpath%20d%3D%22M461%2025Q458%205%20485%2010Q487%2026%20461%2025Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20780%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22l%22%3E%3Cstop%20stop-color%3D%22%23bcffdc%22%20stop-opacity%3D%22.22%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bcffdc%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22200%22%20cy%3D%2262%22%20rx%3D%22170%22%20ry%3D%2257%22%20fill%3D%22url(%23l)%22%2F%3E%3Cellipse%20cx%3D%22585%22%20cy%3D%226%22%20rx%3D%22150%22%20ry%3D%2247%22%20fill%3D%22url(%23l)%22%2F%3E%3Cg%20fill%3D%22%23dcffed%22%20fill-opacity%3D%22.40%22%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2226%22%20r%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%22335%22%20cy%3D%2247%22%20r%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%2231%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%22688%22%20cy%3D%2222%22%20r%3D%221%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+    background-size: 520px 100%, 780px 100% !important;
+    background-repeat: repeat-x, repeat-x !important;
+    background-position: 0px 50%, 0px 50%;
+    animation: ab-identity-emerald 24s linear infinite !important;
+}
+@keyframes ab-identity-emerald {
+    0% { background-position: 0px 50%, 0px 50%; }
+    100% { background-position: -520px 50%, 780px 50%; }
+}
+
+/* Titanium: brushed steel grain with a moving metallic reflection. */
+html[data-theme="titanium"] .navbar::before {
+    background-image: linear-gradient(105deg, transparent 24%, rgba(214,228,243,.02) 35%, rgba(239,247,255,.15) 44%, rgba(248,252,255,.32) 50%, rgba(239,247,255,.15) 56%, rgba(214,228,243,.02) 65%, transparent 76%),
+        url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20420%2072%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20stroke%3D%22%23e3edf8%22%20stroke-width%3D%22.7%22%20stroke-opacity%3D%22.13%22%3E%3Cpath%20d%3D%22M0%207H420%20M0%2015H420%20M0%2022H420%20M0%2031H420%20M0%2040H420%20M0%2050H420%20M0%2058H420%20M0%2066H420%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23dce9fa%22%20stroke-width%3D%221%22%20stroke-opacity%3D%22.19%22%3E%3Cpath%20d%3D%22M0%2012H90M128%2012H310M339%2012H420%20M20%2027H172M205%2027H355%20M0%2045H115M148%2045H290M320%2045H420%20M50%2062H205M238%2062H388%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+    background-size: 240% 100%, 420px 100% !important;
+    background-repeat: no-repeat, repeat-x !important;
+    background-position: 100% 50%, 0px 50%;
+    animation: ab-identity-titanium 14s ease-in-out infinite alternate !important;
+}
+@keyframes ab-identity-titanium {
+    0% { background-position: 100% 50%, 0px 50%; }
+    100% { background-position: 0% 50%, 420px 50%; }
+}
+
+@media (max-width: 767px) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before {
+        opacity: .72 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .navbar::after {
+        animation: none !important;
+    }
+}
