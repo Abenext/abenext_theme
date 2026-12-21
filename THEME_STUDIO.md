@@ -1,4 +1,4 @@
-# ABE Theme Studio V3 (Live)
+# ABE Theme Studio V4 (Live)
 
 Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Water, Abenext, Elastic, Royal, Emerald, Titanium or Test.
 
@@ -12,6 +12,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Appearance → Default selects the original theme. Apply to Me removes Studio overrides rather than applying approximate preset values. Restore Default is the immediate confirmed reset, scoped to the current user/theme.
 - Animation offers Theme Default, six identity effects, Aurora Glow, Floating Particles, Light Sweep and Gradient Flow. Any effect can be selected independently of the color preset. Speed (25–200%), intensity (0–100%), direction, enable/disable and custom effect color are saved per user and theme. The custom color applies to the four new effects; original artwork retains its own colors. Reduced-motion preferences are respected.
 - Existing V1/V2 storage and JSON remain compatible. Old settings default to their previous identity motion, speed and intensity. Editing the default preview creates a custom design on Apply to Me.
+
+## Apply feedback
+- Preview-only changes, saved drafts, applied designs and original themes have distinct persistent states. Apply verifies the active Studio attributes and inline design tokens, then verifies browser storage by reading back the saved record.
+- Apply and Restore Default show a native Frappe confirmation dialog with changed settings (up to five) or a no-new-changes message. A failed write is explicitly marked session-only. This confirms the configuration, not a visual audit of every ERP page.
+- Preferences remain isolated by user and theme. No new Page migration is required.
 
 ## Upgrade
 ```bash
