@@ -1,0 +1,25 @@
+/* Theme Studio: enforce the chosen List row height on the native Frappe v15
+ * header and data rows. The prior min-height + height:auto left Frappe's
+ * 15px top/bottom padding in the intrinsic row height. Use border-box sizing
+ * and remove that vertical padding. Preserve horizontal spacing, row actions,
+ * status pills, checkboxes, links and the existing mobile minimum of 36px.
+ * Only explicitly applied personal Studio settings are affected; Default
+ * and inactive/other theme settings retain the original styles.
+ */
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result { --abts-effective-row-height: var(--abts-row-height, 40px); }
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-head,
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-container > .list-row {
+    box-sizing: border-box !important;
+    height: var(--abts-effective-row-height) !important;
+    min-height: var(--abts-effective-row-height) !important;
+    padding-block: 0 !important;
+    align-items: center;
+    flex-shrink: 0;
+}
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-head { margin-block: 4px !important; }
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-container,
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-container > .list-row { margin-block: 0 !important; }
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-container { padding-block: 0 !important; }
+@media (max-width: 767px) {
+    html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result { --abts-effective-row-height: max(36px, var(--abts-row-height, 40px)); }
+}

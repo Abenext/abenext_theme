@@ -18,6 +18,9 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Apply and Restore Default show a native Frappe confirmation dialog with changed settings (up to five) or a no-new-changes message. A failed write is explicitly marked session-only. This confirms the configuration, not a visual audit of every ERP page.
 - Preferences remain isolated by user and theme. No new Page migration is required.
 
+## List View height
+- The dedicated List density stylesheet enforces the selected 28–52px height on native List View headers and data rows in light mode, rather than only setting their minimum height. Desktop rows use the chosen height; mobile retains a 36px minimum. Existing saved settings work without re-applying. Restore Default disables these overrides. The test harness uses Frappe v15-style row markup, not a deployed ERP instance.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

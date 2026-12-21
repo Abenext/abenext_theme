@@ -32,6 +32,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/navbar-identity-motion.css",
     "/assets/abenext_theme/css/themes/test-desk-v6.css",
     "/assets/abenext_theme/css/themes/theme-studio-v4.css",
+    "/assets/abenext_theme/css/themes/theme-studio-list-density.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",
