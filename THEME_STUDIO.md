@@ -1,4 +1,4 @@
-# ABE Theme Studio V2 (Live)
+# ABE Theme Studio V3 (Live)
 
 Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Water, Abenext, Elastic, Royal, Emerald, Titanium or Test.
 
@@ -7,6 +7,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Until Apply to Me, all live themes retain their original styles. Switching to unsupported themes removes Studio overrides. No company-wide publishing, shared defaults, cross-device storage, or business-data writes.
 - JSON import/export retains V1 format and validated settings. Existing Test compact sidebar and dark preview remain separate options. Studio previews use sample records; the real ERP retains its data and actions.
 - Default editor values approximate the existing live design; applying a preset may change sizing and styling as well as colors. The original theme can always be restored with Reset.
+
+## Default and animation
+- Appearance → Default selects the original theme. Apply to Me removes Studio overrides rather than applying approximate preset values. Restore Default is the immediate confirmed reset, scoped to the current user/theme.
+- Animation offers Theme Default, six identity effects, Aurora Glow, Floating Particles, Light Sweep and Gradient Flow. Any effect can be selected independently of the color preset. Speed (25–200%), intensity (0–100%), direction, enable/disable and custom effect color are saved per user and theme. The custom color applies to the four new effects; original artwork retains its own colors. Reduced-motion preferences are respected.
+- Existing V1/V2 storage and JSON remain compatible. Old settings default to their previous identity motion, speed and intensity. Editing the default preview creates a custom design on Apply to Me.
 
 ## Upgrade
 ```bash
