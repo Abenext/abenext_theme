@@ -23,11 +23,48 @@ frappe.ui.ThemeSwitcher = class AbenextThemeSwitcher extends frappe.ui.ThemeSwit
         copy.querySelectorAll("svg, button, .indicator-pill, .widget-control, .widget-actions").forEach((node) => node.remove());
         return (copy.textContent || "").trim();
     };
+    function classifyNumberCard(label){
+        const s=String(label||"").normalize("NFKC").toLowerCase().replace(/[_-]+/g," ").replace(/\s+/g," ").trim();
+        const incoming=/\b(incoming|received|inward|inbound|receipts?)\b/.test(s);
+        const outgoing=/\b(outgoing|paid|outward|outbound|disbursements?)\b/.test(s);
+        if(/\b(bill|bills|invoice|invoices|billing)\b/.test(s)){
+            if(incoming)return "billin";
+            if(outgoing)return "billout";
+            return "invoice";
+        }
+        if(/\b(payment|payments|receipts?|disbursements?)\b/.test(s)){
+            if(incoming)return "paymentin";
+            if(outgoing)return "paymentout";
+            return "payment";
+        }
+        if(/\b(outstanding|receivables?|payables?|cash|bank|balance|expense|expenses|revenue|income|profit)\b/.test(s))return "payment";
+        if(/\b(employee|employees|staff|attendance|hr|leave)\b/.test(s))return "hr";
+        if(/\b(salary|salaries|payroll|wages)\b/.test(s))return "payroll";
+        if(/\b(customer|customers|client|clients)\b/.test(s))return "customer";
+        if(/\b(supplier|suppliers|vendor|vendors)\b/.test(s))return "supplier";
+        if(/\b(stock|inventory|warehouse|warehouses)\b/.test(s))return "stock";
+        if(/\b(purchase|purchases|buying|procurement)\b/.test(s))return "buying";
+        if(/\b(sale|sales|selling|orders?|quotations?)\b/.test(s))return "selling";
+        if(/\b(item|items|product|products)\b/.test(s))return "item";
+        if(/\b(project|projects|task|tasks)\b/.test(s))return "projects";
+        if(/\b(manufacturing|production|bom)\b/.test(s))return "manufacturing";
+        if(/\b(asset|assets|equipment)\b/.test(s))return "assets";
+        if(/\b(tax|taxes|accounts?|accounting|ledger)\b/.test(s))return "accounting";
+        return "reports";
+    }
     function applyIcons() {
         document.querySelectorAll(routeSelector).forEach((page) => {
             const moduleLabel = label(page.querySelector(".desk-sidebar .standard-sidebar-item.selected .sidebar-item-label"));
             const moduleIcon = classifyIcon(moduleLabel);
             page.querySelectorAll(".layout-main-section").forEach((canvas) => {
+                // Number Cards: classify the actual title, not the displayed amount.
+                canvas.querySelectorAll(".widget.number-widget-box").forEach((card) => {
+                    const title = label(card.querySelector(".widget-title")) || card.getAttribute("data-widget-name");
+                    const icon = classifyNumberCard(title);
+                    if (card.getAttribute("data-ab-number-icon") !== icon) {
+                        card.setAttribute("data-ab-number-icon", icon);
+                    }
+                });
                 canvas.querySelectorAll(widgetSelector).forEach((widget) => {
                     const block = widget.closest(".ce-block");
                     const labels = [
