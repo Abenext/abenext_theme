@@ -175,6 +175,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Restores the shared logo renderer to the Studio preview after the publishing refactor. All nine presets render with a site logo, a custom logo, missing-logo fallback or disabled logo. Preview errors now display a message rather than leaving an empty panel.
 - No published settings, local drafts, authentication methods, or server-side publishing behavior are changed.
 
+## Published login loading and diagnostics
+- Login appearance assets are included directly in successful guest GET /login HTML responses via Frappe's after_request hook. Other pages, POSTs, redirects, signed-in users, unmodified default login and bypass requests are not changed. Standard Frappe and the known Abenext website authentication layout are supported; unknown templates remain untouched. Existing credentials and authentication handlers are not replaced.
+- Existing published designs are reused. Test with /login?abenext_login_debug=1 in an incognito window: the banner reports whether the design applied, was not saved, an asset/API failed, or the template was not recognized. No banner on normal login. If necessary /login?abenext_login_default=1 retains original login.
+- Confirm the installed site's login layout and authentication flows after updating; custom templates other than the recognized layouts may need a dedicated adapter.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

@@ -64,7 +64,7 @@ app_include_js = [
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons.js",
     "/assets/abenext_theme/js/test_desk_v7.js",
-    "/assets/abenext_theme/js/login_designer_v5.js",
+    "/assets/abenext_theme/js/login_designer_v6.js",
     "/assets/abenext_theme/js/theme_studio_v12.js",
     "/assets/abenext_theme/js/test_sidebar_modern.js",
     "/assets/abenext_theme/js/test_sidebar_navigator.js",
@@ -83,12 +83,9 @@ override_whitelisted_methods = {
 # include js, css files in header of web template
 web_include_css = [
     "/assets/abenext_theme/css/themes/splash-image-motion.css",
-    "/assets/abenext_theme/css/themes/login-live-v1.css",
 ]
-web_include_js = [
-    "/assets/abenext_theme/js/login_designer_v5.js",
-    "/assets/abenext_theme/js/login_live_v1.js",
-]
+# Actual login HTML may use a custom base that ignores web_include hooks.
+after_request = ["abenext_theme.login_response.include_login_assets"]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "abenext_theme/public/scss/website"
