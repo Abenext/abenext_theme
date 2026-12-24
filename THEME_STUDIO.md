@@ -23,10 +23,15 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 
 ## Test workspace sidebar
 
-- Test only: compact 32px menu rows, 210px default desktop width, tighter icons, soft active and hover states. Existing icon-only toggle and ABE Theme Settings remain the mode control. On smaller screens rows keep at least 40px and the native sidebar overlay is preserved.
+- Test only: compact 32px menu rows, 220px default desktop width, clearer 22px icons, soft active and hover states. Existing icon-only toggle and ABE Theme Settings remain the mode control. On smaller screens rows keep at least 40px and the native sidebar overlay is preserved.
 - Studio > Sidebar adds Test-only row height, menu font/icon size, icon ink, hover, animation and Favorites visibility. Draft/Apply and Restore Default retain the existing behavior. Applied personal Studio design controls target the light interface.
 - In expanded mode, hover/focus a public root workspace and click its star to pin/unpin it. Favorites are based on existing native links, not a workspace reorder or a permissions change. Favorites are per user/browser, limited to 20, excluded from edit mode, and retained separately when Studio design resets. Icon-only mode shows pinned shortcuts; expand to edit pins.
 - The six production themes receive no sidebar styling or controls from this experiment.
+
+## Refined Test sidebar (V2)
+- Rebalance the Test menu after user visual feedback: 22px default icon, 20–26px adjustable icon size, fixed icon slot and removal of inherited SVG margins/flex shrinking. Old saved smaller icon values are clamped to 20px on load. Other saved design values and pinned modules are preserved.
+- Align top-level rows within the rail by removing the native negative margin. The full-size Compact Sidebar button becomes a low-profile Workspace header with a collapse icon; the native V6 toggle and keyboard focus remain intact.
+- Only Test is affected. The six production themes continue to use their previous styling.
 
 ## Upgrade
 ```bash
