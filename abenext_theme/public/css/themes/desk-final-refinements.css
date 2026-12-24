@@ -8,6 +8,9 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
     --ab-detail-line:var(--ab-pop-line,var(--border-color));
     --ab-detail-surface:var(--ab-pop-surface,var(--card-bg,#fff));
     --ab-detail-ink:var(--ab-pop-ink,var(--text-color));
+    /* Near-white resting surfaces; retain the stronger accent for interaction. */
+    --ab-detail-pale:var(--ab-detail-surface);
+    --ab-detail-pale:color-mix(in srgb,var(--ab-detail-soft) 25%,var(--ab-detail-surface));
 }
 html[data-theme="test"][data-ab-test-appearance="dark"] body {
     --ab-final-accent:var(--ab-pop-accent);
@@ -128,7 +131,7 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-footer > .after-save > .comment-box .comment-input-wrapper {padding:0 0 12px!important;}
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-footer > .after-save > .comment-box .comment-input-wrapper > .comment-input-header,
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-footer > .after-save > .new-timeline > .activity-title {
-    background:var(--ab-detail-soft)!important;
+    background:var(--ab-detail-pale)!important;
     color:var(--ab-detail-accent)!important;
     border-radius:11px 11px 0 0;
     min-height:42px;
@@ -242,7 +245,7 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
     border-radius:9px;
     padding:8px 5px;
     margin-top:12px;
-    background:var(--ab-detail-soft);
+    background:var(--ab-detail-pale);
 }
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-sidebar .form-sidebar-stats .form-follow {
     color:var(--ab-detail-accent)!important;
@@ -252,7 +255,7 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
 }
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-sidebar .form-sidebar-stats .form-follow:is(:hover,:focus-visible) {background:var(--ab-detail-surface);}
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-sidebar > hr {border-color:var(--ab-detail-line)!important;margin-block:10px;}
-html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-sidebar .sidebar-menu:has(> :is(.modified-by,.created-by,.pageview-count)) {background:var(--ab-detail-soft);border-radius:8px;padding:9px!important;overflow-wrap:anywhere;}
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-sidebar .sidebar-menu:has(> :is(.modified-by,.created-by,.pageview-count)) {background:var(--ab-detail-pale);border-radius:8px;padding:9px!important;overflow-wrap:anywhere;}
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .form-sidebar .sidebar-menu:has(> :is(.modified-by,.created-by,.pageview-count)) > :is(.modified-by,.created-by,.pageview-count) {font-size:12px!important;line-height:1.5;}
 @media (max-width:575.98px) {
     html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .modal:not(.modal-minimize,.search-dialog) > .modal-dialog:not([class*="modal-fullscreen"]):has(> .modal-content > .modal-header > .title-section):has(> .modal-content > .modal-body) {margin-block:6px!important;}
