@@ -55,7 +55,10 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
         html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"])) {
             appearance:base-select!important;
             background-image:none!important;
-            align-items:center;
+            display:flex!important;
+            flex-flow:row nowrap!important;
+            align-items:center!important;
+            justify-content:space-between!important;
             min-width:0;
         }
         html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"]))::picker(select) {
@@ -68,7 +71,15 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
             padding:4px;
             max-block-size:min(320px,50vh);
         }
-        html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"]))::picker-icon {color:var(--ab-pick-accent);}
+        html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"]))::picker-icon {
+            color:var(--ab-pick-accent);
+            flex:0 0 auto!important;
+            margin-inline-start:auto!important;
+            margin-inline-end:0!important;
+            margin-block:0!important;
+            align-self:center!important;
+            line-height:1;
+        }
         html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"])) option:not(:disabled) {
             color:var(--ab-pick-ink);
             background-color:var(--ab-pick-surface);
