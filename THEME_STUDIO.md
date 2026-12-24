@@ -79,6 +79,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - All seven themes: native Link field clear (X) and open (arrow) controls have transparent wrappers, compact 12px theme-colored glyphs with a 3.4-unit stroke, and short rotation/slide/zoom feedback. Main forms, expanded child rows, and dialog Link controls share the native markup. Hidden/permission-restricted actions and native events are preserved; visible icons get additional space at the input edge. Unknown browsers retain original SVG artwork.
 - The added Save sizing and motion overrides have been removed, restoring the existing theme's original Save styling. Reduced-motion and Test animation-off still disable Link icon movement. No migration needed.
 
+## Theme-aware field end border
+- Existing Link, Dynamic Link, Select and Awesomplete input right-edge accents use the active theme's light border token instead of the hard-coded light green color. The shared Elastic/Test base rule also follows the token. Personal Studio colors are supported.
+- Existing field sizing, backgrounds, focus/validation overrides and Test's compact form design remain unchanged. No new strip is added where a later style already uses a standard border.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
