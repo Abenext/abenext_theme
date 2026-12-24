@@ -43,6 +43,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/connection-plus-v3.css",
     "/assets/abenext_theme/css/themes/list-header-toolbar-colors.css",
     "/assets/abenext_theme/css/themes/status-motion-v2.css",
+    "/assets/abenext_theme/css/themes/link-field-save-motion.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",

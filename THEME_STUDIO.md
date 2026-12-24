@@ -75,6 +75,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Plain, nonempty text-only status/workflow_state cells in child rows and read-only form values receive a theme-tinted neutral badge. Existing rich/custom HTML, editable controls, headers and validation errors are untouched. No record updates, filtering changes or new status inference are introduced.
 - The existing unsaved theme tint remains for dirty forms. Continuous pulsing is replaced by a short hover interaction. Test animation-off and system reduced-motion preferences suppress movement.
 
+## Transparent Link actions and larger Save
+- All seven themes: native Link field clear (X) and open (arrow) controls have transparent wrappers, bold 14px theme-colored glyphs, and short rotation/slide/zoom feedback. Main forms, expanded child rows, and dialog Link controls share the native markup. Hidden/permission-restricted actions and native events are preserved; visible icons get space at the input edge. Unknown browsers retain original SVG artwork.
+- The main form toolbar Save button (English native Save label) is 38px minimum height, 80px minimum width, 14px bold text and subtle hover lift. Other actions and existing theme colors are unchanged. Narrow screens use smaller horizontal padding. Reduced-motion and Test animation-off disable movement. No migration needed.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
