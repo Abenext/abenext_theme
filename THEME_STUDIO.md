@@ -99,6 +99,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Native DocType Report View (Report Builder) uses theme-colored DataTable column headings, subtly striped data rows, hover/selection tint, matching inline filters, cell focus and column menus. Column sizes, native cell height, virtualization, resizing, report data and editable controls remain intact. Existing query-report pages and Test-only Premium List layout are not redesigned.
 - All seven themes, personal Studio colors, Test dark palette and reduced-motion preferences are supported. Live ERP visual verification is still needed.
 
+## Sort, Add Group and Filter dropdown highlights
+- Sort and popup autocomplete options use current theme hover and keyboard highlights, including both FieldSelect li and ControlLink role=option markup.
+- Native Add Group and Filter selects use customizable pickers on supporting desktop browsers. Other browsers and touch devices retain their OS picker, where option hover color is not guaranteed.
+- Popup and toolbar X glyphs are bold 16px, with rotation and scale on hover. The separate 12px Link-field icons and native events remain unchanged. All seven themes, personal colors and reduced-motion preferences are supported. Live visual testing is required.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

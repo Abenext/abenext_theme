@@ -47,6 +47,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/test-list-premium.css",
     "/assets/abenext_theme/css/themes/list-icon-motion.css",
     "/assets/abenext_theme/css/themes/filter-report-polish.css",
+    "/assets/abenext_theme/css/themes/filter-dropdown-motion.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",

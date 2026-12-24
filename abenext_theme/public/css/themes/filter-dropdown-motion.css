@@ -1,0 +1,159 @@
+/* Native Sort, Filter and Group dropdowns, all seven themes.
+ * Keep native values, events, keyboard navigation and report geometry. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .sort-selector,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) {
+    --ab-pick-accent:var(--ab-workspace-accent,var(--primary));
+    --ab-pick-soft:var(--ab-workspace-soft,var(--control-bg));
+    --ab-pick-line:var(--ab-workspace-stroke,var(--border-color));
+    --ab-pick-surface:var(--card-bg,#fff);
+    --ab-pick-ink:var(--text-color,#293548);
+}
+html[data-theme="test"][data-ab-test-appearance="dark"] .page-container[data-page-route^="List/"] .sort-selector,
+html[data-theme="test"][data-ab-test-appearance="dark"] :is(.filter-popover.popover,.group-by-popover.popover) {
+    --ab-pick-accent:var(--ab-v6-accent,#ffc0ce);
+    --ab-pick-soft:var(--ab-v6-soft,#3d3040);
+    --ab-pick-line:var(--ab-v6-line,#3b4758);
+    --ab-pick-surface:var(--ab-v6-surface,#202b3b);
+    --ab-pick-ink:var(--ab-v6-ink,#e8edf4);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .sort-selector .btn-group > .sort-selector-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus,:active,[aria-expanded="true"],.show) {
+    background-color:var(--ab-pick-soft)!important;
+    color:var(--ab-pick-accent)!important;
+    border-color:var(--ab-pick-line)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .sort-selector .dropdown-menu,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) {
+    background-color:var(--ab-pick-surface)!important;
+    border:1px solid var(--ab-pick-line)!important;
+    border-radius:8px;
+    box-shadow:0 6px 20px rgba(15,23,42,.13);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .sort-selector .dropdown-menu a.option[data-value],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]) {
+    color:var(--ab-pick-ink)!important;
+    border-radius:5px;
+    transition:background-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .sort-selector .dropdown-menu a.option[data-value]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus,:active),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]):not([aria-disabled="true"],.disabled):is(:hover,:focus-visible,[aria-selected="true"]) {
+    background:var(--ab-pick-soft)!important;
+    color:var(--ab-pick-accent)!important;
+    box-shadow:inset 3px 0 0 var(--ab-pick-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]):not([aria-disabled="true"],.disabled):is(:hover,:focus-visible,[aria-selected="true"]) :is(a,p,strong,b,span,small,mark,.text-muted,.link-option) {
+    color:var(--ab-pick-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]):not([aria-disabled="true"],.disabled):is(:hover,:focus-visible,[aria-selected="true"]) mark {background:transparent!important;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]):has(> :is(li,[role="option"]):hover) > :is(li,[role="option"])[aria-selected="true"]:not(:hover) {
+    box-shadow:inset 2px 0 0 var(--ab-pick-line)!important;
+}
+/* Native select picker enhancement; older browsers and touch devices
+ * keep the original OS picker. No replacement nodes or events. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"])):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {border-color:var(--ab-pick-accent)!important;}
+@supports (appearance:base-select) and selector(select::picker(select)) {
+    @media (hover:hover) and (pointer:fine) {
+        html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"])) {
+            appearance:base-select!important;
+            background-image:none!important;
+            align-items:center;
+            min-width:0;
+        }
+        html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"]))::picker(select) {
+            appearance:base-select!important;
+            background:var(--ab-pick-surface);
+            color:var(--ab-pick-ink);
+            border:1px solid var(--ab-pick-line);
+            border-radius:8px;
+            box-shadow:0 6px 20px rgba(15,23,42,.13);
+            padding:4px;
+            max-block-size:min(320px,50vh);
+        }
+        html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"]))::picker-icon {color:var(--ab-pick-accent);}
+        html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"])) option:not(:disabled) {
+            color:var(--ab-pick-ink);
+            background-color:var(--ab-pick-surface);
+            border-radius:5px;
+            padding:6px 9px;
+        }
+        html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) select.form-control:not([multiple],[size]:not([size="1"])) option:not(:disabled):is(:hover,:focus,:focus-visible,:checked) {
+            color:var(--ab-pick-accent)!important;
+            background-color:var(--ab-pick-soft)!important;
+        }
+    }
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .group-by-selector > .group-by-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus,:active,[aria-describedby],[aria-expanded="true"]) {
+    color:var(--ab-fr-accent,var(--ab-workspace-accent))!important;
+    background-color:var(--ab-fr-soft,var(--ab-workspace-soft))!important;
+    border-color:var(--ab-fr-line,var(--ab-workspace-stroke))!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .group-by-selector > .group-by-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus,:active,[aria-describedby],[aria-expanded="true"]) .group-by-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .group-by-selector > .group-by-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus,:active,[aria-describedby],[aria-expanded="true"]) .group-by-icon svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .group-by-selector > .group-by-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus,:active,[aria-describedby],[aria-expanded="true"]) .group-by-icon svg use {
+    color:var(--ab-fr-accent,var(--ab-workspace-accent))!important;
+    --icon-stroke:var(--ab-fr-accent,var(--ab-workspace-accent))!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .group-by-selector > .group-by-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus,:active,[aria-describedby],[aria-expanded="true"]) .group-by-icon svg.es-icon {
+    fill:var(--ab-fr-accent,var(--ab-workspace-accent))!important;
+    stroke:none!important;
+}
+/* Bold popup X and toolbar clear glyph. Separate Link field icons stay 12px. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by) {
+    color:var(--ab-pick-accent)!important;
+    background:transparent!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by) > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg {
+    --ab-close-accent:var(--ab-pick-accent,var(--ab-fr-accent,var(--ab-workspace-accent,var(--primary))));
+    width:16px!important;
+    height:16px!important;
+    color:var(--ab-close-accent)!important;
+    --icon-stroke:var(--ab-close-accent)!important;
+    opacity:1!important;
+    vertical-align:middle;
+    transform-origin:center;
+    transform-box:view-box;
+    transition:transform 280ms cubic-bezier(.22,.75,.25,1.22),filter .2s ease!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by) > svg > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg > use {
+    color:inherit!important;
+    --icon-stroke:var(--ab-close-accent)!important;
+    opacity:1!important;
+}
+@supports (mask-image:url("data:image/svg+xml,%3Csvg%3E%3C/svg%3E")) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by) > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg {
+        background:var(--ab-close-accent)!important;
+        mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%205L19%2019M19%205L5%2019%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+        -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M5%205L19%2019M19%205L5%2019%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+    }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by) > svg > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg > use {opacity:0!important;}
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon > svg {
+    transform:rotate(90deg) scale(1.15)!important;
+    filter:drop-shadow(0 0 2px color-mix(in srgb,var(--ab-close-accent) 28%,transparent))!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > .filter-icon > svg {transform:rotate(90deg) scale(.94)!important;}
+@media (prefers-reduced-motion:reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .sort-selector .dropdown-menu a.option[data-value],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by) > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > .filter-icon > svg {transition:none!important;transform:none!important;}
+}
+html[data-theme="test"][data-ab-test-animation="off"] .page-container[data-page-route^="List/"] .sort-selector .dropdown-menu a.option[data-value],
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]),
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by) > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon > svg,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > .filter-icon > svg {
+    transition:none!important;transform:none!important;
+}
