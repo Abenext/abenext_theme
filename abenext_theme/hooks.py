@@ -70,7 +70,7 @@ app_include_js = [
     "/assets/abenext_theme/js/test_sidebar_modern.js",
     "/assets/abenext_theme/js/test_sidebar_navigator.js",
     "/assets/abenext_theme/js/filter_popup_premium.js",
-    "/assets/abenext_theme/js/game_launcher_v1.js",
+    "/assets/abenext_theme/js/game_launcher_v2.js",
 ]
 
 # Add the user's active Company display name/logo to the serialized desk boot.

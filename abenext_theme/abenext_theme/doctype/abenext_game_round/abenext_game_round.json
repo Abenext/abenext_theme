@@ -1,0 +1,79 @@
+{
+  "doctype": "DocType",
+  "name": "Abenext Game Round",
+  "module": "Abenext Theme",
+  "autoname": "hash",
+  "engine": "InnoDB",
+  "field_order": [
+    "player",
+    "game",
+    "score",
+    "seconds",
+    "outcome",
+    "won",
+    "lost"
+  ],
+  "fields": [
+    {
+      "fieldname": "player",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Player",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "game",
+      "fieldtype": "Select",
+      "options": "snake\nspace\ncar\ncards\nbrick\ntiles\ntic\nmines",
+      "label": "Game",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "score",
+      "fieldtype": "Int",
+      "label": "Score",
+      "reqd": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "seconds",
+      "fieldtype": "Int",
+      "label": "Active Seconds",
+      "default": "0"
+    },
+    {
+      "fieldname": "outcome",
+      "fieldtype": "Select",
+      "options": "won\nlost\ndraw\nabandoned",
+      "label": "Outcome",
+      "reqd": 1
+    },
+    {
+      "fieldname": "won",
+      "fieldtype": "Check",
+      "label": "Won",
+      "default": "0"
+    },
+    {
+      "fieldname": "lost",
+      "fieldtype": "Check",
+      "label": "Lost",
+      "default": "0"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0,
+  "allow_rename": 0,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "actions": [],
+  "links": [],
+  "states": []
+}

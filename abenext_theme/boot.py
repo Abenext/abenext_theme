@@ -12,6 +12,15 @@ def set_splash_company(bootinfo):
     bootinfo.abenext_splash = {}
     bootinfo.abenext_login_brand = {}
 
+    # Opaque local game namespace; not a login or API credential.
+    try:
+        if frappe.session.user != "Guest":
+            from abenext_theme.game_zone import profile_key
+
+            bootinfo.abenext_game_profile = profile_key(frappe.session.user)
+    except Exception:
+        pass
+
     # Match the native login page logo, independently of the user Company.
     try:
         if frappe.session.user != "Guest":

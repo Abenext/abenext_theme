@@ -6,24 +6,39 @@
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
 <title>Abenext Game Zone</title>
-<link rel="stylesheet" href="game-zone.css">
+<link rel="stylesheet" href="game-zone-v2.css">
 <script src="game-engine.js" defer></script>
-<script src="game-zone.js" defer></script>
+<script src="game-extra.js" defer></script>
+<script src="game-records.js" defer></script>
+<script src="game-zone-v2.js" defer></script>
 </head>
 <body>
-<header class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">A</span><div><strong>ABENEXT</strong><small>GAME ZONE</small></div></div><div class="top-actions"><span id="network" class="pill" role="status">Checking connection</span><a class="back" href="/app" id="back">Back to ERP</a></div></header>
+<header class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">A</span><div><strong>ABENEXT</strong><small>GAME ZONE</small></div></div><div class="top-actions"><span id="player" class="pill">Local guest</span><button id="full-zone" class="quiet" type="button">Full Screen</button><span id="network" class="pill" role="status">Checking connection</span><a class="back" href="/app" id="back">Back to ERP</a></div></header>
 <main>
-<section class="hero"><div><span class="eyebrow">A LITTLE BREAK</span><h1>Work hard.<br><span>Play a little.</span></h1><p>Four games. No downloads, no accounts, no internet needed after setup.</p></div><aside class="ready"><span class="eyebrow">OFFLINE ACCESS</span><strong id="offline-ready" role="status">Preparing games...</strong><p>Bookmark this page for quick access during a connection or server outage.</p><button id="prepare" class="quiet" type="button">Check offline readiness</button></aside></section>
+<section class="hero"><div><span class="eyebrow">A LITTLE BREAK</span><h1>Work hard.<br><span>Play a little.</span></h1><p>Eight games, one break. Play online or offline after setup.</p></div><aside class="ready"><span class="eyebrow">OFFLINE ACCESS</span><strong id="offline-ready" role="status">Preparing games...</strong><p>Bookmark this page for quick access during a connection or server outage.</p><button id="prepare" class="quiet" type="button">Check offline readiness</button></aside></section>
 <nav class="games" aria-label="Choose a game">
 <button class="game-card selected" data-game="snake" aria-pressed="true" type="button"><span class="art snake-art" aria-hidden="true">▦</span><span><strong>Snake Game</strong><small>Collect • Grow • Survive</small></span><span class="go" aria-hidden="true">›</span></button>
 <button class="game-card" data-game="space" aria-pressed="false" type="button"><span class="art space-art" aria-hidden="true">✦</span><span><strong>Space Runner</strong><small>Fly • Dodge • Collect</small></span><span class="go" aria-hidden="true">›</span></button>
 <button class="game-card" data-game="car" aria-pressed="false" type="button"><span class="art car-art" aria-hidden="true">▰</span><span><strong>Car Racing</strong><small>Switch lanes • Survive</small></span><span class="go" aria-hidden="true">›</span></button>
 <button class="game-card" data-game="cards" aria-pressed="false" type="button"><span class="art card-art" aria-hidden="true">♠</span><span><strong>Card Match</strong><small>Flip • Match • Remember</small></span><span class="go" aria-hidden="true">›</span></button>
+<button class="game-card" data-game="brick" aria-pressed="false" type="button"><span class="art brick-art" aria-hidden="true">▤</span><span><strong>Brick Breaker</strong><small>Reflect • Break • Clear</small></span><span class="go" aria-hidden="true">›</span></button>
+<button class="game-card" data-game="tiles" aria-pressed="false" type="button"><span class="art tiles-art" aria-hidden="true">2⁴</span><span><strong>2048</strong><small>Slide • Merge • Grow</small></span><span class="go" aria-hidden="true">›</span></button>
+<button class="game-card" data-game="tic" aria-pressed="false" type="button"><span class="art tic-art" aria-hidden="true">×○</span><span><strong>Tic-Tac-Toe</strong><small>Challenge the computer</small></span><span class="go" aria-hidden="true">›</span></button>
+<button class="game-card" data-game="mines" aria-pressed="false" type="button"><span class="art mines-art" aria-hidden="true">⚑</span><span><strong>Minesweeper</strong><small>Reveal • Flag • Clear</small></span><span class="go" aria-hidden="true">›</span></button>
 </nav>
-<section class="arena" aria-label="Game">
+<section class="profile-panel" aria-label="Your game statistics">
+<div class="profile-head"><div><span class="eyebrow">YOUR GAME RECORD</span><h2>My Stats</h2><p id="sync-status" role="status">Checking ERP account...</p></div><button id="sync-now" class="quiet" type="button">Sync Scores</button></div>
+<div class="profile-stats"><div><small>Games played</small><strong id="total-played">0</strong></div><div><small>Active minutes</small><strong id="total-time">0</strong></div><div><small>Wins</small><strong id="total-wins">0</strong></div><div><small>Losses</small><strong id="total-losses">0</strong></div></div>
+<div id="personal-games" class="personal-games"></div>
+</section>
+<section class="profile-panel" aria-label="Site leaderboard">
+<div class="profile-head"><div><span class="eyebrow">SITE LEADERBOARD</span><h2>Top Players</h2><p>Casual rankings; scores are reported by the game client. Player aliases only.</p></div><select id="leader-game" aria-label="Leaderboard game"><option value="snake">Snake Game</option><option value="space">Space Runner</option><option value="car">Car Racing</option><option value="cards">Card Match</option><option value="brick">Brick Breaker</option><option value="tiles">2048</option><option value="tic">Tic-Tac-Toe</option><option value="mines">Minesweeper</option></select><button id="leader-refresh" class="quiet" type="button">Refresh</button></div>
+<div id="leaderboard" role="status">Connect to ERP to view rankings.</div></section>
+<section class="arena" id="arena" aria-label="Game" hidden>
+<div class="arena-toolbar"><button id="close-game" class="quiet" type="button">← Game Zone</button><button id="full-game" class="quiet" type="button">Full Screen</button><span class="eyebrow">ABENEXT ARCADE</span></div>
 <div class="arena-head"><div><span class="eyebrow">NOW PLAYING</span><h2 id="game-title">Snake Game</h2><p id="instructions">Use arrow keys or touch controls.</p></div><div class="stats"><div><small id="score-label">Score</small><strong id="score">0</strong></div><div><small id="best-label">Best</small><strong id="best">—</strong></div></div></div>
 <div class="play-area" id="play-area"><canvas id="board" width="720" height="480" aria-label="Game board" tabindex="0"></canvas><div id="memory" class="memory" hidden></div><div id="cover" class="cover"><strong id="cover-title">Ready to play?</strong><p id="cover-text">Press Start Game to begin.</p><button id="cover-start" class="primary" type="button">Start Game</button></div></div>
-<div class="controls"><div class="actions"><button id="restart" class="primary" type="button">Start / Restart</button><button id="pause" class="quiet" type="button" disabled>Pause</button></div><div id="directions" class="directions" aria-label="Movement controls"><button type="button" data-dir="left" aria-label="Move left">←</button><button type="button" data-dir="up" aria-label="Move up">↑</button><button type="button" data-dir="down" aria-label="Move down">↓</button><button type="button" data-dir="right" aria-label="Move right">→</button></div><p id="game-status" role="status" class="sr-status">Select a game to start.</p></div>
+<div class="controls"><div class="actions"><button id="restart" class="primary" type="button">Start / Restart</button><button id="pause" class="quiet" type="button" disabled>Pause</button><button id="flag-mode" class="quiet" type="button" aria-pressed="false" hidden>Flag mode: Off</button></div><div id="directions" class="directions" aria-label="Movement controls"><button type="button" data-dir="left" aria-label="Move left">←</button><button type="button" data-dir="up" aria-label="Move up">↑</button><button type="button" data-dir="down" aria-label="Move down">↓</button><button type="button" data-dir="right" aria-label="Move right">→</button></div><p id="game-status" role="status" class="sr-status">Select a game to start.</p></div>
 </section>
-<footer>Local high scores · No ERP records or credentials used · Take a break, then get back to work.</footer>
+<footer>Personal game records · No ERP transaction data used · Take a break, then get back to work.</footer>
 </main></body></html>
