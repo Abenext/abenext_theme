@@ -33,6 +33,12 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Align top-level rows within the rail by removing the native negative margin. The full-size Compact Sidebar button becomes a low-profile Workspace header with a collapse icon; the native V6 toggle and keyboard focus remain intact.
 - Only Test is affected. The six production themes continue to use their previous styling.
 
+## Test Workspace Navigator
+- New Test-only navigation surface: clean white (dark surface in dark preview), quiet Navigation heading, search field, compact rows, restrained active accent and clearly separated Favorites.
+- Search uses the existing public root workspace links for the signed-in user, never fetches or exposes hidden workspaces, and leaves native navigation and child expansion untouched. Type to filter, Enter to open the first result, Escape to clear. Search hides in icon-only mode and workspace edit mode; the native sections return when cleared.
+- Studio > Sidebar > Workspace search toggles the new field. Preview remains illustrative; new settings default to enabled, and old saved widths, sizes and favorites are preserved. Default expanded width for fresh Test preferences is 232px.
+- Production themes unchanged. No new Page or migration required.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
