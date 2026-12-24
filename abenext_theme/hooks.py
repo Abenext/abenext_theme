@@ -56,7 +56,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/desk-final-refinements.css",
     "/assets/abenext_theme/css/themes/theme-switcher-v2.css",
     "/assets/abenext_theme/css/themes/theme-input-fields.css",
-    "/assets/abenext_theme/css/themes/login-designer-v1.css",
+    "/assets/abenext_theme/css/themes/login-designer-v2.css",
     "/assets/abenext_theme/css/themes/theme-studio-sticky-preview.css",
 ]
 app_include_js = [
@@ -64,8 +64,8 @@ app_include_js = [
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons.js",
     "/assets/abenext_theme/js/test_desk_v7.js",
-    "/assets/abenext_theme/js/login_designer_v1.js",
-    "/assets/abenext_theme/js/theme_studio_v9.js",
+    "/assets/abenext_theme/js/login_designer_v2.js",
+    "/assets/abenext_theme/js/theme_studio_v10.js",
     "/assets/abenext_theme/js/test_sidebar_modern.js",
     "/assets/abenext_theme/js/test_sidebar_navigator.js",
     "/assets/abenext_theme/js/filter_popup_premium.js",

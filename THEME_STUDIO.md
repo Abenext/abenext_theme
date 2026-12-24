@@ -156,6 +156,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Short desktop previews can be scrolled independently. Narrow or very short viewports retain normal document flow. Only Studio layout CSS changes; saved designs, login and authentication are unchanged.
 - Sticky positioning and independent preview scrolling were exercised in a local Chromium fixture with matching Studio layout structure, including a sticky page header and clipping ancestor. Verify the actual deployed Desk layout after pulling.
 
+## Business Portal and Modern Gradient (login preview)
+- Adds two presets to the original seven, with reference-inspired blue/gold dashboard branding and purple/blue wave/product showcase layouts. Both use the configured site logo (or an uploaded logo), not the reference companies' logos. The dashboard graphics and POS device drawings are decorative samples, not actual company data or product photographs.
+- The new presets include their own default palette, an editable highlight color, and customizable service or feature text. They retain image upload, animation settings, card positioning, desktop/mobile preview and the existing v1 browser draft/import format. Additional authentication options pictured in the references are not enabled or simulated as working actions.
+- The public login and existing ERP themes remain unchanged. Verify rendering on the actual Desk after updating.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
