@@ -161,6 +161,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - The new presets include their own default palette, an editable highlight color, and customizable service or feature text. They retain image upload, animation settings, card positioning, desktop/mobile preview and the existing v1 browser draft/import format. Additional authentication options pictured in the references are not enabled or simulated as working actions.
 - The public login and existing ERP themes remain unchanged. Verify rendering on the actual Desk after updating.
 
+## Login field icons
+- All nine Login Page Designer presets now display standalone email/username and password-lock SVG icons in their existing preview fields. Icon colors follow the selected login palette, with a lighter tint for dark/glass cards. No new field heights, authentication controls, credential inputs, or changes to the public login.
+- Versioned CSS and JS assets refresh the preview after upgrade. The existing browser drafts and sticky preview remain compatible.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
