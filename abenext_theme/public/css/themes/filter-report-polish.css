@@ -1,0 +1,319 @@
+/* Filter interaction, view menu and native Report View styling.
+ * All seven ABE themes; current Studio accent is inherited.
+ * Keep existing popup sizing/placement, action handlers, filters, report
+ * virtualization, column sizes, row heights, inline editing and data intact.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable {
+    --ab-fr-accent:var(--ab-workspace-accent,var(--primary));
+    --ab-fr-soft:var(--ab-workspace-soft,var(--control-bg));
+    --ab-fr-line:var(--ab-workspace-stroke,var(--border-color));
+    --ab-fr-surface:var(--card-bg,#fff);
+    --ab-fr-ink:var(--text-color,#293548);
+    --ab-fr-stripe:#f7f8fa;
+    --ab-fr-stripe:color-mix(in srgb,var(--ab-fr-surface) 96%,var(--ab-fr-ink));
+}
+html[data-theme="test"][data-ab-test-appearance="dark"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)),
+html[data-theme="test"][data-ab-test-appearance="dark"] .filter-popover.popover,
+html[data-theme="test"][data-ab-test-appearance="dark"] .report-view .datatable-wrapper .datatable {
+    --ab-fr-accent:var(--ab-v6-accent,#ffc0ce);
+    --ab-fr-soft:var(--ab-v6-soft,#3d3040);
+    --ab-fr-line:var(--ab-v6-line,#3b4758);
+    --ab-fr-surface:var(--ab-v6-surface,#202b3b);
+    --ab-fr-ink:var(--ab-v6-ink,#e8edf4);
+    --ab-fr-stripe:var(--ab-v6-stripe,#253143);
+}
+
+/* Filter toolbar: previous generic btn-default:hover paints white icons
+ * even when the List View hover surface is light. Set both label and sprite
+ * contrast in every interactive state, including the open/filtered state. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) {
+    background-color:var(--ab-fr-soft)!important;
+    color:var(--ab-fr-accent)!important;
+    border-color:var(--ab-fr-line)!important;
+    box-shadow:inset 0 0 0 1px var(--ab-fr-line)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) :is(.button-label,.filter-icon,.filter-label) {
+    color:var(--ab-fr-accent)!important;
+    --icon-stroke:var(--ab-fr-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"] :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"] :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info) :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info) :is(svg.icon,svg.es-icon) > use {
+    color:var(--ab-fr-accent)!important;
+    --icon-stroke:var(--ab-fr-accent)!important;
+    --icon-fill:transparent!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"] svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info) svg.icon:not(.es-icon) {
+    stroke:var(--ab-fr-accent)!important;
+    fill:none!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"] svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info) svg.es-icon {
+    fill:var(--ab-fr-accent)!important;
+    stroke:none!important;
+}
+/* Explicit interactive-state sprite override also outranks older theme
+ * hover rules on the generic default buttons. Espresso uses filled paths,
+ * while Timeless icon sprites use outlined paths. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) > .filter-icon :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) > .filter-icon :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) > use,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) > use {
+    color:var(--ab-fr-accent)!important;
+    --icon-stroke:var(--ab-fr-accent)!important;
+    --icon-fill:transparent!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) > .filter-icon svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) svg.icon:not(.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) svg.icon:not(.es-icon) {
+    stroke:var(--ab-fr-accent)!important;
+    fill:none!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) > .filter-icon svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) svg.es-icon,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) svg.es-icon {
+    fill:var(--ab-fr-accent)!important;
+    stroke:none!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"] :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info) :is(svg.icon,svg.es-icon) {
+    transform-origin:center;
+    transform-box:view-box;
+    transition:transform .22s cubic-bezier(.22,.7,.28,1.12)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon :is(svg.icon,svg.es-icon) {
+    transform:translateY(-1px) scale(1.14)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button).filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon :is(svg.icon,svg.es-icon) {
+    transform:rotate(90deg) scale(1.12)!important;
+}
+
+/* The existing Filter popover is appended to body, outside the list page.
+ * Keep its current design. Animate its actual remove-filter X and any
+ * native action glyphs; Add a Filter uses text, not an independent SVG. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area :is(.remove-filter,.add-filter,.clear-filters,.apply-filters) :is(svg.icon,svg.es-icon) {
+    transform-origin:center;
+    transform-box:view-box;
+    transition:transform .22s ease!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) {
+    transform:rotate(90deg) scale(1.15)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-action-buttons .add-filter {
+    color:var(--ab-fr-accent)!important;
+    transition:transform .18s ease,background-color .18s ease!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-action-buttons .add-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+    color:var(--ab-fr-accent)!important;
+    background-color:var(--ab-fr-soft)!important;
+    transform:translateY(-1px)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area :is(.remove-filter,.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) {
+    filter:drop-shadow(0 0 2px color-mix(in srgb,currentColor 18%,transparent));
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area :is(.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):focus-visible {
+    outline:2px solid var(--ab-fr-accent);
+    outline-offset:2px;
+}
+
+/* Native ListViewSelect marks its actual view-menu entries with data-view.
+ * Do not fabricate options, selected states or affect other dropdowns. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu {
+    border-color:var(--ab-fr-line)!important;
+    border-radius:9px;
+    box-shadow:0 6px 20px rgba(15,23,42,.13);
+    background-color:var(--ab-fr-surface)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item {
+    color:var(--ab-fr-ink)!important;
+    transition:background-color .17s ease,color .17s ease;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]).active,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):active {
+    background-color:var(--ab-fr-soft)!important;
+    color:var(--ab-fr-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(.menu-item-label,.menu-item-icon) {
+    color:var(--ab-fr-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible,:active,[aria-expanded="true"],[aria-describedby],.btn-primary-light) {
+    background-color:var(--ab-fr-soft)!important;
+    color:var(--ab-fr-accent)!important;
+    border-color:var(--ab-fr-line)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) {
+    transform:translateY(-1px) scale(1.10)!important;
+}
+
+/* Report View toolbar: the original List icon stylesheet needs a list
+ * row header, which Report View intentionally does not have. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+    background-color:var(--ab-fr-soft)!important;
+    border-color:var(--ab-fr-line)!important;
+    color:var(--ab-fr-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) {
+    transform:translateY(-1px) scale(1.11)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):has(svg use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon) {
+    transform:rotate(180deg) scale(1.10)!important;
+}
+
+/* Frappe ReportView creates frappe-datatable in .datatable-wrapper.
+ * Use its own theme variables to preserve selected cells, virtualized rows,
+ * focus, row highlighting and editing. Native row heights and widths are
+ * deliberately not overridden. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable {
+    --dt-primary-color:var(--ab-fr-accent);
+    --dt-light-bg:var(--ab-fr-soft);
+    --dt-selection-highlight-color:var(--ab-fr-soft);
+    --dt-header-cell-bg:var(--ab-fr-soft);
+    --dt-cell-bg:var(--ab-fr-surface);
+    --dt-border-color:var(--ab-fr-line);
+    --dt-border-color:color-mix(in srgb,var(--ab-fr-line) 65%,var(--ab-fr-surface));
+    --dt-text-color:var(--ab-fr-ink);
+    --dt-border-radius:8px;
+    background-color:var(--ab-fr-surface)!important;
+    border-radius:8px;
+    box-shadow:0 0 0 1px var(--dt-border-color);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable :is(.dt-header,.dt-row-header,.dt-cell--header,.dt-cell--header .dt-cell__content) {
+    background-color:var(--dt-header-cell-bg)!important;
+    color:var(--ab-fr-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-cell--header .dt-cell__content {
+    font-weight:700!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-header .dt-cell--header:hover {
+    --dt-header-cell-bg:color-mix(in srgb,var(--ab-fr-accent) 13%,var(--ab-fr-surface));
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-row-filter .dt-cell {
+    background-color:var(--ab-fr-surface);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-row-filter .dt-filter.dt-input {
+    background-color:var(--ab-fr-stripe)!important;
+    border:1px solid var(--dt-border-color)!important;
+    color:var(--ab-fr-ink)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-row-filter .dt-filter.dt-input:not(:disabled,[readonly]):focus {
+    border-color:var(--ab-fr-accent)!important;
+    background-color:var(--ab-fr-surface)!important;
+    box-shadow:0 0 0 1px var(--ab-fr-accent)!important;
+}
+/* Use row index rather than DOM order, which changes during virtual scroll.
+ * The native row highlight/selection CSS still takes precedence because
+ * only the normal cell background variable changes. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-scrollable .dt-row:is([data-row-index$="1"],[data-row-index$="3"],[data-row-index$="5"],[data-row-index$="7"],[data-row-index$="9"]):not(.dt-row-totalRow) {
+    --dt-cell-bg:var(--ab-fr-stripe);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-scrollable .dt-row[data-row-index]:not(.dt-row-totalRow,.dt-row--highlight):hover {
+    --dt-cell-bg:var(--ab-fr-soft);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-scrollable .dt-row .dt-cell {
+    transition:background-color .15s ease;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-cell--focus .dt-cell__content,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-cell__edit {
+    border-color:var(--ab-fr-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-scrollable .dt-cell__content a:is(:hover,:focus-visible) {
+    color:var(--ab-fr-accent)!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-row-totalRow {
+    --dt-cell-bg:var(--ab-fr-soft);
+    font-weight:700;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-cell--checkbox input[type="checkbox"]:not(:disabled) {
+    accent-color:var(--ab-fr-accent);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-dropdown__toggle {
+    color:var(--ab-fr-accent);
+    transition:transform .18s ease;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-dropdown__toggle:hover {transform:scale(1.12);}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-dropdown__list {
+    background-color:var(--ab-fr-surface);
+    color:var(--ab-fr-ink);
+    border:1px solid var(--ab-fr-line);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-dropdown__list .dt-dropdown__list-item:hover {
+    color:var(--ab-fr-accent);
+    background-color:var(--ab-fr-soft);
+}
+
+/* Motion preferences: repeat the exact hover selectors to defeat specificity. */
+@media (prefers-reduced-motion:reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"] :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info) :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area :is(.remove-filter,.add-filter,.clear-filters,.apply-filters) :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-box .remove-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-action-buttons .add-filter,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover .filter-area .filter-action-buttons .add-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button).filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):has(svg use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-dropdown__toggle,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-dropdown__toggle:hover,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .report-view .datatable-wrapper .datatable .dt-scrollable .dt-row .dt-cell {
+        transition:none!important;
+        transform:none!important;
+    }
+}
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"] :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover .filter-area .filter-box .remove-filter :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info) :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover .filter-area :is(.remove-filter,.add-filter,.clear-filters,.apply-filters) :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover .filter-area .filter-box .remove-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover .filter-area .filter-action-buttons .add-filter,
+html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover .filter-area .filter-action-buttons .add-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button).filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > button[data-toggle="dropdown"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .page-head .page-actions .custom-btn-group:has(> .dropdown-menu > li[data-view]) > .dropdown-menu > li[data-view] > a.dropdown-item:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route$="/Report"][data-page-route^="List/"],:has(.report-view .datatable-wrapper)) :is(.page-head .page-actions .page-icon-group button,.page-head .page-actions .menu-btn-group button,.page-form .btn-order,.page-form .sort-selector-button,.page-form .group-by-button,.list-sidebar .list-sidebar-button):not(.btn-primary,.btn-danger,.btn-success,.btn-warning,.btn-info):has(svg use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) :is(svg.icon,svg.es-icon),
+html[data-theme="test"][data-ab-test-animation="off"] .report-view .datatable-wrapper .datatable .dt-dropdown__toggle,
+html[data-theme="test"][data-ab-test-animation="off"] .report-view .datatable-wrapper .datatable .dt-dropdown__toggle:hover,
+html[data-theme="test"][data-ab-test-animation="off"] .report-view .datatable-wrapper .datatable .dt-scrollable .dt-row .dt-cell {
+    transition:none!important;
+    transform:none!important;
+}

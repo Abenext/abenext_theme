@@ -93,6 +93,12 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Native List View toolbar and filter icons, sidebar toggle/dropdown icons, comments, favorite hearts and selectable checkboxes follow the active theme accent, including personal Studio colors. Primary buttons retain contrasting glyphs. Hover feedback is scoped to the control: refresh rotates, clear-filter X turns, sort/comment icons lift and other icons zoom. No row geometry or action handlers change.
 - Favorite hearts remain outline or filled according to Frappe's real liked/active class. Disabled/readonly boolean cells and document status badges retain native meaning. Reduced-motion and Test animation-off suppress the new movement. Premium List layout remains Test-only; this icon update applies to all seven themes.
 
+## Filter, View dropdown and Report View polish (all themes)
+- Preserve the existing Filter popover. Its native remove-filter X rotates and zooms on hover; Add a Filter receives a small lift. Filter and clear-filter toolbar icons retain visible theme-colored glyphs and matching labels on the light theme hover surface, including applied filters and open popovers.
+- The native View dropdown (entries marked with data-view) has theme-tinted hover/focus states and small icon motion. Report View's native toolbar icons also follow the active palette, with Refresh rotation. No menu options or handlers change.
+- Native DocType Report View (Report Builder) uses theme-colored DataTable column headings, subtly striped data rows, hover/selection tint, matching inline filters, cell focus and column menus. Column sizes, native cell height, virtualization, resizing, report data and editable controls remain intact. Existing query-report pages and Test-only Premium List layout are not redesigned.
+- All seven themes, personal Studio colors, Test dark palette and reduced-motion preferences are supported. Live ERP visual verification is still needed.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
