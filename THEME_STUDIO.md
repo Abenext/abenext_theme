@@ -66,6 +66,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Connections add buttons are 24px square with a 13px white plus, quarter-turn/zoom on hover or keyboard focus, and a subtle press effect. The visual feedback does not shift adjacent links.
 - Frappe's permission-based button visibility, native actions, open-notification badges and other document status indicators are unchanged. Reduced-motion and Test animation-off suppress motion.
 
+## List header colors and Print / Reload icons
+- List View column headers and record counts follow the current theme accent, with a matching light header surface instead of the legacy fixed pink background. Applied Studio colors and Test dark List View remain supported. Existing List View density, sorting, checkbox selection, filters and data-row status colors are untouched.
+- Native Print and Reload toolbar icons use the active accent. Print lifts and zooms on hover/focus; Reload rotates and zooms. The original button handlers and visibility are preserved, and movement respects reduced-motion and Test animation-off preferences. All seven themes are supported.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

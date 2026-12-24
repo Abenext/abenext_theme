@@ -1,0 +1,91 @@
+/* Theme-aware native List View headers and Print / Reload action icons.
+ * Loaded last to replace legacy fixed pink List View backgrounds.
+ * No changes to row heights, sorting, filters, native action handlers,
+ * permissions, data-row status colors or other toolbar buttons.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-list .result > .list-row-head {
+    background: var(--ab-workspace-soft) !important;
+    border-bottom-color: var(--ab-workspace-stroke) !important;
+    color: var(--ab-workspace-accent) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-list .result > .list-row-head :is(.list-header-subject,.list-row-col,.list-subject,[data-sort-by],.list-count,.list-header-meta) {
+    color: var(--ab-workspace-accent) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-list .result > .list-row-head :is(.list-row-col,[data-sort-by],.list-count) {
+    font-weight: 600;
+}
+/* Keep the slightly stronger header tint in existing personal Studio designs. */
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-head {
+    background: var(--abts-head) !important;
+    border-bottom-color: var(--abts-stroke) !important;
+    color: var(--abts-accent) !important;
+}
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) .frappe-list .result > .list-row-head :is(.list-header-subject,.list-row-col,.list-subject,[data-sort-by],.list-count,.list-header-meta) {
+    color: var(--abts-accent) !important;
+}
+html[data-theme="test"][data-ab-test-appearance="dark"] .frappe-list .result > .list-row-head {
+    background: var(--ab-v6-head) !important;
+    border-bottom-color: var(--ab-v6-line) !important;
+    color: var(--ab-v6-accent) !important;
+}
+html[data-theme="test"][data-ab-test-appearance="dark"] .frappe-list .result > .list-row-head :is(.list-header-subject,.list-row-col,.list-subject,[data-sort-by],.list-count,.list-header-meta) {
+    color: var(--ab-v6-accent) !important;
+}
+
+/* Match Frappe v15's actual icon sprite IDs, independent of translation.
+ * The original buttons and the SVGs remain in the DOM. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))) {
+    color: var(--ab-workspace-accent) !important;
+    --icon-stroke: var(--ab-workspace-accent) !important;
+    --icon-fill: transparent !important;
+    border-color: var(--ab-workspace-stroke) !important;
+    transition: background-color .18s ease, border-color .18s ease, box-shadow .2s ease !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))) > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))) > svg > use {
+    color: var(--ab-workspace-accent) !important;
+    --icon-stroke: var(--ab-workspace-accent) !important;
+    --icon-fill: transparent !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))) > svg {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: transform .34s cubic-bezier(.22,.7,.28,1) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) {
+    background-color: var(--ab-workspace-soft) !important;
+    border-color: var(--ab-workspace-accent) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb,var(--ab-workspace-accent) 12%,transparent) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg {
+    transform: translateY(-2px) scale(1.10) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg {
+    transform: rotate(180deg) scale(1.08) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg {
+    transform: scale(.94) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg {
+    transform: rotate(180deg) scale(.94) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))):not(:disabled,[aria-disabled="true"],.disabled):focus-visible {
+    outline: 2px solid var(--ab-workspace-accent) !important;
+    outline-offset: 2px;
+}
+/* Keep native feedback, but suppress movement when motion is disabled. */
+@media (prefers-reduced-motion: reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))), html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))) > svg { transition: none !important; }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg { transform: none !important; }
+}
+html[data-theme="test"][data-ab-test-animation="off"] .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))),
+html[data-theme="test"][data-ab-test-animation="off"] .page-head .page-actions .page-icon-group button.icon-btn:is(:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])), :has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"]))) > svg {
+    transition: none !important;
+}
+html[data-theme="test"][data-ab-test-animation="off"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg { transform: none !important; }
