@@ -751,7 +751,7 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
 }
 
 /* Approved Number Card color scheme: six production themes only.
- * Neutral headings, theme-colored icons, red values in the resting state.
+ * Neutral headings, theme-colored icons, theme-colored values in the resting state.
  * Hover/focus uses the current theme accent and its soft background.
  * Keep all native widget values, stats, controls, icon mappings and geometry.
  */
@@ -764,7 +764,7 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     opacity: .76 !important;
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.number-widget-box:not(.edit-mode) .widget-body :is(.number, .widget-num, .number-text) {
-    color: #a30d26 !important;
+    color: var(--ab-workspace-accent) !important;
     font-weight: 700 !important;
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.number-widget-box:not(.edit-mode):is(:hover, :focus-within) {
@@ -796,7 +796,7 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .indicator-pill,
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .indicator-pill > span {
-    color: #a30d26 !important;
+    color: var(--ab-workspace-accent) !important;
     font-weight: 700 !important;
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover, :focus-within) {
