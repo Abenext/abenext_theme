@@ -44,6 +44,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - ABE Theme Settings > Auto Expand on Hover is on by default and can be disabled. Fresh Test preferences start compact; existing users retain their saved compact/normal choice. Temporary expansion never saves preferences. Native search, favorites and submenu controls remain in expanded mode.
 - Compact row icons are centered independently of submenu arrows, including nested rows. Other themes are unchanged.
 
+## Theme-wise shortcut counts
+- Quick Access / Shortcut badges (e.g. Available, Pending, To Bill and numeric counts) now use the current theme accent and its light background, including personal Studio Primary color settings. Number Card amount color stays independently configurable; existing saved amount values are preserved.
+- The stylesheet applies to all six production themes and Test, only inside non-editing workspace shortcut widgets. Form and List workflow/status colors remain unchanged. No migration or reset is required.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

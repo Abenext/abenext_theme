@@ -1,0 +1,40 @@
+/* Quick Access / Shortcut counters follow the active theme accent, not the
+ * independently configurable Number Card amount color. Frappe's native
+ * indicator-pill contains the real count and label. Keep its content, layout,
+ * and navigation unchanged. Do not recolor workflow/status indicators in
+ * Lists, Forms, Reports or Number Cards.
+ *
+ * This asset is loaded after Theme Studio and the existing workspace rules
+ * so that already-saved preferences work without any migration or reset.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .indicator-pill,
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .indicator-pill {
+    color: var(--ab-workspace-accent) !important;
+    background-color: var(--ab-workspace-soft) !important;
+    font-weight: 700 !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .indicator-pill > span,
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode) .indicator-pill > span {
+    color: inherit !important;
+}
+/* Existing hover styles already use the theme accent. Keep the badge
+ * foreground consistent when the widget title changes color on hover. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover,:focus-within) .indicator-pill,
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover,:focus-within) .indicator-pill {
+    color: var(--ab-workspace-accent) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover,:focus-within) .indicator-pill > span,
+html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]):not([data-ab-test-appearance="dark"]) [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):is(:hover,:focus-within) .indicator-pill > span {
+    color: inherit !important;
+}
+/* Theme Studio sample matches the actual workspace. Only monetary Number
+ * Card values still use --abts-amount. */
+.abts-preview .abts-demo-count {
+    color: var(--abts-accent);
+}
+.abts-preview .abts-demo-count > span {
+    color: inherit;
+    background: var(--abts-soft);
+    padding: 1px 6px;
+    border-radius: 6px;
+}

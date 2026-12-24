@@ -15,7 +15,7 @@
     const motionStyle=p=>p.motionStyle==="auto"?p.preset:p.motionStyle;
     const groups=[
         {id:"theme",icon:"palette",name:"Appearance",desc:"Choose a preset and personalize the light interface.",fields:[
-            ["accent","Primary color","color","#a30d26"],["accent2","Gradient start","color","#4a0b19"],["heading","Card heading","color","#292929"],["amount","Amount / count","color","#a30d26"],["canvas","Page background","color","#f4f6f9"]]},
+            ["accent","Primary color","color","#a30d26"],["accent2","Gradient start","color","#4a0b19"],["heading","Card heading","color","#292929"],["amount","Number card amount","color","#a30d26"],["canvas","Page background","color","#f4f6f9"]]},
         {id:"navbar",icon:"nav",name:"Navbar",desc:"Branding, sizing and theme-specific motion.",fields:[
             ["navHeight","Navbar height","range",56,56,88,2],["logoSize","Logo maximum height","range",42,28,64,2],["navGradient","Gradient background","check",true],["navGlow","Glass shine","check",true]]},
         {id:"animation",icon:"spark",name:"Animation",desc:"Choose an independent navbar motion and tune it in the live preview.",fields:[
