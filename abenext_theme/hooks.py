@@ -64,8 +64,8 @@ app_include_js = [
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons.js",
     "/assets/abenext_theme/js/test_desk_v7.js",
-    "/assets/abenext_theme/js/login_designer_v4.js",
-    "/assets/abenext_theme/js/theme_studio_v11.js",
+    "/assets/abenext_theme/js/login_designer_v5.js",
+    "/assets/abenext_theme/js/theme_studio_v12.js",
     "/assets/abenext_theme/js/test_sidebar_modern.js",
     "/assets/abenext_theme/js/test_sidebar_navigator.js",
     "/assets/abenext_theme/js/filter_popup_premium.js",
@@ -86,7 +86,7 @@ web_include_css = [
     "/assets/abenext_theme/css/themes/login-live-v1.css",
 ]
 web_include_js = [
-    "/assets/abenext_theme/js/login_designer_v4.js",
+    "/assets/abenext_theme/js/login_designer_v5.js",
     "/assets/abenext_theme/js/login_live_v1.js",
 ]
 

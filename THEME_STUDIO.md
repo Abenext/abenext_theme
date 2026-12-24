@@ -171,6 +171,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Test in an incognito window; the normal logged-in browser can redirect to Desk. /login?abenext_login_default=1 bypasses the design even when a design is published. Restore Live Default removes the file. No schema migration needed. Back up private site files to retain published designs.
 - Live layout is an adaptation of the Studio preview to Frappe's native controls (including existing optional auth methods); not pixel-identical. Confirm password login, forgot password, enabled email-link/SSO/LDAP, 2FA, mobile, custom logo and fallback on a test site before production publishing.
 
+## Login preview rendering repair
+- Restores the shared logo renderer to the Studio preview after the publishing refactor. All nine presets render with a site logo, a custom logo, missing-logo fallback or disabled logo. Preview errors now display a message rather than leaving an empty panel.
+- No published settings, local drafts, authentication methods, or server-side publishing behavior are changed.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
