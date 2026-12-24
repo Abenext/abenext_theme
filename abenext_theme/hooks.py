@@ -45,6 +45,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/status-motion-v2.css",
     "/assets/abenext_theme/css/themes/link-field-save-motion.css",
     "/assets/abenext_theme/css/themes/test-list-premium.css",
+    "/assets/abenext_theme/css/themes/list-icon-motion.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",

@@ -89,6 +89,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Studio > List View adds Test-only Animated row hover, Sticky list header and DocType-wise icons toggles alongside existing row height and Alternate row colors. Fresh Test default is 40px, previously saved Studio sizes remain intact, and applied settings are per user/browser. Restore Default returns to the new Test baseline. Test dark mode retains its palette; Studio customizations target light mode. Reduced motion is respected.
 - The six production themes remain unchanged. No migration needed. Browser verification on the actual site is required for sticky positioning and custom list formatters.
 
+## Theme-aware List View icons (all themes)
+- Native List View toolbar and filter icons, sidebar toggle/dropdown icons, comments, favorite hearts and selectable checkboxes follow the active theme accent, including personal Studio colors. Primary buttons retain contrasting glyphs. Hover feedback is scoped to the control: refresh rotates, clear-filter X turns, sort/comment icons lift and other icons zoom. No row geometry or action handlers change.
+- Favorite hearts remain outline or filled according to Frappe's real liked/active class. Disabled/readonly boolean cells and document status badges retain native meaning. Reduced-motion and Test animation-off suppress the new movement. Premium List layout remains Test-only; this icon update applies to all seven themes.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
