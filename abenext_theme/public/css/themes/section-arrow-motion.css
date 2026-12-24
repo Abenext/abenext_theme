@@ -1,0 +1,44 @@
+/* Bold, theme-aware Section Break chevrons.
+ * Frappe supplies the actual up/down sprite and replaces it on toggle.
+ * Keep native icon size, position, visibility, events and collapse state.
+ * Only the arrow is animated, never the section or its heading icon.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator > svg > use {
+    color:var(--ab-workspace-accent,var(--primary))!important;
+    --icon-stroke:var(--ab-workspace-accent,var(--primary))!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator > svg > use {
+    stroke:var(--ab-workspace-accent,var(--primary))!important;
+    stroke-width:1.2px!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator > svg {
+    transform-box:view-box;
+    transform-origin:center;
+    transition:transform 220ms cubic-bezier(.22,.75,.25,1.16),filter 180ms ease!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible:not(.collapsed):is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg {
+    transform:translateY(-2px) scale(1.16)!important;
+    filter:drop-shadow(0 0 1px color-mix(in srgb,var(--ab-workspace-accent,var(--primary)) 24%,transparent))!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible.collapsed:is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg {
+    transform:translateY(2px) scale(1.16)!important;
+    filter:drop-shadow(0 0 1px color-mix(in srgb,var(--ab-workspace-accent,var(--primary)) 24%,transparent))!important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible:active > .collapse-indicator > svg {transform:scale(.94)!important;}
+@media (prefers-reduced-motion:reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible:not(.collapsed):is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible.collapsed:is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.form-section,.form-dashboard-section) > .section-head.collapsible:active > .collapse-indicator > svg {transform:none!important;transition:none!important;filter:none!important;}
+}
+html[data-theme="test"][data-ab-test-animation="off"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible > .collapse-indicator > svg,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible:not(.collapsed):is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible.collapsed:is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible:active > .collapse-indicator > svg {
+    transform:none!important;transition:none!important;filter:none!important;
+}
