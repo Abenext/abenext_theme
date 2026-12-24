@@ -145,6 +145,12 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - All eight Desk palettes use a soft 8% active-accent tint on editable text, numeric, date, Link, Select and multiline controls in forms, child tables, list/report filters and standard dialogs, including Filter and Group By popovers. Border tint and focus ring follow the active accent and Theme Studio overrides; the Studio sample fields match.
 - Existing field sizes, link edge widths, input arrows, read-only/disabled styles, validation indicators, specialist editors, navbar search, buttons, login and business logic are unchanged. The Test dark list/workspace/dialog palette uses its dark surface and light ink. No migration required. Visual verification on the deployed ERP is still required.
 
+## Login Page Designer (preview release)
+- A separate Login Page section in Theme Studio offers seven editable presets: Corporate Split, Glass Premium, Neural Network, Aurora, Liquid Waves, Image Immersive and Minimal Professional. Preview on desktop or mobile, using the native Frappe login logo (or the default Company logo fallback), with optional local logo and background image uploads.
+- Customize alignment, layout, colors, glass/solid card, background image/animation/both, motion, logo size, card width/radius, button and branding copy. The image presets ship with an illustrative fallback rather than a photograph of the customer's factory. Upload the actual image for a matching result.
+- Drafts and image copies are stored only in the current site's browser, scoped to the signed-in user. Import/export and reset are independent from Desk theme settings. No login form or credentials are collected by the preview. Real prompt-based AI generation and site-wide admin publishing are not included in this release. Existing public login templates, authentication and website assets are unchanged.
+- After upgrading, refresh Desk and open ABE Theme Studio → Login Page. Preview the seven presets and upload images before choosing a live design.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

@@ -10,6 +10,20 @@ import frappe
 def set_splash_company(bootinfo):
     """Expose the active user's default Company name/logo to desk boot JS."""
     bootinfo.abenext_splash = {}
+    bootinfo.abenext_login_brand = {}
+
+    # Match the native login page logo, independently of the user Company.
+    try:
+        if frappe.session.user != "Guest":
+            from frappe.core.doctype.navbar_settings.navbar_settings import get_app_logo
+
+            bootinfo.abenext_login_brand = {
+                "logo": get_app_logo(),
+                "name": frappe.get_website_settings("app_name") or frappe.get_system_settings("app_name") or "ERP",
+            }
+    except Exception:
+        # Optional preview branding must not interrupt Desk boot.
+        pass
 
     try:
         if frappe.session.user == "Guest" or "erpnext" not in frappe.get_installed_apps():
