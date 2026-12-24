@@ -3,7 +3,7 @@
  * row, remove action, autocomplete and apply/clear handler is preserved.
  */
 .ab-filter-heading {display:none;}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) {
     --ab-filter-accent:var(--ab-pick-accent,var(--ab-workspace-accent,#a30d26));
     --ab-filter-soft:var(--ab-pick-soft,var(--ab-workspace-soft,#fff0f3));
     --ab-filter-line:var(--ab-pick-line,var(--ab-workspace-stroke,#f1c7cf));
@@ -23,13 +23,13 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     overflow:visible!important;
     max-width:calc(100vw - 16px);
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body {
     padding:0!important;
     overflow:visible!important;
     border-radius:inherit;
     background:transparent!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading {
     display:flex;
     align-items:center;
     gap:9px;
@@ -44,7 +44,7 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     position:relative;
     isolation:isolate;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading::before {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading::before {
     content:"";
     position:absolute;
     inset:0;
@@ -53,14 +53,14 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     z-index:-1;
     background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.16),transparent 60%);
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading > .ab-filter-symbol {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading > .ab-filter-symbol {
     width:18px;
     height:18px;
     flex:none;
     color:#fff;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading > .ab-filter-caption {flex:1;min-width:0;}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading > .ab-filter-caption {flex:1;min-width:0;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close {
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -76,48 +76,48 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     box-shadow:none!important;
     transition:background-color .18s ease,transform .2s ease;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close > svg {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close > svg {
     width:15px;
     height:15px;
     flex:none;
     transition:transform .24s ease;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {background:rgba(0,0,0,.34)!important;color:#fff!important;}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg {transform:rotate(90deg) scale(1.08);}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close:focus-visible {outline:2px solid #fff;outline-offset:2px;}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover:is(.bs-popover-bottom,[x-placement^="bottom"]):has(.ab-filter-heading) > .arrow::after {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {background:rgba(0,0,0,.34)!important;color:#fff!important;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg {transform:rotate(90deg) scale(1.08);}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close:focus-visible {outline:2px solid #fff;outline-offset:2px;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover):is(.bs-popover-bottom,[x-placement^="bottom"]):has(.ab-filter-heading) > .arrow::after {
     border-bottom-color:var(--ab-filter-strong)!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover:is(.bs-popover-bottom,[x-placement^="bottom"]):has(.ab-filter-heading) > .arrow::before {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover):is(.bs-popover-bottom,[x-placement^="bottom"]):has(.ab-filter-heading) > .arrow::before {
     border-bottom-color:var(--ab-filter-line)!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) {
     padding:13px 14px 15px;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area .filter-edit-area > .filter-box {padding-block:5px;}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area .filter-box :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"]),select.form-control):not(:disabled,[readonly]) {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) .filter-edit-area > .filter-box {padding-block:5px;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) .filter-box :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"]),select.form-control):not(:disabled,[readonly]) {
     background-color:var(--ab-filter-field)!important;
     border:1px solid var(--ab-filter-line)!important;
     color:var(--ab-filter-ink)!important;
     border-radius:9px!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area .filter-box :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"]),select.form-control):not(:disabled,[readonly]):is(:focus,:focus-visible) {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) .filter-box :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"]),select.form-control):not(:disabled,[readonly]):is(:focus,:focus-visible) {
     border-color:var(--ab-filter-accent)!important;
     box-shadow:0 0 0 2px color-mix(in srgb,var(--ab-filter-accent) 14%,transparent)!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > hr.divider {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > hr.divider {
     margin:10px 0!important;
     border-color:var(--ab-filter-line)!important;
     background:var(--ab-filter-line)!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons {
     flex-wrap:wrap;
     align-items:center;
     gap:8px;
     margin-top:0!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons > div {display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters) {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons > div {display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters) {
     border-radius:999px!important;
     min-height:32px;
     padding:5px 12px!important;
@@ -127,61 +127,61 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     box-shadow:none!important;
     transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .add-filter {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .add-filter {
     background:var(--ab-filter-soft)!important;
     color:var(--ab-filter-accent)!important;
     border:1px solid transparent!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .clear-filters {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .clear-filters {
     background:var(--ab-filter-surface)!important;
     color:var(--ab-filter-accent)!important;
     border:1px solid var(--ab-filter-accent)!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .apply-filters {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .apply-filters {
     background:linear-gradient(135deg,var(--ab-filter-strong),var(--ab-filter-deep))!important;
     color:#fff!important;
     border:1px solid transparent!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .add-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .clear-filters:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .add-filter:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .clear-filters:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
     background:var(--ab-filter-soft)!important;
     color:var(--ab-filter-accent)!important;
     transform:translateY(-1px)!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .apply-filters:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .apply-filters:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
     background:var(--ab-filter-deep)!important;
     color:#fff!important;
     box-shadow:0 3px 8px color-mix(in srgb,var(--ab-filter-accent) 25%,transparent)!important;
     transform:translateY(-1px)!important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):focus-visible {outline:2px solid var(--ab-filter-accent);outline-offset:2px;}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {transform:none!important;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):focus-visible {outline:2px solid var(--ab-filter-accent);outline-offset:2px;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {transform:none!important;}
 /* Keep the native popup positioning and row remove controls on small screens. */
 @media(max-width:575.98px) {
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover {min-width:0!important;width:calc(100vw - 16px);}
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area {padding:10px;}
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons > div {margin-inline-start:auto;}
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) {min-width:0!important;width:calc(100vw - 16px);}
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) {padding:10px;}
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons > div {margin-inline-start:auto;}
 }
 /* Test dark palette already flows through the previous dropdown tokens.
  * Darken the header separately for white text contrast. */
-html[data-theme="test"][data-ab-test-appearance="dark"] .filter-popover.popover {
+html[data-theme="test"][data-ab-test-appearance="dark"] :is(.filter-popover.popover,.group-by-popover.popover) {
     --ab-filter-deep:#4a263b;
     --ab-filter-strong:#76364e;
 }
 @media(prefers-reduced-motion:reduce) {
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close,
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg,
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close > svg,
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters),
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {transition:none!important;transform:none!important;}
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {transition:none!important;transform:none!important;}
 }
-html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close,
-html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
-html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg,
-html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover > .popover-body > .ab-filter-heading .ab-filter-close > svg,
-html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters),
-html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
-html[data-theme="test"][data-ab-test-animation="off"] .filter-popover.popover > .popover-body > .filter-area > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > .ab-filter-heading .ab-filter-close > svg,
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters),
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
+html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {
     transition:none!important;transform:none!important;
 }

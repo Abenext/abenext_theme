@@ -28,21 +28,22 @@
         if (!trigger || typeof trigger.getAttribute !== "function") return;
         const id = trigger.getAttribute("aria-describedby");
         const popup = id && document.getElementById(id);
-        if (!popup || !popup.matches(".filter-popover.popover")) return;
+        if (!popup || !popup.matches(".filter-popover.popover,.group-by-popover.popover")) return;
+        const groupBy = popup.classList.contains("group-by-popover");
         const body = popup.querySelector(":scope > .popover-body");
-        if (!body || !body.querySelector(":scope > .filter-area") || body.querySelector(":scope > .ab-filter-heading")) return;
+        if (!body || !body.querySelector(groupBy ? ":scope > .group-by-box" : ":scope > .filter-area") || body.querySelector(":scope > .ab-filter-heading")) return;
         const header = document.createElement("div");
         header.className = "ab-filter-heading";
-        const symbol = glyph("M3 4h18l-7 8v6l-4 2v-8L3 4Z", true);
+        const symbol = groupBy ? glyph("M3 5h7l2 3h9v12H3Z", false) : glyph("M3 4h18l-7 8v6l-4 2v-8L3 4Z", true);
         symbol.setAttribute("class", "ab-filter-symbol");
         const title = document.createElement("span");
         title.className = "ab-filter-caption";
-        title.textContent = translate("Filters");
+        title.textContent = translate(groupBy ? "Group By" : "Filters");
         const close = document.createElement("button");
         close.type = "button";
         close.className = "ab-filter-close";
-        close.setAttribute("aria-label", translate("Close filters"));
-        close.title = translate("Close filters");
+        close.setAttribute("aria-label", translate(groupBy ? "Close group by" : "Close filters"));
+        close.title = translate(groupBy ? "Close group by" : "Close filters");
         close.append(glyph("M6 6l12 12M18 6 6 18", false));
         close.addEventListener("click", (e) => {
             e.preventDefault();

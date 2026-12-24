@@ -109,6 +109,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Close follows Frappe's existing popover hide behavior, which applies current filters. It does not clear or discard them. Native values, including any pre-existing invalid filter, are not changed by the visual enhancement.
 - Supports all seven palettes, Studio accent overrides, Test dark mode, small screens and reduced motion. No migration required. Verify real popover placement and filter events after deployment.
 
+## Unified premium Desk popups and selection lists
+- All seven themes use the approved Filter visual language on standard Frappe modals (assignment, attachments/upload, share, quick entry, settings, confirmations and other native dialogs). Existing titles and native close/minimize controls are preserved, with a dark theme gradient and white header text/icons. Normal enabled primary/secondary footer buttons and editable fields match; disabled, readonly, validation and explicitly semantic button states are excluded. Visible status dots retain their own colors.
+- The Group By popover shares the Filter header design and native Bootstrap close path, with its own translated title. Existing group removal and aggregation behavior remain intact. Other Bootstrap popovers get the same rounded surface and gradient on any existing title; tooltips, toast/error indicators, browser dialogs and third-party custom popup implementations are not replaced.
+- Standard dropdowns, Link/Awesomplete search options, multiselect options and DataTable column menus receive theme-colored hover, keyboard and selection states. Native single-select pickers use the progressive desktop CSS enhancement with right-aligned arrows. Unsupported browsers and touch devices retain native OS pickers. Original values, selection ticks, events, modal sizes, permissions, scrolling and positioning are unchanged. Studio accent, Test dark palette and reduced motion are supported. Live site testing remains required.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
