@@ -371,15 +371,18 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
     padding:6px!important;
     text-align:center;
 }
-html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) body .page-container .page-head .page-actions :is(button.btn,a.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.icon-btn,.btn-icon):not(.btn-link,.btn-reset,.btn-modal-close,.btn-modal-minimize,.close,.btn-danger,.btn-warning,.btn-success,.btn-info,.btn-outline-danger,.btn-outline-warning,.btn-outline-success,.btn-outline-info,.text-danger,.text-warning,.text-success,.text-info,.dropdown-item,.filter-popover *,.group-by-popover *,.abts-root *,.abts-preview *,.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):not(.btn-primary) {
-    background:var(--ab-final-neutral)!important;
-    border:1px solid transparent!important;
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) body .page-container .page-head .page-actions :is(button.btn,a.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.icon-btn,.btn-icon):not(.btn-link,.btn-reset,.btn-modal-close,.btn-modal-minimize,.close,.btn-danger,.btn-warning,.btn-success,.btn-info,.btn-outline-danger,.btn-outline-warning,.btn-outline-success,.btn-outline-info,.text-danger,.text-warning,.text-success,.text-info,.dropdown-item,.filter-popover *,.group-by-popover *,.abts-root *,.abts-preview *,.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):not(.primary-action):is(:not(.btn-primary),.actions-btn-group > button[data-toggle="dropdown"]) {
+    background:var(--ab-final-surface,#fff)!important;
+    border:1px solid var(--ab-final-button-border,#d6dce2)!important;
+    border-color:color-mix(in srgb,var(--ab-final-accent) 35%,var(--ab-final-surface,#fff))!important;
     box-shadow:none!important;
     color:var(--ab-detail-ink,var(--text-color,#293548))!important;
+    --ab-action-icon:var(--ab-final-accent);
+    --ab-final-icon-color:var(--ab-final-accent);
 }
-html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) body .page-container .page-head .page-actions :is(button.btn,a.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.icon-btn,.btn-icon):not(.btn-link,.btn-reset,.btn-modal-close,.btn-modal-minimize,.close,.btn-danger,.btn-warning,.btn-success,.btn-info,.btn-outline-danger,.btn-outline-warning,.btn-outline-success,.btn-outline-info,.text-danger,.text-warning,.text-success,.text-info,.dropdown-item,.filter-popover *,.group-by-popover *,.abts-root *,.abts-preview *,.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):not(.btn-primary):is(:hover,:focus-visible,.active,[aria-expanded="true"],[aria-pressed="true"]) {
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) body .page-container .page-head .page-actions :is(button.btn,a.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.icon-btn,.btn-icon):not(.btn-link,.btn-reset,.btn-modal-close,.btn-modal-minimize,.close,.btn-danger,.btn-warning,.btn-success,.btn-info,.btn-outline-danger,.btn-outline-warning,.btn-outline-success,.btn-outline-info,.text-danger,.text-warning,.text-success,.text-info,.dropdown-item,.filter-popover *,.group-by-popover *,.abts-root *,.abts-preview *,.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):not(.primary-action):is(:not(.btn-primary),.actions-btn-group > button[data-toggle="dropdown"]):is(:hover,:focus-visible,.active,[aria-expanded="true"],[aria-pressed="true"]) {
     background:var(--ab-final-soft)!important;
-    border-color:transparent!important;
+    border-color:var(--ab-final-button-hover-border,var(--ab-final-button-border))!important;
     box-shadow:none!important;
     color:var(--ab-final-accent)!important;
 }
