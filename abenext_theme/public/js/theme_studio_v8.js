@@ -28,7 +28,7 @@
         {id:"sidebar",icon:"sidebar",name:"Sidebar",desc:"Workspace navigation, active color and icon appearance.",fields:[
             ["sidebarWidth","Desktop sidebar width","range",220,180,280,5],["sidebarRadius","Menu corner radius","range",8,0,24,2],["sidebarStyle","Selected menu style","choice","soft",[["soft","Soft"],["solid","Solid"],["line","Minimal"]]],["iconTiles","Icon background tiles","check",false]]},
         {id:"buttons",icon:"button",name:"Buttons",desc:"Style native page actions, Save and grid buttons.",fields:[
-            ["buttonRadius","Button corner radius","range",7,0,24,1],["buttonShadow","Button shadow","choice","soft",[["none","None"],["soft","Soft"],["deep","Deep"]]],["buttonHover","Button hover effect","check",true]]},
+            ["buttonRadius","Button corner radius","range",24,0,24,1],["buttonShadow","Button shadow","choice","soft",[["none","None"],["soft","Soft"],["deep","Deep"]]],["buttonHover","Button hover effect","check",true]]},
         {id:"cards",icon:"cards",name:"Workspace Cards",desc:"Number Cards, Shortcuts and Reports & Masters.",fields:[
             ["cardRadius","Card corner radius","range",8,0,24,1],["cardShadow","Card shadow","choice","soft",[["none","Flat"],["soft","Soft"],["deep","Deep"]]],["cardBorder","Show card border","check",true],["lift","Hover lift","check",false]]},
         {id:"form",icon:"form",name:"Form Design",desc:"Compact fields, section headers and tabs.",fields:[

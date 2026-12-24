@@ -51,6 +51,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/filter-popup-premium.css",
     "/assets/abenext_theme/css/themes/desk-popup-unified.css",
     "/assets/abenext_theme/css/themes/section-arrow-motion.css",
+    "/assets/abenext_theme/css/themes/desk-premium-final.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",
