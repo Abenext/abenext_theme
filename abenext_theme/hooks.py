@@ -54,9 +54,10 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/section-arrow-motion.css",
     "/assets/abenext_theme/css/themes/desk-premium-final.css",
     "/assets/abenext_theme/css/themes/desk-final-refinements.css",
+    "/assets/abenext_theme/css/themes/theme-switcher-v2.css",
 ]
 app_include_js = [
-    "/assets/abenext_theme/js/abenext_theme_switcher.js",
+    "/assets/abenext_theme/js/abenext_theme_switcher_v2.js",
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons.js",
     "/assets/abenext_theme/js/test_desk_v7.js",

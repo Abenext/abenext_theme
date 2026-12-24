@@ -136,6 +136,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Adds the eighth selectable theme (`channeltek`, ChannelTek), inspired by the orange and amber logo. The Desk uses a burnt-orange accent, warm cream tints and a pixel-tile navbar animation. Company logos and login authentication are unchanged.
 - Toggle Theme, the per-user theme allowlist and User theme options include ChannelTek. Theme Studio supports the preset, independent Pixel Flow animation and Restore Default. Shared form, list, report, workspace, modal, button and icon styles include ChannelTek. Existing theme selectors retain their existing behavior. Live ERP verification is required after pulling.
 
+## Switch Theme asset refresh
+- Desk loads the versioned `abenext_theme_switcher_v2.js` asset, which exposes all eight choices. The old URL remains for compatibility with cached Desk pages and is no longer registered in hooks. The versioned script preserves the existing Workspace icon logic.
+- ChannelTek has a dedicated orange Pixel Flow thumbnail, scoped to its switcher card. The live theme colors, other theme cards and native switch actions are unchanged.
+- If the menu still shows seven entries, verify the server checkout contains this commit, rebuild the app, clear site caches, restart and hard-refresh the Desk. Inspect the Network tab for `abenext_theme_switcher_v2.js` if needed. A stale browser/server asset is a possible cause, not a confirmed live diagnosis.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
