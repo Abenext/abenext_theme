@@ -48,6 +48,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Quick Access / Shortcut badges (e.g. Available, Pending, To Bill and numeric counts) now use the current theme accent and its light background, including personal Studio Primary color settings. Number Card amount color stays independently configurable; existing saved amount values are preserved.
 - The stylesheet applies to all six production themes and Test, only inside non-editing workspace shortcut widgets. Form and List workflow/status colors remain unchanged. No migration or reset is required.
 
+## Form tab sizing
+- Native form tabs (Details, Dashboard, Inventory, etc.) have a 14px label, 42px minimum height and 14px horizontal padding across the six production themes and Test. Narrow screens use 11px horizontal padding; native scrolling, active colors and functionality are unchanged.
+- The Studio form preview uses proportionally larger labels. No new preference, migration or reset is needed.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

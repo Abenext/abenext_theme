@@ -37,6 +37,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/test-sidebar-navigator.css",
     "/assets/abenext_theme/css/themes/test-sidebar-hover.css",
     "/assets/abenext_theme/css/themes/workspace-shortcut-badges.css",
+    "/assets/abenext_theme/css/themes/form-tab-sizing.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",

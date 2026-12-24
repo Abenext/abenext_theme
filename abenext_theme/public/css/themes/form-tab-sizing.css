@@ -1,0 +1,23 @@
+/* Slightly larger native form tabs in all seven ABE themes.
+ * Keep native horizontal scrolling, sticky positioning, hidden tabs,
+ * navigation, active indicator and theme-specific colors unchanged.
+ * Loaded after the form variants and Studio styles to replace older sizing.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link {
+    box-sizing: border-box;
+    font-size: 14px !important;
+    line-height: 20px !important;
+    min-height: 42px !important;
+    padding: 10px 14px !important;
+}
+@media (max-width: 767.98px) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link {
+        padding-inline: 11px !important;
+    }
+}
+/* The Studio form preview is a scaled illustration of the live form. */
+.abts-preview .abts-demo-tabs span {
+    font-size: 12px;
+    line-height: 18px;
+    padding: 7px 9px;
+}
