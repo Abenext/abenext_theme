@@ -70,6 +70,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - List View column headers and record counts follow the current theme accent, with a matching light header surface instead of the legacy fixed pink background. Applied Studio colors and Test dark List View remain supported. Existing List View density, sorting, checkbox selection, filters and data-row status colors are untouched.
 - Native Print and Reload toolbar icons use the active accent. Print lifts and zooms on hover/focus; Reload rotates and zooms. The original button handlers and visibility are preserved, and movement respects reduced-motion and Test animation-off preferences. All seven themes are supported.
 
+## Animated record status badges
+- All seven themes: List View status indicators, form heading indicators and native indicators inside forms/child tables have a rounded outline, stronger label and short lift/zoom/glow on hover or keyboard focus. Semantic Frappe color classes retain their usual palette; older theme overrides of green/gray are corrected. The hover ring follows the active theme, including Studio custom colors.
+- Plain, nonempty text-only status/workflow_state cells in child rows and read-only form values receive a theme-tinted neutral badge. Existing rich/custom HTML, editable controls, headers and validation errors are untouched. No record updates, filtering changes or new status inference are introduced.
+- The existing unsaved theme tint remains for dirty forms. Continuous pulsing is replaced by a short hover interaction. Test animation-off and system reduced-motion preferences suppress movement.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
