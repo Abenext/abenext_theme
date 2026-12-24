@@ -44,13 +44,14 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/list-header-toolbar-colors.css",
     "/assets/abenext_theme/css/themes/status-motion-v2.css",
     "/assets/abenext_theme/css/themes/link-field-save-motion.css",
+    "/assets/abenext_theme/css/themes/test-list-premium.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons.js",
     "/assets/abenext_theme/js/test_desk_v7.js",
-    "/assets/abenext_theme/js/theme_studio_v7.js",
+    "/assets/abenext_theme/js/theme_studio_v8.js",
     "/assets/abenext_theme/js/test_sidebar_modern.js",
     "/assets/abenext_theme/js/test_sidebar_navigator.js",
 ]

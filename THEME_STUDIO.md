@@ -83,6 +83,12 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Existing Link, Dynamic Link, Select and Awesomplete input right-edge accents use the active theme's light border token instead of the hard-coded light green color. The shared Elastic/Test base rule also follows the token. Personal Studio colors are supported.
 - Existing field sizing, backgrounds, focus/validation overrides and Test's compact form design remain unchanged. No new strip is added where a later style already uses a standard border.
 
+## Premium List View (Test only)
+- Test-only refresh: 40px fresh row/header defaults, white/alternate rows, subtle theme accent on hover and selected rows, stronger record names, neutral sorting chevrons on native sortable headings, and DocType-category icons (folder, box, person, invoice, payment, building or generic document). Record names retain their native full-text tooltips. Existing colored status badges and native quick actions are preserved; hover adds small icon feedback and a decorative open arrow on the record link.
+- On desktop the list header sticks below the native navbar/page heading. The native sidebar filter controls receive a compact card layout; small screens retain native overlay behavior. No column reorder, synthetic records, new filtering, or permission changes.
+- Studio > List View adds Test-only Animated row hover, Sticky list header and DocType-wise icons toggles alongside existing row height and Alternate row colors. Fresh Test default is 40px, previously saved Studio sizes remain intact, and applied settings are per user/browser. Restore Default returns to the new Test baseline. Test dark mode retains its palette; Studio customizations target light mode. Reduced motion is respected.
+- The six production themes remain unchanged. No migration needed. Browser verification on the actual site is required for sticky positioning and custom list formatters.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
