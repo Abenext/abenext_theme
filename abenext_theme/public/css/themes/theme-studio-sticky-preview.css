@@ -1,0 +1,27 @@
+/* Keep the full live preview beside the scrolling settings on desktop.
+ * A clipped (not scrollable) Studio ancestor lets sticky use the Desk scrollport.
+ * Only the Studio page is affected; narrow and very short viewports keep normal flow. */
+@media (min-width: 781px) and (min-height: 480px) {
+    .abts-root,
+    .layout-main-section.frappe-card:has(.abts-root) {
+        overflow: visible;
+        overflow: clip;
+    }
+    .abts-root > .abts-layout > .abts-stage {
+        --abts-sticky-offset: calc(var(--navbar-height, 72px) + var(--page-head-height, 50px) + 12px);
+        position: sticky;
+        top: var(--abts-sticky-offset);
+        align-self: start;
+        min-height: 0;
+        max-height: calc(100vh - var(--abts-sticky-offset) - 12px);
+        max-height: calc(100dvh - var(--abts-sticky-offset) - 12px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+    }
+    /* Preserve preview proportions. A short desktop can scroll the preview
+     * independently rather than shrinking or clipping the sample login form. */
+    .abts-root > .abts-layout > .abts-stage > * {
+        flex-shrink: 0;
+    }
+}

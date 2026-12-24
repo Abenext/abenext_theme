@@ -151,6 +151,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Drafts and image copies are stored only in the current site's browser, scoped to the signed-in user. Import/export and reset are independent from Desk theme settings. No login form or credentials are collected by the preview. Real prompt-based AI generation and site-wide admin publishing are not included in this release. Existing public login templates, authentication and website assets are unchanged.
 - After upgrading, refresh Desk and open ABE Theme Studio → Login Page. Preview the seven presets and upload images before choosing a live design.
 
+## Sticky live preview
+- On desktop (at least 781px wide and 480px high), the right-hand preview follows the settings page scroll below the navbar and sticky page heading. Applies to Workspace, Form, List, Splash and Login previews across every supported theme.
+- Short desktop previews can be scrolled independently. Narrow or very short viewports retain normal document flow. Only Studio layout CSS changes; saved designs, login and authentication are unchanged.
+- Sticky positioning and independent preview scrolling were exercised in a local Chromium fixture with matching Studio layout structure, including a sticky page header and clipping ancestor. Verify the actual deployed Desk layout after pulling.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
