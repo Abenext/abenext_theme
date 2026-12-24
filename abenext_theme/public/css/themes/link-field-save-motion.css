@@ -1,4 +1,4 @@
-/* Native Frappe Link field controls and the main form Save action.
+/* Native Frappe Link field controls: larger, bolder glyphs.
  * All seven ABE themes, including applied personal Studio colors.
  * Keep the native positioning, hide/show rules, permissions, handlers and
  * keyboard behavior. Do not force hidden clear/open actions to be visible.
@@ -8,16 +8,23 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     border: 0 !important;
     box-shadow: none !important;
 }
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn {
+    top: 50%;
+    transform: translateY(-50%);
+}
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) {
     color: var(--ab-workspace-accent, var(--primary)) !important;
     --icon-stroke: currentColor !important;
     --icon-fill: transparent !important;
     text-decoration: none !important;
     cursor: pointer;
+    padding-inline: 2px;
+    line-height: 1;
+    vertical-align: middle;
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) > svg {
-    width: 14px !important;
-    height: 14px !important;
+    width: 20px !important;
+    height: 20px !important;
     margin: 0 !important;
     vertical-align: middle;
     color: inherit !important;
@@ -30,17 +37,17 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
  * Awesomplete can wrap the original input. Do not change readonly values. */
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field:is(:hover,:focus-within):has(> .link-btn:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"])) > input.form-control:not(:disabled,[readonly]),
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field:is(:hover,:focus-within):has(> .link-btn:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"])) > .awesomplete > input.form-control:not(:disabled,[readonly]) {
-    padding-right: 42px !important;
+    padding-right: 64px !important;
 }
 /* Draw crisp, heavier line glyphs within the original SVG hit targets.
  * CSS masks are decorative only; fallback keeps Frappe's native icons.
  */
 @supports (mask-image: url("data:image/svg+xml,%3Csvg%3E%3C/svg%3E")) {
     html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a.btn-clear > svg {
-        --ab-link-glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%206l12%2012M18%206%206%2018%22%2F%3E%3C%2Fsvg%3E");
+        --ab-link-glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%205l14%2014M19%205%205%2019%22%2F%3E%3C%2Fsvg%3E");
     }
     html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a.btn-open > svg {
-        --ab-link-glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012h15m-6-6%206%206-6%206%22%2F%3E%3C%2Fsvg%3E");
+        --ab-link-glyph: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h17m-7-7%207%207-7%207%22%2F%3E%3C%2Fsvg%3E");
     }
     html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) > svg {
         background: currentColor !important;
@@ -64,46 +71,18 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     outline-offset: 2px;
     border-radius: 3px;
 }
-/* Only the existing Save label in the main form toolbar: not Submit,
- * Cancel, Add Row, list actions or dialog primary buttons. Keep its colors.
- */
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"] {
-    box-sizing: border-box;
-    min-height: 38px !important;
-    min-width: 80px;
-    padding: 6px 18px !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
-    line-height: 20px !important;
-    border-radius: 8px !important;
-    transition: transform .18s ease, box-shadow .2s ease, background-color .2s ease !important;
-}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 10px color-mix(in srgb,var(--ab-workspace-accent) 24%,transparent) !important;
-}
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {transform: none;}
-@media (max-width: 767.98px) {
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"] {min-width: 68px; padding-inline: 12px !important;}
-}
 @media (prefers-reduced-motion: reduce) {
     html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) > svg,
     html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg,
     html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a.btn-clear:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg,
     html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a.btn-open:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg,
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg,
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"],
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
-    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {transition: none !important; transform: none !important;}
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg {transition: none !important; transform: none !important;}
 }
 html[data-theme="test"][data-ab-test-animation="off"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) > svg,
 html[data-theme="test"][data-ab-test-animation="off"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg,
 html[data-theme="test"][data-ab-test-animation="off"] .frappe-control .link-field > .link-btn > a.btn-clear:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg,
 html[data-theme="test"][data-ab-test-animation="off"] .frappe-control .link-field > .link-btn > a.btn-open:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg,
-html[data-theme="test"][data-ab-test-animation="off"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg,
-html[data-theme="test"][data-ab-test-animation="off"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"],
-html[data-theme="test"][data-ab-test-animation="off"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
-html[data-theme="test"][data-ab-test-animation="off"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary[data-label="Save"]:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {
+html[data-theme="test"][data-ab-test-animation="off"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg {
     transition: none !important;
     transform: none !important;
 }
