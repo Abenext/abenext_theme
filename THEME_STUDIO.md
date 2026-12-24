@@ -165,6 +165,12 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - All nine Login Page Designer presets now display standalone email/username and password-lock SVG icons in their existing preview fields. Icon colors follow the selected login palette, with a lighter tint for dark/glass cards. No new field heights, authentication controls, credential inputs, or changes to the public login.
 - Versioned CSS and JS assets refresh the preview after upgrade. The existing browser drafts and sticky preview remain compatible.
 
+## Site login publishing (opt-in)
+- Theme Studio → Login Page → Keep your design / Site login: Administrator and System Manager can publish the selected design or Restore Live Default. Save Draft remains personal and Restore Default only resets the local draft. Existing sites have no published design until an admin explicitly publishes.
+- A bounded, validated site-private JSON file stores only visual settings and re-encoded raster images. Published settings/images are intentionally public through a read-only GET method. Do not publish confidential images. No authentication endpoint, login fields, credentials, or session handling are replaced. The native Frappe section container is decorated only when the expected native markup is present. Other/custom templates remain unchanged.
+- Test in an incognito window; the normal logged-in browser can redirect to Desk. /login?abenext_login_default=1 bypasses the design even when a design is published. Restore Live Default removes the file. No schema migration needed. Back up private site files to retain published designs.
+- Live layout is an adaptation of the Studio preview to Frappe's native controls (including existing optional auth methods); not pixel-identical. Confirm password login, forgot password, enabled email-link/SSO/LDAP, 2FA, mobile, custom logo and fallback on a test site before production publishing.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

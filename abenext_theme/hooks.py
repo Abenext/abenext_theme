@@ -56,7 +56,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/desk-final-refinements.css",
     "/assets/abenext_theme/css/themes/theme-switcher-v2.css",
     "/assets/abenext_theme/css/themes/theme-input-fields.css",
-    "/assets/abenext_theme/css/themes/login-designer-v3.css",
+    "/assets/abenext_theme/css/themes/login-designer-v4.css",
     "/assets/abenext_theme/css/themes/theme-studio-sticky-preview.css",
 ]
 app_include_js = [
@@ -64,8 +64,8 @@ app_include_js = [
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons.js",
     "/assets/abenext_theme/js/test_desk_v7.js",
-    "/assets/abenext_theme/js/login_designer_v3.js",
-    "/assets/abenext_theme/js/theme_studio_v10.js",
+    "/assets/abenext_theme/js/login_designer_v4.js",
+    "/assets/abenext_theme/js/theme_studio_v11.js",
     "/assets/abenext_theme/js/test_sidebar_modern.js",
     "/assets/abenext_theme/js/test_sidebar_navigator.js",
     "/assets/abenext_theme/js/filter_popup_premium.js",
@@ -81,8 +81,14 @@ override_whitelisted_methods = {
 # app_include_js = "/assets/abenext_theme/js/abenext_theme.js"
 
 # include js, css files in header of web template
-web_include_css = "/assets/abenext_theme/css/themes/splash-image-motion.css"
-# web_include_js = "/assets/abenext_theme/js/abenext_theme.js"
+web_include_css = [
+    "/assets/abenext_theme/css/themes/splash-image-motion.css",
+    "/assets/abenext_theme/css/themes/login-live-v1.css",
+]
+web_include_js = [
+    "/assets/abenext_theme/js/login_designer_v4.js",
+    "/assets/abenext_theme/js/login_live_v1.js",
+]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "abenext_theme/public/scss/website"
