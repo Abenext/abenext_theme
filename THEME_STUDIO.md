@@ -132,6 +132,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Supersedes the oversized 44px text-action sizing. Standard actions use an 8px default radius, soft neutral secondary backgrounds and solid theme-colored primary actions. The form/list/report toolbar uses a shared 32px minimum height, 36px-wide icon buttons and natural text-button widths with 12px horizontal padding. Native icons, hover states, keyboard focus, hidden/disabled actions, grouped controls and semantic colors are retained.
 - The approved Filter popup is restored to its previous compact sizing and its original styling is otherwise unchanged. Existing personal custom corner settings remain available. Theme Studio preview and fresh defaults match the new rounded rectangle. No non-button layout or behavior changes. Live browser verification required.
 
+## ChannelTek theme
+- Adds the eighth selectable theme (`channeltek`, ChannelTek), inspired by the orange and amber logo. The Desk uses a burnt-orange accent, warm cream tints and a pixel-tile navbar animation. Company logos and login authentication are unchanged.
+- Toggle Theme, the per-user theme allowlist and User theme options include ChannelTek. Theme Studio supports the preset, independent Pixel Flow animation and Restore Default. Shared form, list, report, workspace, modal, button and icon styles include ChannelTek. Existing theme selectors retain their existing behavior. Live ERP verification is required after pulling.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

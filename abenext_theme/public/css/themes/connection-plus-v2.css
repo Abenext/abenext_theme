@@ -5,16 +5,16 @@
  * The fallback filter whitens other native plus SVG variants. For the known
  * icon-add sprite, draw two white CSS strokes on its original SVG canvas.
  * This avoids any inherited or hard-coded color inside the SVG sprite. */
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .document-link button.btn-new {
     color: #fff !important;
     --icon-stroke: #fff !important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new svg {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .document-link button.btn-new svg {
     color: #fff !important;
     --icon-stroke: #fff !important;
     filter: brightness(0) invert(1) !important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new svg:has(use[href="#icon-add"], use[xlink\:href="#icon-add"]) {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .document-link button.btn-new svg:has(use[href="#icon-add"], use[xlink\:href="#icon-add"]) {
     background-color: transparent !important;
     background-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff) !important;
     background-size: 2px 75%, 75% 2px !important;
@@ -22,6 +22,6 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     background-repeat: no-repeat !important;
     filter: none !important;
 }
-html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .document-link button.btn-new svg:has(use[href="#icon-add"], use[xlink\:href="#icon-add"]) > use {
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .document-link button.btn-new svg:has(use[href="#icon-add"], use[xlink\:href="#icon-add"]) > use {
     opacity: 0 !important;
 }

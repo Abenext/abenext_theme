@@ -3,15 +3,15 @@
  * inspired by the Nelson ERP example.  Intentionally scoped to the list
  * sidebar only, so ERP form fields, navbar and workspace remain unchanged.
  */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section select,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .form-control,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .filter-field .form-control,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .filter-selector select,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar select,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar .form-control,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar .filter-selector .btn {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section select,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .form-control,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .filter-field .form-control,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .filter-selector select,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar select,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar .form-control,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar .filter-selector .btn {
     background-color: #ffffff !important;
     color: #27313b !important;
     border: 1px solid #c6cdd5 !important;
@@ -21,17 +21,17 @@
 }
 
 /* Keep native Frappe input padding and sizing. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .form-control::placeholder,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar .form-control::placeholder {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .form-control::placeholder,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar .form-control::placeholder {
     color: #9099a4 !important;
     opacity: 1;
 }
 
 /* Do not turn disabled Save Filter input into an enabled-looking control. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section input:disabled,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .form-control:disabled,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar input:disabled,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar .form-control:disabled {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section input:disabled,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .form-control:disabled,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar input:disabled,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar .form-control:disabled {
     background-color: #e9edf1 !important;
     border-color: #e9edf1 !important;
     box-shadow: none !important;
@@ -39,8 +39,8 @@
 }
 
 /* Clear focus ring, without redrawing the entire sidebar. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section :is(input, select, .form-control):focus,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .list-sidebar :is(input, select, .form-control):focus {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section :is(input, select, .form-control):focus,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .list-sidebar :is(input, select, .form-control):focus {
     background-color: #ffffff !important;
     border-color: #8b9dac !important;
     box-shadow: 0 0 0 2px rgba(101, 117, 133, .16) !important;
@@ -52,14 +52,14 @@
  * (Assigned To, Created By, Tags). They are not native select/input fields,
  * which is why the earlier rules only changed the Filter Name input.
  */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-link > a.list-sidebar-button,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-stats > a.list-sidebar-button,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-group-by .list-sidebar-button,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .current-view .list-sidebar-button,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:hover,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:focus,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn[aria-expanded="true"] {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-sidebar-button.btn,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-link > a.list-sidebar-button,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-stats > a.list-sidebar-button,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-group-by .list-sidebar-button,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .current-view .list-sidebar-button,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:hover,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-sidebar-button.btn:focus,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-sidebar-button.btn[aria-expanded="true"] {
     background: #ffffff !important;
     background-image: none !important;
     color: #27313b !important;
@@ -69,10 +69,10 @@
     font-weight: 500 !important;
 }
 /* Button label, chevron and inline span inherit Nelson-style dark ink. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn > span {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-sidebar-button.btn > span {
     color: inherit !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-side-section .list-sidebar .list-sidebar-button.btn svg {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-side-section .list-sidebar .list-sidebar-button.btn svg {
     color: inherit !important;
     stroke: currentColor !important;
 }

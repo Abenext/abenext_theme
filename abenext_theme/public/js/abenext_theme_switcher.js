@@ -7,6 +7,7 @@ frappe.ui.ThemeSwitcher = class AbenextThemeSwitcher extends frappe.ui.ThemeSwit
             { name: "royal", label: __("Royal") },
             { name: "emerald", label: __("Emerald") },
             { name: "titanium", label: __("Titanium") },
+            { name: "channeltek", label: __("ChannelTek") },
             { name: "test", label: __("Test") },
         ]);
     }

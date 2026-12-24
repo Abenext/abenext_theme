@@ -40,17 +40,17 @@
     --ab-status-unsaved-border: #c6d3e1;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .page-head .title-area .indicator-pill {
     border-radius: 999px !important;
     font-weight: 600 !important;
     letter-spacing: .01em;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange > span {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .page-head .title-area .indicator-pill.orange,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .page-head .title-area .indicator-pill.orange > span {
     color: var(--ab-status-unsaved-color) !important;
 }
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .page-head .title-area .indicator-pill.orange {
     background: var(--ab-status-unsaved-bg) !important;
     background-color: var(--ab-status-unsaved-bg) !important;
     border: 1px solid var(--ab-status-unsaved-border) !important;
@@ -61,7 +61,7 @@
 
 /* Gentle pulse for the unsaved form status only.
  * Do not blink the text off or animate confirmed workflow statuses. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange:not(.hide) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .page-head .title-area .indicator-pill.orange:not(.hide) {
     transform-origin: center;
     animation: ab-unsaved-pulse 3.6s ease-in-out infinite;
 }
@@ -70,8 +70,14 @@
     50%      { opacity: .83; transform: scale(1.035); }
 }
 @media (prefers-reduced-motion: reduce) {
-    :is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .page-head .title-area .indicator-pill.orange {
+    :is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .page-head .title-area .indicator-pill.orange {
         animation: none !important;
         opacity: 1 !important;
     }
+}
+
+[data-theme="channeltek"] {
+    --ab-status-unsaved-bg:#fff1e3;
+    --ab-status-unsaved-color:#b84a08;
+    --ab-status-unsaved-border:#efc4a0;
 }

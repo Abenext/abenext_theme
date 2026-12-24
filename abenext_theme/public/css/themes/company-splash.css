@@ -202,3 +202,9 @@ html[data-theme="titanium"] {
         animation: none !important;
     }
 }
+
+html[data-theme="channeltek"] {
+    --ab-company-accent:#f7941d;
+    --ab-company-ink:#8d3109;
+    --ab-company-glow:247,148,29;
+}

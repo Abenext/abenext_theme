@@ -10,16 +10,16 @@
  *
  * Apply strictly to the Workspace edit canvas, not other ERP widgets.
  */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .codex-editor,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .codex-editor__redactor,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block__content,
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .codex-editor,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .codex-editor__redactor,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block__content,
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode {
     overflow: visible !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode {
     position: relative !important;
     transform: none !important;
     z-index: auto;
@@ -27,14 +27,14 @@
 
 /* Frappe uses the paragraph's focus event to remove the hidden class.
  * Elevate that block only while the picker is open or text focused. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block:has(.block-list-container:not(.hidden)),
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .ce-block:focus-within {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block:has(.block-list-container:not(.hidden)),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block:focus-within {
     position: relative !important;
     z-index: 120 !important;
 }
 
 /* Keep other cards from covering the opened picker. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container.dropdown-list:not(.hidden) {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container.dropdown-list:not(.hidden) {
     position: absolute !important;
     z-index: 1000 !important;
     display: block !important;
@@ -44,13 +44,13 @@
     transform: none !important;
 }
 
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container .block-list-item {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container .block-list-item {
     cursor: pointer;
     pointer-events: auto !important;
 }
 
 /* Avoid Frappe EditorJS tool buttons being blocked by cards' hover effects. */
-:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode:hover {
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode:hover {
     overflow: visible !important;
     transform: none !important;
 }

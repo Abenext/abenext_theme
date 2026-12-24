@@ -1,0 +1,675 @@
+/* Inter Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ChannelTek: logo-inspired burnt orange and warm cream palette. */
+[data-theme="channeltek"] {
+    --channeltek-red: #b84a08;
+    --channeltek-purple: #c6530a;
+
+    --channeltek-main: var(--channeltek-red);
+    --channeltek-second: var(--channeltek-purple);
+    --channeltek-bg-light: #fff7ec;
+    --channeltek-widget-bg: #ffffff;
+
+    /* Modern Dual-Tone Linear Gradient */
+    --channeltek-spectrum-gradient: linear-gradient(
+        135deg,
+        #b84a08 0%,
+        #c6530a 100%
+    );
+}
+
+/* Typography & Global Theme Setup */
+[data-theme="channeltek"], 
+[data-theme="channeltek"] body, 
+[data-theme="channeltek"] input, 
+[data-theme="channeltek"] button, 
+[data-theme="channeltek"] select, 
+[data-theme="channeltek"] textarea {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme="channeltek"] {
+    --primary: var(--channeltek-main);
+    --dt-primary-color: var(--channeltek-main);
+    --blue-avatar-bg: var(--channeltek-main);
+    --blue-avatar-color: var(--channeltek-main);
+    --blue: var(--channeltek-main);
+    --border-color: rgba(184, 74, 8, 0.2) !important;
+}
+
+[data-theme="channeltek"] body {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1f272e;
+    background-color: #ffffff;
+}
+
+[data-theme="channeltek"] a {
+    color: #666;
+    font-weight: 500;
+}
+
+[data-theme="channeltek"] .small, [data-theme="channeltek"] small {
+    font-size: 85%;
+    font-weight: 400;
+}
+
+[data-theme="channeltek"] .h6.uppercase, [data-theme="channeltek"] h6.uppercase {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+/* Navigation Bar - Dual Tone Header */
+[data-theme="channeltek"] .standard-sidebar-item.selected {
+    background: var(--channeltek-spectrum-gradient);
+}
+
+[data-theme="channeltek"] .standard-sidebar-item.selected a {
+    color: #fff;
+}
+
+[data-theme="channeltek"] .standard-sidebar-item.selected a svg {
+    fill: #fff;
+}
+
+[data-theme="channeltek"] .standard-sidebar-item:hover {
+    background-color: var(--channeltek-second);
+}
+
+[data-theme="channeltek"] .standard-sidebar-item:hover a,
+[data-theme="channeltek"] .standard-sidebar-item:hover svg {
+    color: #ffffff;
+    fill: #ffffff;
+}
+
+[data-theme="channeltek"] .navbar {
+    background: var(--channeltek-spectrum-gradient) !important;
+    border: none !important;
+    height: 65px;
+}
+
+[data-theme="channeltek"] .navbar-nav>li>a {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+[data-theme="channeltek"] .navbar-nav>li>a:hover {
+    color: var(--channeltek-bg-light) !important;
+}
+
+[data-theme="channeltek"] .navbar-brand:hover {
+    color: var(--channeltek-bg-light) !important;
+}
+
+[data-theme="channeltek"] .navbar-home img {
+    max-height: 50px;
+}
+
+[data-theme="channeltek"] .page-container {
+    background-color: #fff7ec;
+}
+
+/* Fix Editor.js Layout Structure */
+[data-theme="channeltek"] .ce-block,
+[data-theme="channeltek"] .ce-block__content,
+[data-theme="channeltek"] .widget-box {
+    overflow: visible !important;
+    position: relative !important;
+    margin-top: 0 !important;
+}
+
+/* Default Plain Clean Cards */
+[data-theme="channeltek"] .widget,
+[data-theme="channeltek"] .workspace-widget,
+[data-theme="channeltek"] .widget-links,
+[data-theme="channeltek"] .links-widget-box,
+[data-theme="channeltek"] .number-widget-box,
+[data-theme="channeltek"] .widget.number-widget-box {
+    background: #ffffff !important;
+    border: 1px solid rgba(184, 74, 8, 0.15) !important;
+    border-radius: 12px !important;
+    padding: 10px !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.3s ease-in-out !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Top Line Dual Tone Accent */
+[data-theme="channeltek"] .widget::before,
+[data-theme="channeltek"] .links-widget-box::before,
+[data-theme="channeltek"] .number-widget-box::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 3px !important;
+    background: var(--channeltek-spectrum-gradient) !important;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease-in-out !important;
+    display: block !important;
+}
+
+/* Hover Effect: Show Accent Line & Subtle Tint */
+[data-theme="channeltek"] .widget:hover,
+[data-theme="channeltek"] .links-widget-box:hover,
+[data-theme="channeltek"] .number-widget-box:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #fff4e8 60%, var(--channeltek-bg-light) 100%) !important;
+    border-color: rgba(184, 74, 8, 0.3) !important;
+    box-shadow: 0 6px 16px rgba(184, 74, 8, 0.12) !important;
+    transform: translateY(-2px);
+}
+
+[data-theme="channeltek"] .widget:hover::before,
+[data-theme="channeltek"] .links-widget-box:hover::before,
+[data-theme="channeltek"] .number-widget-box:hover::before {
+    opacity: 1 !important;
+}
+
+/* Number Widget Values & Labels Styling */
+[data-theme="channeltek"] .number-widget-box .widget-title,
+[data-theme="channeltek"] .number-widget-box .number-label {
+    color: #4a5568 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+[data-theme="channeltek"] .number-widget-box .widget-num,
+[data-theme="channeltek"] .number-widget-box .number-text {
+    color: var(--channeltek-main) !important;
+    font-weight: 700 !important;
+    font-size: 26px !important;
+}
+
+[data-theme="channeltek"] .widget.shortcut-widget-box .widget-head .widget-title i {
+    color: var(--channeltek-second);
+}
+
+[data-theme="channeltek"] .widget.shortcut-widget-box .widget-head .widget-title:hover span {
+    color: var(--channeltek-main);
+}
+
+[data-theme="channeltek"] .widget-body .link-item:hover {
+    color: var(--channeltek-main);
+    background: #fff7ec;
+    border-radius: 6px;
+}
+
+[data-theme="channeltek"] .widget-head .widget-title {
+    color: var(--channeltek-main) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px !important;
+}
+
+/* Force Spacer Box into Dual-Tone Gradient Line */
+[data-theme="channeltek"] [data-widget-type="spacer"],
+[data-theme="channeltek"] .spacer-widget-box,
+[data-theme="channeltek"] .widget[data-widget-type="spacer"],
+[data-theme="channeltek"] div[class*="spacer"],
+[data-theme="channeltek"] .widget-box:has([data-widget-type="spacer"]) {
+    background: var(--channeltek-spectrum-gradient) !important;
+    border: none !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    height: 3px !important;
+    min-height: 3px !important;
+    max-height: 3px !important;
+    padding: 0 !important;
+    margin: 20px 0 !important;
+    overflow: hidden !important;
+    opacity: 0.85 !important;
+}
+
+/* Hide Content & Labels Inside Spacer */
+[data-theme="channeltek"] [data-widget-type="spacer"] *,
+[data-theme="channeltek"] .spacer-widget-box *,
+[data-theme="channeltek"] div[class*="spacer"] * {
+    display: none !important;
+    opacity: 0 !important;
+    height: 0 !important;
+}
+
+/* Sidebar Headings */
+[data-theme="channeltek"] .desk-sidebar .desk-sidebar-item {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: var(--channeltek-widget-bg);
+}
+
+[data-theme="channeltek"] .uppercase {
+    color: var(--channeltek-main);
+    letter-spacing: 0.02em;
+}
+
+/* Form Sidebar Icons Styling */
+[data-theme="channeltek"] .form-sidebar .icon,
+[data-theme="channeltek"] .form-sidebar svg,
+[data-theme="channeltek"] .form-sidebar .add-assignment svg,
+[data-theme="channeltek"] .form-sidebar .add-attachment svg,
+[data-theme="channeltek"] .form-sidebar .add-tags svg,
+[data-theme="channeltek"] .form-sidebar .add-share svg,
+[data-theme="channeltek"] .form-sidebar .sidebar-section-head svg,
+[data-theme="channeltek"] .form-sidebar .btn-add svg,
+[data-theme="channeltek"] .form-sidebar .octicon-plus,
+[data-theme="channeltek"] .form-sidebar [data-action="add_assignment"] svg,
+[data-theme="channeltek"] .form-sidebar [data-action="add_attachment"] svg,
+[data-theme="channeltek"] .form-sidebar [data-action="add_tag"] svg,
+[data-theme="channeltek"] .form-sidebar [data-action="share"] svg {
+    stroke: var(--channeltek-main) !important;
+    color: var(--channeltek-main) !important;
+    fill: none !important;
+}
+
+[data-theme="channeltek"] .form-sidebar .octicon-plus path,
+[data-theme="channeltek"] .form-sidebar .add-assignment path,
+[data-theme="channeltek"] .form-sidebar .add-attachment path,
+[data-theme="channeltek"] .form-sidebar .add-tags path,
+[data-theme="channeltek"] .form-sidebar .add-share path {
+    stroke: var(--channeltek-main) !important;
+}
+
+/* LIST VIEW SIDEBAR */
+[data-theme="channeltek"] .layout-side-section .sidebar-section-head,
+[data-theme="channeltek"] .layout-side-section .filter-label,
+[data-theme="channeltek"] .layout-side-section .sidebar-label,
+[data-theme="channeltek"] .layout-side-section .filter-title,
+[data-theme="channeltek"] .layout-side-section .group-label,
+[data-theme="channeltek"] .layout-side-section h6,
+[data-theme="channeltek"] .layout-side-section .h6,
+[data-theme="channeltek"] .layout-side-section label,
+[data-theme="channeltek"] .list-sidebar .sidebar-section-head,
+[data-theme="channeltek"] .list-sidebar .filter-label,
+[data-theme="channeltek"] .list-sidebar h6,
+[data-theme="channeltek"] .list-sidebar label {
+    color: var(--channeltek-main) !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.03em !important;
+    background: transparent !important;
+}
+
+[data-theme="channeltek"] .layout-side-section select,
+[data-theme="channeltek"] .layout-side-section input,
+[data-theme="channeltek"] .layout-side-section .form-control,
+[data-theme="channeltek"] .layout-side-section .filter-field,
+[data-theme="channeltek"] .layout-side-section .filter-selector select,
+[data-theme="channeltek"] .layout-side-section .side-panel .form-control,
+[data-theme="channeltek"] .list-sidebar select,
+[data-theme="channeltek"] .list-sidebar input,
+[data-theme="channeltek"] .list-sidebar .form-control,
+[data-theme="channeltek"] .list-sidebar .filter-selector {
+    background-color: #fff4e8 !important;
+    border: 1px solid rgba(184, 74, 8, 0.25) !important;
+    color: #1f272e !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+}
+
+[data-theme="channeltek"] .layout-side-section select:focus,
+[data-theme="channeltek"] .layout-side-section input:focus,
+[data-theme="channeltek"] .layout-side-section .form-control:focus,
+[data-theme="channeltek"] .list-sidebar select:focus,
+[data-theme="channeltek"] .list-sidebar input:focus {
+    border-color: var(--channeltek-main) !important;
+    box-shadow: 0 0 0 2px rgba(184, 74, 8, 0.2) !important;
+    background-color: #ffffff !important;
+}
+
+[data-theme="channeltek"] .layout-side-section .btn-sidebar-action,
+[data-theme="channeltek"] .layout-side-section .add-filter-button,
+[data-theme="channeltek"] .layout-side-section .show-tags,
+[data-theme="channeltek"] .layout-side-section .save-filter,
+[data-theme="channeltek"] .layout-side-section .list-link,
+[data-theme="channeltek"] .layout-side-section .list-sidebar-button,
+[data-theme="channeltek"] .list-sidebar .btn-sidebar-action,
+[data-theme="channeltek"] .list-sidebar .show-tags,
+[data-theme="channeltek"] .list-sidebar .add-filter-button {
+    color: var(--channeltek-main) !important;
+    font-weight: 600 !important;
+}
+
+[data-theme="channeltek"] .layout-side-section .btn-sidebar-action:hover,
+[data-theme="channeltek"] .layout-side-section .list-link:hover {
+    color: var(--channeltek-second) !important;
+}
+
+/* Dropdowns */
+[data-theme="channeltek"] .dropdown-menu>li>a {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+[data-theme="channeltek"] .awesomplete > ul > li[aria-selected=true] {
+    background-color: transparent;
+}
+
+[data-theme="channeltek"] .awesomplete > ul > li:hover {
+    background: var(--channeltek-spectrum-gradient);
+}
+
+[data-theme="channeltek"] .awesomplete > ul > li:hover a {
+    color: #fff;
+}
+
+/* Page Heading */
+[data-theme="channeltek"] .page-head {
+    border-bottom: none !important;
+    box-shadow: 0 1px 10px 1px rgba(184, 74, 8, 0.12);
+}
+
+[data-theme="channeltek"] .page-title .title-text {
+    color: var(--channeltek-main);
+    font-size: 18px;
+    font-weight: 600 !important;
+}
+
+[data-theme="channeltek"] .section-head,
+[data-theme="channeltek"] .comment-input-header {
+    font-size: 13px;
+    font-weight: 600 !important;
+    color: var(--channeltek-main);
+    background-color: #fff4e8;
+}
+
+/* Buttons & Tabs */
+[data-theme="channeltek"] .btn-primary {
+    background-color: var(--channeltek-main);
+    border-color: var(--channeltek-main);
+    font-weight: 500;
+}
+
+[data-theme="channeltek"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    font-weight: 600;
+    border-bottom: 2px solid var(--channeltek-main);
+    color: var(--channeltek-main);
+}
+
+[data-theme="channeltek"] .form-tabs-list .form-tabs .nav-item .nav-link {
+    color: var(--text-muted);
+    padding: 8px 0;
+    margin: 0 var(--margin-md);
+    background-color: #fff4e8;
+    border: 0;
+    font-weight: 500;
+}
+
+[data-theme="channeltek"] .control-label {
+    font-size: 12px;
+    font-weight: 500 !important;
+    color: #556068 !important;
+}
+
+[data-theme="channeltek"] .grid-heading-row {
+    font-size: 12px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--table-border-color);
+    color: var(--text-muted);
+    background-color: #fff4e8;
+}
+
+[data-theme="channeltek"] .btn-default:hover,
+[data-theme="channeltek"] .btn-default:focus,
+[data-theme="channeltek"] .btn-default:active {
+    background-color: var(--channeltek-main) !important;
+    color: #fff !important;
+}
+
+[data-theme="channeltek"] .btn-default:hover svg {
+    stroke: #fff !important;
+    fill: #fff !important;
+    color: #fff !important;
+}
+
+[data-theme="channeltek"] .btn-primary:hover,
+[data-theme="channeltek"] .btn-primary:focus,
+[data-theme="channeltek"] .btn-primary:active {
+    background-color: var(--channeltek-second) !important;
+    border-color: var(--channeltek-second) !important;
+}
+
+[data-theme="channeltek"] .btn-secondary {
+    background-color: var(--channeltek-second);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+[data-theme="channeltek"] .btn-secondary:hover {
+    background-color: var(--channeltek-main);
+    color: #fff;
+}
+
+[data-theme="channeltek"] .indicator-right.blue:after, 
+[data-theme="channeltek"] .indicator.blue:before {
+    background: var(--channeltek-main);
+}
+
+/* Form Controls & Inputs */
+[data-theme="channeltek"] .frappe-control .ql-editor:not(.read-mode) {
+    background: var(--channeltek-widget-bg);
+}
+
+[data-theme="channeltek"] .form-control.bold {
+    font-weight: 600;
+    background-color: rgba(184, 74, 8, 0.08);
+}
+
+[data-theme="channeltek"] .awesomplete .input-with-feedback {
+    color: var(--text-color);
+    background-color: #fff4e8;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-right: 3.5px solid var(--channeltek-second);
+}
+
+[data-theme="channeltek"] .form-tabs-list .form-tabs {
+    background-color: #fff4e8;
+    font-weight: 500;
+}
+
+[data-theme="channeltek"] .form-control {
+    font-weight: 500;
+    background-color: #fff4e8;
+    border: 1px solid #e4cbb8;
+    font-size: 13px;
+}
+
+[data-theme="channeltek"] .form-control:focus {
+    color: #2d2c2d;
+    outline: 0;
+    border-color: var(--channeltek-main);
+    box-shadow: 0 0 2px var(--channeltek-main);
+}
+
+/* General List Row Styling */
+[data-theme="channeltek"] .list-row-head {
+    background-color: #fff4e8;
+    border-bottom: 1px solid #e4cbb8;
+    font-weight: 600;
+}
+
+[data-theme="channeltek"] .list-row:last-child, 
+[data-theme="channeltek"] .list-row-head:last-child {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+[data-theme="channeltek"] .layout-main-section .frappe-list {
+    background-color: #ffffff;
+}
+
+/* Document Badges & Badges Indicators */
+[data-theme="channeltek"] .document-link-badge span {
+    background-color: var(--channeltek-main) !important;
+    color: #fff;
+}
+
+[data-theme="channeltek"] .document-link-badge {
+    background-color: var(--channeltek-widget-bg) !important;
+}
+
+[data-theme="channeltek"] .document-link button {
+    background: var(--channeltek-main) !important;
+    color: #fff !important;
+}
+
+[data-theme="channeltek"] .document-link button svg {
+    fill: white;
+    stroke: white;
+}
+
+[data-theme="channeltek"] .indicator-pill.gray,
+[data-theme="channeltek"] .indicator-pill-right.gray,
+[data-theme="channeltek"] .indicator-pill-round.gray {
+    background: var(--channeltek-bg-light);
+    color: #1f272e;
+}
+
+[data-theme="channeltek"] .indicator-pill.green,
+[data-theme="channeltek"] .indicator-pill-right.green,
+[data-theme="channeltek"] .indicator-pill-round.green {
+    color: var(--channeltek-main);
+}
+
+/* Bell Icon Size & Notification Indicator */
+[data-theme="channeltek"] .notifications-icon svg,
+[data-theme="channeltek"] .header-notifications svg {
+    width: 20px !important;
+    height: 20px !important;
+    stroke: #ffffff !important;
+    fill: none !important;
+}
+
+[data-theme="channeltek"] .notifications-icon .notifications-indicator,
+[data-theme="channeltek"] .header-notifications .unread-indicator,
+[data-theme="channeltek"] .notifications-icon .indicator-dot {
+    background-color: #ff3b30 !important;
+    border: 2px solid #ffffff !important;
+}
+
+[data-theme="channeltek"] #page-Workspaces .page-head {
+    background: var(--channeltek-widget-bg);
+}
+
+[data-theme="channeltek"] .like-disabled-input {
+    color: var(--disabled-text-color);
+    font-weight: 500;
+    background-color: #fff4e8;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-right: 2px solid rgba(184, 74, 8, 0.3);
+}
+
+[data-theme="channeltek"] .input[type=checkbox],
+[data-theme="channeltek"] .input[type=checkbox]:checked {
+    box-sizing: border-box;
+    border-radius: 4px;
+    background-color: var(--primary);
+    background-image: url("data:image/svg+xml,<svg viewBox='0 0 8 7' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M1 4.00001L2.66667 5.80001L7 1.20001' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-size: 57%, 100%;
+    box-shadow: none;
+    border: none;
+}
+
+/* Full Width Layout Settings */
+[data-theme="channeltek"] .page-container,
+[data-theme="channeltek"] .container,
+[data-theme="channeltek"] .layout-main-section-wrapper,
+[data-theme="channeltek"] .page-body {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+}
+
+[data-theme="channeltek"] .layout-main-section {
+    max-width: 100% !important;
+}
+
+[data-theme="channeltek"] .page-head {
+    z-index: 6;
+    position: sticky;
+    top: var(--navbar-height);
+    background: var(--bg-color);
+    margin-bottom: 20px;
+    transition: 0.5s top;
+}
+
+[data-theme="channeltek"] .page-head .page-head-content {
+    --page-head-height: 50px;
+    height: var(--page-head-height);
+    padding: 8px;
+}
+
+/* Modal Header Styling */
+[data-theme="channeltek"] .modal .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #fff4e8;
+    padding: var(--padding-md) var(--padding-lg);
+    border-bottom: 1px solid var(--border-color);
+}
+/* Animated desk navbar */
+[data-theme="channeltek"] .navbar { background-image: radial-gradient(ellipse at 30% 100%,#ffbe7544,transparent 55%),radial-gradient(ellipse at 75% 0%,#ffffff33,transparent 55%), linear-gradient(105deg,#b84a08,#c6530a) !important; background-size: 180% 100%, 180% 100%, 100% 100%; animation: abenext-channeltek-flow 12s ease-in-out infinite alternate; }
+@keyframes abenext-channeltek-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
+[data-theme="channeltek"] .navbar .navbar-brand img {filter:drop-shadow(0 2px 2px #0005);object-fit:contain;max-height:50px;}
+@media(prefers-reduced-motion:reduce){[data-theme="channeltek"] .navbar{animation:none}}
+
+/* Shared: TMC-inspired form palette, scoped to this theme. */
+[data-theme="channeltek"] .form-control,
+[data-theme="channeltek"] .form-control.bold {
+    background-color: #fff5e9;
+    border-color: #e4cbb8;
+}
+[data-theme="channeltek"] .awesomplete .input-with-feedback,
+[data-theme="channeltek"] .frappe-control[data-fieldtype="Link"] input,
+[data-theme="channeltek"] .frappe-control[data-fieldtype="Dynamic Link"] input,
+[data-theme="channeltek"] .frappe-control[data-fieldtype="Select"] select {
+    background-color: #e9e9e9;
+    border-right: 3.5px solid var(--ab-workspace-stroke);
+}
+[data-theme="channeltek"] .like-disabled-input,
+[data-theme="channeltek"] .form-control:disabled {
+    background-color: #e9e9e9;
+}
+[data-theme="channeltek"] .form-tabs-list,
+[data-theme="channeltek"] .form-tabs-list .form-tabs,
+[data-theme="channeltek"] .form-tabs-list .form-tabs .nav-item .nav-link {
+    background-color: #fff1e3;
+}
+[data-theme="channeltek"] .form-tabs-list .form-tabs .nav-item .nav-link.active {
+    color: #b84a08;
+    border-bottom-color: #b84a08;
+}
+[data-theme="channeltek"] .section-head,
+[data-theme="channeltek"] .comment-input-header {
+    background-color: #f6f8f9;
+    color: #b84a08;
+}
+[data-theme="channeltek"] .grid-heading-row {
+    background-color: #fff1e3;
+}
+
+/* New theme only: keep orange accents readable on light surfaces. */
+[data-theme="channeltek"] {
+    --channeltek-main:#b84a08;
+    --channeltek-second:#c6530a;
+    --ab-workspace-accent:#b84a08;
+    --ab-workspace-rgb:184, 74, 8;
+    --ab-workspace-soft:#fff1e3;
+    --ab-workspace-stroke:#efd0b7;
+    --abenext-box-hover-bg:#fff1e3;
+    --abenext-box-hover-ink:#b84a08;
+    --abenext-navbar-base-start:#8d3109;
+    --abenext-navbar-base-end:#c04b0b;
+    --abenext-navbar-line:#f5bc80;
+}
+[data-theme="channeltek"] .navbar {background:linear-gradient(110deg,#8d3109,#c04b0b)!important;}

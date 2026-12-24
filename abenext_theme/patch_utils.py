@@ -5,7 +5,7 @@ def ensure_custom_themes_allowed():
         return
 
     # Standardized lowercase list to match JS and CSS
-    theme_options = 'Light\nDark\nAutomatic\nwater\nabenext\namna\nroyal\nemerald\ntitanium\ntest'
+    theme_options = 'Light\nDark\nAutomatic\nwater\nabenext\namna\nroyal\nemerald\ntitanium\nchanneltek\ntest'
     
     existing_ps = frappe.db.get_value("Property Setter", 
         {"doc_type": "User", "field_name": "desk_theme", "property": "options"}, "name")

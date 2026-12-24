@@ -16,6 +16,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/royal.css",
     "/assets/abenext_theme/css/themes/emerald.css",
     "/assets/abenext_theme/css/themes/titanium.css",
+    "/assets/abenext_theme/css/themes/channeltek.css",
     "/assets/abenext_theme/css/themes/navbar-sizing.css",
     "/assets/abenext_theme/css/workspace-editor-fix.css",
     "/assets/abenext_theme/css/sidebar-filter-boxes.css",

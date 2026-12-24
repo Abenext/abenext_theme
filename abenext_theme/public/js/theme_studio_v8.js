@@ -8,9 +8,10 @@
         amna:{label:"Elastic",accent:"#a30d26",accent2:"#4a0b19"},
         royal:{label:"Royal",accent:"#7944bc",accent2:"#49267c"},
         emerald:{label:"Emerald",accent:"#087657",accent2:"#064b3b"},
-        titanium:{label:"Titanium",accent:"#45566d",accent2:"#303b4b"}
+        titanium:{label:"Titanium",accent:"#45566d",accent2:"#303b4b"},
+        channeltek:{label:"ChannelTek",accent:"#b84a08",accent2:"#8d3109"}
     };
-    const motionDurations=Object.freeze({"water":18,"abenext":13,"amna":8,"royal":17,"emerald":24,"titanium":14,"aurora":16,"particles":20,"sweep":12,"flow":14});
+    const motionDurations=Object.freeze({"water":18,"abenext":13,"amna":8,"royal":17,"emerald":24,"titanium":14,"channeltek":16,"aurora":16,"particles":20,"sweep":12,"flow":14});
     const alternateMotion=new Set(["amna","royal","titanium","aurora","sweep","flow"]);
     const motionStyle=p=>p.motionStyle==="auto"?p.preset:p.motionStyle;
     const groups=[
@@ -20,7 +21,7 @@
             ["navHeight","Navbar height","range",56,56,88,2],["logoSize","Logo maximum height","range",42,28,64,2],["navGradient","Gradient background","check",true],["navGlow","Glass shine","check",true]]},
         {id:"animation",icon:"spark",name:"Animation",desc:"Choose an independent navbar motion and tune it in the live preview.",fields:[
             ["navMotion","Enable animation","check",true],
-            ["motionStyle","Animation style","choice","auto",[["auto","Theme Default"],["water","Water Waves"],["abenext","Digital Circuit"],["amna","Elastic Motion"],["royal","Royal Silk"],["emerald","Green Leaves"],["titanium","Metallic Shine"],["aurora","Aurora Glow"],["particles","Floating Particles"],["sweep","Light Sweep"],["flow","Gradient Flow"]]],
+            ["motionStyle","Animation style","choice","auto",[["auto","Theme Default"],["water","Water Waves"],["abenext","Digital Circuit"],["amna","Elastic Motion"],["royal","Royal Silk"],["emerald","Green Leaves"],["titanium","Metallic Shine"],["channeltek","ChannelTek Pixel Flow"],["aurora","Aurora Glow"],["particles","Floating Particles"],["sweep","Light Sweep"],["flow","Gradient Flow"]]],
             ["motionSpeed","Animation speed","range",100,25,200,5,"%"],
             ["motionIntensity","Effect intensity","range",100,0,100,5,"%"],
             ["motionDirection","Direction","choice","forward",[["forward","Forward"],["reverse","Reverse"]]],
