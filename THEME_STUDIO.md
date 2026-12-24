@@ -61,6 +61,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - The four built-in upload sources use new outline icons, compact cards and a short lift/zoom/tilt on hover or keyboard focus. CSS identifies the Frappe v15 native SVG path signatures, not labels or positions, so omitted sources and translated labels work. Unknown artwork is retained; Google Drive and custom source logos are not replaced.
 - Existing native handlers, privacy state, readonly/disabled fields, validation and modal scrolling remain intact. Reduced-motion and Test animation-off suppress motion. Applies to all seven themes without migration.
 
+## Readable Connections counts and compact add buttons
+- All seven themes: native linked-document count badges use bold white 12px text on the current theme accent and expand to fit multi-digit counts, including 99+. Existing count values, links and hidden zero-count behavior are unchanged.
+- Connections add buttons are 24px square with a 13px white plus, quarter-turn/zoom on hover or keyboard focus, and a subtle press effect. The visual feedback does not shift adjacent links.
+- Frappe's permission-based button visibility, native actions, open-notification badges and other document status indicators are unchanged. Reduced-motion and Test animation-off suppress motion.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

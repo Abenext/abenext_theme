@@ -40,6 +40,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/form-tab-sizing.css",
     "/assets/abenext_theme/css/themes/form-sidebar-plus-motion.css",
     "/assets/abenext_theme/css/themes/dialog-theme-v1.css",
+    "/assets/abenext_theme/css/themes/connection-plus-v3.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",

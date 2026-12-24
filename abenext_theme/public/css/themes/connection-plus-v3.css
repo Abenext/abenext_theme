@@ -1,0 +1,79 @@
+/* Native Connections: readable linked-document counts and compact add buttons.
+ * Only style Frappe's existing elements; never reveal hidden counts or buttons.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link {
+    align-items: center;
+    --ab-connection-accent: var(--ab-workspace-accent, var(--primary));
+    --ab-connection-rgb: var(--ab-workspace-rgb, 71,85,105);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > .document-link-badge > .count:not(.hidden,.hide,[hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 20px;
+    min-height: 20px;
+    padding: 1px 5px !important;
+    border-radius: 6px !important;
+    background: var(--ab-connection-accent) !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 18px !important;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new {
+    box-sizing: border-box;
+    width: 24px !important;
+    min-width: 24px !important;
+    max-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    padding: 0 !important;
+    flex: 0 0 24px;
+    margin-inline-start: 6px;
+    border-radius: 6px !important;
+    background: var(--ab-connection-accent) !important;
+    border-color: var(--ab-connection-accent) !important;
+    color: #fff !important;
+    --icon-stroke: #fff !important;
+    transition: box-shadow .2s ease, background-color .2s ease !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new > svg {
+    width: 13px !important;
+    height: 13px !important;
+    margin: 0 !important;
+    vertical-align: middle;
+    color: #fff !important;
+    --icon-stroke: #fff !important;
+    filter: brightness(0) invert(1) !important;
+    transform-origin: center;
+    transition: transform .26s cubic-bezier(.22,.75,.25,1.2) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new > svg:has(use[href="#icon-add"],use[xlink\:href="#icon-add"]) {
+    background-color: transparent !important;
+    background-image: linear-gradient(#fff,#fff), linear-gradient(#fff,#fff) !important;
+    background-size: 1.8px 85%, 85% 1.8px !important;
+    background-position: center, center !important;
+    background-repeat: no-repeat !important;
+    filter: none !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new > svg:has(use[href="#icon-add"],use[xlink\:href="#icon-add"]) > use { opacity: 0 !important; }
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible) {
+    box-shadow: 0 0 0 3px rgba(var(--ab-connection-rgb), .14), 0 3px 8px rgba(var(--ab-connection-rgb), .2) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg { transform: rotate(90deg) scale(1.12) !important; }
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg { transform: rotate(90deg) scale(.9) !important; }
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):focus-visible { outline: 2px solid var(--ab-connection-accent) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new, html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new > svg { transition: none !important; }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg, html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg { transform: none !important; }
+}
+html[data-theme="test"][data-ab-test-animation="off"] .form-documents .document-link > button.btn-new,
+html[data-theme="test"][data-ab-test-animation="off"] .form-documents .document-link > button.btn-new > svg {
+    transition: none !important;
+    transform: none !important;
+}
+html[data-theme="test"][data-ab-test-animation="off"] .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg { transform: none !important; }
