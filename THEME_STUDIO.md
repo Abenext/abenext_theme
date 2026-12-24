@@ -56,6 +56,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Native Assigned To, Attachments, Tags, Share and Reviews add buttons get a short theme-colored circular highlight, SVG quarter-turn and 15% zoom on hover or keyboard focus. Click gives a subtle press effect. Mouse exit restores the normal icon. No native button dimensions, visibility, permissions or event handlers are changed.
 - All six themes and Test use their current accent, including applied personal Studio colors. Reduced-motion and Test animation-off preferences suppress movement. No migration is needed.
 
+## Theme-aware dialogs and upload icons
+- All native Desk modal headers now follow the active theme (including personal Studio Primary color) instead of a hard-coded pink tint. Add to ToDo and Upload also get matching field borders, focus, selected-user pills, primary/secondary actions and a lightly tinted upload drop zone.
+- The four built-in upload sources use new outline icons, compact cards and a short lift/zoom/tilt on hover or keyboard focus. CSS identifies the Frappe v15 native SVG path signatures, not labels or positions, so omitted sources and translated labels work. Unknown artwork is retained; Google Drive and custom source logos are not replaced.
+- Existing native handlers, privacy state, readonly/disabled fields, validation and modal scrolling remain intact. Reduced-motion and Test animation-off suppress motion. Applies to all seven themes without migration.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

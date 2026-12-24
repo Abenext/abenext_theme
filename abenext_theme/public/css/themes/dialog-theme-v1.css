@@ -1,0 +1,204 @@
+/* ABE Desk dialogs: correct the hard-coded pink header in the six themes
+ * and Test. All popup headers inherit the live accent, including Studio.
+ * Only assignment and file-upload dialog controls get the extended palette.
+ * Do not change modal positioning, scrolling, z-index, permissions, error
+ * status colors, upload privacy state or native action handlers.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal {
+    --ab-dialog-accent: var(--ab-workspace-accent, var(--primary));
+    --ab-dialog-soft: var(--ab-workspace-soft, #f2f5f8);
+    --ab-dialog-stroke: var(--ab-workspace-stroke, var(--border-color));
+    --ab-dialog-rgb: var(--ab-workspace-rgb, 71, 85, 105);
+    --ab-dialog-surface: var(--card-bg, #fff);
+    --ab-dialog-ink: var(--text-color, #293548);
+    --ab-dialog-hover: var(--ab-dialog-accent);
+    --ab-dialog-hover: color-mix(in srgb, var(--ab-dialog-accent) 87%, black);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .modal-header {
+    background: var(--ab-dialog-soft) !important;
+    border-bottom-color: var(--ab-dialog-stroke) !important;
+    color: var(--ab-dialog-accent) !important;
+    border-radius: 11px 11px 0 0;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .modal-header .modal-title {
+    color: var(--ab-dialog-accent) !important;
+    font-weight: 650;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .modal-header :is(.btn-modal-close,.btn-modal-minimize,.close):is(:hover,:focus-visible) {
+    color: var(--ab-dialog-accent) !important;
+    background-color: rgba(var(--ab-dialog-rgb), .12) !important;
+    --icon-stroke: var(--ab-dialog-accent);
+    border-radius: 6px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .modal-header :is(.btn-modal-close,.btn-modal-minimize,.close):is(:hover,:focus-visible) svg,
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .modal-header :is(.btn-modal-close,.btn-modal-minimize,.close):is(:hover,:focus-visible) svg use {
+    color: var(--ab-dialog-accent) !important;
+    stroke: var(--ab-dialog-accent) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-content {
+    border-color: var(--ab-dialog-stroke) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 45px rgba(15,23,42,.18), 0 5px 18px rgba(var(--ab-dialog-rgb),.09) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-footer {border-top-color: var(--ab-dialog-stroke) !important;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-body .form-section {border-color: var(--ab-dialog-stroke);}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-body :is(input.form-control:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="hidden"],[type="color"]),select.form-control,textarea.form-control,.table-multiselect .awesomplete > input):not(:disabled,[readonly],[aria-invalid="true"],.has-error *, .has-error) {
+    border: 1px solid var(--ab-dialog-stroke) !important;
+    background-color: var(--ab-dialog-soft) !important;
+    color: var(--ab-dialog-ink) !important;
+    border-radius: 6px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-body :is(input.form-control:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="hidden"],[type="color"]),select.form-control,textarea.form-control,.table-multiselect .awesomplete > input):not(:disabled,[readonly],[aria-invalid="true"],.has-error *, .has-error):focus {
+    border-color: var(--ab-dialog-accent) !important;
+    background-color: var(--ab-dialog-surface) !important;
+    box-shadow: 0 0 0 2px rgba(var(--ab-dialog-rgb), .18) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .table-multiselect:not(.has-error *, .has-error) {
+    background-color: var(--ab-dialog-soft) !important;
+    border: 1px solid var(--ab-dialog-stroke) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .table-multiselect:focus-within:not(.has-error *, .has-error) {
+    border-color: var(--ab-dialog-accent) !important;
+    box-shadow: 0 0 0 2px rgba(var(--ab-dialog-rgb),.15) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .table-multiselect .tb-selected-value {
+    color: var(--ab-dialog-accent) !important;
+    background-color: var(--ab-dialog-surface) !important;
+    border: 1px solid var(--ab-dialog-stroke) !important;
+    border-radius: 6px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .table-multiselect .tb-selected-value .btn-remove svg {
+    color: var(--ab-dialog-accent) !important;
+    --icon-stroke: var(--ab-dialog-accent);
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-body .frappe-control[data-fieldname="assign_to_me"] input[type="checkbox"] {
+    appearance: auto !important;
+    accent-color: var(--ab-dialog-accent) !important;
+    background: none !important;
+    border: revert !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) :is(.modal-footer,.file-uploader) .btn-primary:not(.btn-danger,.btn-warning,.btn-success,.btn-info) {
+    background-color: var(--ab-dialog-accent) !important;
+    border-color: var(--ab-dialog-accent) !important;
+    color: #fff !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) :is(.modal-footer,.file-uploader) .btn-primary:not(:disabled,[aria-disabled="true"],.disabled,.btn-danger,.btn-warning,.btn-success,.btn-info):is(:hover,:focus-visible) {
+    background-color: var(--ab-dialog-hover) !important;
+    border-color: var(--ab-dialog-hover) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-footer :is(.btn-secondary,.btn-default):not(.btn-primary,.btn-danger,.btn-warning,.btn-success,.btn-info) {
+    background-color: var(--ab-dialog-soft) !important;
+    color: var(--ab-dialog-accent) !important;
+    border: 1px solid var(--ab-dialog-stroke) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal:is(:has(.frappe-control[data-fieldname="assign_to_me"]):has(.frappe-control[data-fieldname="assign_to"]), :has(.file-uploader)) .modal-footer :is(.btn-secondary,.btn-default):not(:disabled,[aria-disabled="true"],.disabled,.btn-primary,.btn-danger,.btn-warning,.btn-success,.btn-info):is(:hover,:focus-visible) {
+    background-color: var(--ab-dialog-accent) !important;
+    color: #fff !important;
+    border-color: var(--ab-dialog-accent) !important;
+}
+/* Native upload options. No reordering or display changes to their buttons;
+ * optional actions stay optional and the existing drag/drop area stays live. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area {
+    border-color: var(--ab-dialog-stroke) !important;
+    background-color: var(--ab-dialog-surface) !important;
+    background-color: color-mix(in srgb, var(--ab-dialog-surface) 78%, var(--ab-dialog-soft)) !important;
+    border-radius: 10px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area:is(:hover,:focus-within) {border-color: var(--ab-dialog-accent) !important;}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload {
+    vertical-align: top;
+    min-width: 84px;
+    max-width: 100%;
+    margin: 4px 2px;
+    padding: 10px 8px !important;
+    border: 1px solid var(--ab-dialog-stroke) !important;
+    background-color: var(--ab-dialog-surface) !important;
+    border-radius: 10px !important;
+    color: var(--ab-dialog-accent) !important;
+    font-weight: 550;
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .22s ease, color .2s ease !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload > svg {
+    width: 34px; height: 34px;
+    color: var(--ab-dialog-accent);
+    transform-origin: center;
+    transition: transform .25s cubic-bezier(.2,.7,.3,1.2), color .2s ease !important;
+}
+/* Recolor recognizable native line icons, not Google Drive logos or custom artwork. */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.5 22V19"]) > svg > circle[fill],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.0245 11.5H8"]) > svg > circle[fill],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M12.0469 17.9543"]) > svg > circle[fill],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M11.5 10.5H9.5"]) > svg > circle[fill] {
+    fill: var(--ab-dialog-soft) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.5 22V19"]) > svg [stroke],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.0245 11.5H8"]) > svg [stroke],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M12.0469 17.9543"]) > svg [stroke],
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M11.5 10.5H9.5"]) > svg [stroke] {
+    stroke: currentColor !important;
+    stroke-width: 1.25px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) {
+    background-color: var(--ab-dialog-soft) !important;
+    border-color: var(--ab-dialog-accent) !important;
+    color: var(--ab-dialog-hover) !important;
+    box-shadow: 0 5px 14px rgba(var(--ab-dialog-rgb),.15) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:not(:disabled,[aria-disabled="true"],.disabled):focus-visible {
+    outline: 2px solid var(--ab-dialog-accent) !important;
+    outline-offset: 2px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg {transform: translateY(-3px) scale(1.10);}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg {transform: scale(.95);}
+/* Frappe v15 renders distinct SVG path signatures for the four built-in
+ * sources. Match those rather than translated labels or ordinal position:
+ * Library, Link and Camera can be omitted. Unknown versions keep native art.
+ * CSS masks are purely decorative and preserve the original button and label. */
+@supports (mask-image: url("data:image/svg+xml,%3Csvg%3E%3C/svg%3E")) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.5 22V19"]) { --ab-source-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273.5%27%20width%3D%2718%27%20height%3D%2713%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M3%2013h18M12%2016.5V21m-4%200h8%27%2F%3E%3C%2Fsvg%3E"); }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.0245 11.5H8"]) { --ab-source-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%207V5a2%202%200%200%201%202-2h4l2%202h8a2%202%200%200%201%202%202v2M3%209h18v10a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%27%2F%3E%3Cpath%20d%3D%27M9%2015h6%27%2F%3E%3C%2Fsvg%3E"); }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M12.0469 17.9543"]) { --ab-source-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m10%2013%204-4m-6.5%206.5-1%201a4%204%200%200%200%205.7%205.7l4-4a4%204%200%200%200%200-5.7M16.5%208.5l1-1a4%204%200%200%200-5.7-5.7l-4%204a4%204%200%200%200%200%205.7%27%20transform%3D%27translate(1%200)%20scale(.95)%27%2F%3E%3C%2Fsvg%3E"); }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M11.5 10.5H9.5"]) { --ab-source-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.7%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%207h4l2-3h6l2%203h4a1%201%200%200%201%201%201v11a1%201%200%200%201-1%201H3a1%201%200%200%201-1-1V8a1%201%200%200%201%201-1z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2713%27%20r%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M18%2010h1%27%2F%3E%3C%2Fsvg%3E"); }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.5 22V19"]) > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.0245 11.5H8"]) > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M12.0469 17.9543"]) > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M11.5 10.5H9.5"]) > svg {
+        display: none;
+    }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.5 22V19"])::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.0245 11.5H8"])::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M12.0469 17.9543"])::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M11.5 10.5H9.5"])::before {
+        content: "";
+        display: block;
+        width: 28px;
+        height: 28px;
+        margin: 3px auto;
+        background-color: currentColor;
+        mask: var(--ab-source-icon) center / contain no-repeat;
+        transition: transform .25s cubic-bezier(.2,.7,.3,1.2), background-color .2s ease;
+    }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.5 22V19"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible)::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.0245 11.5H8"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible)::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M12.0469 17.9543"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible)::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M11.5 10.5H9.5"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible)::before {
+        transform: translateY(-3px) scale(1.10) rotate(-5deg);
+    }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.5 22V19"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M13.0245 11.5H8"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M12.0469 17.9543"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active::before,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload:has(> svg > path[d^="M11.5 10.5H9.5"]):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active::before {
+        transform: scale(.95);
+    }
+}
+@media(max-width: 575px) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload {min-width: 72px; padding: 8px 6px !important;}
+}
+@media(prefers-reduced-motion: reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload, html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload > svg, html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .modal .file-uploader .file-upload-area button.btn-file-upload::before {transition: none !important; transform: none !important;}
+}
+html[data-theme="test"][data-ab-test-animation="off"] .modal .file-uploader .file-upload-area button.btn-file-upload,
+html[data-theme="test"][data-ab-test-animation="off"] .modal .file-uploader .file-upload-area button.btn-file-upload > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .modal .file-uploader .file-upload-area button.btn-file-upload::before {
+    transition: none !important; transform: none !important;
+}
