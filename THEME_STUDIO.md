@@ -128,6 +128,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Standard enabled standalone Desk buttons use a single 1px light theme border and no inset outline. Secondary controls have softer typography; Assigned To, Created By and Tags use neutral text at rest with theme highlights on hover. Pointer focus no longer draws an extra outline; keyboard focus remains clearly visible.
 - Primary gradients use 96% and 80% of the active accent mixed with black instead of the former dark gradient. Add/New actions retain their original plus icon and receive a subtle raised gradient with hover emphasis. Native action labels/icons, existing Studio corner preferences, disabled/hidden states, connected button groups, semantic actions and the approved Filter/Group popup design remain unchanged. All seven themes, including Test dark-mode palette and reduced-motion handling. Verify on the real ERP after pulling.
 
+## Consistent text-action button sizing
+- Filter Add a Filter, Clear Filters and Apply Filters use a 44px minimum height, 14px font, 700 weight, 20px horizontal padding and 170px preferred minimum width on desktop. Buttons may wrap inside the existing popup; small screens use 40px height and natural widths.
+- Standard labeled page, dialog footer, comment/activity and child-table actions share the height and typography, with natural label widths. Icon-only, close/remove, sidebar picker, connected button groups, editor and semantic actions keep their native sizes. Existing theme colors, corners, hover effects, visibility and native handlers are preserved. Applies to all seven themes; live ERP verification required.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
