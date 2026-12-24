@@ -28,7 +28,7 @@
         {id:"sidebar",icon:"sidebar",name:"Sidebar",desc:"Workspace navigation, active color and icon appearance.",fields:[
             ["sidebarWidth","Desktop sidebar width","range",220,180,280,5],["sidebarRadius","Menu corner radius","range",8,0,24,2],["sidebarStyle","Selected menu style","choice","soft",[["soft","Soft"],["solid","Solid"],["line","Minimal"]]],["iconTiles","Icon background tiles","check",false]]},
         {id:"buttons",icon:"button",name:"Buttons",desc:"Style native page actions, Save and grid buttons.",fields:[
-            ["buttonRadius","Button corner radius","range",24,0,24,1],["buttonShadow","Button shadow","choice","soft",[["none","None"],["soft","Soft"],["deep","Deep"]]],["buttonHover","Button hover effect","check",true]]},
+            ["customButtonCorners","Use custom button corners","check",false],["buttonRadius","Custom corner radius","range",24,0,24,1],["buttonShadow","Button shadow","choice","soft",[["none","None"],["soft","Soft"],["deep","Deep"]]],["buttonHover","Button hover effect","check",true]]},
         {id:"cards",icon:"cards",name:"Workspace Cards",desc:"Number Cards, Shortcuts and Reports & Masters.",fields:[
             ["cardRadius","Card corner radius","range",8,0,24,1],["cardShadow","Card shadow","choice","soft",[["none","Flat"],["soft","Soft"],["deep","Deep"]]],["cardBorder","Show card border","check",true],["lift","Hover lift","check",false]]},
         {id:"form",icon:"form",name:"Form Design",desc:"Compact fields, section headers and tabs.",fields:[
@@ -115,7 +115,7 @@
             "--abts-side-ink":p.sidebarStyle==="solid"?"#ffffff":a,
             "--abts-side-shadow":p.sidebarStyle==="line"?"inset 3px 0 0 "+a:p.sidebarStyle==="solid"?"0 2px 6px rgba(31,41,55,.08)":"inset 3px 0 0 "+stroke,
             "--abts-icon-tile":p.iconTiles?"rgba("+rgb(a).join(",")+",.09)":"transparent",
-            "--abts-button-radius":p.buttonRadius+"px","--abts-button-shadow":shadow(p.buttonShadow),
+            "--abts-button-radius":p.customButtonCorners?p.buttonRadius+"px":"999px","--abts-button-shadow":shadow(p.buttonShadow),
             "--abts-button-hover":p.buttonHover?soft:"#ffffff","--abts-primary-hover":p.buttonHover?mix(a,"#000000",.13):a,
             "--abts-card-radius":p.cardRadius+"px","--abts-card-shadow":shadow(p.cardShadow),
             "--abts-card-border":p.cardBorder?"#dfe3e9":"transparent","--abts-hover-border":p.cardBorder?a:"transparent",

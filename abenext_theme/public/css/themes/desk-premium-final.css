@@ -18,9 +18,9 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
     --ab-final-primary-hover:var(--ab-final-deep);
 }
 html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]) body {
-    --ab-final-radius:var(--abts-button-radius,24px);
+    --ab-final-radius:var(--abts-button-radius,999px);
     --ab-final-primary-shadow:var(--abts-button-shadow,none);
-    --ab-final-outline-shadow:inset 0 0 0 1px var(--ab-final-accent),var(--abts-button-shadow,0 0 0 transparent);
+    --ab-final-outline-shadow:inset 0 0 0 1px var(--ab-final-accent);
     --ab-final-hover-bg:var(--abts-button-hover,var(--ab-final-soft));
     --ab-final-primary-hover:var(--abts-primary-hover,var(--ab-final-deep));
 }

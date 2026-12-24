@@ -119,6 +119,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - All seven themes use the Filter action visual language for standard primary/default/secondary/light Desk buttons, including form, workspace, list, report and child-table actions. Primary gradient, outline secondary, tinted hover, pill corners and consistent sprite contrast preserve original button dimensions and action handlers. Existing Filter/Group popovers, split picker controls, editor controls, semantic buttons, links, disabled colors and connected group geometry are excluded as appropriate. Reduced-motion and Test animation-off suppress movement.
 - Theme Studio's fresh button radius defaults to 24px and the button preview matches the gradient/outline design. Existing personal button radius/shadow/hover choices remain available; saved custom corners are not overwritten. No record/permission/backend changes. Verify popup layout and button interactions on the real ERP after pulling.
 
+## Viewport-safe dialogs, premium action corners and form activity
+- Standard title-section-based Frappe dialogs are constrained to the current viewport with a scrollable body and visible native footer. Hidden/disabled actions stay hidden/disabled, and search, fullscreen, minimized and custom dialogs are excluded. The compact modal header gains the approved Filter radial sheen. Dropdowns inside long dialogs can scroll within the body.
+- Earlier toolbar overrides are superseded for ordinary action buttons, including modal footer and child-table actions. Default corners are pill-shaped even for previously saved Studio settings. Existing radius values are retained; enable Buttons > Use custom button corners to reactivate a personal radius. Split controls, semantic actions, editor and picker controls remain excluded.
+- Actual native .comment-input-wrapper and .new-timeline structures receive theme-tinted headings, timeline markers, event cards and matching action buttons. The document sidebar receives a card surface, hover highlights, stats and audit details. No timestamps, comment editor, history, permissions, likes/follow or handlers are replaced. All seven themes, Studio palette and reduced-motion support retained. Browser/ERP visual verification required.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
