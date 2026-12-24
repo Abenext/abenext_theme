@@ -11,7 +11,8 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
     --ab-final-strong:color-mix(in srgb,var(--ab-final-accent) 96%,#000);
     --ab-final-deep:var(--ab-final-accent);
     --ab-final-deep:color-mix(in srgb,var(--ab-final-accent) 80%,#000);
-    --ab-final-radius:999px;
+    --ab-final-radius:8px;
+    --ab-final-neutral:color-mix(in srgb,var(--ab-final-surface) 94%,var(--text-color,#293548));
     --ab-final-button-border:var(--ab-workspace-stroke,var(--border-color,#d8dee6));
     --ab-final-button-border:color-mix(in srgb,var(--ab-final-accent) 27%,var(--ab-final-surface));
     --ab-final-button-hover-border:color-mix(in srgb,var(--ab-final-accent) 48%,var(--ab-final-surface));
@@ -21,7 +22,7 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
     --ab-final-primary-hover:var(--ab-final-deep);
 }
 html[data-ab-studio="on"]:is([data-theme="water"][data-ab-studio-theme="water"], [data-theme="abenext"][data-ab-studio-theme="abenext"], [data-theme="amna"][data-ab-studio-theme="amna"], [data-theme="royal"][data-ab-studio-theme="royal"], [data-theme="emerald"][data-ab-studio-theme="emerald"], [data-theme="titanium"][data-ab-studio-theme="titanium"], [data-theme="test"][data-ab-studio-theme="test"]) body {
-    --ab-final-radius:var(--abts-button-radius,999px);
+    --ab-final-radius:var(--abts-button-radius,8px);
     --ab-final-primary-shadow:var(--abts-button-shadow,none);
     --ab-final-outline-shadow:none;
     --ab-final-hover-bg:var(--abts-button-hover,var(--ab-final-soft));
@@ -136,20 +137,20 @@ html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="a
     border-radius:var(--ab-final-radius)!important;
 }
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-secondary,.btn-default,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link,.btn-reset,.btn-modal-close,.btn-modal-minimize,.close,.btn-file-upload,.btn-danger,.btn-warning,.btn-success,.btn-info,.btn-outline-danger,.btn-outline-warning,.btn-outline-success,.btn-outline-info,.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.dropdown-item,.btn-social,.ab-filter-close,.filter-popover *,.group-by-popover *,.modal-header *,.popover-header *,.abts-root *,.abts-preview *,.filter-selector *,.sort-selector *,.group-by-selector *,.link-field *,.ql-toolbar *,.frappe-control[data-fieldtype="Check"] *) {
-    font-weight:550!important;
+    font-weight:500!important;
     transition:background-color .18s ease,box-shadow .18s ease,color .18s ease,transform .18s ease!important;
 }
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-secondary,.btn-default,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link,.btn-reset,.btn-modal-close,.btn-modal-minimize,.close,.btn-file-upload,.btn-danger,.btn-warning,.btn-success,.btn-info,.btn-outline-danger,.btn-outline-warning,.btn-outline-success,.btn-outline-info,.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.dropdown-item,.btn-social,.ab-filter-close,.filter-popover *,.group-by-popover *,.modal-header *,.popover-header *,.abts-root *,.abts-preview *,.filter-selector *,.sort-selector *,.group-by-selector *,.link-field *,.ql-toolbar *,.frappe-control[data-fieldtype="Check"] *).btn-primary:not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading) {
-    background:linear-gradient(135deg,var(--ab-final-strong),var(--ab-final-deep))!important;
+    background:var(--ab-final-strong)!important;
     border-color:transparent!important;
     color:#fff!important;
     box-shadow:var(--ab-final-primary-shadow)!important;
     --ab-final-icon-color:#fff;
 }
 html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-secondary,.btn-default,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link,.btn-reset,.btn-modal-close,.btn-modal-minimize,.close,.btn-file-upload,.btn-danger,.btn-warning,.btn-success,.btn-info,.btn-outline-danger,.btn-outline-warning,.btn-outline-success,.btn-outline-info,.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.dropdown-item,.btn-social,.ab-filter-close,.filter-popover *,.group-by-popover *,.modal-header *,.popover-header *,.abts-root *,.abts-preview *,.filter-selector *,.sort-selector *,.group-by-selector *,.link-field *,.ql-toolbar *,.frappe-control[data-fieldtype="Check"] *):not(.btn-primary,.btn-light):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading) {
-    background:var(--ab-final-surface)!important;
-    color:var(--ab-final-accent)!important;
-    border-color:var(--ab-final-button-border)!important;
+    background:var(--ab-final-neutral)!important;
+    color:var(--text-color,#293548)!important;
+    border-color:transparent!important;
     box-shadow:var(--ab-final-outline-shadow)!important;
     --ab-final-icon-color:var(--ab-final-accent);
 }

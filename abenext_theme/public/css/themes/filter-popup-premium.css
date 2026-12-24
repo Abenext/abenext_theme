@@ -119,17 +119,11 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons > div {display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters) {
     border-radius:999px!important;
-    box-sizing:border-box;
-    height:auto!important;
-    min-height:44px!important;
-    min-width:min(170px,100%)!important;
-    max-width:100%;
-    padding:6px 20px!important;
-    font-size:14px!important;
-    font-weight:700!important;
-    line-height:1.35!important;
+    min-height:32px;
+    padding:5px 12px!important;
+    font-weight:650!important;
+    line-height:1.4;
     white-space:normal;
-    overflow-wrap:anywhere;
     box-shadow:none!important;
     transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
 }
@@ -190,15 +184,4 @@ html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popove
 html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible),
 html[data-theme="test"][data-ab-test-animation="off"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active {
     transition:none!important;transform:none!important;
-}
-
-/* Allow the three full-size action buttons to wrap within narrow popovers. */
-html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons > div {min-width:0;max-width:100%;justify-content:flex-end;}
-@media (max-width:575.98px) {
-    html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters) {
-        min-width:0!important;
-        min-height:40px!important;
-        padding:5px 18px!important;
-        font-size:13px!important;
-    }
 }
