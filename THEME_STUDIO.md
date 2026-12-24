@@ -180,6 +180,12 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Existing published designs are reused. Test with /login?abenext_login_debug=1 in an incognito window: the banner reports whether the design applied, was not saved, an asset/API failed, or the template was not recognized. No banner on normal login. If necessary /login?abenext_login_default=1 retains original login.
 - Confirm the installed site's login layout and authentication flows after updating; custom templates other than the recognized layouts may need a dedicated adapter.
 
+## Abenext Game Zone
+- Desk navbar Games opens a separate static page containing Snake, Space Runner, Car Racing and a 16-card memory match game (no wagering). Supports keyboard/WASD, touch arrows, pause, restart, and local best scores. Games pause when the page loses focus. The launcher does not navigate away from the active ERP record.
+- The launcher prepares the offline cache in the background on an online Desk visit. Open Game Zone once, confirm "Ready for offline play", and bookmark the exact /assets/abenext_theme/games/index.html URL. HTTPS and service-worker-capable browsers are required for offline access; private browsing, storage clearing/eviction, or failed first-time setup can prevent offline access. A completely unloaded ERP page cannot show the launcher during an outage, but the prepared bookmarked game URL can still open.
+- The worker is scoped to /assets/abenext_theme/games/ and caches only four explicitly listed static game assets. It never handles /app, login, APIs, credentials or ERP records. No backend calls or user identity for game logic; best scores and theme preference stay in local browser storage. All themes inherit matching accent colors. Online indicator reflects browser connectivity, not ERP server health.
+- After update, test on the actual site: prepare online, disconnect network, reopen bookmarked page, play all four games, reconnect and use Back to ERP. No site schema changes.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

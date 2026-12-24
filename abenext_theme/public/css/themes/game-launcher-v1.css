@@ -1,0 +1,11 @@
+/* Dedicated launcher, without restyling existing navbar or Desk buttons. */
+.abe-game-nav-item{display:flex;align-items:center;flex-shrink:0;margin:0 6px;list-style:none}
+.abe-game-nav-item .abe-game-launcher{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border:1px solid #ffffff40;border-radius:8px;color:#fff!important;background:#ffffff12;text-decoration:none!important;font-size:12px;font-weight:650;line-height:1.2;white-space:nowrap;transition:background .18s,transform .18s}
+.abe-game-nav-item .abe-game-launcher:hover{background:#ffffff2b;transform:translateY(-1px)}
+.abe-game-nav-item .abe-game-launcher:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.abe-game-launcher svg{display:block;flex-shrink:0;color:inherit;stroke:currentColor;fill:none}
+.abe-game-nav-item.abe-game-offline .abe-game-launcher{border-color:#ffd994;background:#ffffff22}
+.abe-game-nav-item.abe-game-floating{position:fixed;left:14px;bottom:16px;z-index:1010;margin:0}
+.abe-game-floating .abe-game-launcher{background:#24334a;color:white!important;box-shadow:0 5px 15px #0003}
+@media(max-width:950px){.abe-game-nav-item:not(.abe-game-floating) .abe-game-launcher span{display:none}.abe-game-nav-item{margin:0 3px}.abe-game-nav-item .abe-game-launcher{padding:6px}}
+@media(prefers-reduced-motion:reduce){.abe-game-nav-item .abe-game-launcher{transition:none}}
