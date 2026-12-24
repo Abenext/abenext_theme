@@ -1,0 +1,70 @@
+/* Test-only compact rail: center module icons independently of native submenu
+ * arrows. Expanded mode uses the existing Navigator rules. */
+@media(min-width:992px){
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item,html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-favorite-link {
+        position:relative;
+        box-sizing:border-box!important;
+        min-height:max(34px,var(--ab-sb-row,32px))!important;
+        height:max(34px,var(--ab-sb-row,32px))!important;
+        padding-inline:2px!important;
+        gap:0!important;
+        justify-content:center!important;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item > .item-anchor {
+        display:flex!important;
+        flex:1 1 100%!important;
+        width:100%!important;
+        min-width:0!important;
+        height:100%;
+        margin:0!important;
+        padding:0!important;
+        gap:0!important;
+        justify-content:center!important;
+        align-items:center!important;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item > .sidebar-item-control {
+        position:absolute!important;
+        inset-inline-end:1px;
+        inset-block-start:50%;
+        transform:translateY(-50%);
+        width:auto!important;
+        margin:0!important;
+        padding:0!important;
+        z-index:1;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item > .sidebar-item-control .drop-icon:not(.hidden) {
+        display:grid!important;
+        place-items:center;
+        width:15px!important;
+        min-width:15px!important;
+        height:22px!important;
+        margin:0!important;
+        padding:0!important;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item > .sidebar-item-control .drop-icon svg {
+        width:11px!important;height:11px!important;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item .sidebar-item-icon,html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-favorite-link .ab-test-favorite-icon {
+        margin:0!important;
+        padding:0!important;
+        display:inline-flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        background:transparent!important;
+        box-shadow:none!important;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .sidebar-child-item {
+        padding-inline:0!important;
+        margin-inline:0!important;
+        border-inline:0!important;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-section > .sidebar-item-container,
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .sidebar-child-item > .sidebar-item-container {
+        margin-inline:0!important;
+    }
+    html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-section .standard-sidebar-label {
+        min-height:18px!important;
+        margin-block:2px!important;
+        justify-content:center!important;
+    }
+}

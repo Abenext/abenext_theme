@@ -39,6 +39,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Studio > Sidebar > Workspace search toggles the new field. Preview remains illustrative; new settings default to enabled, and old saved widths, sizes and favorites are preserved. Default expanded width for fresh Test preferences is 232px.
 - Production themes unchanged. No new Page or migration required.
 
+## Test sidebar hover expansion
+- The Test compact sidebar expands temporarily when a desktop mouse enters and returns to icon-only when the mouse exits. The top toggle pins it open or returns to compact mode. Keyboard focus can expand the rail; touch users retain manual toggle, and small screens use the native expanded overlay.
+- ABE Theme Settings > Auto Expand on Hover is on by default and can be disabled. Fresh Test preferences start compact; existing users retain their saved compact/normal choice. Temporary expansion never saves preferences. Native search, favorites and submenu controls remain in expanded mode.
+- Compact row icons are centered independently of submenu arrows, including nested rows. Other themes are unchanged.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
