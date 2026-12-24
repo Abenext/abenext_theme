@@ -104,6 +104,11 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Native Add Group and Filter selects use customizable pickers on supporting desktop browsers. Other browsers and touch devices retain their OS picker, where option hover color is not guaranteed.
 - Popup and toolbar X glyphs are bold 16px, with rotation and scale on hover. The separate 12px Link-field icons and native events remain unchanged. All seven themes, personal colors and reduced-motion preferences are supported. Live visual testing is required.
 
+## Premium Filter popup (all themes)
+- Native FilterGroup popovers receive a theme-gradient header, an accessible Close button, subtle neutral fields, and rounded Add/Clear/Apply buttons. Header uses the generic translated Filters label for every DocType. Existing per-row remove icons, editable field types, autocomplete suggestions, keyboard selection, dropdown arrows and filter handlers remain intact.
+- Close follows Frappe's existing popover hide behavior, which applies current filters. It does not clear or discard them. Native values, including any pre-existing invalid filter, are not changed by the visual enhancement.
+- Supports all seven palettes, Studio accent overrides, Test dark mode, small screens and reduced motion. No migration required. Verify real popover placement and filter events after deployment.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

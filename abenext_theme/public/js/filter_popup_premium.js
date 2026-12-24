@@ -1,0 +1,61 @@
+/* Decorate native FilterGroup Bootstrap popovers without replacing events.
+ * Close deliberately uses the native hide path (which applies current filters).
+ */
+(() => {
+    "use strict";
+    const $ = window.jQuery;
+    if (!$) return;
+    const svgNS = "http://www.w3.org/2000/svg";
+    const translate = (s) => typeof window.__ === "function" ? window.__(s) : s;
+    function glyph(path, fill) {
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        const p = document.createElementNS(svgNS, "path");
+        p.setAttribute("d", path);
+        p.setAttribute("fill", fill ? "currentColor" : "none");
+        if (!fill) {
+            p.setAttribute("stroke", "currentColor");
+            p.setAttribute("stroke-width", "2.6");
+            p.setAttribute("stroke-linecap", "round");
+        }
+        svg.append(p);
+        return svg;
+    }
+    function decorate(event) {
+        const trigger = event.target;
+        if (!trigger || typeof trigger.getAttribute !== "function") return;
+        const id = trigger.getAttribute("aria-describedby");
+        const popup = id && document.getElementById(id);
+        if (!popup || !popup.matches(".filter-popover.popover")) return;
+        const body = popup.querySelector(":scope > .popover-body");
+        if (!body || !body.querySelector(":scope > .filter-area") || body.querySelector(":scope > .ab-filter-heading")) return;
+        const header = document.createElement("div");
+        header.className = "ab-filter-heading";
+        const symbol = glyph("M3 4h18l-7 8v6l-4 2v-8L3 4Z", true);
+        symbol.setAttribute("class", "ab-filter-symbol");
+        const title = document.createElement("span");
+        title.className = "ab-filter-caption";
+        title.textContent = translate("Filters");
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "ab-filter-close";
+        close.setAttribute("aria-label", translate("Close filters"));
+        close.title = translate("Close filters");
+        close.append(glyph("M6 6l12 12M18 6 6 18", false));
+        close.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            $(trigger).popover("hide");
+            if (trigger.isConnected) trigger.focus({preventScroll:true});
+        });
+        header.append(symbol, title, close);
+        body.prepend(header);
+        // Popper must account for the header height when it is inserted.
+        // Bootstrap handles the first positioning pass after inserted.
+        if (event.type === "shown") $(trigger).popover("update");
+    }
+    $(document).off("inserted.bs.popover.abFilterPremium shown.bs.popover.abFilterPremium")
+        .on("inserted.bs.popover.abFilterPremium shown.bs.popover.abFilterPremium", decorate);
+})();
