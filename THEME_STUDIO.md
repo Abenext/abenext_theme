@@ -141,6 +141,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - ChannelTek has a dedicated orange Pixel Flow thumbnail, scoped to its switcher card. The live theme colors, other theme cards and native switch actions are unchanged.
 - If the menu still shows seven entries, verify the server checkout contains this commit, rebuild the app, clear site caches, restart and hard-refresh the Desk. Inspect the Network tab for `abenext_theme_switcher_v2.js` if needed. A stale browser/server asset is a possible cause, not a confirmed live diagnosis.
 
+## Theme-aware editable field colors
+- All eight Desk palettes use a soft 8% active-accent tint on editable text, numeric, date, Link, Select and multiline controls in forms, child tables, list/report filters and standard dialogs, including Filter and Group By popovers. Border tint and focus ring follow the active accent and Theme Studio overrides; the Studio sample fields match.
+- Existing field sizes, link edge widths, input arrows, read-only/disabled styles, validation indicators, specialist editors, navbar search, buttons, login and business logic are unchanged. The Test dark list/workspace/dialog palette uses its dark surface and light ink. No migration required. Visual verification on the deployed ERP is still required.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

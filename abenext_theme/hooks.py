@@ -55,6 +55,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/desk-premium-final.css",
     "/assets/abenext_theme/css/themes/desk-final-refinements.css",
     "/assets/abenext_theme/css/themes/theme-switcher-v2.css",
+    "/assets/abenext_theme/css/themes/theme-input-fields.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher_v2.js",

@@ -1,0 +1,49 @@
+/* Editable Desk fields inherit the active theme, including Studio palettes.
+ * The old per-theme TMC palette used fixed cyan input backgrounds and grey
+ * editable Link/Select controls. Replace only their colors. Read-only,
+ * disabled, invalid, specialist and hidden field behavior stays native.
+ * Never style input wrappers or change sizes, padding, border widths,
+ * dropdown arrows, keyboard behavior, field values or validation.
+ */
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) body :is(.std-form-layout .frappe-control, .form-grid .field-area, .grid-form .frappe-control, .page-container .page-form, .page-container .standard-filter-section, .page-container .list-filters, .page-container .list-sidebar, .modal > .modal-dialog > .modal-content > .modal-body, .filter-popover.popover > .popover-body > .filter-area .filter-box, .group-by-popover.popover > .popover-body > .group-by-box, .report-view .datatable .dt-cell__edit) :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"],[type="hidden"],[type="range"],[type="color"],[type="button"],[type="submit"],[type="reset"],[type="image"]),textarea.form-control,select.form-control,.table-multiselect .awesomplete > input:not([type="hidden"])):not(:disabled,[readonly],[aria-readonly="true"],[aria-disabled="true"],.disabled,.like-disabled-input,.like-disabled-input *,.has-error,.has-error *,.is-invalid,.is-invalid *,.invalid,[aria-invalid="true"],[aria-invalid="true"] *,[aria-disabled="true"] *,[aria-readonly="true"] *,.has-danger,.has-danger *,.abts-root *,.abts-preview *,.ql-toolbar *,.ql-container *,.navbar *,.theme-grid *) {
+    --ab-field-accent:var(--ab-workspace-accent,#a30d26);
+    --ab-field-surface:#fff;
+    --ab-field-ink:#293548;
+    --ab-field-muted:#667085;
+    --ab-field-bg:var(--ab-workspace-soft,#fff0f3);
+    --ab-field-bg:color-mix(in srgb,var(--ab-field-accent) 8%,var(--ab-field-surface));
+    --ab-field-border:var(--ab-workspace-stroke,#f1c7cf);
+    --ab-field-border:color-mix(in srgb,var(--ab-field-accent) 26%,var(--ab-field-surface));
+    --ab-field-ring:0 0 0 2px color-mix(in srgb,var(--ab-field-accent) 16%,transparent);
+    background-color:var(--ab-field-bg)!important;
+    border-color:var(--ab-field-border)!important;
+    color:var(--ab-field-ink)!important;
+}
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) body :is(.std-form-layout .frappe-control, .form-grid .field-area, .grid-form .frappe-control, .page-container .page-form, .page-container .standard-filter-section, .page-container .list-filters, .page-container .list-sidebar, .modal > .modal-dialog > .modal-content > .modal-body, .filter-popover.popover > .popover-body > .filter-area .filter-box, .group-by-popover.popover > .popover-body > .group-by-box, .report-view .datatable .dt-cell__edit) :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"],[type="hidden"],[type="range"],[type="color"],[type="button"],[type="submit"],[type="reset"],[type="image"]),textarea.form-control,select.form-control,.table-multiselect .awesomplete > input:not([type="hidden"])):not(:disabled,[readonly],[aria-readonly="true"],[aria-disabled="true"],.disabled,.like-disabled-input,.like-disabled-input *,.has-error,.has-error *,.is-invalid,.is-invalid *,.invalid,[aria-invalid="true"],[aria-invalid="true"] *,[aria-disabled="true"] *,[aria-readonly="true"] *,.has-danger,.has-danger *,.abts-root *,.abts-preview *,.ql-toolbar *,.ql-container *,.navbar *,.theme-grid *)::placeholder {
+    color:var(--ab-field-muted)!important;
+    opacity:1;
+}
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) body :is(.std-form-layout .frappe-control, .form-grid .field-area, .grid-form .frappe-control, .page-container .page-form, .page-container .standard-filter-section, .page-container .list-filters, .page-container .list-sidebar, .modal > .modal-dialog > .modal-content > .modal-body, .filter-popover.popover > .popover-body > .filter-area .filter-box, .group-by-popover.popover > .popover-body > .group-by-box, .report-view .datatable .dt-cell__edit) :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"],[type="hidden"],[type="range"],[type="color"],[type="button"],[type="submit"],[type="reset"],[type="image"]),textarea.form-control,select.form-control,.table-multiselect .awesomplete > input:not([type="hidden"])):not(:disabled,[readonly],[aria-readonly="true"],[aria-disabled="true"],.disabled,.like-disabled-input,.like-disabled-input *,.has-error,.has-error *,.is-invalid,.is-invalid *,.invalid,[aria-invalid="true"],[aria-invalid="true"] *,[aria-disabled="true"] *,[aria-readonly="true"] *,.has-danger,.has-danger *,.abts-root *,.abts-preview *,.ql-toolbar *,.ql-container *,.navbar *,.theme-grid *):hover:not(:focus) {
+    border-color:color-mix(in srgb,var(--ab-field-accent) 45%,var(--ab-field-surface))!important;
+}
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) body :is(.std-form-layout .frappe-control, .form-grid .field-area, .grid-form .frappe-control, .page-container .page-form, .page-container .standard-filter-section, .page-container .list-filters, .page-container .list-sidebar, .modal > .modal-dialog > .modal-content > .modal-body, .filter-popover.popover > .popover-body > .filter-area .filter-box, .group-by-popover.popover > .popover-body > .group-by-box, .report-view .datatable .dt-cell__edit) :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"],[type="hidden"],[type="range"],[type="color"],[type="button"],[type="submit"],[type="reset"],[type="image"]),textarea.form-control,select.form-control,.table-multiselect .awesomplete > input:not([type="hidden"])):not(:disabled,[readonly],[aria-readonly="true"],[aria-disabled="true"],.disabled,.like-disabled-input,.like-disabled-input *,.has-error,.has-error *,.is-invalid,.is-invalid *,.invalid,[aria-invalid="true"],[aria-invalid="true"] *,[aria-disabled="true"] *,[aria-readonly="true"] *,.has-danger,.has-danger *,.abts-root *,.abts-preview *,.ql-toolbar *,.ql-container *,.navbar *,.theme-grid *):focus {
+    background-color:var(--ab-field-surface)!important;
+    border-color:var(--ab-field-accent)!important;
+    box-shadow:var(--ab-field-ring)!important;
+}
+/* Dark Test mode already applies to lists, workspaces and popup surfaces.
+ * Standard light form pages remain light, as in the existing Test design.
+ * Reuse the existing dark ink/surface/accent tokens when available.
+ */
+html[data-theme="test"][data-ab-test-appearance="dark"] body :is(.std-form-layout .frappe-control, .form-grid .field-area, .grid-form .frappe-control, .page-container .page-form, .page-container .standard-filter-section, .page-container .list-filters, .page-container .list-sidebar, .modal > .modal-dialog > .modal-content > .modal-body, .filter-popover.popover > .popover-body > .filter-area .filter-box, .group-by-popover.popover > .popover-body > .group-by-box, .report-view .datatable .dt-cell__edit) :is(input.form-control:not([type="checkbox"],[type="radio"],[type="file"],[type="hidden"],[type="range"],[type="color"],[type="button"],[type="submit"],[type="reset"],[type="image"]),textarea.form-control,select.form-control,.table-multiselect .awesomplete > input:not([type="hidden"])):not(:disabled,[readonly],[aria-readonly="true"],[aria-disabled="true"],.disabled,.like-disabled-input,.like-disabled-input *,.has-error,.has-error *,.is-invalid,.is-invalid *,.invalid,[aria-invalid="true"],[aria-invalid="true"] *,[aria-disabled="true"] *,[aria-readonly="true"] *,.has-danger,.has-danger *,.abts-root *,.abts-preview *,.ql-toolbar *,.ql-container *,.navbar *,.theme-grid *):is(.page-container:has(.frappe-list) *,[data-page-route="Workspaces"] *,.modal *,.filter-popover *,.group-by-popover *) {
+    --ab-field-accent:var(--ab-pop-accent,#ffc0ce);
+    --ab-field-surface:var(--ab-pop-surface,#202b3b);
+    --ab-field-ink:var(--ab-pop-ink,#e8edf4);
+    --ab-field-muted:#b5c0cf;
+}
+/* Keep the existing Studio sample layout; preview the user's chosen
+ * accent with the same tint as the live editable fields. */
+html[data-theme]:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) .abts-preview .abts-demo-input {
+    background-color:color-mix(in srgb,var(--abts-accent,#a30d26) 8%,#fff);
+    border-color:color-mix(in srgb,var(--abts-accent,#a30d26) 26%,#fff);
+}
