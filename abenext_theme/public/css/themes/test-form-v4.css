@@ -523,7 +523,7 @@ html[data-theme="test"] .std-form-layout .awesomplete > ul > li {
 html[data-theme="test"] .std-form-layout .awesomplete > ul > li:is(:hover,[aria-selected="true"]) {
     background: #f9e6ec !important;
     color: var(--ab-test-accent) !important;
-    box-shadow: inset 3px 0 0 var(--ab-test-accent);
+    box-shadow: none;
 }
 
 html[data-theme="test"] .std-form-layout .awesomplete > ul > li:is(:hover,[aria-selected="true"]) :is(a,span,mark,p) {

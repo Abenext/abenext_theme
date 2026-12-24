@@ -373,7 +373,7 @@ html[data-theme="test"] .navbar .awesomplete > ul > li {
 html[data-theme="test"] .navbar .awesomplete > ul > li:is(:hover,[aria-selected="true"]) {
     background: #f9e6ec !important;
     color: #a30d26 !important;
-    box-shadow: inset 3px 0 0 #a30d26;
+    box-shadow: none;
 }
 
 html[data-theme="test"] .navbar .awesomplete > ul > li:is(:hover,[aria-selected="true"]) :is(a,span,mark) {

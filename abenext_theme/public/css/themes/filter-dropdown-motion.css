@@ -38,14 +38,14 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]):not([aria-disabled="true"],.disabled):is(:hover,:focus-visible,[aria-selected="true"]) {
     background:var(--ab-pick-soft)!important;
     color:var(--ab-pick-accent)!important;
-    box-shadow:inset 3px 0 0 var(--ab-pick-accent)!important;
+    box-shadow:none!important;
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]):not([aria-disabled="true"],.disabled):is(:hover,:focus-visible,[aria-selected="true"]) :is(a,p,strong,b,span,small,mark,.text-muted,.link-option) {
     color:var(--ab-pick-accent)!important;
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="option"]):not([aria-disabled="true"],.disabled):is(:hover,:focus-visible,[aria-selected="true"]) mark {background:transparent!important;}
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"], [data-theme="test"]) :is(.filter-popover.popover,.group-by-popover.popover) .awesomplete > :is(ul,[role="listbox"]):has(> :is(li,[role="option"]):hover) > :is(li,[role="option"])[aria-selected="true"]:not(:hover) {
-    box-shadow:inset 2px 0 0 var(--ab-pick-line)!important;
+    box-shadow:none!important;
 }
 /* Native select picker enhancement; older browsers and touch devices
  * keep the original OS picker. No replacement nodes or events. */
