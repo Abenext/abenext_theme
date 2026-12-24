@@ -124,6 +124,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Earlier toolbar overrides are superseded for ordinary action buttons, including modal footer and child-table actions. Default corners are pill-shaped even for previously saved Studio settings. Existing radius values are retained; enable Buttons > Use custom button corners to reactivate a personal radius. Split controls, semantic actions, editor and picker controls remain excluded.
 - Actual native .comment-input-wrapper and .new-timeline structures receive theme-tinted headings, timeline markers, event cards and matching action buttons. The document sidebar receives a card surface, hover highlights, stats and audit details. No timestamps, comment editor, history, permissions, likes/follow or handlers are replaced. All seven themes, Studio palette and reduced-motion support retained. Browser/ERP visual verification required.
 
+## Lighter action buttons and creation actions
+- Standard enabled standalone Desk buttons use a single 1px light theme border and no inset outline. Secondary controls have softer typography; Assigned To, Created By and Tags use neutral text at rest with theme highlights on hover. Pointer focus no longer draws an extra outline; keyboard focus remains clearly visible.
+- Primary gradients use 96% and 80% of the active accent mixed with black instead of the former dark gradient. Add/New actions retain their original plus icon and receive a subtle raised gradient with hover emphasis. Native action labels/icons, existing Studio corner preferences, disabled/hidden states, connected button groups, semantic actions and the approved Filter/Group popup design remain unchanged. All seven themes, including Test dark-mode palette and reduced-motion handling. Verify on the real ERP after pulling.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench
