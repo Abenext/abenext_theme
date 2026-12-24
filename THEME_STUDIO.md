@@ -21,6 +21,13 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 ## List View height
 - The dedicated List density stylesheet enforces the selected 28–52px height on native List View headers and data rows in light mode, rather than only setting their minimum height. Desktop rows use the chosen height; mobile retains a 36px minimum. Existing saved settings work without re-applying. Restore Default disables these overrides. The test harness uses Frappe v15-style row markup, not a deployed ERP instance.
 
+## Test workspace sidebar
+
+- Test only: compact 32px menu rows, 210px default desktop width, tighter icons, soft active and hover states. Existing icon-only toggle and ABE Theme Settings remain the mode control. On smaller screens rows keep at least 40px and the native sidebar overlay is preserved.
+- Studio > Sidebar adds Test-only row height, menu font/icon size, icon ink, hover, animation and Favorites visibility. Draft/Apply and Restore Default retain the existing behavior. Applied personal Studio design controls target the light interface.
+- In expanded mode, hover/focus a public root workspace and click its star to pin/unpin it. Favorites are based on existing native links, not a workspace reorder or a permissions change. Favorites are per user/browser, limited to 20, excluded from edit mode, and retained separately when Studio design resets. Icon-only mode shows pinned shortcuts; expand to edit pins.
+- The six production themes receive no sidebar styling or controls from this experiment.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

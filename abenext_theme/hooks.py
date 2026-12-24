@@ -33,13 +33,15 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/test-desk-v6.css",
     "/assets/abenext_theme/css/themes/theme-studio-v4.css",
     "/assets/abenext_theme/css/themes/theme-studio-list-density.css",
+    "/assets/abenext_theme/css/themes/test-sidebar-modern.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher.js",
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons.js",
     "/assets/abenext_theme/js/test_desk_v6.js",
-    "/assets/abenext_theme/js/theme_studio_v4.js",
+    "/assets/abenext_theme/js/theme_studio_v5.js",
+    "/assets/abenext_theme/js/test_sidebar_modern.js",
 ]
 
 # Add the user's active Company display name/logo to the serialized desk boot.
