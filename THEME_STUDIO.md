@@ -52,6 +52,10 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - Native form tabs (Details, Dashboard, Inventory, etc.) have a 14px label, 42px minimum height and 14px horizontal padding across the six production themes and Test. Narrow screens use 11px horizontal padding; native scrolling, active colors and functionality are unchanged.
 - The Studio form preview uses proportionally larger labels. No new preference, migration or reset is needed.
 
+## Form sidebar plus hover
+- Native Assigned To, Attachments, Tags, Share and Reviews add buttons get a short theme-colored circular highlight, SVG quarter-turn and 15% zoom on hover or keyboard focus. Click gives a subtle press effect. Mouse exit restores the normal icon. No native button dimensions, visibility, permissions or event handlers are changed.
+- All six themes and Test use their current accent, including applied personal Studio colors. Reduced-motion and Test animation-off preferences suppress movement. No migration is needed.
+
 ## Upgrade
 ```bash
 cd ~/abenext-bench

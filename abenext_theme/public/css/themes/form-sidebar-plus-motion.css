@@ -1,0 +1,53 @@
+/* Theme-colored micro-interaction for native document sidebar add buttons.
+ * Animate only the SVG, so the hit area and nearby text never move.
+ * Preserve native visibility, permissions, dimensions, handlers and markup.
+ * No JS or repeated animation. Keyboard focus has the same feedback.
+ */
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled) {
+    --ab-plus-accent: var(--ab-workspace-accent, var(--primary));
+    --ab-plus-rgb: var(--ab-workspace-rgb, 100, 116, 139);
+    border-radius: 50% !important;
+    transition: background-color 180ms ease, box-shadow 220ms ease, color 180ms ease !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled) > svg {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 280ms cubic-bezier(.22, .75, .25, 1.22) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible) {
+    background-color: rgba(var(--ab-plus-rgb), .12) !important;
+    color: var(--ab-plus-accent) !important;
+    --icon-stroke: var(--ab-plus-accent) !important;
+    box-shadow: 0 0 0 3px rgba(var(--ab-plus-rgb), .09), 0 2px 7px rgba(var(--ab-plus-rgb), .12) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible) > svg {
+    color: var(--ab-plus-accent) !important;
+    --icon-stroke: var(--ab-plus-accent) !important;
+    transform: rotate(90deg) scale(1.15) !important;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):focus-visible {
+    outline: 2px solid var(--ab-plus-accent) !important;
+    outline-offset: 2px;
+}
+html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible):active > svg {
+    transform: rotate(90deg) scale(.94) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled),
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled) > svg {
+        transition: none !important;
+    }
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible) > svg,
+    html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible):active > svg {
+        transform: none !important;
+    }
+}
+/* Respect Test's existing animation-off preference without removing focus. */
+html[data-theme="test"][data-ab-test-animation="off"] .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled) {
+    transition: none !important;
+}
+html[data-theme="test"][data-ab-test-animation="off"] .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled) > svg,
+html[data-theme="test"][data-ab-test-animation="off"] .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible):active > svg {
+    transition: none !important;
+    transform: none !important;
+}
