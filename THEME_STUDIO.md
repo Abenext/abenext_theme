@@ -76,7 +76,7 @@ Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Wa
 - The existing unsaved theme tint remains for dirty forms. Continuous pulsing is replaced by a short hover interaction. Test animation-off and system reduced-motion preferences suppress movement.
 
 ## Transparent Link actions
-- All seven themes: native Link field clear (X) and open (arrow) controls have transparent wrappers, larger 20px theme-colored glyphs with a 3.4-unit stroke, and short rotation/slide/zoom feedback. Main forms, expanded child rows, and dialog Link controls share the native markup. Hidden/permission-restricted actions and native events are preserved; visible icons get additional space at the input edge. Unknown browsers retain original SVG artwork.
+- All seven themes: native Link field clear (X) and open (arrow) controls have transparent wrappers, compact 12px theme-colored glyphs with a 3.4-unit stroke, and short rotation/slide/zoom feedback. Main forms, expanded child rows, and dialog Link controls share the native markup. Hidden/permission-restricted actions and native events are preserved; visible icons get additional space at the input edge. Unknown browsers retain original SVG artwork.
 - The added Save sizing and motion overrides have been removed, restoring the existing theme's original Save styling. Reduced-motion and Test animation-off still disable Link icon movement. No migration needed.
 
 ## Upgrade

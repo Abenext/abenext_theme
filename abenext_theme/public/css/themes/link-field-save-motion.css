@@ -1,4 +1,4 @@
-/* Native Frappe Link field controls: larger, bolder glyphs.
+/* Native Frappe Link field controls: compact, bold glyphs.
  * All seven ABE themes, including applied personal Studio colors.
  * Keep the native positioning, hide/show rules, permissions, handlers and
  * keyboard behavior. Do not force hidden clear/open actions to be visible.
@@ -23,8 +23,8 @@ html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data
     vertical-align: middle;
 }
 html:is([data-theme="water"], [data-theme="abenext"], [data-theme="amna"], [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="test"]) .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) > svg {
-    width: 20px !important;
-    height: 20px !important;
+    width: 12px !important;
+    height: 12px !important;
     margin: 0 !important;
     vertical-align: middle;
     color: inherit !important;
