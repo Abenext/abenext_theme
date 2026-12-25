@@ -576,3 +576,69 @@ html[data-appearance="light"] .top{background:#ffffffd9;border-bottom-color:var(
  .top .header-theme .appearance-choice{padding:0 5px}
  .top .header-theme .appearance-choice svg{width:14px;height:14px}
 }
+
+/* v20: authenticated Desk palette. Keep Dark/Light and gameplay art independent. */
+html{--desk-primary:#5546c4;--desk-secondary:#243c79;--desk-header-primary:#5546c4;--desk-header-secondary:#243c79;--on-strong:#fff}
+html[data-appearance][data-theme]{
+ --strong:var(--desk-primary);
+ --accent:color-mix(in srgb,var(--desk-primary) 45%,#fff);
+ --glow:color-mix(in srgb,var(--desk-secondary) 62%,#0d111c);
+ --bg:color-mix(in srgb,var(--desk-secondary) 15%,#0d111b);
+ --panel:color-mix(in srgb,var(--desk-secondary) 21%,#17202d);
+ --line:color-mix(in srgb,var(--desk-primary) 32%,#3d4655)
+}
+html[data-appearance="light"][data-theme]{
+ --accent:var(--desk-header-primary);
+ --glow:color-mix(in srgb,var(--desk-primary) 13%,#fff);
+ --bg:color-mix(in srgb,var(--desk-primary) 5%,#fff);
+ --panel:#fff;
+ --line:color-mix(in srgb,var(--desk-primary) 17%,#dce0e7)
+}
+html[data-appearance][data-theme] .top{
+ background:linear-gradient(112deg,var(--desk-header-secondary),var(--desk-header-primary));
+ border-bottom-color:color-mix(in srgb,var(--desk-primary) 60%,#fff);
+ color:#fff
+}
+html[data-appearance][data-theme] .top .brand #abenext-brand-fallback,
+html[data-appearance][data-theme] .top .brand .brand-wordmark small{color:#fff}
+html[data-appearance][data-theme] .top .top-actions :is(.quiet,.back,.pill),
+html[data-appearance][data-theme] .top .header-theme{
+ background:#00000024;color:#fff;border-color:#ffffff55
+}
+html[data-appearance][data-theme] .top .top-actions :is(.quiet,.back):hover,
+html[data-appearance][data-theme] .top .top-actions .arcade-audio button[aria-pressed=true]{background:#00000048;border-color:#ffffffa0}
+html[data-appearance][data-theme] .top .header-theme .appearance-choice{color:#fff}
+html[data-appearance][data-theme] .top .header-theme .appearance-choice:hover{background:#00000025;color:#fff}
+html[data-appearance][data-theme] .top .header-theme .appearance-choice[aria-pressed=true]{background:#fff;color:var(--desk-header-primary);border-color:#fff;box-shadow:none}
+html[data-appearance][data-theme] .top :is(button,a):focus-visible{outline-color:#fff}
+html[data-appearance][data-theme] .primary,
+html[data-appearance][data-theme] .games.premium-library .game-card .go,
+html[data-appearance][data-theme] #room-lanes button[aria-pressed="true"],
+html[data-appearance][data-theme] .arena .directions button:active{
+ background:var(--strong);color:var(--on-strong);border-color:transparent
+}
+html[data-appearance][data-theme] .primary:hover{background:color-mix(in srgb,var(--strong) 90%,#000);color:var(--on-strong)}
+html[data-appearance][data-theme] .featured-tabs button[aria-pressed=true]{
+ background:var(--desk-header-primary);border-color:#ffffffa0;color:#fff
+}
+html[data-appearance][data-theme] .featured-label{color:color-mix(in srgb,var(--desk-primary) 32%,#fff)}
+html[data-appearance][data-theme] .arena .appearance-choice[aria-pressed=true]{
+ background:var(--strong);border-color:var(--accent);color:var(--on-strong)
+}
+html[data-appearance][data-theme] .section-nav .section-link[aria-current="page"]{
+ background:color-mix(in srgb,var(--strong) 22%,var(--panel));border-color:var(--accent);
+ box-shadow:inset 0 -2px 0 var(--accent)
+}
+html[data-appearance][data-theme] .games.premium-library .game-card,
+html[data-appearance][data-theme] .games.premium-library .game-card:has(.art.has-preview){
+ background:linear-gradient(155deg,color-mix(in srgb,var(--desk-primary) 12%,var(--panel)),var(--bg))
+}
+html[data-appearance][data-theme] .games.premium-library .game-card:is([data-game="tic"],[data-game="ludo"],[data-game="chess"],[data-game="car"],[data-game="hockey"]) .art{
+ outline-color:color-mix(in srgb,var(--desk-primary) 70%,#ffffff70)
+}
+html[data-appearance][data-theme] .arena .game-style-control select,
+html[data-appearance][data-theme] .arena .stats>div{background:var(--panel);border-color:var(--line)}
+
+/* The existing player ID rule has higher specificity than generic pills. */
+html[data-appearance][data-theme] .top .top-actions #player{color:#fff}
+html[data-appearance][data-theme] .primary:hover{background:var(--strong);color:var(--on-strong);box-shadow:0 0 0 2px var(--accent)}

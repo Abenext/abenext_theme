@@ -19,15 +19,54 @@ const games={
  runner:{name:"Endless Runner",help:"Move the mouse across three lanes. Click or press Up to jump. Collect coins and avoid obstacles."}
 };
 const marks=["♠","♥","♦","♣","★","●","▲","◆","☀","✿","✦","⬟"];
-const themes=["water","abenext","amna","elastic","royal","emerald","titanium","channeltek","test"];
-const keyPrefix="abe-game-zone:v1:";
+// ERP palette follows the authenticated user; Dark/Light remains independent.
+const palettes=Object.freeze({
+ water:["#007ca8","#064766"],abenext:["#5546c4","#243c79"],
+ amna:["#a30d26","#4a0b19"],elastic:["#a30d26","#4a0b19"],test:["#a30d26","#4a0b19"],
+ royal:["#7944bc","#49267c"],emerald:["#087657","#064b3b"],
+ titanium:["#45566d","#303b4b"],channeltek:["#b84a08","#8d3109"],
+ light:["#475569","#334155"],dark:["#475569","#1f2937"],automatic:["#475569","#334155"]
+});
+const keyPrefix="abe-game-zone:v1:",colorKey="abe-game-zone:desk-colors:v1:";
 function get(k){try{return localStorage.getItem(keyPrefix+k);}catch(_){return null;}}
 function put(k,v){try{localStorage.setItem(keyPrefix+k,String(v));}catch(_){}}
-const theme=new URLSearchParams(location.hash.slice(1)).get("theme")||get("theme");
-if(themes.includes(theme)){document.documentElement.dataset.theme=theme;put("theme",theme);}
-// Game Zone appearance is independent of ERP branding. Local preference
-// is namespaced to the current game profile and follows account changes.
-let appearanceOwner=null;
+const fragment=new URLSearchParams(location.hash.slice(1)),launchOwner=fragment.get("profile")||"guest",launchTheme=normalTheme(fragment.get("theme"));
+function normalTheme(v){const t=typeof v==="string"?v.trim().toLowerCase():"";return Object.hasOwn(palettes,t)?t:null;}
+function hex(v){return typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():null;}
+function savedPalette(owner){
+ if(!/^[a-f0-9]{64}$/.test(owner||""))return null;
+ try{const p=JSON.parse(localStorage.getItem(colorKey+owner)||"null"),theme=normalTheme(p?.theme);
+  return theme?{theme,primary:hex(p.primary),secondary:hex(p.secondary)}:null;
+ }catch(_){return null;}
+}
+function rgb(h){return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));}
+function mix(a,b,t){const x=rgb(a),y=rgb(b);return "#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("");}
+function lum(h){return rgb(h).map(v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);}
+function contrast(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function darken(h){for(let i=0;i<32&&contrast(h,"#ffffff")<4.7;i++)h=mix(h,"#000000",.10);return h;}
+let appliedTheme="",appearanceOwner=null;
+function syncDeskTheme(){
+ const owner=R.owner()||"guest",s=R.snapshot(),p=savedPalette(owner);
+ const hint=owner===launchOwner?launchTheme:null,verified=normalTheme(s.deskTheme);
+ const theme=(s.linked?verified||p?.theme||hint:p?.theme||hint||verified)||"abenext";
+ const colors=palettes[theme],local=p?.theme===theme?p:null;
+ const primary=local?.primary||colors[0],secondary=local?.secondary||colors[1];
+ const fingerprint=[owner,theme,primary,secondary].join(":");
+ if(fingerprint===appliedTheme)return;
+ appliedTheme=fingerprint;
+ const root=document.documentElement;root.dataset.theme=theme;
+ const tokens={"--desk-primary":primary,"--desk-secondary":secondary,
+ "--desk-header-primary":darken(primary),"--desk-header-secondary":darken(secondary),
+ "--on-strong":contrast(primary,"#ffffff")>=4.5?"#ffffff":"#000000"};
+ for(const [name,value] of Object.entries(tokens))root.style.setProperty(name,value);
+}
+window.addEventListener("abe-game-records",syncDeskTheme);
+window.addEventListener("storage",e=>{
+ if(e.key!==colorKey+R.owner())return;
+ syncDeskTheme();
+ if(navigator.onLine)R.sync();
+});
+syncDeskTheme();
 function appearanceKey(owner){return "appearance:"+(/^[a-f0-9]{64}$/.test(owner||"")?owner:"guest");}
 function applyAppearance(mode,persist=false){
  mode=mode==="light"?"light":"dark";
@@ -44,7 +83,7 @@ window.addEventListener("abe-game-records",syncAppearance);
 window.addEventListener("storage",event=>{if(event.key===keyPrefix+appearanceKey(R.owner()))applyAppearance(event.newValue);});
 syncAppearance();
 
-const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#a99bff";
+const accentColor=()=>getComputedStyle(document.documentElement).getPropertyValue("--desk-primary").trim()||"#5546c4";
 let current="snake",state,phase="ready",raf=0,last=0,acc=0,missTime=0,cardButtons=[],roundRecord=null,activeSeconds=0,flagMode=false,stageLevel=1,drag=null,pointerTarget=null,activePointer=null,touchOrigin=null;
 const isGrid=()=>current==="cards";
 const noDirs=()=>["cards","fruit","bubble","tic","ludo","chess"].includes(current);
@@ -172,7 +211,7 @@ function drawSpace(){const grad=ctx.createLinearGradient(0,0,720,480);grad.addCo
  for(let i=0;i<85;i++){const x=(i*173+19)%720,y=(i*97+state.elapsed*(22+i%5*15))%480;ctx.fillStyle=i%5===0?"#b6d7ff":"#ffffff55";ctx.fillRect(x,y,i%5===0?2:1,i%5===0?3:1);}
  for(const o of state.objects){if(o.bonus){polygon([[o.x,o.y-14],[o.x+10,o.y],[o.x,o.y+14],[o.x-10,o.y]],"#70f5d0");}
  else{const w=o.w/2;polygon([[o.x-w,o.y-5],[o.x-w*.5,o.y-16],[o.x+w*.65,o.y-15],[o.x+w,o.y+5],[o.x+w*.4,o.y+17],[o.x-w*.7,o.y+12]],"#8b879b");round(o.x-w*.35,o.y-7,w*.7,8,4,"#646275");}}
- const x=state.x,y=state.y;polygon([[x-9,y+17],[x,y+34+Math.sin(state.elapsed*22)*5],[x+9,y+17]],"#ffb56b");polygon([[x,y-27],[x+26,y+20],[x,y+12],[x-26,y+20]],accent);polygon([[x,y-14],[x+8,y+4],[x-8,y+4]],"#25355a");
+ const x=state.x,y=state.y;polygon([[x-9,y+17],[x,y+34+Math.sin(state.elapsed*22)*5],[x+9,y+17]],"#ffb56b");polygon([[x,y-27],[x+26,y+20],[x,y+12],[x-26,y+20]],accentColor());polygon([[x,y-14],[x+8,y+4],[x-8,y+4]],"#25355a");
 }
 function vehicle(x,y,c,player){round(x-31,y-29,7,18,3,"#141a24");round(x+24,y-29,7,18,3,"#141a24");round(x-31,y+12,7,18,3,"#141a24");round(x+24,y+12,7,18,3,"#141a24");round(x-25,y-43,50,86,11,c);round(x-18,y-25,36,17,5,"#263346");round(x-18,y+12,36,16,5,"#334357");round(x-18,y-38,10,5,2,"#fff0c0");round(x+8,y-38,10,5,2,"#fff0c0");round(x-18,y+34,10,5,2,"#ff677d");round(x+8,y+34,10,5,2,"#ff677d");if(player)round(x-3,y-5,6,11,2,"#ffffffb0");}
 function drawCar(){ctx.fillStyle="#172a26";ctx.fillRect(0,0,720,480);ctx.fillStyle="#293343";ctx.fillRect(90,0,540,480);
@@ -180,8 +219,8 @@ function drawCar(){ctx.fillStyle="#172a26";ctx.fillRect(0,0,720,480);ctx.fillSty
  const shift=state.elapsed*(220+Math.min(390,state.elapsed*6))%78;
  for(let y=-78+shift;y<480;y+=78){line(270,y,270,y+37,"#ffffff60",3);line(450,y,450,y+37,"#ffffff60",3);}
  for(const o of state.objects)vehicle(o.x,o.y,["#df795d","#8da8c5","#e4b35e"][Math.round(o.x/180)%3],false);
- vehicle(state.x,state.y,accent,true);}
-function drawBrick(){ctx.fillStyle="#111b30";ctx.fillRect(0,0,720,480);for(const b of state.blocks)if(b.live)round(b.x,b.y,76,20,5,["#8f7aef","#599dcc","#4fba98","#e9b85f","#dd8c79","#c470b3"][Math.floor((b.y-40)/25)]);round(state.x-58,432,116,12,6,accent);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(state.bx,state.by,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#c4cee1";ctx.font="16px system-ui";ctx.fillText("Lives: "+state.lives,18,467);}
+ vehicle(state.x,state.y,accentColor(),true);}
+function drawBrick(){ctx.fillStyle="#111b30";ctx.fillRect(0,0,720,480);for(const b of state.blocks)if(b.live)round(b.x,b.y,76,20,5,["#8f7aef","#599dcc","#4fba98","#e9b85f","#dd8c79","#c470b3"][Math.floor((b.y-40)/25)]);round(state.x-58,432,116,12,6,accentColor());ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(state.bx,state.by,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#c4cee1";ctx.font="16px system-ui";ctx.fillText("Lives: "+state.lives,18,467);}
 // Full-width playfield: keep logical simulation coordinates and pointer mapping
 // consistent while the displayed canvas fills both viewport axes.
 function fitBoard(){
@@ -313,7 +352,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v19")){const cache=await caches.open("abe-game-zone-v19");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v20")){const cache=await caches.open("abe-game-zone-v20");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}

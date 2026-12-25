@@ -8,6 +8,9 @@ let owner=valid(fragment.get("profile"))?fragment.get("profile"):"guest", csrf="
 const memory=new Map();
 const root="abe-game-zone:v2:";
 const key=(id,k)=>root+id+":"+k;
+const themes=new Set(["water","abenext","amna","elastic","royal","emerald","titanium","channeltek","test","light","dark","automatic"]);
+function normalTheme(value){const t=typeof value==="string"?value.trim().toLowerCase():"";return themes.has(t)?t:null;}
+function deskTheme(){return normalTheme(get(key(owner,"desk-theme")));}
 function get(k){if(memory.has(k))return memory.get(k);try{return localStorage.getItem(k);}catch(_){storageOK=false;return null;}}
 function put(k,v){try{localStorage.setItem(k,v);memory.delete(k);}catch(_){storageOK=false;memory.set(k,v);}}
 function del(k){memory.delete(k);try{localStorage.removeItem(k);}catch(_){storageOK=false;}}
@@ -53,6 +56,8 @@ async function sync(){
   if(typeof p.display_name==="string"&&p.display_name.trim())put(key(owner,"display-name"),p.display_name.trim().slice(0,200));else del(key(owner,"display-name"));
   // A bookmark made after online setup keeps the same local profile offline.
   fragment.set("profile",owner);
+  const desk=normalTheme(p.desk_theme);
+  if(desk){put(key(owner,"desk-theme"),desk);fragment.set("theme",desk);}
   try{window.history.replaceState(null,"",location.pathname+location.search+"#"+fragment.toString());}catch(_){}
   linked=true;csrf=p.csrf;onlineStats=p.stats||{};put(key(owner,"server"),JSON.stringify(onlineStats));
   const target=owner;let batch=entries(target).slice(0,100);
@@ -81,7 +86,7 @@ function pendingHistory(){
  if(navigator.onLine&&!linked&&owner!=="guest")return [];
  return entries(owner).map(r=>({id:r.id,game:r.game,score:r.score,seconds:r.seconds,level:r.level||1,outcome:r.outcome,recorded_at:r.recorded_at||null,mode:"pending"})).sort((a,b)=>String(b.recorded_at||"").localeCompare(String(a.recorded_at||"")));
 }
-function snapshot(){return {owner,displayName:displayName(),linked,busy,storageOK,pending:entries(owner).length};}
+function snapshot(){return {owner,displayName:displayName(),deskTheme:deskTheme(),linked,busy,storageOK,pending:entries(owner).length};}
 window.AbeGameRecords=Object.freeze({owner:()=>owner,summary,save,randomID,sync,leaderboard,history,historyCache,pendingHistory,snapshot});
 window.addEventListener("online",sync);
 window.addEventListener("offline",emit);

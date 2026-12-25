@@ -37,7 +37,12 @@ def _summary(user):
 @frappe.whitelist(methods=["GET"])
 def profile():
     user = _user()
-    return {"profile": profile_key(user), "display_name": frappe.db.get_value("User", user, "full_name") or user, "csrf": get_csrf_token(), "stats": _summary(user)}
+    details = frappe.db.get_value("User", user, ["full_name", "desk_theme"], as_dict=True) or {}
+    theme = str(details.get("desk_theme") or "").strip().lower()
+    allowed = {"water", "abenext", "amna", "elastic", "royal", "emerald", "titanium", "channeltek", "test", "light", "dark", "automatic"}
+    theme = theme if theme in allowed else "abenext"
+    return {"profile": profile_key(user), "display_name": details.get("full_name") or user,
+            "desk_theme": theme, "csrf": get_csrf_token(), "stats": _summary(user)}
 
 
 def _validated(row):
