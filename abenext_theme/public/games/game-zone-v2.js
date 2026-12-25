@@ -14,7 +14,7 @@ const games={
  bubble:{name:"Bubble Shooter",help:"Aim with the mouse and click to shoot. Match three or more bubbles."},
  galaxy:{name:"Galaxy Blaster",help:"Move your mouse to steer and fire automatically. Destroy enemy ships, dodge blasts and collect power-ups."},
  tic:{name:"Tic-Tac-Toe",help:"Click an empty square. Get three in a row against the computer, or play a friend in Online Multiplayer."},
- ludo:{name:"Ludo",help:"Roll Dice, wait for the result, then select a glowing token. Bring all four tokens home."},
+ ludo:{name:"Ludo",help:"Roll Dice, then click a glowing token or its marked landing on the board. Bring all four tokens home."},
  chess:{name:"Chess",help:"Select a white piece and a legal destination. Play the computer; pawns promote to queens. For online chess, use Online Multiplayer."},
  runner:{name:"Endless Runner",help:"Move the mouse across three lanes. Click or press Up to jump. Collect coins and avoid obstacles."}
 };
@@ -161,7 +161,7 @@ function fresh(){
  if(["tic","ludo","chess"].includes(current))return N[current](stageLevel);
  const x=current==="snake"?E.snake():E.runner(current);x.level=1;return x;
 }
-function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;$("game-menu").open=false;$("arena").dataset.game=kind;syncSkinControl();stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
+function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;canvas.style.cursor="";$("game-menu").open=false;$("arena").dataset.game=kind;syncSkinControl();stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
  all("[data-game]").forEach(b=>{const active=b.dataset.game===kind;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
  $("game-title").textContent=games[kind].name;$("instructions").textContent=games[kind].help;$("instructions").title=games[kind].help;
  canvas.hidden=isGrid();memory.hidden=!isGrid();$("directions").hidden=noDirs();memory.className="memory "+kind;flagMode=false;$("flag-mode").hidden=kind!=="mines";$("flag-mode").textContent="Flag mode: Off";$("flag-mode").setAttribute("aria-pressed","false");
@@ -288,6 +288,7 @@ function pointerAction(e,down){
 }
 // A single captured pointer controls the game. Mouse hover remains supported.
 canvas.addEventListener("pointerdown",e=>{
+ if(current==="ludo")return; // board games use a completed click, not a held pointer
  if(phase!=="running"||e.isPrimary===false||activePointer!==null)return;
  e.preventDefault();activePointer=e.pointerId;
  try{canvas.setPointerCapture(e.pointerId);}catch(_){}
@@ -295,7 +296,15 @@ canvas.addEventListener("pointerdown",e=>{
   touchOrigin={x:e.clientX,y:e.clientY};if(current==="bubble")pointerAction(e,false);
  }else pointerAction(e,true);
 });
+canvas.addEventListener("click",e=>{
+ if(current!=="ludo"||phase!=="running"||e.button!==0||$("game-menu").open||$("game-help-dialog").open)return;
+ pointerAction(e,true);
+});
 canvas.addEventListener("pointermove",e=>{
+ if(current==="ludo"){
+  const p=boardPoint(e),ok=phase==="running"&&!state?.anim&&state?.game?.turn===1&&!$("game-menu").open&&!$("game-help-dialog").open&&N.hit("ludo",state.game,p.x,p.y);
+  canvas.style.cursor=ok?"pointer":"default";return;
+ }
  if(phase!=="running"||e.isPrimary===false||(activePointer!==null&&activePointer!==e.pointerId))return;
  if(e.pointerType==="touch"&&activePointer===null)return;
  const p=boardPoint(e);
@@ -324,7 +333,7 @@ function syncLudoPanel(){
  if(panel.dataset.turn!==turn)panel.dataset.turn=turn;
  if($("arena").dataset.ludoTurn!==turn)$("arena").dataset.ludoTurn=turn;
  const text=phase==="ready"?"Choose Play with Computer or Play Online.":phase==="paused"?"Paused — press Resume to continue.":N.ludoHint(b,1,state.anim,false);
- const note=state.anim?"Please wait for the animation to finish.":state.lastLudo||"Roll a six to bring a token out of base.";
+ const note=state.anim?"Please wait for the animation to finish.":enabled&&b.phase==="move"?"Click a glowing token on the board, or its marked destination.":state.lastLudo||"Roll a six to bring a token out of base.";
  for(const [id,value] of [["solo-ludo-turn",text],["solo-ludo-last",note]])if($(id).textContent!==value)$(id).textContent=value;
  const roll=$("solo-ludo-roll"),label=state.anim?.kind==="roll"?"Rolling…":"Roll Dice";
  if(roll.textContent!==label)roll.textContent=label;roll.disabled=!(enabled&&b.phase==="roll");
@@ -383,7 +392,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v23")){const cache=await caches.open("abe-game-zone-v23");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v24")){const cache=await caches.open("abe-game-zone-v24");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}

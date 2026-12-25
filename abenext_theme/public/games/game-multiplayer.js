@@ -65,19 +65,20 @@ function controls(){
  $("room-promotion-label").hidden=current?.game!=="chess";
  $("room-promotion").disabled=busy||!yourTurn||!navigator.onLine;
  const isLudo=current?.game==="ludo",panel=$("room-ludo-panel");panel.hidden=!isLudo;
+ if($("room-match").dataset.game!==(current?.game||""))canvas.style.cursor="";
  $("room-match").dataset.game=current?.game||"";
  if(isLudo){
   const b=current.board,enabled=yourTurn&&!busy&&navigator.onLine&&lobbyVisible();
   const actor=ludoAnim?.seat||b.turn,turn=(current.status==="Playing"&&b.winner===null||!!ludoAnim)?(actor===1?"blue":"red"):"neutral";
   if(panel.dataset.turn!==turn)panel.dataset.turn=turn;
   const text=current.status==="Waiting"?"Waiting for your friend.":current.status==="Playing"?(busy?"Waiting for the server…":N.ludoHint(b,current.seat,ludoAnim,true)):ludoAnim?N.ludoHint(b,current.seat,ludoAnim,true):current.status==="Finished"?N.ludoHint(b,current.seat,null,true):"Room "+current.status.toLowerCase()+".";
-  const note=ludoAnim?"Please wait for the animation.":ludoLast||"Roll six to bring a token out of base.";
+  const note=ludoAnim?"Please wait for the animation.":enabled&&b.phase==="move"?"Click a glowing token on the board, or its marked destination.":ludoLast||"Roll six to bring a token out of base.";
   for(const [id,value] of [["room-ludo-turn",text],["room-ludo-last",note]])if($(id).textContent!==value)$(id).textContent=value;
   $("room-ludo-roll").textContent=ludoAnim?.kind==="roll"?"Rolling…":"Roll Dice";
   $("room-ludo-roll").disabled=!(enabled&&b.phase==="roll");
   const legal=enabled&&b.phase==="move"?N.ludoValid(b):[];
   for(const button of document.querySelectorAll("[data-room-ludo-token]"))button.disabled=!legal.includes(Number(button.dataset.roomLudoToken));
-  $("room-help").textContent="Roll Dice, then select a glowing token or its numbered button. Six to leave base; exact roll to reach Home.";
+  $("room-help").textContent="Click the dice to roll, then click a glowing token or its marked landing on the board. Numbered buttons are optional.";
  }
 }
 
@@ -234,10 +235,22 @@ function inputAt(e){
  for(const el of document.querySelectorAll("[data-room-lane]"))el.setAttribute("aria-pressed",String(liveInput?.lane===Number(el.dataset.roomLane)));
  return true;
 }
-canvas.addEventListener("pointermove",e=>{if(inputAt(e))e.preventDefault();});
+canvas.addEventListener("pointermove",e=>{
+ if(current?.game==="ludo"){
+  const r=canvas.getBoundingClientRect();const a=turn()&&!busy&&navigator.onLine&&lobbyVisible()&&r.width&&r.height&&!$("room-help-dialog").open?N.hit("ludo",current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height):null;
+  canvas.style.cursor=a?"pointer":"default";return;
+ }
+ if(inputAt(e))e.preventDefault();
+});
+canvas.addEventListener("click",e=>{
+ if(current?.game!=="ludo"||e.button!==0||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return;
+ const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
+ const a=N.hit("ludo",current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);
+ if(a){e.preventDefault();play(a);}
+});
 for(const button of document.querySelectorAll("[data-room-lane]"))button.addEventListener("click",()=>{if(actionActive()&&current.game==="car"){liveInput={lane:Number(button.dataset.roomLane)};controls();canvas.focus({preventScroll:true});}});
 canvas.addEventListener("pointerdown",e=>{
- if(e.isPrimary===false||$("room-help-dialog").open)return;
+ if(current?.game==="ludo"||e.isPrimary===false||$("room-help-dialog").open)return;
  if(inputAt(e)){canvas.focus({preventScroll:true});try{canvas.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();return;}
  if(!turn()||busy||!navigator.onLine)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;

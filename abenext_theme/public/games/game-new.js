@@ -45,7 +45,7 @@ function ludoHint(b,you=1,anim=null,online=false){
  if(anim)return (anim.seat===you?"You":online?"Opponent":"Computer")+(anim.kind==="roll"?" rolling the dice…":" moving a token…");
  if(b.winner!==null)return b.winner===you?"You won! All four tokens are home.":(online?"Opponent":"Computer")+" won.";
  const who=b.turn===you?"Your turn":online?"Opponent's turn":"Computer's turn";
- if(b.phase==="move")return who+" · "+b.dice+" rolled. "+(b.turn===you?"Choose a highlighted token.":"Choosing a token.");
+ if(b.phase==="move")return who+" · "+b.dice+" rolled. "+(b.turn===you?"Click a glowing token or marked landing.":"Choosing a token.");
  return who+" · "+(b.message?.startsWith("No legal")?"No legal move on previous roll. ":b.message?.startsWith("Captured")?"Capture bonus! ":b.message?.startsWith("Six")?"Six! Bonus roll. ":"")+(b.turn===you?"Press Roll Dice.":"Waiting for dice.");
 }
 function ludo(level=1){return {level,score:0,over:false,won:false,draw:false,game:ludoState(),wait:.5,anim:null,lastLudo:""};}
@@ -98,6 +98,48 @@ function tokenLayout(b){
  for(let t=0;t<2;t++)for(let i=0;i<4;i++){const p=out[t][i];const k=p.join(",");if(!groups.has(k))groups.set(k,[]);groups.get(k).push([t,i]);}
  for(const group of groups.values())if(group.length>1)group.forEach(([t,i],j)=>{const angle=j*TAU/group.length;out[t][i]=[out[t][i][0]+Math.cos(angle)*7,out[t][i][1]+Math.sin(angle)*7];});
  return out;
+}
+// Board interaction and landing markers share the exact rendered coordinates.
+// A landing square never chooses between two different legal tokens.
+function ludoTargets(b,seat=b.turn){
+ if(b.winner!==null||b.phase!=="move"||b.turn!==seat||![1,2].includes(seat))return [];
+ const t=seat-1,positions=tokenLayout(b);
+ return ludoValid(b).map(index=>{
+  const v=b.tokens[t][index],dest=v<0?0:v+b.dice;
+  const [x,y]=positions[t][index],point=tokenXY(t,dest,index);
+  return {index,x,y,dest,tx:point[0],ty:point[1]};
+ });
+}
+function ludoLandingGroups(targets){
+ const groups=new Map();
+ for(const p of targets){const key=p.dest; if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);}
+ return [...groups.values()];
+}
+function ludoBoardHit(b,x,y){
+ if(!Number.isFinite(x)||!Number.isFinite(y)||b.winner!==null)return null;
+ if(b.phase==="roll")return x>=583&&x<=707&&y>=166&&y<=309?{type:"roll"}:null;
+ const targets=ludoTargets(b);
+ // Prefer the actual visible pawn; its full glow and touch target are clickable.
+ let best=Infinity,choice=null;
+ for(const p of targets){const d=Math.hypot(x-p.x,y-p.y);if(d<best){best=d;choice=p;}}
+ if(choice&&best<=20)return {type:"move",index:choice.index};
+ // Destination clicks are allowed only when they identify a single legal pawn.
+ const landing=targets.filter(p=>Math.abs(x-p.tx)<=cell*.49&&Math.abs(y-p.ty)<=cell*.49);
+ if(landing.length===1)return {type:"move",index:landing[0].index};
+ return null;
+}
+function drawLudoLandings(c,targets,color){
+ for(const group of ludoLandingGroups(targets)){
+  const p=group[0],x=p.tx,y=p.ty;
+  // Subtle route marker; unlike the gold pawn outline, this marks the exact landing.
+  rect(c,x-12,y-12,24,24,5,color+"30",color);
+  c.save();c.strokeStyle=color;c.lineWidth=1.7;c.beginPath();c.arc(x,y,9,0,TAU);c.stroke();c.restore();
+  if(group.length===1){
+   ellipse(c,x,y,4,4,color); // one pawn can land here
+  }else{
+   txt(c,x,y+3,"?",12,color); // more than one pawn can land here; choose pawn
+  }
+ }
 }
 function star(c,x,y,r,color){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,v=i%2?r*.43:r;p.push([x+Math.cos(a)*v,y+Math.sin(a)*v]);}poly(c,p,color);}
 const diceSpots={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
@@ -159,7 +201,8 @@ function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
  poly(c,[[cx-42,cy+42],[cx+42,cy+42],[cx,cy]],cols[0],"#fff");
  poly(c,[[cx-42,cy-42],[cx-42,cy+42],[cx,cy]],cols[2],"#fff");
  poly(c,[[cx+42,cy-42],[cx+42,cy+42],[cx,cy]],cols[3],"#fff");
- const positions=tokenLayout(b),target=anim?tokenLayout(anim.to):positions,legal=!anim&&b.turn===you&&b.phase==="move"?ludoValid(b):[];
+ const positions=tokenLayout(b),target=anim?tokenLayout(anim.to):positions,choices=anim?[]:ludoTargets(b,you),legal=choices.map(p=>p.index);
+ if(choices.length)drawLudoLandings(c,choices,cols[you-1]);
  const e=anim?.elapsed||0;
  for(let t=0;t<2;t++)for(let i=0;i<4;i++){
   let [X,Y]=positions[t][i],lift=0;const v=b.tokens[t][i],col=cols[t];
@@ -201,13 +244,13 @@ function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
  txt(c,645,286,label,12,ink);
  if(face&&!anim)txt(c,645,321,"ROLLED "+face,11,"#fff");
  txt(c,75,184,"HOW TO PLAY",11,"#d3dfed");
- ["Roll 6 to leave base","Pick a glowing token","Stars are safe","Exact roll to finish"].forEach((v,i)=>txt(c,75,205+i*20,v,10,"#e2e8f2"));
+ ["Roll 6 to leave base","Click a glowing token","Or its marked landing","Stars are safe","Exact roll to finish"].forEach((v,i)=>txt(c,75,205+i*20,v,10,"#e2e8f2"));
  txt(c,75,318,"2 PLAYERS",12,"#d5e2f2");txt(c,75,337,"4 TOKENS EACH",10,"#d5e2f2");
  if(!anim&&b.dice===6&&b.phase==="move")txt(c,645,335,"SIX! MOVE TOKEN",11,"#ffdd77");
  else if(!anim&&b.message?.startsWith("Six"))txt(c,645,335,"SIX! BONUS ROLL",11,"#ffdd77");
  txt(c,360,469,ludoHint(actual,you,anim,online),12,ink);
 }
-function hit(id,b,x,y){if(id==="tic"){const a=Math.floor((x-210)/100),z=Math.floor((y-87)/100);return a>=0&&a<3&&z>=0&&z<3?{type:"move",index:z*3+a}:null;}if(id==="ludo"){if(b.phase==="roll")return x>=583&&x<=707&&y>=166&&y<=309?{type:"roll"}:null;const t=b.turn-1;let best=Infinity,choice=-1;for(const i of ludoValid(b)){const [X,Y]=tokenLayout(b)[t][i],d=Math.hypot(X-x,Y-y);if(d<best){best=d;choice=i;}}return best<19?{type:"move",index:choice}:null;}return null;}
+function hit(id,b,x,y){if(id==="tic"){const a=Math.floor((x-210)/100),z=Math.floor((y-87)/100);return a>=0&&a<3&&z>=0&&z<3?{type:"move",index:z*3+a}:null;}if(id==="ludo")return ludoBoardHit(b,x,y);return null;}
 const glyph={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
 // Keep the player's own side nearest the bottom in online games.
 function chessSquare(x,y,seat=1){
@@ -268,5 +311,5 @@ function drawOnline(id,c,b,seat,selected=null,skin="classic",anim=null){
   drawChess(c,{game:new root.Chess(b.fen),selected,last,over:b.winner!==null,won:b.winner===seat,draw:b.winner===0},skin,seat,true);
  }
 }
-root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid});
+root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets});
 })(typeof window!=="undefined"?window:globalThis);
