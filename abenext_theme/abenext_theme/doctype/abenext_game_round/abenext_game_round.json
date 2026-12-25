@@ -7,6 +7,7 @@
   "field_order": [
     "player",
     "game",
+    "level",
     "score",
     "seconds",
     "outcome",
@@ -25,10 +26,17 @@
     {
       "fieldname": "game",
       "fieldtype": "Select",
-      "options": "snake\nspace\ncar\ncards\nbrick\ntiles\ntic\nmines",
+      "options": "snake\nspace\ncar\ncards\nbrick\nfruit\nbubble\npinball\ntiles\ntic\nmines",
       "label": "Game",
       "reqd": 1,
       "search_index": 1
+    },
+    {
+      "fieldname": "level",
+      "fieldtype": "Int",
+      "label": "Reached Level",
+      "default": "1",
+      "reqd": 1
     },
     {
       "fieldname": "score",

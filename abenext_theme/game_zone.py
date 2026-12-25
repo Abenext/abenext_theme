@@ -7,7 +7,7 @@ import frappe
 from frappe.sessions import get_csrf_token
 from frappe.utils import now_datetime
 
-GAMES = {"snake", "space", "car", "cards", "brick", "tiles", "tic", "mines"}
+GAMES = {"snake", "space", "car", "cards", "brick", "fruit", "bubble", "pinball", "tiles", "tic", "mines"}  # Keep legacy rounds syncable.
 DT = "Abenext Game Round"
 
 
@@ -24,11 +24,11 @@ def _user():
 
 
 def _summary(user):
-    rows = frappe.get_all(DT, filters={"player": user}, fields=["game", "count(name) as played", "sum(seconds) as seconds", "sum(won) as wins", "sum(lost) as losses", "max(score) as best"], group_by="game", order_by="game", limit_page_length=0)
+    rows = frappe.get_all(DT, filters={"player": user}, fields=["game", "count(name) as played", "sum(seconds) as seconds", "sum(won) as wins", "sum(lost) as losses", "max(score) as best", "max(level) as level"], group_by="game", order_by="game", limit_page_length=0)
     card = frappe.get_all(DT, filters={"player": user, "game": "cards", "won": 1}, fields=["min(score) as best"], order_by="best asc", limit_page_length=1)
     result = {}
     for row in rows:
-        result[row.game] = {k: int(row.get(k) or 0) for k in ("played", "seconds", "wins", "losses", "best")}
+        result[row.game] = {k: int(row.get(k) or 0) for k in ("played", "seconds", "wins", "losses", "best", "level")}
         if row.game == "cards":
             result[row.game]["best"] = int(card[0].best) if card and card[0].best is not None else None
     return result
@@ -54,7 +54,10 @@ def _validated(row):
         raise ValueError("Invalid outcome")
     if row["game"] == "cards" and outcome == "won" and not 8 <= score <= 100000:
         raise ValueError("Invalid card score")
-    return rid, row["game"], score, seconds, outcome
+    level = row.get("level", 1)
+    if type(level) is not int or not 1 <= level <= 10:
+        raise ValueError("Invalid level")
+    return rid, row["game"], score, seconds, outcome, level
 
 
 @frappe.whitelist(methods=["POST"])
@@ -72,11 +75,11 @@ def sync(profile_id, rounds):
     except (ValueError, TypeError) as exc:
         frappe.throw("Invalid game batch: " + str(exc))
     ack = []
-    for rid, game, score, seconds, outcome in values:
+    for rid, game, score, seconds, outcome, level in values:
         key = hashlib.sha256((user + "\0" + rid).encode()).hexdigest()
         # One deterministic primary key per user and round. Retrying a batch
         # cannot increment totals twice. No arbitrary caller-supplied fields.
-        doc = frappe.get_doc({"doctype": DT, "name": key, "player": user, "game": game, "score": score, "seconds": seconds, "outcome": outcome, "won": int(outcome == "won"), "lost": int(outcome == "lost")})
+        doc = frappe.get_doc({"doctype": DT, "name": key, "player": user, "game": game, "score": score, "seconds": seconds, "level": level, "outcome": outcome, "won": int(outcome == "won"), "lost": int(outcome == "lost")})
         stamp = now_datetime()
         doc.owner = doc.modified_by = user
         doc.creation = doc.modified = stamp

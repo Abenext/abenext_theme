@@ -20,7 +20,7 @@ function summary(id=owner){
  let result={};try{result=JSON.parse(get(key(id,"server"))||"{}")||{};}catch(_){}
  // Unsynced rounds are not yet included in the confirmed server snapshot.
  for(const row of entries(id)){const a=result[row.game]||(result[row.game]={played:0,seconds:0,wins:0,losses:0,best:null});
-  a.played++;a.seconds+=row.seconds;a.wins+=Number(row.outcome==="won");a.losses+=Number(row.outcome==="lost");
+  a.level=Math.max(1,Number(a.level||1),Number(row.level||1));a.played++;a.seconds+=row.seconds;a.wins+=Number(row.outcome==="won");a.losses+=Number(row.outcome==="lost");
   if(row.game==="cards"){if(row.outcome==="won")a.best=a.best==null?row.score:Math.min(a.best,row.score);}
   else a.best=Math.max(a.best??0,row.score);
  }
