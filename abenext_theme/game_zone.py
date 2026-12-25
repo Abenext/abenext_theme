@@ -37,7 +37,7 @@ def _summary(user):
 @frappe.whitelist(methods=["GET"])
 def profile():
     user = _user()
-    return {"profile": profile_key(user), "csrf": get_csrf_token(), "stats": _summary(user)}
+    return {"profile": profile_key(user), "display_name": frappe.db.get_value("User", user, "full_name") or user, "csrf": get_csrf_token(), "stats": _summary(user)}
 
 
 def _validated(row):

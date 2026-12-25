@@ -71,3 +71,27 @@ html:has(.arena:not([hidden])){overflow:hidden}
 }
 @media(max-height:470px) and (orientation:landscape){.arena,.arena:fullscreen{gap:4px;padding:4px}.arena .arena-head p,.arena .sr-status{display:none}.arena .arena-toolbar button{padding:5px 7px}.arena .controls button{padding:5px 8px}.arena .directions button{height:30px;width:34px}.arena .stats strong{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.arena .memory.cards button,.game-card{transition:none}}
+
+/* Cinematic arcade v5: edge-to-edge playing surface and actual scene previews. */
+.arena,.arena:fullscreen{padding:clamp(3px,.45vw,7px);gap:6px;background:#11171f}
+.arena .play-area{border-radius:5px;background:#0b1118}
+.arena .play-area canvas{aspect-ratio:auto;object-fit:fill;border-radius:3px;box-shadow:none}
+.arena .memory.cards{width:100%;height:100%;padding:clamp(6px,1vmin,14px);gap:clamp(5px,1vmin,12px);background:radial-gradient(ellipse at 50% 35%,#345447,#182d2a 80%);border-radius:4px}
+.arena .memory.cards button{width:auto;max-width:100%;height:100%;aspect-ratio:.73;justify-self:center;align-self:center;border-radius:clamp(4px,.8vmin,10px);border:3px solid #e1ddd0;background:repeating-linear-gradient(45deg,#4b2229 0 2px,#652f37 2px 4px,#3b1e25 4px 7px);box-shadow:inset 0 0 0 2px #b29882,inset 0 0 0 5px #43242b,0 3px 10px #0007;font:700 clamp(18px,6vmin,62px)/1 Georgia,serif;text-shadow:none;color:#1e292b;overflow:hidden}
+.arena .memory.cards button:not(.revealed)::after{content:"";position:absolute;inset:12%;border:1px solid #bfa58b;border-radius:40%;background:repeating-linear-gradient(-45deg,#ffffff14 0 1px,transparent 1px 7px);pointer-events:none}
+.arena .memory.cards button.revealed,.arena .memory.cards button.revealed[data-symbol]{background:linear-gradient(135deg,#fffdf1,#e9e4d6);border-color:#f2eee4;color:#202b30;box-shadow:inset 0 0 0 1px #c4beb0,0 4px 12px #0007}
+.arena .memory.cards button.revealed[data-symbol="1"],.arena .memory.cards button.revealed[data-symbol="2"],.arena .memory.cards button.revealed[data-symbol="4"]{color:#a82e3a}
+.arena .memory.cards button.revealed::before,.arena .memory.cards button.revealed::after{content:attr(data-rank) " " attr(data-suit);position:absolute;left:8%;top:7%;font:700 clamp(9px,2.2vmin,20px)/1 Georgia,serif;pointer-events:none}
+.arena .memory.cards button.revealed::after{left:auto;top:auto;right:8%;bottom:7%;transform:rotate(180deg);border:0;background:none;inset:auto 8% 7% auto}
+.arena .memory.cards button.matched,.arena .memory.cards button.matched[data-symbol]{background:linear-gradient(145deg,#b8cbb2,#e3e9d4);border-color:#8fbe9c;color:#254d38;opacity:.82}
+.top-actions #player{display:inline-block;max-width:min(32vw,260px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f1eee6;font-weight:700}
+.top-actions #player::before{background:#95c8a8}
+.game-card:has(.art.has-preview){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:10px;text-align:left;padding:8px 8px 12px;border-radius:10px;background:linear-gradient(180deg,#202a34,#131b24);overflow:hidden}
+.game-card .art.has-preview{grid-column:1/-1;width:100%;height:auto;aspect-ratio:7/4;border-radius:6px;overflow:hidden;display:block;background:#172129;box-shadow:0 3px 9px #0007}
+.game-card .game-thumb{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;max-height:none}
+.game-card:has(.has-preview)>span:nth-child(2){padding:0 5px;min-width:0}
+.game-card:has(.has-preview) .go{padding-right:6px}
+.game-card:has(.has-preview) strong{font-size:clamp(12px,1.1vw,16px);letter-spacing:.1px}
+.game-card:has(.has-preview) small{font-size:11px}
+@media(max-width:700px){.arena,.arena:fullscreen{padding:3px;gap:4px}.top-actions #player{max-width:34vw;font-size:10px}.game-card:has(.art.has-preview){gap:6px;padding:5px 5px 9px}.game-card:has(.has-preview) small{font-size:9px}.arena .memory.cards button{border-width:2px}}
+@media(max-height:460px) and (orientation:landscape){.arena .controls{gap:3px}.arena .memory.cards{padding:3px;gap:4px}}

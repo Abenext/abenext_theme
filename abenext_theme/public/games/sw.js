@@ -1,6 +1,6 @@
 /* Scope and cache allowlist: game assets only, never ERP pages or API data. */
 "use strict";
-const CACHE="abe-game-zone-v4";
+const CACHE="abe-game-zone-v5";
 const PREFIX="abe-game-zone-";
 const FILES=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-records.js","game-zone-v2.js"];
 const urls=FILES.map(name=>new URL(name,self.registration.scope).href);
@@ -8,8 +8,8 @@ const types=["text/html","text/html","text/css","javascript","javascript","javas
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  for(let i=0;i<urls.length;i++){
-  const res=await fetch(new Request(urls[i],{cache:"reload",credentials:"omit",redirect:"error"}));
-  if(!res.ok||!String(res.headers.get("Content-Type")||"").toLowerCase().includes(types[i]))throw Error("Game asset unavailable: "+FILES[i]);
+  const res=await fetch(new Request(urls[i],{cache:"reload",credentials:"same-origin",redirect:"error"}));
+  if(!res.ok||!String(res.headers.get("Content-Type")||"").toLowerCase().includes(types[i]))throw Error("Game asset unavailable: "+FILES[i]+" ("+res.status+", "+res.headers.get("Content-Type")+")");
   await cache.put(urls[i],res);
  }
  await self.skipWaiting();

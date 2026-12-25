@@ -36,7 +36,8 @@ function closeArena(){closeRound(state?.won?"won":"abandoned");stopLoop();phase=
 function renderProfile(){
  const data=R.summary(),rows=Object.values(data),s=R.snapshot();
  $("total-played").textContent=String(rows.reduce((n,a)=>n+a.played,0));$("total-time").textContent=(rows.reduce((n,a)=>n+a.seconds,0)/60).toFixed(1);$("total-wins").textContent=String(rows.reduce((n,a)=>n+a.wins,0));$("total-losses").textContent=String(rows.reduce((n,a)=>n+a.losses,0));
- $("player").textContent=s.owner==="guest"?"Local guest":"Player "+s.owner.slice(0,8).toUpperCase();
+ $("player").textContent=s.displayName||(s.owner==="guest"?"Local guest":s.busy?"Checking player…":"ERP player");
+ $("player").title=s.displayName||"Player name is available after ERP sign-in";
  $("sync-status").textContent=!s.storageOK?"Browser storage unavailable; keep this tab open.":s.busy?"Syncing with ERP…":s.owner==="guest"?"Guest play stays on this browser. Open from ERP to save under your user.":s.linked?(s.pending?s.pending+" scores awaiting sync.":"Scores synced with ERP."):(s.pending?s.pending+" pending rounds. Reconnect with the same ERP account to sync.":"Offline or ERP session unavailable. Scores are saved locally.");
  $("sync-now").disabled=s.busy;
  const pane=$("personal-games");pane.replaceChildren();
@@ -118,19 +119,22 @@ function drawCar(){ctx.fillStyle="#172a26";ctx.fillRect(0,0,720,480);ctx.fillSty
  for(const o of state.objects)vehicle(o.x,o.y,["#df795d","#8da8c5","#e4b35e"][Math.round(o.x/180)%3],false);
  vehicle(state.x,state.y,accent,true);}
 function drawBrick(){ctx.fillStyle="#111b30";ctx.fillRect(0,0,720,480);for(const b of state.blocks)if(b.live)round(b.x,b.y,76,20,5,["#8f7aef","#599dcc","#4fba98","#e9b85f","#dd8c79","#c470b3"][Math.floor((b.y-40)/25)]);round(state.x-58,432,116,12,6,accent);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(state.bx,state.by,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#c4cee1";ctx.font="16px system-ui";ctx.fillText("Lives: "+state.lives,18,467);}
-// Keep logical coordinates at 720 x 480 while rendering at the available
-// CSS size times device pixel ratio. No stretching or clipped controls.
+// Full-width playfield: keep logical simulation coordinates and pointer mapping
+// consistent while the displayed canvas fills both viewport axes.
 function fitBoard(){
  const area=$("play-area");if($("arena").hidden||!area.clientWidth||!area.clientHeight)return;
  const w=Math.max(1,area.clientWidth-4),h=Math.max(1,area.clientHeight-4);
  if(isGrid()){
-  const pairs=(state?.deck?.length||16)/2,cols=pairs>=12?6:pairs>=10?5:4,rows=Math.ceil(pairs*2/cols),size=Math.min(w/cols,h/rows);
+  const count=state?.deck?.length||16;
+  // Choose a layout that fits a real playing-card silhouette, even on wide screens.
+  let cols=4,bestArea=-1;for(let c=2;c<=Math.min(12,count);c++){if(count%c)continue;const rows=count/c;if(rows<2)continue;const cw=w/c,ch=h/rows,cardHeight=Math.min(ch,cw/.73),area=cardHeight*cardHeight*.73;if(area>bestArea){bestArea=area;cols=c;}}
+  const rows=count/cols;
   memory.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";
   memory.style.gridTemplateRows="repeat("+rows+",minmax(0,1fr))";
-  memory.style.width=Math.floor(size*cols)+"px";memory.style.height=Math.floor(size*rows)+"px";
+  memory.style.width=w+"px";memory.style.height=h+"px";
   return;
  }
- const width=Math.max(1,Math.floor(Math.min(w,h*1.5))),height=Math.max(1,Math.floor(width/1.5)),dpr=Math.min(2.5,Math.max(1,window.devicePixelRatio||1));
+ const width=w,height=h,dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(5000000/(w*h)));
  canvas.style.width=width+"px";canvas.style.height=height+"px";
  const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
  if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
@@ -151,7 +155,7 @@ function paintGrid(){cardButtons.forEach((b,i)=>{const v=state.board[i];if(curre
 function gridClick(i,flag){if(phase!=="running")return;if(current==="tic")E.ticMove(state,i);else if(current==="mines")E.mineMove(state,i,flag);else return;paintGrid();stats();if(state.over)finish(state.won);}
 
 function buildCards(){memory.replaceChildren();cardButtons=state.deck.map((_,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>flipCard(i));memory.append(b);return b;});paintCards();}
-function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"✦";b.dataset.symbol=revealed?String(state.deck[i]%6):"";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem","sun","flower","spark","hexagon"][state.deck[i]]:""));b.disabled=matched;});}
+function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"";b.dataset.symbol=revealed?String(state.deck[i]%6):"";b.dataset.suit=revealed?marks[state.deck[i]]:"";b.dataset.rank=revealed?["A","A","A","A","K","Q","J","10","9","8","7","6"][state.deck[i]]:"";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem","sun","flower","spark","hexagon"][state.deck[i]]:""));b.disabled=matched;});}
 function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;paintCards();stats();if(result==="miss"){missTime=Math.max(.3,.8-stageLevel*.05);status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
 function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="space"||current==="galaxy")pointerTarget=null;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
@@ -200,11 +204,34 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  try{if(!("serviceWorker" in navigator)||!("caches" in window))throw Error("Unsupported browser");
  let reg=await navigator.serviceWorker.getRegistration(scope.href);
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
+ if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<60;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v4")){const cache=await caches.open("abe-game-zone-v4");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
- if(!ready)throw Error("Cache incomplete");
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v5")){const cache=await caches.open("abe-game-zone-v5");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
- }catch(_){$("offline-ready").textContent="Offline access not confirmed. Connect once and try again.";}finally{preparing=false;$("prepare").disabled=false;}
+ }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
 }
-$("prepare").addEventListener("click",prepare);network();select("snake");renderProfile();prepare();R.sync().then(loadLeader);
+// Genuine scene previews, generated by the same offline renderers as the games.
+function renderPreviews(){
+ for(const b of all("[data-game]")){
+  const host=b.querySelector?.(".art");if(!host)continue;
+  const id=b.dataset.game;const thumb=document.createElement("canvas");thumb.width=420;thumb.height=240;const q=thumb.getContext("2d");if(!q)continue;
+  try{
+   q.setTransform(420/720,0,0,240/480,0,0);
+   let x;
+   if(id==="snake"){x=E.snake(()=>.4);x.body=[{x:14,y:7},{x:13,y:7},{x:12,y:7},{x:11,y:7},{x:11,y:8},{x:11,y:9},{x:10,y:9},{x:9,y:9},{x:8,y:9},{x:8,y:10},{x:8,y:11}];x.food={x:17,y:7};E.drawSnake(q,x);}
+   else if(id==="space"){x=E.runner("space");x.elapsed=7;x.x=365;x.y=345;x.objects=[{x:190,y:115,w:67,bonus:false},{x:525,y:185,w:85,bonus:false},{x:392,y:165,w:32,bonus:true},{x:270,y:230,w:46,bonus:false}];E.drawSpace(q,x);}
+   else if(id==="car"){x=E.runner("car");x.elapsed=3;x.objects=[{x:180,y:132},{x:540,y:210},{x:360,y:20}];E.drawCar(q,x);}
+   else if(id==="brick"){x=E.brick();x.bx=340;x.by=250;E.drawBrick(q,x);}
+   else if(id==="fruit"){x=E.fruit(1);x.objects=Array.from({length:6},(_,i)=>({x:110+(i%3)*246,y:140+Math.floor(i/3)*160,r:43,color:i,bomb:false}));E.drawFruit(q,x);}
+   else if(id==="bubble"){x=E.bubble(4);E.bubbleAim(x,240,190);E.drawBubble(q,x);}
+   else if(id==="galaxy"){x=E.galaxy(2);x.enemies=[{x:165,y:110,kind:0},{x:360,y:125,kind:2},{x:555,y:110,kind:1}];x.shots=[{x:360,y:255},{x:360,y:300}];E.drawGalaxy(q,x);}
+   else if(id==="cards"){q.fillStyle="#253d38";q.fillRect(0,0,720,480);for(let k=0;k<7;k++){q.save();q.translate(180+k*57,235+Math.abs(k-3)*13);q.rotate((k-3)*.12);q.shadowColor="#0009";q.shadowBlur=15;q.fillStyle="#eeeade";q.fillRect(-62,-94,124,188);q.shadowBlur=0;q.strokeStyle="#a7a394";q.strokeRect(-57,-89,114,178);q.fillStyle=k%2?"#912e36":"#1b292e";q.font="bold 54px Georgia";q.textAlign="center";q.fillText(["♠","♥","♣","♦","♠","♥","♣"][k],0,18);q.font="bold 20px Georgia";q.fillText("A",-42,-62);q.restore();}}
+   else continue;
+   thumb.setAttribute("aria-hidden","true");thumb.className="game-thumb";host.replaceChildren(thumb);host.classList.add("has-preview");
+  }catch(err){console.warn("Game preview:",id,err);}
+ }
+}
+
+$("prepare").addEventListener("click",prepare);network();select("snake");renderProfile();renderPreviews();prepare();R.sync().then(loadLeader);
 })();

@@ -4,7 +4,7 @@
 const api="/api/method/abenext_theme.game_zone.";
 const valid=id=>typeof id==="string"&&/^[a-f0-9]{64}$/.test(id);
 const fragment=new URLSearchParams(location.hash.slice(1));
-let owner=valid(fragment.get("profile"))?fragment.get("profile"):"guest", csrf="", onlineStats={}, busy=false, storageOK=true, linked=false;
+let owner=valid(fragment.get("profile"))?fragment.get("profile"):"guest", csrf="", onlineStats={}, busy=false, storageOK=true, linked=false, verifiedOwner=null;
 const memory=new Map();
 const root="abe-game-zone:v2:";
 const key=(id,k)=>root+id+":"+k;
@@ -26,7 +26,8 @@ function summary(id=owner){
  }
  return result;
 }
-function emit(){window.dispatchEvent(new CustomEvent("abe-game-records",{detail:{owner,linked,busy,storageOK,pending:entries(owner).length}}));}
+function displayName(){return owner==="guest"?"":((verifiedOwner===owner||!navigator.onLine)?(get(key(owner,"display-name"))||""):"");}
+function emit(){window.dispatchEvent(new CustomEvent("abe-game-records",{detail:snapshot()}));}
 function save(row,id){if(!row||!id)return;put(key(id,"round:"+row.id),JSON.stringify(row));emit();if(id===owner&&navigator.onLine)sync();}
 function randomID(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");}
 async function call(method,options={}){
@@ -47,6 +48,9 @@ async function sync(){
    window.dispatchEvent(new CustomEvent("abe-game-profile-changing",{detail:{from:owner,to:p.profile}}));
    owner=p.profile;
   }
+  // The name is returned by the authenticated ERP endpoint, not a URL parameter.
+  verifiedOwner=owner;
+  if(typeof p.display_name==="string"&&p.display_name.trim())put(key(owner,"display-name"),p.display_name.trim().slice(0,200));else del(key(owner,"display-name"));
   // A bookmark made after online setup keeps the same local profile offline.
   fragment.set("profile",owner);
   try{window.history.replaceState(null,"",location.pathname+location.search+"#"+fragment.toString());}catch(_){}
@@ -62,12 +66,13 @@ async function sync(){
    for(const id of result.ack)if(batch.some(row=>row.id===id))del(key(target,"round:"+id));
    batch=entries(target).slice(0,100);
   }
- }catch(_){linked=false;csrf="";}finally{busy=false;emit();}
+ }catch(_){linked=false;csrf="";verifiedOwner=null;}finally{busy=false;emit();}
 }
 async function leaderboard(game){if(!navigator.onLine)throw Error("Offline");return call("leaderboard?game="+encodeURIComponent(game));}
-function snapshot(){return {owner,linked,busy,storageOK,pending:entries(owner).length};}
+function snapshot(){return {owner,displayName:displayName(),linked,busy,storageOK,pending:entries(owner).length};}
 window.AbeGameRecords=Object.freeze({owner:()=>owner,summary,save,randomID,sync,leaderboard,snapshot});
 window.addEventListener("online",sync);
+window.addEventListener("offline",emit);
 window.addEventListener("storage",e=>{if(e.key?.startsWith(root))emit();});
 window.addEventListener("focus",()=>{if(navigator.onLine)sync();});
 window.setInterval(()=>{if(!document.hidden&&navigator.onLine&&(entries(owner).length||!linked))sync();},45000);
