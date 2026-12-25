@@ -855,3 +855,26 @@ html[data-appearance="dark"] .chess-turn-panel[data-turn="black"]{--chess-turn-t
 #arena[data-game="fruit"] .cover p{font-size:13px;line-height:1.4;margin:0}
 @media(max-width:760px){#arena[data-game="fruit"] .controls{flex-wrap:wrap}.fruit-controls{flex:1 1 100%;gap:6px;flex-wrap:wrap}.fruit-status{flex:1 1 100%}.fruit-controls label{font-size:11px}}
 @media(max-height:490px) and (orientation:landscape){#arena[data-game="fruit"] .controls{flex-wrap:nowrap}.fruit-controls{flex:1 1 auto;padding:3px 5px;gap:5px}.fruit-status{flex:1 1 120px}.fruit-status small{display:none}.fruit-controls select{min-height:26px;font-size:11px}}
+
+/* v28: solo hockey actions and tactical status remain visible above the rink. */
+#arena[data-game="hockey"]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:6px}
+#arena[data-game="hockey"] .arena-toolbar{grid-row:1;grid-column:1/-1}
+#arena[data-game="hockey"] .controls{grid-row:2;grid-column:1/-1;display:flex;align-items:center;flex-wrap:nowrap;gap:7px;min-width:0;max-width:100%;margin:0}
+#arena[data-game="hockey"] .controls>.actions{flex:0 0 auto;display:flex;gap:5px}
+#arena[data-game="hockey"] .directions{order:3}
+#arena[data-game="hockey"] .play-area{grid-row:3;grid-column:1/-1;min-height:0;overflow:hidden;background:#0b1420}
+#arena[data-game="hockey"] #game-status{display:none}
+.hockey-controls[hidden]{display:none!important}
+.hockey-controls{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:9px;border:1px solid var(--line);background:var(--panel)}
+.hockey-side{display:flex;align-items:center;gap:8px;padding:5px 9px;border-radius:7px;color:#fff;white-space:nowrap}
+.hockey-you{background:#195b95}.hockey-cpu{background:#a63a51}
+.hockey-side small{font-size:10px;font-weight:800}.hockey-side strong{font-size:20px}
+.hockey-state{flex:1;min-width:0;text-align:center;color:var(--ink)}
+.hockey-state strong,.hockey-state small{display:block;line-height:1.25}
+.hockey-state strong{font-size:13px}.hockey-state small{font-size:11px;color:var(--muted);margin-top:2px}
+.hockey-controls[data-mode="attack"]{border-color:#c65a73}.hockey-controls[data-mode="defend"]{border-color:#4b9cc6}
+#arena[data-game="hockey"] .cover,html[data-appearance="light"] #arena[data-game="hockey"] .cover{inset:auto auto 50% 50%;transform:translate(-50%,50%);width:min(360px,calc(100% - 20px));max-height:calc(100% - 16px);overflow:auto;padding:17px;gap:8px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);box-shadow:0 10px 44px #0008;backdrop-filter:none}
+#arena[data-game="hockey"] .cover strong{font-size:clamp(20px,3vw,30px)}
+#arena[data-game="hockey"] .cover p{font-size:13px;line-height:1.4;margin:0}
+@media(max-width:850px){#arena[data-game="hockey"] .controls{flex-wrap:wrap}#arena[data-game="hockey"] .hockey-controls{order:4;flex:1 1 100%}.hockey-side{gap:5px;padding:4px 6px}.hockey-state small{font-size:10px}}
+@media(max-height:490px) and (orientation:landscape){#arena[data-game="hockey"] .controls{flex-wrap:nowrap}#arena[data-game="hockey"] .hockey-controls{order:0;flex:1 1 auto;padding:3px 5px}.hockey-state small{display:none}.hockey-side strong{font-size:16px}}

@@ -27,35 +27,148 @@ function paintParticles(c,s){for(const p of s.sparks){c.globalAlpha=clamp(p.life
 
 // AIR HOCKEY: horizontally oriented table, mouse/keyboard, first to five.
 const HR=23,PR=11,HALFGOAL=62;
-function hockey(level=1,w=720){w=width(w);return {w,level:clamp(level,1,10),score:0,player:{x:w*.24,y:240,vx:0,vy:0},cpu:{x:w*.76,y:240,vx:0,vy:0},puck:{x:w/2,y:240,vx:-185,vy:65},playerGoals:0,cpuGoals:0,serve:1,elapsed:0,over:false,won:false,sparks:[],message:"FIRST TO 5"};}
-function hockeyStep(s,dt,keys={},r=Math.random){if(s.over)return;dt=clamp(dt,0,.05);s.elapsed+=dt;particles(s,dt);const w=s.w,p=s.player,a=s.cpu,b=s.puck,margin=27;
- const move=(q,x,y,speed,l,h)=>{const ox=q.x,oy=q.y,dx=clamp(x,l,h)-q.x,dy=clamp(y,margin+HR,H-margin-HR)-q.y,d=Math.hypot(dx,dy)||1,k=Math.min(1,speed*dt/d);q.x+=dx*k;q.y+=dy*k;q.vx=dt?(q.x-ox)/dt:0;q.vy=dt?(q.y-oy)/dt:0;};
- const dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
- const target=keys.target||{x:p.x+dx*440*dt,y:p.y+dy*440*dt};
- move(p,target.x,target.y,670,margin+HR,w/2-HR);
- const attacking=b.x>w/2&&b.vx>=-80;
- let aimX=attacking?Math.max(w/2+HR,b.x+36):w*.80;
- let aimY=attacking?b.y:clamp(b.y+b.vy*.18,95,H-95);
- if(b.x>w*.70&&b.vx>0){aimX=Math.min(w-margin-HR,b.x+47);aimY=b.y;}
- const error=(11-s.level)*8;aimY+=Math.sin(s.elapsed*2.1)*error;
- move(a,aimX,aimY,160+s.level*25,w/2+HR,w-margin-HR);
- if(s.serve>0){s.serve=Math.max(0,s.serve-dt);return;}
- const n=Math.max(1,Math.ceil(dt*200)),h=dt/n;
- function hit(q){const x=b.x-q.x,y=b.y-q.y,d=Math.hypot(x,y)||.01;if(d>=HR+PR)return;const nx=x/d,ny=y/d;b.x=q.x+nx*(HR+PR+.5);b.y=q.y+ny*(HR+PR+.5);const rel=(b.vx-q.vx)*nx+(b.vy-q.vy)*ny;if(rel<0){const impulse=-1.85*rel;b.vx+=nx*impulse;b.vy+=ny*impulse;const len=Math.hypot(b.vx,b.vy)||1;if(len>820){b.vx*=820/len;b.vy*=820/len;}burst(s,b.x,b.y,"#d7f8ff",5,r);}}
- for(let j=0;j<n;j++){
-  b.x+=b.vx*h;b.y+=b.vy*h;const damp=Math.pow(.988,h*60);b.vx*=damp;b.vy*=damp;
-  if(b.y<margin+PR){b.y=margin+PR;b.vy=Math.abs(b.vy);}if(b.y>H-margin-PR){b.y=H-margin-PR;b.vy=-Math.abs(b.vy);}
-  const inGoal=Math.abs(b.y-240)<HALFGOAL-PR*.3;
-  if(b.x<margin+PR&&!inGoal){b.x=margin+PR;b.vx=Math.abs(b.vx)*.96;}
-  if(b.x>w-margin-PR&&!inGoal){b.x=w-margin-PR;b.vx=-Math.abs(b.vx)*.96;}
-  hit(p);hit(a);
-  if(b.x<9||b.x>w-9){const wonPoint=b.x>w/2;if(wonPoint){s.playerGoals++;s.score+=100;s.message="GOAL!";}else{s.cpuGoals++;s.message="CPU GOAL";}burst(s,wonPoint?w-24:24,b.y,wonPoint?"#46e5ff":"#ff9a72",24,r);
-   if(s.playerGoals>=5||s.cpuGoals>=5){s.over=true;s.won=s.playerGoals>=5;if(s.won)s.score+=s.level*50;return;}
-   s.serve=1.15;s.puck={x:w/2,y:240,vx:(wonPoint?1:-1)*(165+s.level*8),vy:(r()-.5)*130};return;}
+function hockey(level=1,w=720){
+ w=width(w);return {w,level:clamp(level,1,10),score:0,player:{x:w*.24,y:240,vx:0,vy:0},cpu:{x:w*.76,y:240,vx:0,vy:0},puck:{x:w/2,y:240,vx:-220,vy:55},playerGoals:0,cpuGoals:0,serve:.9,elapsed:0,over:false,won:false,sparks:[],message:"GET READY",cpuMode:"Ready",plan:null,slow:0,lastHit:"",hitSerial:0,wallSerial:0,goalSerial:0,rally:0,trail:[]};
+}
+const hockeyMargin=27;
+function hockeyReflect(y){
+ const lo=hockeyMargin+PR,span=H-2*lo,t=((y-lo)%(2*span)+2*span)%(2*span);
+ return lo+(t>span?2*span-t:t);
+}
+// A committed approach and strike, rather than continuously oscillating around the puck.
+function hockeyDecision(s,dt){
+ const {w,level,puck:b,cpu:a,player:p}=s,lo=w/2+HR,hi=w-hockeyMargin-HR,low=hockeyMargin+HR,high=H-low;
+ const speed=(245+level*25)*Math.min(1.45,Math.max(1,w/720));
+ const puckSpeed=Math.hypot(b.vx,b.vy),near=b.x>=w/2-5;
+ const guardX=clamp(w*.83,lo,hi);
+ const limit=(x,y,v,mode)=>{s.cpuMode=mode;return {x:clamp(x,lo,hi),y:clamp(y,low,high),speed:v};};
+ if(s.serve>0){s.plan=null;return limit(w*.76,240,speed*.8,"Ready");}
+ if(s.plan?.stage==="strike"){
+  s.plan.time-=dt;
+  if(s.plan.time>0)return limit(s.plan.x,s.plan.y,speed*1.12,"Striking");
+  s.plan=null;
  }
- if(Math.hypot(b.vx,b.vy)<22){b.vx+=(b.x<w/2?-1:1)*90*dt;b.vy+=Math.sin(s.elapsed)*36*dt;}
+ // When the puck is leaving our half, return to a calm defensive position.
+ // For a threatening shot, predict where it will reach the defending line.
+ if(!near||(b.vx<-170&&b.x<w*.73)){
+  s.plan=null;
+  const t=b.vx>80?clamp((guardX-b.x)/b.vx,0,1.2):0;
+  const y=b.vx>80?hockeyReflect(b.y+b.vy*t):240;
+  return limit(guardX,clamp(y,106,374),speed*.82,b.vx>80?"Defending":"Recovering");
+ }
+ // Intercept a fast incoming puck when it is already close to the goal.
+ if(b.vx>260&&b.x>w*.64&&a.x>=b.x-8&&b.x<hi-8){
+  s.plan=null;
+  const x=Math.min(hi,Math.max(b.x+HR+PR+5,guardX)),t=clamp((x-b.x)/b.vx,0,.55);
+  return limit(x,hockeyReflect(b.y+b.vy*t),speed,"Defending");
+ }
+ // If the setup is obstructed (especially on a narrow screen), clear a slow puck
+ // with a real mallet collision instead of getting stuck seeking the ideal angle.
+ if(puckSpeed<65&&s.slow>.85){s.plan=null;return limit(b.x,b.y,speed,"Clearing puck");}
+ // Choose an open side of the opposing goal. Keep the choice stable throughout the shot.
+ if(!s.plan){
+  const gap=HALFGOAL-PR-7,goalY=240+(p.y<240?1:-1)*gap*(.65+level*.025);
+  s.plan={stage:"approach",goalY,side:b.y<240?1:-1,time:0};
+ }
+ const plan=s.plan,t=clamp(Math.hypot(a.x-b.x,a.y-b.y)/Math.max(speed+puckSpeed*.45,1)*.55,0,.30);
+ const px=clamp(b.x+b.vx*t,hockeyMargin+PR,w-hockeyMargin-PR),py=hockeyReflect(b.y+b.vy*t);
+ let nx=px-hockeyMargin,ny=py-plan.goalY,d=Math.hypot(nx,ny)||1;nx/=d;ny/=d;
+ // The rear rail limits space behind the puck. Approach from above/below instead,
+ // so the real wall bounce can send it back into play.
+ if(px+nx*(HR+PR+10)>hi){
+  nx=.28;ny=plan.side*Math.sqrt(1-nx*nx);
+ }
+ const space=HR+PR+10;
+ let bx=clamp(px+nx*space,lo,hi),by=clamp(py+ny*space,low,high);
+ const ax=a.x-px,ay=a.y-py,dist=Math.hypot(ax,ay),behind=ax*nx+ay*ny;
+ if(dist<space+13&&behind>Math.min(19,Math.hypot(bx-px,by-py)*.55)&&Math.hypot(a.x-bx,a.y-by)<29){
+  // Follow through beyond the puck, allowing the normal collision impulse to make the shot.
+  plan.stage="strike";plan.time=.30;
+  plan.x=px-nx*45;plan.y=py-ny*45;
+  return limit(plan.x,plan.y,speed*1.12,"Striking");
+ }
+ // If the puck lies between the mallet and the setup point, go around it.
+ const dx=bx-a.x,dy=by-a.y,len=dx*dx+dy*dy;
+ const u=len?clamp(((px-a.x)*dx+(py-a.y)*dy)/len,0,1):0;
+ if(behind<12&&Math.hypot(a.x+u*dx-px,a.y+u*dy-py)<HR+PR+6){
+  const side=plan.side;
+  bx=clamp(Math.max(bx,px+space+9),lo,hi);by=clamp(py+side*(space+12),low,high);
+ }
+ return limit(bx,by,speed*.92,"Lining up shot");
+}
+function hockeyServe(s,direction,r,message){
+ const w=s.w;
+ s.player.x=w*.24;s.player.y=240;s.player.vx=s.player.vy=0;
+ s.cpu.x=w*.76;s.cpu.y=240;s.cpu.vx=s.cpu.vy=0;
+ s.puck={x:w/2,y:240,vx:direction*(225+s.level*13)*Math.min(1.25,Math.max(1,w/720)),vy:(r()-.5)*100};
+ s.serve=.95;s.slow=0;s.plan=null;s.trail=[];s.lastHit="";s.message=message;s.cpuMode="Ready";
+}
+function hockeyStep(s,dt,keys={},r=Math.random){
+ if(s.over)return;
+ dt=clamp(dt,0,.05);if(!dt)return;
+ s.elapsed+=dt;particles(s,dt);
+ const w=s.w,p=s.player,a=s.cpu,b=s.puck,margin=hockeyMargin;
+ const dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);
+ const target=keys.target||{x:p.x+dx*510*dt,y:p.y+dy*510*dt};
+ const ai=hockeyDecision(s,dt);
+ const steps=Math.max(1,Math.ceil(dt*240)),h=dt/steps;
+ function move(q,x,y,speed,l,hi){
+  const ox=q.x,oy=q.y,dx=clamp(x,l,hi)-ox,dy=clamp(y,margin+HR,H-margin-HR)-oy,d=Math.hypot(dx,dy)||1,k=Math.min(1,speed*h/d);
+  q.x+=dx*k;q.y+=dy*k;q.vx=(q.x-ox)/h;q.vy=(q.y-oy)/h;
+ }
+ function hit(q,who){
+  let x=b.x-q.x,y=b.y-q.y,d=Math.hypot(x,y);
+  if(d>=HR+PR)return;
+  if(d<.001){x=who==="cpu"?-1:1;y=0;d=1;}
+  const nx=x/d,ny=y/d;
+  b.x=q.x+nx*(HR+PR+.3);b.y=q.y+ny*(HR+PR+.3);
+  const rel=(b.vx-q.vx)*nx+(b.vy-q.vy)*ny;
+  if(rel< -1){
+   const impulse=-1.92*rel;b.vx+=nx*impulse;b.vy+=ny*impulse;
+   const len=Math.hypot(b.vx,b.vy),cap=1050*Math.min(1.15,Math.max(1,w/720));if(len>cap){b.vx*=cap/len;b.vy*=cap/len;}
+   if(impulse>45){s.hitSerial++;s.lastHit=who;s.slow=0;burst(s,b.x,b.y,who==="cpu"?"#ff91b8":"#81edff",7,r);if(who==="cpu")s.plan=null;}
+  }
+ }
+ const wall=()=>{if(s.elapsed-(s.lastWall||0)>.06){s.wallSerial++;s.lastWall=s.elapsed;}};
+ for(let j=0;j<steps;j++){
+  move(p,target.x,target.y,780*Math.min(1.25,Math.max(1,w/720)),margin+HR,w/2-HR);
+  move(a,ai.x,ai.y,ai.speed,w/2+HR,w-margin-HR);
+  if(s.serve>0)continue;
+  b.x+=b.vx*h;b.y+=b.vy*h;
+  const damp=Math.pow(.997,h*60);b.vx*=damp;b.vy*=damp;
+  hit(p,"player");hit(a,"cpu");
+  if(b.y<margin+PR){b.y=margin+PR;if(b.vy<0){b.vy=-b.vy*.98;wall();}}
+  if(b.y>H-margin-PR){b.y=H-margin-PR;if(b.vy>0){b.vy=-b.vy*.98;wall();}}
+  const inGoal=Math.abs(b.y-240)<HALFGOAL-PR*.35;
+  if(!inGoal&&b.x<margin+PR){b.x=margin+PR;if(b.vx<0){b.vx=-b.vx*.98;wall();}}
+  if(!inGoal&&b.x>w-margin-PR){b.x=w-margin-PR;if(b.vx>0){b.vx=-b.vx*.98;wall();}}
+  if(inGoal&&(b.x<9||b.x>w-9)){
+   const wonPoint=b.x>w/2;
+   if(wonPoint){s.playerGoals++;s.score+=100;s.message="YOUR GOAL!";}else{s.cpuGoals++;s.message="COMPUTER GOAL";}
+   s.goalSerial++;burst(s,wonPoint?w-24:24,b.y,wonPoint?"#46e5ff":"#ff9a72",32,r);
+   if(s.playerGoals>=5||s.cpuGoals>=5){s.over=true;s.won=s.playerGoals>=5;s.cpuMode="Finished";if(s.won)s.score+=s.level*50;return;}
+   hockeyServe(s,wonPoint?1:-1,r,s.message);return;
+  }
+ }
+ if(s.serve>0){s.serve=Math.max(0,s.serve-dt);return;}
+ // An abandoned or trapped puck gets a neutral re-serve instead of creeping forever.
+ const velocity=Math.hypot(b.vx,b.vy);
+ s.slow=velocity<40?s.slow+dt:0;
+ if(s.slow>2.4){s.rally++;hockeyServe(s,s.rally%2?1:-1,r,"NEUTRAL RE-SERVE");return;}
+ if(s.trail.length>10)s.trail.shift();s.trail.push({x:b.x,y:b.y});
 }
 function hockeyMallet(c,q,color){ellipse(c,q.x+3,q.y+5,HR+2,HR+2,"#16334c44");ball(c,q.x,q.y,HR,color);ellipse(c,q.x,q.y,13,13,radial(c,q.x-4,q.y-5,18,[[0,"#e5f5fa"],[.3,color],[1,"#152d45"]]));ellipse(c,q.x-4,q.y-5,6,3,"#ffffff68");}
+function hockeyPuck(c,s,neo=false){
+ const b=s.puck,velocity=Math.hypot(b.vx||0,b.vy||0),trail=s.trail||[];
+ if(velocity>135&&!s.serve)for(let i=0;i<trail.length;i++){
+  const f=(i+1)/trail.length,p=trail[i];
+  c.globalAlpha=f*.28;ellipse(c,p.x,p.y,PR*(.32+.55*f),PR*(.32+.55*f),neo?"#8ceaff":"#367b9f");
+ }
+ c.globalAlpha=1;ellipse(c,b.x+2,b.y+4,PR+2,PR+1,"#07172766");
+ if(neo)glow(c,b.x,b.y,21,"#8ceaff55");
+ ellipse(c,b.x,b.y,PR,PR,grad(c,b.x,b.y-PR,b.x,b.y+PR,neo?[[0,"#f8feff"],[.45,"#d4f5ff"],[1,"#6798ba"]]:[[0,"#647b91"],[.28,"#263a4c"],[1,"#08131f"]]));
+ ellipse(c,b.x,b.y-1,PR-3,PR-3,neo?"#dffaff":"#172b3d");ellipse(c,b.x-2,b.y-4,4,1.4,neo?"#fff":"#90a9be");
+}
 function drawHockey(c,s){const w=s.w;surface(c,"hockey",w,q=>{
  bg(q,w,"#152936","#0a1520");rect(q,11,11,w-22,458,16,grad(q,0,0,0,H,[[0,"#c4d7dd"],[.2,"#4b6475"],[.53,"#7d99aa"],[1,"#263e4f"]]),"#e7f2f2");
  rect(q,26,27,w-52,426,10,grad(q,0,27,w,H,[[0,"#f8fdff"],[.6,"#dcecf4"],[1,"#b9d4e5"]]),"#9ab4c8");
@@ -66,7 +179,7 @@ function drawHockey(c,s){const w=s.w;surface(c,"hockey",w,q=>{
  text(q,w*.25,64,"PLAYER",13,"#36678b","center");text(q,w*.75,64,"COMPUTER",13,"#a64b59","center");
  text(q,w/2,432,"ABENEXT  •  AIR HOCKEY",11,"#68849a","center");
  });
- const b=s.puck;ellipse(c,b.x+2,b.y+4,PR+1,PR,"#16374b50");ellipse(c,b.x,b.y,PR,PR,grad(c,b.x,b.y-PR,b.x,b.y+PR,[[0,"#626c77"],[.25,"#263843"],[1,"#030c16"]]));ellipse(c,b.x,b.y-2,PR-3,PR-4,"#102030");hockeyMallet(c,s.player,"#1e8ac6");hockeyMallet(c,s.cpu,"#d94b4b");paintParticles(c,s);
+ hockeyPuck(c,s);hockeyMallet(c,s.player,"#1e8ac6");hockeyMallet(c,s.cpu,"#d94b4b");paintParticles(c,s);
  rect(c,w/2-52,36,104,44,9,"#102a3be8");text(c,w/2,65,s.playerGoals+" : "+s.cpuGoals,23,"#fff","center");if(s.serve>0)text(c,w/2,117,s.message,15,"#2a5978","center");
 }
 
@@ -262,5 +375,5 @@ function drawGalaxy(c,s){const w=s.w;surface(c,"galaxy",w,q=>{bg(q,w,"#010615","
 // Existing games retain their tested rules; replace the car sprite art and keep natural snake artwork.
 function drawCar(c,s){G.drawCar?.(c,{...s,objects:[],x:-1000,y:-1000});const draw=(x,y,id,col)=>{ellipse(c,x+3,y+5,30,44,"#00000050");if(!sprite(c,id,x,y,53,83)){rect(c,x-24,y-42,48,84,10,grad(c,x-24,y,x+24,y,[[0,"#1a242e"],[.3,col],[.6,"#cfecf4"],[1,col]]));rect(c,x-18,y-24,36,20,5,"#172d3b");rect(c,x-18,y+12,36,14,4,"#253e4d");}};for(const o of s.objects)draw(o.x,o.y,"car2","#c34f48");draw(s.x,s.y,"car1","#2e83b7");}
 function drawBrick(c,s){G.drawBrick?.(c,{...s,blocks:[],x:-1000,bx:-1000,by:-1000});const colors=["#df4b5a","#ed9b39","#f1cd50","#55b67f","#4595d6","#9f69da"];for(const b of s.blocks)if(b.live){const col=colors[Math.floor((b.y-40)/25)]||colors[0];rect(c,b.x+2,b.y+3,76,20,4,"#0006");rect(c,b.x,b.y,76,20,4,grad(c,b.x,b.y,b.x,b.y+20,[[0,"#f5f7ff"],[.18,col],[.7,col],[1,"#29364f"]]),col);rect(c,b.x+5,b.y+3,66,3,1,"#ffffff6b");}rect(c,s.x-58,432,116,12,6,grad(c,0,432,0,444,[[0,"#e6f7ff"],[.3,"#6baee0"],[1,"#224c78"]]),"#b3d7f4");glow(c,s.bx,s.by,18,"#c5eaff55");ball(c,s.bx,s.by,8,"#b7d3e3");}
-root.AbeArcadeV9=Object.freeze({hockey,hockeyStep,drawHockey,bubble,bubbleAim,bubbleShoot,bubbleStep,drawBubble,fruit,fruitSwipe,fruitStep,drawFruit,galaxy,galaxyStep,drawGalaxy,drawCar,drawBrick,drawSnake:G.drawSnake,fruitArt,fruitEffects,sprite});
+root.AbeArcadeV9=Object.freeze({hockey,hockeyStep,drawHockey,hockeyPuck,bubble,bubbleAim,bubbleShoot,bubbleStep,drawBubble,fruit,fruitSwipe,fruitStep,drawFruit,galaxy,galaxyStep,drawGalaxy,drawCar,drawBrick,drawSnake:G.drawSnake,fruitArt,fruitEffects,sprite});
 })(typeof window!=="undefined"?window:globalThis);

@@ -6,7 +6,7 @@ const A=window.AbeArcadeAudio;
 const canvas=$("board"),ctx=canvas.getContext("2d"),memory=$("memory"),cover=$("cover"),keys={};
 const games={
  snake:{name:"Snake Game",help:"Collect fruit to level up. Use arrow keys, WASD, touch buttons or click the direction to turn."},
- hockey:{name:"Air Hockey",help:"Move your mouse to control the blue mallet. Score five goals against the computer to unlock the next level."},
+ hockey:{name:"Air Hockey",help:"Move the blue mallet to defend and strike. Watch the computer aim and counterattack. First to five goals wins."},
  car:{name:"Car Racing",help:"Move your mouse or click a lane to steer. Arrow keys and touch controls also work."},
  cards:{name:"Card Match",help:"Match all cards to unlock the next level. Higher levels have more pairs."},
  brick:{name:"Brick Breaker",help:"Move the paddle with your mouse or arrow keys. Clear the bricks to unlock harder levels."},
@@ -166,6 +166,17 @@ function fruitLevelChoices(){
  }
  select.value=String(Math.min(fruitUnlocked,stageLevel));
 }
+function syncHockeyPanel(){
+ const panel=$("solo-hockey-panel"),show=current==="hockey"&&!!state;
+ panel.hidden=!show;if(!show)return;
+ const title=phase==="ready"?"Ready to play":phase==="paused"?"Paused — press Resume":phase==="over"?(state.won?"You won!":"Computer won"):state.serve>0?state.message:"Computer: "+state.cpuMode;
+ const note=phase==="over"?"Final score · First to five goals":phase==="paused"?"Resume to continue the rally":state.serve>0?"Get ready for the next puck":"Defend your goal and aim for the opposite side.";
+ const tone=phase==="running"&&state.serve<=0?(state.cpuMode==="Striking"||state.cpuMode==="Clearing puck"?"attack":state.cpuMode==="Defending"?"defend":"neutral"):"neutral";
+ if(panel.dataset.mode!==tone)panel.dataset.mode=tone;
+ for(const [id,value] of [["hockey-state-title",title],["hockey-state-note",note],["hockey-your-goals",String(state.playerGoals)],["hockey-cpu-goals",String(state.cpuGoals)]]){
+  if($(id).textContent!==value)$(id).textContent=value;
+ }
+}
 function syncFruitPanel(){
  const panel=$("solo-fruit-panel"),show=current==="fruit"&&!!state;
  panel.hidden=!show;
@@ -209,8 +220,8 @@ function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won
  if(isGrid())buildGrid();draw();stats(true);if(kind==="fruit")overlay("Fruit Slice","Choose your blade and level. Move the mouse or swipe through fruit.","Start Game");else if(kind==="ludo")overlay("Ludo","Choose computer or online play. Roll a six to bring a token out of base.","Play with Computer");else overlay("Ready to play?","Press Start Game to begin.","Start Game");status("Ready: "+games[kind].name);syncLudoPanel();
 }
 function start(){closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh();phase="running";acc=missTime=activeSeconds=0;roundRecord={id:R.randomID(),game:current,owner:R.owner()};cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";if(isGrid()){buildGrid();cardButtons[0]?.focus();}else canvas.focus({preventScroll:true});fitBoard();draw();stats(true);status("Game started.");A.cue("start");startLoop();}
-function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";if(["ludo","chess"].includes(current))cover.hidden=true;else overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");syncLudoPanel();syncChessPanel();syncFruitPanel();if(["chess","fruit"].includes(current))draw();A.cue("pause");}
- else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(isGrid()){if(current!=="tiles")cardButtons.find(b=>!b.disabled)?.focus();}else canvas.focus({preventScroll:true});status("Game resumed.");syncLudoPanel();syncChessPanel();syncFruitPanel();startLoop();}}
+function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";if(["ludo","chess"].includes(current))cover.hidden=true;else overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();if(["chess","fruit","hockey"].includes(current))draw();A.cue("pause");}
+ else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(isGrid()){if(current!=="tiles")cardButtons.find(b=>!b.disabled)?.focus();}else canvas.focus({preventScroll:true});status("Game resumed.");syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();startLoop();}}
 function finish(win=false){
  stopLoop();phase="over";const level=state.level||1,staged=["cards","brick","hockey","galaxy","tic","ludo","chess"].includes(current);
  if(win&&staged)stageLevel=Math.min(10,level+1);
@@ -220,8 +231,8 @@ function finish(win=false){
  if(current==="fruit")fruitLevelChoices();
  const next=win&&staged&&level<10;
  const title=next?"Level "+level+" complete!":win?"You cleared Level "+level+"!":state.draw?"Draw":"Game over";
- overlay(title,(current==="cards"?"Moves: "+state.moves+". ":"Score: "+state.score+". ")+(current==="fruit"&&state.reason?state.reason+" ":"")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
- status(title);syncLudoPanel();syncChessPanel();syncFruitPanel();A.cue(win?"win":state.draw?"draw":"lose");
+ overlay(title,(current==="cards"?"Moves: "+state.moves+". ":"Score: "+state.score+". ")+(current==="fruit"&&state.reason?state.reason+" ":current==="hockey"?"Final goals: "+state.playerGoals+" : "+state.cpuGoals+". ":"")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
+ status(title);syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();A.cue(win?"win":state.draw?"draw":"lose");
 }
 function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;activeSeconds+=dt;const before=scoreNow();
  if(current==="snake"){acc+=dt;const interval=Math.max(.055,.145-state.score*.00018);while(acc>=interval&&!state.over){acc-=interval;E.snakeStep(state);}}
@@ -230,7 +241,14 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  else if(current==="fruit"){const lives=state.lives;E.fruitStep(state,dt);if(state.lives<lives)A.cue("miss");}
  else if(current==="bubble")E.bubbleStep(state,dt);
  else if(current==="galaxy")E.galaxyStep(state,dt,pointerTarget?{...keys,target:pointerTarget}:keys);
- else if(current==="hockey")E.hockeyStep(state,dt,pointerTarget?{...keys,target:pointerTarget}:keys);
+ else if(current==="hockey"){
+  const hits=state.hitSerial,walls=state.wallSerial,goals=state.goalSerial,playerGoals=state.playerGoals;
+  const target=pointerTarget&&!$("game-menu").open?{...keys,target:pointerTarget}:keys;
+  E.hockeyStep(state,dt,target);
+  if(state.hitSerial!==hits)A.cue("hockey-hit");
+  if(state.wallSerial!==walls)A.cue("hockey-wall");
+  if(state.goalSerial!==goals)A.cue(state.playerGoals>playerGoals?"hockey-goal":"hockey-concede");
+ }
  else if(current==="car")E.runnerStep(state,dt,keys);
  else if(current==="runner")N.runnerStep(state,dt,keys);
  else if(current==="ludo"){
@@ -240,7 +258,7 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  }
  else if(["tic","chess"].includes(current))N[current+"Step"](state,dt);
  if(["snake","car"].includes(current))state.level=Math.min(10,1+Math.floor(state.score/(current==="snake"?50:100)));
- if(!["car","runner","cards","fruit"].includes(current)&&scoreNow()>before)A.cue("score");draw();stats();if(state.over){finish(current==="cards"||!!state.won);return;}startLoop();
+ if(!["car","runner","cards","fruit","hockey"].includes(current)&&scoreNow()>before)A.cue("score");draw();stats();if(state.over){finish(current==="cards"||!!state.won);return;}startLoop();
 }
 function round(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill();}
 function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
@@ -285,7 +303,7 @@ function fitBoard(){
  const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
  if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
 }
-function draw(){syncLudoPanel();syncChessPanel();syncFruitPanel();if(isGrid()||!ctx||!state)return;
+function draw(){syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();if(isGrid()||!ctx||!state)return;
  ctx.setTransform(canvas.width/(state.w||720),0,0,canvas.height/480,0,0);
  ctx.save();try{S.draw(current,selectedSkin(current),ctx,state);}finally{ctx.restore();}
 }
@@ -434,7 +452,7 @@ all("[data-scroll-to]").forEach(b=>b.addEventListener("click",()=>{
 window.addEventListener("abe-zone-section",e=>{if(e.detail?.section==="high-scores-panel")loadLeader();});
 openZone("games-page",false);
 all("[data-game]").forEach(b=>b.addEventListener("click",()=>openArena(b.dataset.game)));
-$("game-menu").addEventListener("toggle",()=>{if($("game-menu").open)clearFruitBlade();});
+$("game-menu").addEventListener("toggle",()=>{if($("game-menu").open){clearFruitBlade();if(current==="hockey")pointerTarget=null;}});
  document.addEventListener("pointerdown",e=>{const menu=$("game-menu");if(menu.open&&!menu.contains(e.target))menu.open=false;});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("game-menu").open){e.preventDefault();e.stopPropagation();$("game-menu").open=false;$("game-menu-button").focus({preventScroll:true});}});
  $("close-game").addEventListener("click",closeArena);$("full-game").addEventListener("click",()=>full($("arena")));$("full-zone").addEventListener("click",()=>full(document.documentElement));
@@ -456,7 +474,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v27")){const cache=await caches.open("abe-game-zone-v27");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v28")){const cache=await caches.open("abe-game-zone-v28");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
