@@ -222,3 +222,59 @@ html[data-appearance="light"] .arena .game-style-control select{background:#fff;
 @media(max-width:1050px){.arena .game-style-control select{max-width:118px;font-size:10px}}
 @media(max-width:800px){.arena .arena-toolbar{flex-wrap:wrap;row-gap:3px}.arena .game-style-control select{min-height:27px}.arena .game-style-control{margin-left:auto}}
 @media(max-width:400px){.arena .game-style-control span{display:none}.arena .game-style-control select{max-width:108px}.arena #close-game span{font-size:10px}.arena .game-style-control{margin-left:0}}
+
+/* v11: more readable in-game header, without changing game logic or menu cards. */
+.arena,.arena:fullscreen{gap:6px}
+.arena .arena-toolbar{min-height:46px;gap:7px;align-items:center}
+.arena .arena-toolbar .quiet{min-height:42px;padding:9px 12px;font-size:14px;line-height:1.25;gap:6px;border-radius:9px}
+.arena .arena-toolbar #full-game svg{width:16px;height:16px}
+.arena .arena-toolbar .game-appearance{padding:3px;gap:2px;border-radius:10px}
+.arena .arena-toolbar .appearance-choice{min-height:34px;padding:6px 9px;font-size:13px;gap:5px;border-radius:7px}
+.arena .arena-toolbar .appearance-choice svg{width:16px;height:16px}
+.arena .arena-toolbar .game-style-control{font-size:13px;gap:6px;margin-left:0}
+.arena .arena-toolbar .game-style-control select{min-height:42px;max-width:175px;width:clamp(142px,12vw,175px);font-size:14px;padding:7px 9px;border-radius:9px}
+.arena .arena-head{min-height:46px;gap:12px;align-items:center}
+.arena .arena-head h2{font-size:21px;line-height:1.15;margin:0 0 3px}
+.arena .arena-head p{font-size:13px;line-height:1.25}
+.arena .stats{gap:7px;align-items:center}
+.arena .stats>div{min-height:42px;padding:7px 12px;gap:7px;border-radius:9px}
+.arena .stats small{font-size:12px}
+.arena .stats strong{font-size:20px;line-height:1.2}
+@media(min-width:1101px){.arena .arena-toolbar .appearance-choice span{display:inline}}
+/* Keep two rows on narrower displays rather than squashing the title or stats. */
+@media(max-width:1100px){
+ .arena,.arena:fullscreen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+ .arena .arena-toolbar{grid-column:1;grid-row:1;flex-wrap:wrap}
+ .arena .arena-head{grid-column:1;grid-row:2;min-height:39px}
+ .arena .play-area{grid-row:3}
+ .arena .controls{grid-row:4}
+ .arena .arena-toolbar .appearance-choice span{display:inline}
+ .arena .arena-head p{display:block}
+}
+@media(max-width:600px){
+ .arena .arena-toolbar{gap:4px;min-height:39px}
+ .arena .arena-toolbar .quiet{min-height:38px;font-size:12px;padding:6px 8px;gap:4px}
+ .arena .arena-toolbar .appearance-choice{min-height:30px;padding:4px 6px;font-size:12px}
+ .arena .arena-toolbar .appearance-choice span{display:none}
+ .arena .arena-toolbar .game-style-control{gap:4px;font-size:12px}
+ .arena .arena-toolbar .game-style-control select{width:auto;max-width:132px;min-height:38px;font-size:12px;padding:5px 6px}
+ .arena .arena-head{gap:6px;min-height:36px}
+ .arena .arena-head h2{font-size:17px;margin:0}
+ .arena .arena-head p{display:none}
+ .arena .stats{gap:4px}
+ .arena .stats>div{min-height:36px;padding:4px 6px;gap:4px}
+ .arena .stats small{font-size:10px}
+ .arena .stats strong{font-size:16px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ .arena,.arena:fullscreen{gap:3px}
+ .arena .arena-toolbar{min-height:32px;gap:4px}
+ .arena .arena-toolbar .quiet,.arena .arena-toolbar .game-style-control select{min-height:32px;padding:4px 7px;font-size:12px}
+ .arena .arena-toolbar .appearance-choice{min-height:26px;padding:3px 5px;font-size:11px}
+ .arena .arena-head{min-height:32px}
+ .arena .arena-head h2{font-size:17px;margin:0}
+ .arena .arena-head p{display:none}
+ .arena .stats>div{min-height:32px;padding:4px 7px;gap:5px}
+ .arena .stats small{font-size:10px}
+ .arena .stats strong{font-size:16px}
+}
