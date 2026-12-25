@@ -101,17 +101,24 @@ function tokenLayout(b){
 }
 function star(c,x,y,r,color){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,v=i%2?r*.43:r;p.push([x+Math.cos(a)*v,y+Math.sin(a)*v]);}poly(c,p,color);}
 const diceSpots={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
-function drawDice(c,x,y,n,roll=0,classic=false){
- c.save();c.translate(x+(roll?Math.sin(roll*29)*4:0),y-(roll?Math.abs(Math.sin(roll*19))*8:0));if(roll)c.rotate(Math.sin(roll*29)*.32);
- ellipse(c,5,40,43,9,"#0006");
- // Rounded ivory face and beveled side surfaces, like a traditional physical die.
- poly(c,[[35,-37],[45,-29],[45,33],[35,41]],classic?"#b6a58a":"#a4b0c2");
- poly(c,[[-36,33],[35,33],[45,33],[35,44],[-29,44]],classic?"#9f8c71":"#8391a7");
- rect(c,-39,-40,78,78,13,grad(c,-39,-40,39,38,[[0,"#fffef7"],[.58,classic?"#fff9e8":"#f7faff"],[1,classic?"#d5c6a9":"#cbd5e1"]]),"#faf6ed");
- rect(c,-35,-36,70,70,10,"#ffffff12","#ffffffb0");
+function drawDice(c,x,y,n,roll=0,classic=false,accent="#1853c4"){
+ c.save();
+ const bounce=roll?Math.abs(Math.sin(roll*24))*9:0;
+ glow(c,x,y+32,58,accent+"85");
+ c.translate(x+(roll?Math.sin(roll*29)*6:0),y-bounce);
+ if(roll)c.rotate(Math.sin(roll*27)*.35);
+ ellipse(c,3,43+bounce,43,8,"#0007");
+ // Three shaded surfaces and a rounded polished ivory face.
+ rect(c,-42,-33,84,82,15,classic?"#ad9672":"#92a2b7","#292b30");
+ poly(c,[[32,-43],[43,-33],[43,31],[34,43]],grad(c,32,-43,44,40,[[0,"#eee7da"],[1,classic?"#a18c69":"#8999af"]]));
+ rect(c,-43,-43,86,84,16,grad(c,-43,-43,43,41,[[0,"#ffffff"],[.38,"#fffef7"],[.75,classic?"#f1e7cf":"#e5edf6"],[1,classic?"#d9c7a5":"#bfccdd"]]),"#fffdf8");
+ rect(c,-39,-39,78,76,13,"#ffffff05","#ffffff8a");
  if(n)for(const [a,b] of diceSpots[n]||diceSpots[1]){
-  ellipse(c,a*22,b*22+1,6.2,6.2,"#fffdf6");ellipse(c,a*22,b*22,5.8,5.8,grad(c,a*22-4,b*22-4,a*22+5,b*22+5,[[0,"#090d12"],[1,"#35404b"]]));
- }else txt(c,0,10,"?",29,"#9ba4b5");
+  const px=a*24,py=b*24;
+  ellipse(c,px,py+1,7.2,7.2,"#fffaf0");
+  ellipse(c,px,py,6.5,6.5,grad(c,px-5,py-5,px+5,py+5,[[0,"#0a0b0f"],[.62,"#181b22"],[1,"#555860"]]));
+  ellipse(c,px+1,py+2,2.1,1.2,"#74798260");
+ }else txt(c,0,9,"?",29,"#89939e");
  c.restore();
 }
 function classicPawn(c,x,y,r,color,index){
@@ -126,6 +133,7 @@ function classicPawn(c,x,y,r,color,index){
 function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
  const neo=k==="neon",royal=k==="royal",classic=!neo&&!royal,a=neo?"#0a1533":royal?"#2c142b":"#361d1a",z=neo?"#391450":royal?"#79502c":"#694833";
  const b=anim?anim.from:actual,cols=neo?["#299fe9","#f04e86","#ffce4e","#48c681"]:["#1853c4","#d92f24","#efbb08","#36912d"],ink="#f6f8ff";
+ const actor=anim?.seat||b.turn,playing=b.winner===null||!!anim,activeColor=playing?cols[actor-1]||"#526070":"#526070";
  const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  background(c,W,a,z);
  if(classic){for(let i=0;i<34;i++)line(c,0,i*15+3,720,i*15+3,i%2?"#ffe6b008":"#0000000d");}
@@ -138,6 +146,7 @@ function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
   rect(c,X+1,Y+1,166,166,classic?7:4,col);
   rect(c,X+19,Y+19,130,130,14,"#fffdf5",classic?"#f5e6bd":undefined);
   for(let j=0;j<4;j++){const px=X+(2+j%2*2)*cell,py=Y+(2+Math.floor(j/2)*2)*cell;ellipse(c,px,py,14,14,col+"24",col);}
+  if(playing&&i===actor-1){rect(c,X+3,Y+3,162,162,6,"#00000000","#fff4b4");c.save();c.strokeStyle="#fff4b4";c.lineWidth=3;c.strokeRect(X+5,Y+5,158,158);c.restore();}
   if(i>=2){rect(c,X+32,Y+69,104,30,9,"#ffffffee");txt(c,X+84,Y+87,"INACTIVE",11,"#526070");}
  }
  // Colored starting squares and home lanes, marked safe cells.
@@ -173,22 +182,24 @@ function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
   }
  }
  function player(t,x){
-  const active=b.turn===t+1&&b.winner===null;
-  rect(c,x,42,130,108,10,active?cols[t]+"35":"#0f1929a6",active?cols[t]:"#ffffff35");
+  const active=playing&&actor===t+1;
+  if(active)glow(c,x+65,96,82,cols[t]+"65");
+  rect(c,x,42,130,108,10,active?grad(c,x,42,x+130,150,[[0,cols[t]],[1,"#132039"]]):"#0f1929c9",active?"#fff3bb":"#ffffff35");
   ellipse(c,x+22,64,10,10,cols[t],"#fff");
   txt(c,x+39,68,t+1===you?"YOU":online?"FRIEND":"COMPUTER",12,ink,"left");
-  txt(c,x+12,89,(t===0?"BLUE":"RED")+(active?" · TURN":""),11,active?"#fff":"#b6c4d7","left");
+  txt(c,x+12,89,(t===0?"BLUE":"RED")+(active?" · TURN":" · WAIT"),11,active?"#fff":"#b6c4d7","left");
   const home=b.tokens[t].filter(v=>v===57).length,base=b.tokens[t].filter(v=>v<0).length;
   txt(c,x+12,111,home+" / 4 HOME",12,ink,"left");
-  txt(c,x+12,133,base+" IN BASE",10,"#bdc9d9","left");
+  txt(c,x+12,133,active?(t+1===you?"YOUR TURN":online?"OPPONENT TURN":"COMPUTER TURN"):base+" IN BASE",10,active?"#fff4bc":"#bdc9d9","left");
  }
  player(0,10);player(1,580);
  const roll=anim?.kind==="roll",face=roll?(e>=anim.duration-.18?anim.to.dice:1+Math.floor(e*17)%6):b.dice;
- rect(c,583,166,124,143,12,"#101a2cdd",!anim&&b.turn===you&&b.phase==="roll"?"#fff2a5":"#ffffff40");
- drawDice(c,645,216,face,roll&&!reduced?e:0,classic);
+ rect(c,583,166,124,143,12,playing?grad(c,583,166,707,309,[[0,activeColor+"d9"],[1,"#101a2c"]]):"#101a2cdd",playing?"#fff2a5":"#ffffff40");
+ drawDice(c,645,216,face,roll&&!reduced?e:0,classic,activeColor);
  const label=anim?(roll?"ROLLING…":"MOVING…"):b.winner!==null?"FINISHED":b.turn!==you?"WAIT":b.phase==="roll"?"ROLL DICE":"MOVE TOKEN";
- rect(c,591,265,108,34,8,!anim&&b.turn===you&&b.phase==="roll"?cols[you-1]:"#26354d");
+ rect(c,591,265,108,34,8,playing?activeColor:"#26354d");
  txt(c,645,286,label,12,ink);
+ if(face&&!anim)txt(c,645,321,"ROLLED "+face,11,"#fff");
  txt(c,75,184,"HOW TO PLAY",11,"#d3dfed");
  ["Roll 6 to leave base","Pick a glowing token","Stars are safe","Exact roll to finish"].forEach((v,i)=>txt(c,75,205+i*20,v,10,"#e2e8f2"));
  txt(c,75,318,"2 PLAYERS",12,"#d5e2f2");txt(c,75,337,"4 TOKENS EACH",10,"#d5e2f2");

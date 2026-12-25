@@ -126,7 +126,7 @@ function closeRound(outcome="abandoned"){
 }
 function full(el){try{if(!document.fullscreenElement&&el.requestFullscreen)Promise.resolve(el.requestFullscreen()).catch(()=>{});}catch(_){}}
 function openArena(kind){$("arena").hidden=false;select(kind);fitBoard();draw();full($("arena"));requestAnimationFrame(()=>{fitBoard();draw();});$("cover-start").focus({preventScroll:true});}
-function closeArena(){A.activity("solo",false);closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;if(document.fullscreenElement===$("arena"))document.exitFullscreen?.().catch(()=>{});renderProfile();}
+function closeArena(){ $("game-menu").open=false;A.activity("solo",false);closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;if(document.fullscreenElement===$("arena"))document.exitFullscreen?.().catch(()=>{});renderProfile();}
 function renderProfile(){
  const data=R.summary(),rows=Object.values(data),s=R.snapshot();
  $("total-played").textContent=String(rows.reduce((n,a)=>n+a.played,0));$("total-time").textContent=(rows.reduce((n,a)=>n+a.seconds,0)/60).toFixed(1);$("total-wins").textContent=String(rows.reduce((n,a)=>n+a.wins,0));$("total-losses").textContent=String(rows.reduce((n,a)=>n+a.losses,0));
@@ -161,7 +161,7 @@ function fresh(){
  if(["tic","ludo","chess"].includes(current))return N[current](stageLevel);
  const x=current==="snake"?E.snake():E.runner(current);x.level=1;return x;
 }
-function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;$("arena").dataset.game=kind;syncSkinControl();stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
+function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;$("game-menu").open=false;$("arena").dataset.game=kind;syncSkinControl();stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
  all("[data-game]").forEach(b=>{const active=b.dataset.game===kind;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
  $("game-title").textContent=games[kind].name;$("instructions").textContent=games[kind].help;$("instructions").title=games[kind].help;
  canvas.hidden=isGrid();memory.hidden=!isGrid();$("directions").hidden=noDirs();memory.className="memory "+kind;flagMode=false;$("flag-mode").hidden=kind!=="mines";$("flag-mode").textContent="Flag mode: Off";$("flag-mode").setAttribute("aria-pressed","false");
@@ -265,7 +265,7 @@ function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.ha
 function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;A.cue(result==="miss"?"miss":result==="match"?"match":"action");paintCards();stats();if(result==="miss"){missTime=Math.max(.3,.8-stageLevel*.05);status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
 function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="galaxy"||current==="hockey")pointerTarget=null;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else if(current==="runner"&&["left","right"].includes(d)){if(!repeat)state.lane=Math.max(0,Math.min(2,state.lane+(d==="left"?-1:1)));}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
-window.addEventListener("keydown",e=>{if($("game-help-dialog").open||$("room-help-dialog").open||e.ctrlKey||e.metaKey||e.altKey||["SELECT","OPTION","INPUT","TEXTAREA"].includes(e.target?.tagName))return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
+window.addEventListener("keydown",e=>{if($("game-menu").open||$("game-help-dialog").open||$("room-help-dialog").open||e.ctrlKey||e.metaKey||e.altKey||["SELECT","OPTION","INPUT","TEXTAREA"].includes(e.target?.tagName))return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
 window.addEventListener("keyup",e=>{const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d)delete keys[d];});
 all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["hockey","brick","galaxy","runner"].includes(current))window.setTimeout(()=>{delete keys[d];},150);}});});
 // Mouse, touch and pen controls for all canvas games.
@@ -318,8 +318,11 @@ canvas.addEventListener("pointerleave",()=>{if(activePointer===null&&(current===
 
 // Accessible Ludo buttons mirror the same board actions, not a second rule engine.
 function syncLudoPanel(){
- const panel=$("solo-ludo-panel"),shown=current==="ludo"&&!!state?.game;panel.hidden=!shown;if(!shown)return;
+ const panel=$("solo-ludo-panel"),shown=current==="ludo"&&!!state?.game;panel.hidden=!shown;if(!shown){delete $("arena").dataset.ludoTurn;return;}
  const b=state.game,enabled=phase==="running"&&!state.anim&&!state.over&&b.winner===null&&b.turn===1;
+ const actor=state.anim?.seat||b.turn,turn=phase==="running"&&b.winner===null||phase==="running"&&!!state.anim?(actor===1?"blue":"red"):"neutral";
+ if(panel.dataset.turn!==turn)panel.dataset.turn=turn;
+ if($("arena").dataset.ludoTurn!==turn)$("arena").dataset.ludoTurn=turn;
  const text=phase==="ready"?"Choose Play with Computer or Play Online.":phase==="paused"?"Paused — press Resume to continue.":N.ludoHint(b,1,state.anim,false);
  const note=state.anim?"Please wait for the animation to finish.":state.lastLudo||"Roll a six to bring a token out of base.";
  for(const [id,value] of [["solo-ludo-turn",text],["solo-ludo-last",note]])if($(id).textContent!==value)$(id).textContent=value;
@@ -332,7 +335,7 @@ function soloLudo(a){if(current!=="ludo"||phase!=="running")return;if(N.ludoActi
 $("solo-ludo-roll").addEventListener("click",()=>soloLudo({type:"roll"}));
 all("[data-solo-ludo-token]").forEach(b=>b.addEventListener("click",()=>soloLudo({type:"move",index:Number(b.dataset.soloLudoToken)})));
 let ludoHelpResume=false;
-$("game-how").addEventListener("click",()=>{ludoHelpResume=current==="ludo"&&phase==="running";if(phase==="running")togglePause();window.AbeGameHelp.show(current,"solo");});
+$("game-how").addEventListener("click",()=>{$("game-menu").open=false;ludoHelpResume=current==="ludo"&&phase==="running";if(phase==="running")togglePause();window.AbeGameHelp.show(current,"solo");});
 $("game-help-dialog").addEventListener("close",()=>{const resume=ludoHelpResume;ludoHelpResume=false;if(resume&&current==="ludo"&&phase==="paused"&&!document.hidden&&!$("arena").hidden)togglePause();});
 $("cover-online").addEventListener("click",()=>{if(current!=="ludo"||phase!=="ready")return;closeArena();openZone("online-lobby");$("room-game").value="ludo";$("room-game").focus({preventScroll:true});});
 
@@ -359,7 +362,9 @@ all("[data-scroll-to]").forEach(b=>b.addEventListener("click",()=>{
 window.addEventListener("abe-zone-section",e=>{if(e.detail?.section==="high-scores-panel")loadLeader();});
 openZone("games-page",false);
 all("[data-game]").forEach(b=>b.addEventListener("click",()=>openArena(b.dataset.game)));
-$("close-game").addEventListener("click",closeArena);$("full-game").addEventListener("click",()=>full($("arena")));$("full-zone").addEventListener("click",()=>full(document.documentElement));
+document.addEventListener("pointerdown",e=>{const menu=$("game-menu");if(menu.open&&!menu.contains(e.target))menu.open=false;});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("game-menu").open){e.preventDefault();e.stopPropagation();$("game-menu").open=false;$("game-menu-button").focus({preventScroll:true});}});
+ $("close-game").addEventListener("click",closeArena);$("full-game").addEventListener("click",()=>full($("arena")));$("full-zone").addEventListener("click",()=>full(document.documentElement));
 $("flag-mode").addEventListener("click",()=>{flagMode=!flagMode;$("flag-mode").textContent="Flag mode: "+(flagMode?"On":"Off");$("flag-mode").setAttribute("aria-pressed",String(flagMode));});
 $("sync-now").addEventListener("click",()=>R.sync());$("leader-game").addEventListener("change",loadLeader);$("leader-refresh").addEventListener("click",loadLeader);
 window.addEventListener("abe-game-records",()=>{renderProfile();if(state)stats(true);});window.addEventListener("abe-game-profile-changing",()=>{if(roundRecord){closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;if(document.fullscreenElement===$("arena"))document.exitFullscreen?.().catch(()=>{});}});
@@ -378,7 +383,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v22")){const cache=await caches.open("abe-game-zone-v22");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v23")){const cache=await caches.open("abe-game-zone-v23");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}

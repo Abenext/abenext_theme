@@ -2,23 +2,23 @@
 (function(){
 "use strict";
 const R=window.AbeGameRecords, valid=s=>/^[a-f0-9]{64}$/.test(s||""), audioKey=id=>"abe-game-zone:audio:v1:"+id;
-let owner=null,settings={effects:false,music:false},context=null,gesture=false,active=new Map(),timer=0,noteIndex=0,musicGame="",noiseBuffer=null,lastCue=new Map(),musicNodes=new Set();
+let owner=null,settings={effects:false,music:false,dice:false},context=null,gesture=false,active=new Map(),timer=0,noteIndex=0,musicGame="",noiseBuffer=null,diceDuckUntil=0,lastCue=new Map(),musicNodes=new Set();
 function account(){
  const id=valid(R.owner())?R.owner():"guest";
  if(id===owner)return;
- owner=id;settings={effects:false,music:false};active.clear();stopMusic();lastCue.clear();
- try{const p=JSON.parse(localStorage.getItem(audioKey(owner))||"{}");settings={effects:p.effects===true,music:p.music===true};}catch(_){}
+ owner=id;settings={effects:false,music:false,dice:false};active.clear();stopMusic();lastCue.clear();diceDuckUntil=0;
+ try{const p=JSON.parse(localStorage.getItem(audioKey(owner))||"{}");settings={effects:p.effects===true,music:p.music===true,dice:typeof p.dice==="boolean"?p.dice:p.effects===true||p.music===true};}catch(_){}
  render();
 }
 function render(){
  for(const b of document.querySelectorAll("[data-arcade-audio]")){
   const kind=b.dataset.arcadeAudio,on=!!settings[kind];b.setAttribute("aria-pressed",String(on));
-  b.textContent=(kind==="music"?"Music":"Sound")+": "+(on?"On":"Off");
+  b.textContent=(kind==="dice"?"Dice Sound":kind==="music"?"Music":"Sound")+": "+(on?"On":"Off");
  }
 }
 function persist(){try{localStorage.setItem(audioKey(owner),JSON.stringify(settings));}catch(_){}}
 function unlock(){
- if(document.hidden||(!settings.effects&&!settings.music))return;
+ if(document.hidden||(!settings.effects&&!settings.music&&!settings.dice))return;
  try{
   if(!context){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;context=new C();}
   if(context.state!=="running")Promise.resolve(context.resume()).then(syncMusic).catch(()=>{});
@@ -30,7 +30,7 @@ function tone(freq,duration,volume,kind="sine",delay=0,endFreq=null,music=false)
  const now=context.currentTime+delay,o=context.createOscillator(),g=context.createGain();
  o.type=kind;o.frequency.setValueAtTime(freq,now);
  if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,now+duration);
- g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),now+.012);
+ g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume*(music&&performance.now()<diceDuckUntil?.28:1)),now+.012);
  g.gain.exponentialRampToValueAtTime(.0001,now+duration);
  o.connect(g);g.connect(context.destination);
  if(music)musicNodes.add(o);
@@ -40,8 +40,8 @@ function tone(freq,duration,volume,kind="sine",delay=0,endFreq=null,music=false)
 // Small filtered impact transients imitate physical wooden counters and dice.
 // These are synthesized, not recordings, and require no additional assets.
 function knock(kind,variant=0){
- if(!settings.effects||!gesture||document.hidden||!context||context.state!=="running")return;
- const wood=kind==="step",land=kind==="settle";
+ if(!(kind==="step"?settings.effects:settings.dice)||!gesture||document.hidden||!context||context.state!=="running")return;
+ const wood=kind==="step",land=kind==="settle";if(!wood)diceDuckUntil=performance.now()+350;
  try{
   if(!noiseBuffer){
    noiseBuffer=context.createBuffer(1,Math.ceil(context.sampleRate*.13),context.sampleRate);
@@ -50,14 +50,14 @@ function knock(kind,variant=0){
    for(let i=0;i<samples.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;samples[i]=(seed/2147483648-1);}
   }
   const src=context.createBufferSource(),f=context.createBiquadFilter(),gain=context.createGain(),now=context.currentTime;
-  src.buffer=noiseBuffer;f.type="bandpass";f.frequency.value=wood?1450+variant%3*170:land?1950:2300+variant%4*240;f.Q.value=wood?.8:1.25;
+  src.buffer=noiseBuffer;f.type="bandpass";f.frequency.value=wood?1450+variant%3*170:land?1750:2050+variant%4*210;f.Q.value=wood?.8:1.05;
   const len=wood?.055:land?.085:.045;
-  gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(wood?.14:land?.18:.12,now+.002);gain.gain.exponentialRampToValueAtTime(.0001,now+len);
+  gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(wood?.14:land?.24:.18,now+.002);gain.gain.exponentialRampToValueAtTime(.0001,now+len);
   src.connect(f);f.connect(gain);gain.connect(context.destination);
   src.onended=()=>{try{src.disconnect();f.disconnect();gain.disconnect();}catch(_){}};
   src.start(now);src.stop(now+len+.002);
  }catch(_){}
- tone(wood?480+variant%3*55:land?620:760+variant%4*65,.045,wood?.04:.023,"triangle",0,wood?230:330);
+ tone(wood?480+variant%3*55:land?420:650+variant%4*65,.045,wood?.04:.023,"triangle",0,wood?230:330);
 }
 const ludoProgress=new WeakMap();
 function ludoFrame(anim,elapsed=anim?.elapsed||0){
@@ -130,15 +130,15 @@ function syncMusic(){
 }
 function activity(id,on,game="arcade"){if(on&&active.get(id)===game||!on&&!active.has(id))return;if(on)active.set(id,game);else active.delete(id);syncMusic();}
 for(const b of document.querySelectorAll("[data-arcade-audio]"))b.addEventListener("click",()=>{
- account();const kind=b.dataset.arcadeAudio;if(!["effects","music"].includes(kind))return;
- settings[kind]=!settings[kind];persist();render();gesture=true;unlock();syncMusic();if(kind==="effects"&&settings.effects)cue("action");
+ account();const kind=b.dataset.arcadeAudio;if(!["effects","music","dice"].includes(kind))return;
+ settings[kind]=!settings[kind];persist();render();gesture=true;unlock();syncMusic();if(kind==="effects"&&settings.effects)cue("action");if(kind==="dice"&&settings.dice)knock("settle");
 });
 function userGesture(){gesture=true;unlock();}
 document.addEventListener("pointerdown",userGesture,{capture:true,passive:true});
 document.addEventListener("keydown",userGesture,{capture:true});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic();else syncMusic();});
 window.addEventListener("pagehide",()=>{active.clear();stopMusic();});
-window.addEventListener("abe-game-profile-changing",()=>{active.clear();stopMusic();settings={effects:false,music:false};owner=null;render();});
+window.addEventListener("abe-game-profile-changing",()=>{active.clear();stopMusic();settings={effects:false,music:false,dice:false};owner=null;render();});
 window.addEventListener("abe-game-records",account);
 window.AbeArcadeAudio=Object.freeze({cue,activity,ludoFrame});
 account();

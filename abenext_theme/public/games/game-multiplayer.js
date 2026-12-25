@@ -65,8 +65,11 @@ function controls(){
  $("room-promotion-label").hidden=current?.game!=="chess";
  $("room-promotion").disabled=busy||!yourTurn||!navigator.onLine;
  const isLudo=current?.game==="ludo",panel=$("room-ludo-panel");panel.hidden=!isLudo;
+ $("room-match").dataset.game=current?.game||"";
  if(isLudo){
   const b=current.board,enabled=yourTurn&&!busy&&navigator.onLine&&lobbyVisible();
+  const actor=ludoAnim?.seat||b.turn,turn=(current.status==="Playing"&&b.winner===null||!!ludoAnim)?(actor===1?"blue":"red"):"neutral";
+  if(panel.dataset.turn!==turn)panel.dataset.turn=turn;
   const text=current.status==="Waiting"?"Waiting for your friend.":current.status==="Playing"?(busy?"Waiting for the server…":N.ludoHint(b,current.seat,ludoAnim,true)):ludoAnim?N.ludoHint(b,current.seat,ludoAnim,true):current.status==="Finished"?N.ludoHint(b,current.seat,null,true):"Room "+current.status.toLowerCase()+".";
   const note=ludoAnim?"Please wait for the animation.":ludoLast||"Roll six to bring a token out of base.";
   for(const [id,value] of [["room-ludo-turn",text],["room-ludo-last",note]])if($(id).textContent!==value)$(id).textContent=value;
