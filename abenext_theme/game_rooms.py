@@ -5,15 +5,17 @@ import hashlib
 import json
 import re
 import secrets
+import time
 from datetime import timedelta
 
 import frappe
 from frappe.utils import now_datetime, get_datetime
 from abenext_theme.game_zone import _user, profile_key, DT as ROUND_DT
 from abenext_theme import game_room_rules as rules
+from abenext_theme import game_live as live
 
 DT = "Abenext Game Room"
-ONLINE_GAMES = ("tic", "ludo", "chess")
+ONLINE_GAMES = ("tic", "ludo", "chess") + live.GAMES
 FIELDS = ("name", "game", "player_one", "player_two", "status", "board_json", "revision", "expires_at", "creation")
 
 
@@ -57,7 +59,7 @@ def _view(room, user):
             "status": status, "revision": int(room.revision or 0),
             "board": json.loads(room.board_json),
             "opponent": _display_name(other), "you": _display_name(user),
-            "profile": profile_key(user)}
+            "profile": profile_key(user), "server_time": time.time()}
 
 
 def _update(room, **values):
@@ -74,9 +76,13 @@ def _record(room, board):
         return
     winner = board["winner"]
     seconds = max(0, min(86400, int((now_datetime()-get_datetime(room.creation)).total_seconds())))
+    if room.game in live.GAMES:
+        seconds = max(0, int(board["clock"]))
     for seat, user in ((1, room.player_one), (2, room.player_two)):
         outcome = "draw" if winner == 0 else "won" if winner == seat else "lost"
         score = (100 if outcome == "won" else 30 if outcome == "draw" else 0)
+        if room.game in live.GAMES:
+            score = int(board["points"][seat-1]) * (100 if room.game == "hockey" else 1) + (100 if outcome == "won" else 0)
         if room.game == "chess":
             score = 500 if outcome == "won" else 50 if outcome == "draw" else 0
         if room.game == "ludo":
@@ -102,8 +108,19 @@ def create(game):
     now = now_datetime()
     if frappe.db.count(DT, {"player_one": user, "creation": [">=", now-timedelta(days=1)]}) >= 30:
         frappe.throw("Daily room limit reached. Join an existing room instead.")
+    if game in live.GAMES:
+        # Serialize live-room creation to bound load on production ERP sites.
+        frappe.db.sql("select name from `tabDocType` where name=%s for update", (DT,))
+        active = frappe.db.sql(
+            "select name, player_one, player_two from `tabAbenext Game Room`"
+            " where game in ('car','hockey') and status in ('Waiting','Playing')"
+            " and expires_at > %s for update", (now,), as_dict=True)
+        if any(user in (row.player_one, row.player_two) for row in active):
+            frappe.throw("You already have a live room. Resume or close it first.")
+        if len(active) >= 4:
+            frappe.throw("All four live room slots are occupied. Close a room or try again later.")
     try:
-        board = rules.initial(game)
+        board = live.initial(game, secrets.randbits(64)) if game in live.GAMES else rules.initial(game)
     except ValueError as exc:
         frappe.throw(str(exc))
     code = secrets.token_hex(6).upper()
@@ -139,6 +156,8 @@ def action(code, revision, move):
     if _expired(room) or room.status != "Playing":
         frappe.throw("This match is not active.")
     try:
+        if room.game in live.GAMES:
+            raise ValueError("Use the live game controls")
         rev = int(revision)
         if rev != room.revision:
             return _view(room, user)
@@ -165,6 +184,8 @@ def leave(code):
     elif not _expired(room) and room.status == "Playing":
         board = json.loads(room.board_json)
         board["winner"] = 3-seat
+        if room.game in live.GAMES:
+            live.finish(board, 3-seat, "resignation")
         if room.game == "chess":
             board["reason"] = "resignation"
         if room.game == "ludo":
@@ -188,3 +209,29 @@ def my_rooms():
          "opponent": _display_name(row.player_two if row.player_one == user else row.player_one),
          "your_turn": bool(row.status == "Playing" and json.loads(row.board_json).get("turn") == _seat(row, user))}
         for row in rows]}
+
+
+@frappe.whitelist(methods=["POST"])
+def live_tick(code, profile_id, controls):
+    user = _user()
+    if profile_id != profile_key(user):
+        frappe.throw("ERP account changed.", frappe.PermissionError)
+    room = _room(code, lock=True)
+    seat = _seat(room, user)
+    if room.game not in live.GAMES:
+        frappe.throw("Not a live-action room.")
+    if _expired(room) or room.status != "Playing":
+        return _view(room, user)
+    try:
+        if not isinstance(controls, str) or len(controls) > 160:
+            raise ValueError("Invalid controls")
+        board = json.loads(room.board_json)
+        changed = live.update(room.game, board, seat, json.loads(controls), time.time())
+    except (ValueError, TypeError, KeyError) as exc:
+        frappe.throw(str(exc))
+    if changed:
+        status = "Finished" if board["winner"] is not None else "Playing"
+        _update(room, board_json=json.dumps(board, separators=(",", ":")), status=status)
+        if status == "Finished":
+            _record(room, board)
+    return _view(room, user)

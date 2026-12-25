@@ -401,3 +401,14 @@ html[data-appearance="light"] .games.premium-library .game-card{background:linea
 #room-match:fullscreen #room-board{width:min(100%,calc((100vh - 165px) * 1.5));height:auto;flex:0 0 auto;max-width:100%;margin:4px auto}
 #room-match:fullscreen #room-actions{flex:0 0 auto}
 @media(max-width:760px){.room-code-actions{gap:4px}.room-code-actions button{font-size:11px;padding:7px}.room-play-settings{gap:7px}#room-live-status{text-align:left;flex-basis:100%}#room-match:fullscreen #room-board{width:min(100%,calc((100vh - 220px) * 1.5))}}
+
+/* Casual live multiplayer: clear controls, accessible focus and race lanes. */
+#room-lanes{justify-content:center;gap:8px;flex:0 0 auto}
+#room-lanes[hidden]{display:none}
+#room-lanes button{min-width:80px;min-height:36px}
+#room-lanes button[aria-pressed="true"]{background:var(--strong);color:#fff;border-color:var(--strong)}
+#room-help{font-size:12px;color:var(--ink);text-align:center}
+#room-board:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.games.premium-library .game-card:is([data-game="car"],[data-game="hockey"]) .art{outline:1px solid #7cc8ed80;outline-offset:-1px}
+#room-match:fullscreen #room-board{width:min(100%,calc((100vh - 225px) * 1.5))}
+@media(max-width:760px){#room-match:fullscreen #room-board{width:min(100%,calc((100vh - 275px) * 1.5))}}
