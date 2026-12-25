@@ -1,8 +1,8 @@
 /* Scope and cache allowlist: game assets only, never ERP pages or API data. */
 "use strict";
-const CACHE="abe-game-zone-v8";
+const CACHE="abe-game-zone-v9";
 const PREFIX="abe-game-zone-";
-const FILES=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-studio.js","game-records.js","game-zone-v2.js"];
+const FILES=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","game-records.js","game-zone-v2.js"];
 const urls=FILES.map(name=>new URL(name,self.registration.scope).href);
 const types=["text/html","text/html","text/css","javascript","javascript","javascript","javascript","javascript","javascript"];
 self.addEventListener("install",event=>event.waitUntil((async()=>{

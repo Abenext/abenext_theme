@@ -1,0 +1,3 @@
+Abenext Arcade v9 assets
+
+Embedded PNG artwork (player-ship-blue, enemy-red-3, enemy-black-1, car-blue-1, car-red-1) by Kenney, CC0 1.0 Universal. Sources: https://kenney.nl/assets/space-shooter-remastered and https://kenney.nl/assets/racing-pack; retrieved from https://github.com/GordenSun/Games/tree/main/assets/kenney. All other v9 artwork and game rules are original. Commercial game reference screenshots are inspiration only and are not redistributed.
