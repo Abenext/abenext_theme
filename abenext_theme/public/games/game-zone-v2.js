@@ -261,7 +261,7 @@ window.addEventListener("blur",()=>{if(phase==="running")togglePause();});docume
 function network(){const online=navigator.onLine;$("network").textContent=online?"Online":"Offline mode";$("network").classList.toggle("offline",!online);$("back").title=online?"Return to ERP":"ERP needs a network connection"; }
 $("back").addEventListener("click",e=>{e.preventDefault();closeRound(state?.won?"won":"abandoned");try{window.close();}catch(_){}if(navigator.onLine)location.assign("/app");else $("sync-status").textContent="Still offline. Switch back to your original ERP tab.";} );
 window.addEventListener("online",()=>{network();prepare();});window.addEventListener("offline",network);
-const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-new.js","game-styles.js","game-records.js","game-zone-v2.js","game-live.js","game-multiplayer.js"],scope=new URL("./",location.href);
+const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-new.js","game-styles.js","game-records.js","game-zone-v2.js","game-live.js","game-multiplayer.js","game-social.js"],scope=new URL("./",location.href);
 let preparing=false;
 async function prepare(){if(preparing)return;preparing=true;$("prepare").disabled=true;
  try{if(!("serviceWorker" in navigator)||!("caches" in window))throw Error("Unsupported browser");
@@ -269,7 +269,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v15")){const cache=await caches.open("abe-game-zone-v15");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v16")){const cache=await caches.open("abe-game-zone-v16");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}

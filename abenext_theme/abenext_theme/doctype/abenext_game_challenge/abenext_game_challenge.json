@@ -1,0 +1,73 @@
+{
+  "doctype": "DocType",
+  "name": "Abenext Game Challenge",
+  "module": "Abenext Theme",
+  "autoname": "prompt",
+  "engine": "InnoDB",
+  "field_order": [
+    "sender",
+    "recipient",
+    "game",
+    "status",
+    "expires_at",
+    "room"
+  ],
+  "fields": [
+    {
+      "fieldname": "sender",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Sender",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "recipient",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Recipient",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "game",
+      "fieldtype": "Select",
+      "options": "tic\nludo\nchess\ncar\nhockey",
+      "label": "Game",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "options": "Pending\nAccepted\nDeclined\nCancelled",
+      "label": "Status",
+      "reqd": 1,
+      "default": "Pending"
+    },
+    {
+      "fieldname": "expires_at",
+      "fieldtype": "Datetime",
+      "label": "Expires At",
+      "reqd": 1
+    },
+    {
+      "fieldname": "room",
+      "fieldtype": "Link",
+      "options": "Abenext Game Room",
+      "label": "Room"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0,
+  "allow_rename": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "actions": [],
+  "links": [],
+  "states": []
+}

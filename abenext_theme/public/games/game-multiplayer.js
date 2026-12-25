@@ -101,7 +101,7 @@ function paint(){
  else if(current.status==="Playing")say((turn()?"Your turn. ":"Opponent's turn. ")+(turn()?(current.game==="ludo"?b.message:current.game==="chess"?"Select a piece and highlighted square.":"Choose an empty square."):"The board refreshes automatically.")+(b.last_move?" Last move: "+b.last_move+".":""));
  else if(current.status==="Finished"){
   say((b.winner===0?"Draw!":b.winner===current.seat?"You won!":"Opponent won.")+(b.reason?" ("+b.reason+")":""));
-  if(finalized!==current.code){finalized=current.code;R.sync();rooms=rooms.filter(r=>r.code!==current.code);renderRooms();}
+  if(finalized!==current.code){finalized=current.code;R.sync();rooms=rooms.filter(r=>r.code!==current.code);renderRooms();window.dispatchEvent(new CustomEvent("abe-match-finished"));}
  }else say("Room "+current.status.toLowerCase()+". Create or join another room.");
  controls();
 }
@@ -142,9 +142,9 @@ async function refreshRooms(quiet=false){
  }catch(e){if(ticket===listRequest){rooms=[];listedProfile=null;renderRooms();$("room-list-status").textContent=e.message||"Unable to load rooms.";}}
  finally{if(ticket===listRequest){listBusy=false;controls();}}
 }
-async function enter(mode){
+async function enter(mode,roomCode=null){
  if(busy||live()||!navigator.onLine)return;
- const code=(mode==="resume"?$("room-list").value:$("room-code-input").value).trim().toUpperCase();
+ const code=(roomCode??(mode==="resume"?$("room-list").value:$("room-code-input").value)).trim().toUpperCase();
  if(mode!=="create"&&!validCode(code)){say("Enter or select a 12-character room code.");return;}
  const mark=++epoch;busy=true;cancelPoll();controls();say(mode==="create"?"Creating private room…":mode==="resume"?"Resuming match…":"Joining room…");
  try{
@@ -228,6 +228,15 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelPoll
 window.addEventListener("pagehide",()=>{cancelPoll();stopAnimation();});
 window.addEventListener("pageshow",()=>{if(current&&!document.hidden){startAnimation();refresh();}});
 controls();if(!navigator.onLine)say("Offline. Connect to ERP to play with another user.");else if(R.snapshot().linked)refreshRooms(true);
+// Accepted challenges open only after the user presses Open match.
+window.AbeRoomLobby=Object.freeze({open:async code=>{
+ if(!validCode(code)||!navigator.onLine||!$("arena").hidden||busy)return false;
+ if(live()&&current.code!==code)return false;
+ if(!current||current.code!==code)await enter("resume",code);
+ if(current?.code!==code)return false;
+ $("room-match").scrollIntoView({block:"start",behavior:"smooth"});
+ return true;
+}});
 const invitation=new URLSearchParams(location.hash.slice(1)).get("room");
 if(invitation&&validCode(invitation)){$("room-code-input").value=invitation;say("Friend invitation received. Click Join room.");if(navigator.onLine)$("online-lobby").scrollIntoView({block:"start",behavior:"smooth"});}
 })();

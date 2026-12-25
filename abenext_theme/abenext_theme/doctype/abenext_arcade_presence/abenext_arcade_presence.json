@@ -1,0 +1,41 @@
+{
+  "doctype": "DocType",
+  "name": "Abenext Arcade Presence",
+  "module": "Abenext Theme",
+  "autoname": "prompt",
+  "engine": "InnoDB",
+  "field_order": [
+    "player",
+    "available_until"
+  ],
+  "fields": [
+    {
+      "fieldname": "player",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Player",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "available_until",
+      "fieldtype": "Datetime",
+      "label": "Available Until",
+      "reqd": 1,
+      "search_index": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0,
+  "allow_rename": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "actions": [],
+  "links": [],
+  "states": []
+}

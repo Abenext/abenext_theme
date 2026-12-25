@@ -98,47 +98,67 @@ def _record(room, board):
         doc.db_insert(ignore_if_duplicate=True)
 
 
-@frappe.whitelist(methods=["POST"])
-def create(game):
-    user = _user()
+def _room_gate():
+    """Serialize room creation, joins and challenge acceptance.
+    Live ticks do not acquire this gate.
+    """
+    frappe.db.sql("select name from `tabDocType` where name=%s for update", (DT,))
+
+
+def _check_live_slots(users, now, existing=None):
+    active = frappe.db.sql(
+        "select name, player_one, player_two from `tabAbenext Game Room`"
+        " where game in ('car','hockey') and status in ('Waiting','Playing')"
+        " and expires_at > %s for update", (now,), as_dict=True)
+    for row in active:
+        if row.name != existing and any(user in (row.player_one, row.player_two) for user in users):
+            frappe.throw("A player already has a live room. Resume or close it first.")
+    if existing is None and len(active) >= 4:
+        frappe.throw("All four live room slots are occupied. Close a room or try again later.")
+
+
+def _create_room(game, user, opponent=None):
+    """Caller holds the room gate. Not a public RPC."""
     if game not in ONLINE_GAMES:
         frappe.throw("This game is not available for online rooms.")
-    # Serialize creation for each user and limit room churn.
-    frappe.db.sql("select name from `tabUser` where name=%s for update", (user,))
+    if opponent == user:
+        frappe.throw("You cannot challenge yourself.")
     now = now_datetime()
     if frappe.db.count(DT, {"player_one": user, "creation": [">=", now-timedelta(days=1)]}) >= 30:
         frappe.throw("Daily room limit reached. Join an existing room instead.")
     if game in live.GAMES:
-        # Serialize live-room creation to bound load on production ERP sites.
-        frappe.db.sql("select name from `tabDocType` where name=%s for update", (DT,))
-        active = frappe.db.sql(
-            "select name, player_one, player_two from `tabAbenext Game Room`"
-            " where game in ('car','hockey') and status in ('Waiting','Playing')"
-            " and expires_at > %s for update", (now,), as_dict=True)
-        if any(user in (row.player_one, row.player_two) for row in active):
-            frappe.throw("You already have a live room. Resume or close it first.")
-        if len(active) >= 4:
-            frappe.throw("All four live room slots are occupied. Close a room or try again later.")
+        _check_live_slots([u for u in (user, opponent) if u], now)
     try:
         board = live.initial(game, secrets.randbits(64)) if game in live.GAMES else rules.initial(game)
     except ValueError as exc:
         frappe.throw(str(exc))
     code = secrets.token_hex(6).upper()
     doc = frappe.get_doc({"doctype": DT, "name": code, "game": game, "player_one": user,
-                          "status": "Waiting", "board_json": json.dumps(board),
-                          "revision": 0, "expires_at": now+timedelta(hours=12)})
+                          "player_two": opponent, "status": "Playing" if opponent else "Waiting",
+                          "board_json": json.dumps(board), "revision": 1 if opponent else 0,
+                          "expires_at": now+timedelta(hours=12)})
     doc.insert(ignore_permissions=True, set_name=code)
-    return _view(_room(code), user)
+    return _room(code)
+
+
+@frappe.whitelist(methods=["POST"])
+def create(game):
+    user = _user()
+    _room_gate()
+    return _view(_create_room(game, user), user)
 
 
 @frappe.whitelist(methods=["POST"])
 def join(code):
     user = _user()
+    _room_gate()
     room = _room(code, lock=True)
     if user in (room.player_one, room.player_two):
         return _view(room, user)
     if _expired(room) or room.status != "Waiting" or room.player_two:
         frappe.throw("Room is full, closed or expired.")
+    if room.game in live.GAMES:
+        _check_live_slots([user, room.player_one], now_datetime(), existing=room.name)
     _update(room, player_two=user, status="Playing")
     return _view(room, user)
 
