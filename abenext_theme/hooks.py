@@ -58,7 +58,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/theme-input-fields.css",
     "/assets/abenext_theme/css/themes/login-designer-v4.css",
     "/assets/abenext_theme/css/themes/theme-studio-sticky-preview.css",
-    "/assets/abenext_theme/css/themes/game-launcher-v2.css",
+    "/assets/abenext_theme/css/themes/game-launcher-v3.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher_v2.js",
