@@ -528,3 +528,51 @@ html[data-appearance="light"] .games.premium-library .game-card{background:linea
 [data-zone-page].profile-panel{min-height:min(360px,48vh);margin-top:0}
 @media(max-width:1000px){.dashboard-nav.section-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.section-nav .section-link{min-height:45px}}
 @media(max-width:480px){.dashboard-nav.section-nav{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;gap:4px;margin-bottom:14px}.section-nav .section-link{justify-content:flex-start;font-size:11px;min-height:44px;padding:7px}}
+
+/* v19: larger brand, aligned dashboard controls, right-hand theme switch. */
+.top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"brand actions theme";align-items:center;gap:14px;padding:14px max(20px,calc((100% - 1320px)/2));background:#101729b5}
+.top .brand{grid-area:brand;min-width:0}
+.top .brand .brand-wordmark{gap:3px}
+.top .brand .abenext-brand-logo{width:220px;height:68px;padding:4px 8px;border-radius:8px;object-fit:contain}
+.top .brand #abenext-brand-fallback{font-size:28px;line-height:1.15;padding:12px 0;letter-spacing:2px}
+.top .brand .brand-wordmark small{font-size:10px;letter-spacing:2.4px;line-height:1.2}
+.top .top-actions{grid-area:actions;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;min-width:0}
+.top .top-actions .arcade-audio{display:flex;align-items:center;flex-wrap:nowrap;gap:7px}
+.top .top-actions :is(.quiet,.back,.pill){height:44px;min-height:44px;padding:0 12px;border-radius:9px;line-height:1.2;font-size:12px;font-weight:650;white-space:nowrap}
+.top .top-actions :is(button.quiet,a.back,#network){display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.top .top-actions #player{display:block;max-width:clamp(105px,13vw,195px);overflow:hidden;text-overflow:ellipsis;line-height:42px}
+.top .top-actions #network::before{margin-right:2px;flex-shrink:0}
+.top .top-actions .arcade-audio .quiet{min-width:84px}
+.top .header-theme{grid-area:theme;justify-self:end;height:44px;min-height:44px;display:flex;align-items:center;gap:2px;padding:3px;white-space:nowrap;border-radius:9px}
+.top .header-theme .appearance-choice{min-height:36px;height:36px;padding:0 10px;gap:5px;font-size:12px;border-radius:6px}
+.top .header-theme .appearance-choice span{display:inline}
+html[data-appearance="light"] .top{background:#ffffffd9;border-bottom-color:var(--line)}
+@media(max-width:1150px){
+ .top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand theme" "actions actions";gap:10px 14px}
+ .top .top-actions{justify-content:flex-end}
+}
+@media(max-width:700px){
+ .top{padding:12px 14px;gap:9px}
+ .top .brand .abenext-brand-logo{width:180px;height:56px;padding:4px 6px}
+ .top .brand #abenext-brand-fallback{font-size:22px}
+ .top .brand .brand-wordmark small{font-size:9px;letter-spacing:2px}
+ .top .top-actions :is(.quiet,.back,.pill){font-size:12px;height:42px;min-height:42px}
+ .top .top-actions #player{line-height:40px;max-width:100%}
+ .top .header-theme{height:42px;min-height:42px}
+ .top .header-theme .appearance-choice{height:34px;min-height:34px;padding:0 8px}
+}
+@media(max-width:480px){
+ .top{padding:10px 12px}
+ .top .brand .abenext-brand-logo{width:154px;height:48px}
+ .top .brand #abenext-brand-fallback{font-size:19px}
+ .top .header-theme .appearance-choice{padding:0 6px;font-size:11px;gap:4px}
+ .top .top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .top .top-actions #player{width:100%;max-width:none}
+ .top .top-actions .arcade-audio{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .top .top-actions :is(.quiet,.back,#network){width:100%;min-width:0;padding:0 7px}
+}
+@media(max-width:350px){
+ .top .brand .abenext-brand-logo{width:132px;height:42px}
+ .top .header-theme .appearance-choice{padding:0 5px}
+ .top .header-theme .appearance-choice svg{width:14px;height:14px}
+}
