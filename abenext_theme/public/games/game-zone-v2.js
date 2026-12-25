@@ -62,7 +62,7 @@ function fresh(){
  if(["fruit","bubble","pinball"].includes(current))return E[current](stageLevel);
  const x=current==="snake"?E.snake():E.runner(current);x.level=1;return x;
 }
-function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;stageLevel=["cards","brick"].includes(kind)?Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1))):1;pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
+function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
  all("[data-game]").forEach(b=>{const active=b.dataset.game===kind;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
  $("game-title").textContent=games[kind].name;$("instructions").textContent=games[kind].help;
  canvas.hidden=isGrid();memory.hidden=!isGrid();$("directions").hidden=noDirs();memory.className="memory "+kind;flagMode=false;$("flag-mode").hidden=kind!=="mines";$("flag-mode").textContent="Flag mode: Off";$("flag-mode").setAttribute("aria-pressed","false");
@@ -78,6 +78,7 @@ function finish(win=false){
  if(win&&staged)stageLevel=Math.min(10,level+1);
  const outcome=win?"won":state.draw?"draw":"lost";
  closeRound(outcome);stats(true);$("pause").disabled=true;$("pause").textContent="Pause";
+ if(["fruit","bubble","pinball"].includes(current))stageLevel=Math.max(stageLevel,level);
  const next=win&&staged&&level<10;
  const title=next?"Level "+level+" complete!":win?"You cleared Level "+level+"!":state.draw?"Draw":"Game over";
  overlay(title,(current==="cards"?"Moves: "+state.moves+". ":"Score: "+state.score+". ")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
@@ -128,7 +129,7 @@ function paintGrid(){cardButtons.forEach((b,i)=>{const v=state.board[i];if(curre
 function gridClick(i,flag){if(phase!=="running")return;if(current==="tic")E.ticMove(state,i);else if(current==="mines")E.mineMove(state,i,flag);else return;paintGrid();stats();if(state.over)finish(state.won);}
 
 function buildCards(){memory.replaceChildren();cardButtons=state.deck.map((_,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>flipCard(i));memory.append(b);return b;});paintCards();}
-function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"?";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem"][state.deck[i]]:""));b.disabled=matched;});}
+function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"?";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem","sun","flower","spark","hexagon"][state.deck[i]]:""));b.disabled=matched;});}
 function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;paintCards();stats();if(result==="miss"){missTime=Math.max(.3,.8-stageLevel*.05);status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
 function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="pinball"){if(d==="left"||d==="right")state.flippers[d]=true;return;}if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
