@@ -99,8 +99,9 @@ function renderProfile(){
  for(const [id,g] of Object.entries(games)){const a=data[id],box=document.createElement("div"),name=document.createElement("small"),best=document.createElement("strong"),detail=document.createElement("small");name.textContent=g.name;best.textContent=a?.best==null?"—":String(a.best)+(id==="cards"?" moves":"");detail.textContent=(a?.played||0)+" played · Level "+(a?.level||1)+"/10";box.append(name,best,detail);pane.append(box);}
 }
 let leaderRequest=0;
-async function loadLeader(){const token=++leaderRequest,host=$("leaderboard"),game=$("leader-game").value||"snake";host.textContent="Loading rankings…";
- try{const rows=await R.leaderboard(game);if(token!==leaderRequest)return;if(!Array.isArray(rows)||!rows.length){host.textContent="No ranked scores yet.";return;}
+window.addEventListener("abe-game-profile-changing",()=>{leaderRequest++;$("leaderboard").textContent="Connect to ERP to view rankings.";});
+async function loadLeader(){const token=++leaderRequest,owner=R.owner(),host=$("leaderboard"),game=$("leader-game").value||"snake";host.textContent="Loading rankings…";
+ try{const rows=await R.leaderboard(game);if(token!==leaderRequest||owner!==R.owner())return;if(!Array.isArray(rows)||!rows.length){host.textContent="No ranked scores yet.";return;}
  const table=document.createElement("table"),head=document.createElement("tr");for(const label of ["Rank","Player",game==="cards"?"Best moves":"Best score"]){const th=document.createElement("th");th.textContent=label;head.append(th);}table.append(head);
  for(const row of rows){const tr=document.createElement("tr");if(row.player==="You")tr.className="me";for(const v of [row.rank,row.player,row.best]){const td=document.createElement("td");td.textContent=String(v);tr.append(td);}table.append(tr);}host.replaceChildren(table);
  }catch(_){if(token===leaderRequest)host.textContent="Rankings are available when signed in and connected to ERP.";}
@@ -270,7 +271,28 @@ canvas.addEventListener("pointerup",e=>releasePointer(e,true));
 for(const ev of ["pointercancel","lostpointercapture"])canvas.addEventListener(ev,e=>releasePointer(e,false));
 canvas.addEventListener("pointerleave",()=>{if(activePointer===null&&(current==="galaxy"||current==="hockey"))pointerTarget=null;});
 
-all("[data-scroll-to]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.scrollTo)?.scrollIntoView({behavior:"smooth",block:"start"})));
+// Exclusive dashboard sections: keep the same DOM, profile, filters and rooms.
+const sectionIds=["games-page","online-lobby","my-stats","history-panel","competition-panel","high-scores-panel"];
+let zonePage="games-page";
+function openZone(id,scroll=true){
+ if(!sectionIds.includes(id)||!$("arena").hidden)return false;
+ const previous=zonePage;zonePage=id;
+ for(const name of sectionIds)$(name).hidden=name!==id;
+ for(const b of all("[data-zone-nav]")){
+  if(b.dataset.zoneNav===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");
+ }
+ if(scroll)$("dashboard-nav").scrollIntoView({block:"start",behavior:"auto"});
+ if(previous!==id)window.dispatchEvent(new CustomEvent("abe-zone-section",{detail:{section:id,previous}}));
+ return true;
+}
+window.AbeZoneNavigation=Object.freeze({open:openZone,current:()=>zonePage});
+all("[data-zone-nav]").forEach(b=>b.addEventListener("click",()=>openZone(b.dataset.zoneNav)));
+all("[data-scroll-to]").forEach(b=>b.addEventListener("click",()=>{
+ const target=b.dataset.scrollTo,id=target==="game-library"?"games-page":target;
+ if(openZone(id,target!=="game-library")&&target==="game-library")$(target).scrollIntoView({behavior:"smooth",block:"start"});
+}));
+window.addEventListener("abe-zone-section",e=>{if(e.detail?.section==="high-scores-panel")loadLeader();});
+openZone("games-page",false);
 all("[data-game]").forEach(b=>b.addEventListener("click",()=>openArena(b.dataset.game)));
 $("close-game").addEventListener("click",closeArena);$("full-game").addEventListener("click",()=>full($("arena")));$("full-zone").addEventListener("click",()=>full(document.documentElement));
 $("flag-mode").addEventListener("click",()=>{flagMode=!flagMode;$("flag-mode").textContent="Flag mode: "+(flagMode?"On":"Off");$("flag-mode").setAttribute("aria-pressed",String(flagMode));});
@@ -291,7 +313,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v17")){const cache=await caches.open("abe-game-zone-v17");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v18")){const cache=await caches.open("abe-game-zone-v18");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
@@ -336,5 +358,5 @@ function initBrandLogo(){
 // Redraw menu thumbnails after bundled PNG assets finish decoding.
 let artRefresh=0;window.addEventListener("abe-arcade-art-ready",()=>{clearTimeout(artRefresh);artRefresh=setTimeout(()=>{renderPreviews();if(state&&phase!=="running")draw();},80);});
 initBrandLogo();
-$("prepare").addEventListener("click",prepare);network();select("snake");renderProfile();renderPreviews();prepare();R.sync().then(loadLeader);
+$("prepare").addEventListener("click",prepare);network();select("snake");renderProfile();renderPreviews();prepare();R.sync().then(()=>{if(zonePage==="high-scores-panel")loadLeader();});
 })();

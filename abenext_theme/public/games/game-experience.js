@@ -83,7 +83,7 @@ function account(){
  wasBusy=s.busy;
  if(changed){clearHistory();historyOwner=s.owner;}
  historyLinked=connected;overview();renderPending();
- if((viewed||historyReady)&&(changed||linkedChanged||finished&&!historyBusy&&historyPage===1))loadHistory(changed||linkedChanged?1:historyPage);
+ if(!$("history-panel").hidden&&(viewed||historyReady)&&(changed||linkedChanged||finished&&!historyBusy&&historyPage===1))loadHistory(changed||linkedChanged?1:historyPage);
  else pager();
 }
 for(const b of document.querySelectorAll("[data-feature-game]"))b.addEventListener("click",()=>{if(Object.hasOwn(descriptions,b.dataset.featureGame)){feature=b.dataset.featureGame;showFeature();}});
@@ -96,14 +96,15 @@ $("history-next").addEventListener("click",()=>{if(hasMore)loadHistory(historyPa
 for(const id of ["history-game","history-outcome"])$(id).addEventListener("change",()=>{viewed=true;loadHistory(1);});
 window.addEventListener("abe-game-records",account);window.addEventListener("abe-game-profile-changing",clearHistory);
 window.addEventListener("abe-arcade-previews",showFeature);
-window.addEventListener("abe-match-finished",()=>{if(viewed&&historyPage===1&&!historyBusy)loadHistory(1);});
-window.addEventListener("offline",()=>{historyTicket++;historyBusy=false;historyLinked=false;overview();if(viewed)showOffline();});
-window.addEventListener("online",()=>{account();if(viewed)loadHistory(1);});
+window.addEventListener("abe-match-finished",()=>{if(!$("history-panel").hidden&&viewed&&historyPage===1&&!historyBusy)loadHistory(1);});
+window.addEventListener("offline",()=>{historyTicket++;historyBusy=false;historyLinked=false;overview();if(viewed&&!$("history-panel").hidden)showOffline();});
+window.addEventListener("online",()=>{account();if(viewed&&!$("history-panel").hidden&&!historyBusy)loadHistory(1);});
 if(typeof MutationObserver!=="undefined"){const observer=new MutationObserver(overview);for(const id of ["social-player-count","social-invite-count","comp-level","comp-xp"])observer.observe($(id),{childList:true,characterData:true,subtree:true});}
-if(typeof IntersectionObserver!=="undefined"){
- const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){viewed=true;observer.disconnect();loadHistory(1);}},{rootMargin:"100px"});
- observer.observe($("history-panel"));
-}else{viewed=true;}
+window.addEventListener("abe-zone-section",e=>{
+ if(e.detail?.section==="history-panel"){viewed=true;loadHistory(1);}
+ else {historyTicket++;historyBusy=false;pager();}
+});
+viewed=!$("history-panel").hidden;
 showFeature();showLibrary();account();
 if(viewed&&!historyReady)loadHistory(1);
 })();

@@ -14,9 +14,10 @@ const validCode=s=>/^[A-F0-9]{12}$/.test(s);
 const validProfile=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 const actionGame=()=>!!current&&L.isLive(current.game);
 const actionActive=()=>actionGame()&&current.status==="Playing";
+const lobbyVisible=()=>!$("online-lobby").hidden&&$("arena").hidden;
 function say(s){for(const id of ["room-status","room-live-status"])if($(id).textContent!==s)$(id).textContent=s;}
 function cancelPoll(){if(timer)clearTimeout(timer);timer=0;}
-function schedule(){cancelPoll();if(live()&&!document.hidden&&navigator.onLine)timer=setTimeout(refresh,pollDelay||(actionActive()?250:2000));}
+function schedule(){cancelPoll();if(live()&&lobbyVisible()&&!document.hidden&&navigator.onLine)timer=setTimeout(refresh,pollDelay||(actionActive()?250:2000));}
 async function request(url,params={},post=false){
  if(!navigator.onLine)throw Error("You are offline. Reconnect to play with a friend.");
  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);
@@ -57,7 +58,7 @@ function controls(){
  $("room-invite").disabled=!current;
  $("room-lanes").hidden=!(actionActive()&&current.game==="car");
  $("room-help").textContent=actionGame()?(current.game==="car"?"Move the mouse, tap a lane, or use left/right arrows. Avoid obstacles and reach the finish first.":"Move the mouse or drag on your half of the table. Arrow keys also move your mallet. First to five goals wins."):"Choose a legal move on the board.";
- $("room-foot").textContent=actionGame()?"Casual live mode: snapshots about four times per second on a fast connection. Both players must stay connected; a disconnect pauses the match. Rooms expire after 12 hours.":"Your friend’s moves refresh about every two seconds. Resume active rooms without resigning. Rooms expire after 12 hours.";
+ $("room-foot").textContent=actionGame()?"Casual live mode: snapshots about four times per second on a fast connection. Both players must stay in this section and connected; switching sections or disconnecting pauses the match. Rooms expire after 12 hours.":"Your friend’s moves refresh about every two seconds. Resume active rooms without resigning. Rooms expire after 12 hours.";
  for(const el of document.querySelectorAll("[data-room-lane]")){el.disabled=!actionActive()||busy||!navigator.onLine;el.setAttribute("aria-pressed",String(liveInput?.lane===Number(el.dataset.roomLane)));}
  $("room-leave").disabled=busy||!current||!navigator.onLine;
  $("room-detach").disabled=busy||!current;
@@ -71,7 +72,7 @@ function controls(){
  for(const a of actions){const button=document.createElement("button");button.type="button";button.className="quiet";button.textContent=a.label;button.addEventListener("click",()=>play({type:a.type,index:a.index}));$("room-actions").append(button);}
 }
 function paintBoard(){
- if(!current)return;
+ if(!current||!lobbyVisible())return;
  ctx.save();try{
   ctx.setTransform(canvas.width/720,0,0,canvas.height/480,0,0);
   const skin=S.normal(current.game,$("room-style").value);
@@ -85,11 +86,11 @@ function paintBoard(){
 }
 function stopAnimation(){if(animation)window.cancelAnimationFrame(animation);animation=0;}
 function animate(t){
- animation=0;if(!actionActive()||document.hidden)return;
+ animation=0;if(!actionActive()||!lobbyVisible()||document.hidden)return;
  if(t-lastFrame>=33){lastFrame=t;paintBoard();}
  animation=window.requestAnimationFrame(animate);
 }
-function startAnimation(){if(actionActive()&&!animation&&!document.hidden)animation=window.requestAnimationFrame(animate);else if(!actionActive())stopAnimation();}
+function startAnimation(){if(actionActive()&&lobbyVisible()&&!animation&&!document.hidden)animation=window.requestAnimationFrame(animate);else if(!actionActive()||!lobbyVisible()||document.hidden)stopAnimation();}
 function paint(){
  if(!current){$("room-match").hidden=true;controls();return;}
  const b=current.board;
@@ -122,14 +123,14 @@ function accept(result){
   }
  }else{previous=null;liveInput=null;}
  const same=current?.code===result.code,old=same?current:null;
- if(result.status==="Playing"&&(!old||old.status!=="Playing"))A.cue("start");
- if(result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
- else if(old&&result.status==="Playing"&&result.revision>old.revision){
+ if(lobbyVisible()&&result.status==="Playing"&&(!old||old.status!=="Playing"))A.cue("start");
+ if(lobbyVisible()&&result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
+ else if(lobbyVisible()&&old&&result.status==="Playing"&&result.revision>old.revision){
   if(result.game==="hockey"&&result.board.points.join(",")!==old.board.points.join(","))A.cue("score");
   else if(result.game==="car"&&result.board.players[result.seat-1].hits>old.board.players[result.seat-1].hits)A.cue("miss");
   else if(!L.isLive(result.game))A.cue("action");
  }
- current=result;A.activity("online",current.status==="Playing"&&(!L.isLive(current.game)||current.board.phase==="playing")&&navigator.onLine);paint();schedule();
+ current=result;A.activity("online",lobbyVisible()&&current.status==="Playing"&&(!L.isLive(current.game)||current.board.phase==="playing")&&navigator.onLine);paint();schedule();
 }
 function renderRooms(){
  const sel=$("room-list"),old=sel.value;sel.replaceChildren();
@@ -166,7 +167,7 @@ async function enter(mode,roomCode=null){
  finally{if(mark===epoch){busy=false;controls();schedule();}}
 }
 async function refresh(){
- if(busy||polling||!current||document.hidden||!navigator.onLine){schedule();return;}
+ if(busy||polling||!current||!lobbyVisible()||document.hidden||!navigator.onLine){schedule();return;}
  const mark=epoch,code=current.code;polling=true;
  try{
   const result=actionActive()?await request(api+"live_tick",{code,profile_id:owner,controls:JSON.stringify(liveInput||L.neutral(current.game,current.seat))},true):await request(api+"state",{code});
@@ -175,7 +176,7 @@ async function refresh(){
  finally{polling=false;if(mark===epoch)schedule();}
 }
 async function play(action){
- if(!current||busy||!turn()||!navigator.onLine)return;
+ if(!current||busy||!turn()||!lobbyVisible()||!navigator.onLine)return;
  const mark=epoch;busy=true;cancelPoll();controls();
  try{const result=await request(api+"action",{code:current.code,revision:String(current.revision),move:JSON.stringify(action)},true);if(mark===epoch)accept(result);}
  catch(e){if(mark===epoch)say(e.message||"Move not accepted. Board will refresh.");}
@@ -206,7 +207,7 @@ $("room-leave").addEventListener("click",async()=>{
  catch(e){if(mark===epoch){busy=false;say(e.message||"Unable to leave.");controls();schedule();}}
 });
 function inputAt(e){
- if(e.isPrimary===false||!actionActive()||busy||!navigator.onLine)return false;
+ if(e.isPrimary===false||!actionActive()||!lobbyVisible()||busy||!navigator.onLine)return false;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;
  liveInput=L.command(current.game,current.seat,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);
  for(const el of document.querySelectorAll("[data-room-lane]"))el.setAttribute("aria-pressed",String(liveInput?.lane===Number(el.dataset.roomLane)));
@@ -236,7 +237,8 @@ window.addEventListener("online",async()=>{controls();refreshRooms(true);if(curr
 window.addEventListener("offline",()=>{A.activity("online",false);cancelPoll();controls();say("Offline. Single-player games remain available.");});
 window.addEventListener("abe-game-profile-changing",e=>{clearRooms();if(owner&&e.detail?.to===owner)return;reset();say("ERP account changed. Create or resume a room again.");});
 window.addEventListener("abe-game-records",()=>{const s=R.snapshot();if(!s.linked)return;if(owner&&R.owner()!==owner){reset();clearRooms();say("ERP account changed. Create or resume a room again.");}if(listedProfile!==R.owner()&&!listBusy)refreshRooms(true);});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelPoll();stopAnimation();}else if(current){startAnimation();refresh();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){A.activity("online",false);cancelPoll();stopAnimation();}else if(current&&lobbyVisible()){startAnimation();refresh();}});
+window.addEventListener("abe-zone-section",e=>{if(e.detail?.section!=="online-lobby"){A.activity("online",false);cancelPoll();stopAnimation();return;}refreshRooms(true);if(current){paint();if(live())refresh();}});
 window.addEventListener("pagehide",()=>{A.activity("online",false);cancelPoll();stopAnimation();});
 window.addEventListener("pageshow",()=>{if(current&&!document.hidden){startAnimation();refresh();}});
 controls();if(!navigator.onLine)say("Offline. Connect to ERP to play with another user.");else if(R.snapshot().linked)refreshRooms(true);
@@ -244,11 +246,12 @@ controls();if(!navigator.onLine)say("Offline. Connect to ERP to play with anothe
 window.AbeRoomLobby=Object.freeze({open:async code=>{
  if(!validCode(code)||!navigator.onLine||!$("arena").hidden||busy)return false;
  if(live()&&current.code!==code)return false;
+ if(!window.AbeZoneNavigation.open("online-lobby",false))return false;
  if(!current||current.code!==code)await enter("resume",code);
  if(current?.code!==code)return false;
  $("room-match").scrollIntoView({block:"start",behavior:"smooth"});
  return true;
 }});
 const invitation=new URLSearchParams(location.hash.slice(1)).get("room");
-if(invitation&&validCode(invitation)){$("room-code-input").value=invitation;say("Friend invitation received. Click Join room.");if(navigator.onLine)$("online-lobby").scrollIntoView({block:"start",behavior:"smooth"});}
+if(invitation&&validCode(invitation)){$("room-code-input").value=invitation;say("Friend invitation received. Click Join room.");window.AbeZoneNavigation.open("online-lobby");}
 })();

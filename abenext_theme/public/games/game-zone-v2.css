@@ -516,3 +516,15 @@ html[data-appearance="light"] .games.premium-library .game-card{background:linea
 @media(pointer:coarse){.arena .directions button{min-width:44px;min-height:44px;touch-action:none}.arena .controls .actions button,.arena .cover button{min-height:44px}.room-code-actions button,#room-lanes button,.featured-tabs button,.library-filters button{min-height:44px}.arena .game-style-control select{min-height:40px}.game-card{touch-action:manipulation}.arena .arena-toolbar .arcade-audio .quiet{min-height:36px}}
 @media(max-height:490px) and (orientation:landscape){.arena .directions button{min-height:34px;min-width:42px}.arena .controls .actions button{min-height:34px}.arena .arena-toolbar .arcade-audio .quiet{min-height:30px;padding:4px 6px}.arena .arena-header-center h2{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.games.premium-library .game-card .game-thumb,.games.premium-library .game-card{transition:none!important}.games.premium-library .game-card:hover .game-thumb{transform:none}}
+
+/* v18: six independent dashboard pages; navigation stays accessible. */
+.dashboard-nav.section-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;align-items:stretch;margin:0 0 23px;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:14px;scroll-margin-top:10px}
+.section-nav .section-link{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:53px;padding:8px 9px;border:1px solid transparent;background:transparent;border-radius:9px;text-align:left;font-size:12px;font-weight:700;line-height:1.3;color:var(--muted);white-space:normal}
+.section-nav .section-link svg{flex:0 0 19px;width:19px;height:19px}
+.section-nav .section-link:hover{color:var(--ink);border-color:var(--line);background:var(--bg)}
+.section-nav .section-link[aria-current="page"]{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--strong) 23%,var(--panel));box-shadow:inset 0 -2px 0 var(--accent)}
+.section-nav .section-link[aria-current="page"] svg{color:var(--accent)}
+[data-zone-page][hidden]{display:none!important}
+[data-zone-page].profile-panel{min-height:min(360px,48vh);margin-top:0}
+@media(max-width:1000px){.dashboard-nav.section-nav{grid-template-columns:repeat(3,minmax(0,1fr))}.section-nav .section-link{min-height:45px}}
+@media(max-width:480px){.dashboard-nav.section-nav{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px;gap:4px;margin-bottom:14px}.section-nav .section-link{justify-content:flex-start;font-size:11px;min-height:44px;padding:7px}}

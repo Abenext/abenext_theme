@@ -172,6 +172,7 @@ $("comp-refresh").addEventListener("click",loadRank);$("comp-period").addEventLi
 window.addEventListener("abe-game-profile-changing",clear);
 window.addEventListener("abe-game-records",account);
 window.addEventListener("abe-match-finished",loadRank);
+window.addEventListener("abe-zone-section",e=>{if(e.detail?.section==="competition-panel"&&!rankBusy)loadRank();else if(e.detail?.section==="online-lobby"&&!busy)pulse();});
 window.addEventListener("offline",clear);
 window.addEventListener("online",()=>{account();schedule();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){clearTimeout(heartbeat);heartbeat=0;}else{account();pulse();}});
