@@ -1,7 +1,7 @@
 /* Standalone Game Zone. No ERP API, account data or credentials. */
 (function(){
 "use strict";
-const E={...window.AbeGameEngine,...window.AbeExtraGames,...window.AbeGraphicGames,...window.AbeArcadeV9},R=window.AbeGameRecords,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const E={...window.AbeGameEngine,...window.AbeExtraGames,...window.AbeGraphicGames,...window.AbeArcadeV9},S=window.AbeGameStyles,R=window.AbeGameRecords,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
 const canvas=$("board"),ctx=canvas.getContext("2d"),memory=$("memory"),cover=$("cover"),keys={};
 const games={
  snake:{name:"Snake Game",help:"Collect fruit to level up. Use arrow keys, WASD, touch buttons or click the direction to turn."},
@@ -44,6 +44,37 @@ let current="snake",state,phase="ready",raf=0,last=0,acc=0,missTime=0,cardButton
 const isGrid=()=>current==="cards";
 const noDirs=()=>["cards","fruit","bubble"].includes(current);
 const scoreNow=()=>current==="cards"?state.moves:state.score;
+// Style preferences belong to individual games and local ERP profiles.
+// Changing one skin never creates a round or changes its score, level or position.
+const skinMemory=new Map();
+let skinOwner=R.owner()||"guest";
+function skinKey(id,owner=R.owner()){return "game-style:"+(/^[a-f0-9]{64}$/.test(owner||"")?owner:"guest")+":"+id;}
+function selectedSkin(id){const key=skinKey(id);return S.normal(id,skinMemory.has(key)?skinMemory.get(key):get(key));}
+function syncSkinControl(){
+ const control=$("game-style");if(!control)return;
+ const skin=selectedSkin(current);
+ if(control.dataset.game!==current){
+  control.replaceChildren();
+  for(const [id,label] of S.options(current)){const option=document.createElement("option");option.value=id;option.textContent=label;control.append(option);}
+  control.dataset.game=current;
+ }
+ control.value=skin;$("arena").dataset.gameStyle=skin;
+}
+function changeSkin(value){
+ const id=current,key=skinKey(id),skin=S.normal(id,value);
+ skinMemory.set(key,skin);put(key,skin);syncSkinControl();draw();renderPreviews(id);
+}
+$("game-style").addEventListener("change",()=>changeSkin($("game-style").value));
+window.addEventListener("abe-game-records",()=>{
+ const owner=R.owner()||"guest";if(owner===skinOwner)return;skinOwner=owner;
+ syncSkinControl();if(state)draw();renderPreviews();
+});
+window.addEventListener("storage",event=>{
+ for(const id of Object.keys(games)){
+  const key=skinKey(id);if(event.key===keyPrefix+key){skinMemory.delete(key);if(id===current){syncSkinControl();if(state)draw();}renderPreviews(id);break;}
+ }
+});
+
 function closeRound(outcome="abandoned"){
  if(!roundRecord)return;
  const rr=roundRecord;roundRecord=null;
@@ -83,7 +114,7 @@ function fresh(){
  if(["fruit","bubble","galaxy","hockey"].includes(current))return E[current](stageLevel,worldWidth());
  const x=current==="snake"?E.snake():E.runner(current);x.level=1;return x;
 }
-function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;$("arena").dataset.game=kind;stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
+function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;$("arena").dataset.game=kind;syncSkinControl();stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
  all("[data-game]").forEach(b=>{const active=b.dataset.game===kind;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
  $("game-title").textContent=games[kind].name;$("instructions").textContent=games[kind].help;
  canvas.hidden=isGrid();memory.hidden=!isGrid();$("directions").hidden=noDirs();memory.className="memory "+kind;flagMode=false;$("flag-mode").hidden=kind!=="mines";$("flag-mode").textContent="Flag mode: Off";$("flag-mode").setAttribute("aria-pressed","false");
@@ -163,8 +194,7 @@ function fitBoard(){
 }
 function draw(){if(isGrid()||!ctx||!state)return;
  ctx.setTransform(canvas.width/(state.w||720),0,0,canvas.height/480,0,0);
- const painter={snake:E.drawSnake,hockey:E.drawHockey,car:E.drawCar,brick:E.drawBrick,fruit:E.drawFruit,bubble:E.drawBubble,galaxy:E.drawGalaxy}[current];
- if(painter){ctx.save();try{painter(ctx,state);}finally{ctx.restore();}}
+ ctx.save();try{S.draw(current,selectedSkin(current),ctx,state);}finally{ctx.restore();}
 }
 function resizeBoard(){if(!$("arena").hidden){fitBoard();if(phase!=="running")draw();}}
 if(typeof ResizeObserver!=="undefined")new ResizeObserver(resizeBoard).observe($("play-area"));
@@ -181,7 +211,7 @@ function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.ha
 function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;paintCards();stats();if(result==="miss"){missTime=Math.max(.3,.8-stageLevel*.05);status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
 function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="galaxy"||current==="hockey")pointerTarget=null;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
-window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
+window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||["SELECT","OPTION","INPUT","TEXTAREA"].includes(e.target?.tagName))return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
 window.addEventListener("keyup",e=>{const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d)delete keys[d];});
 all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["hockey","brick","galaxy"].includes(current))window.setTimeout(()=>{delete keys[d];},150);}});});
 // Mouse, touch and pen controls for all canvas games.
@@ -220,7 +250,7 @@ window.addEventListener("blur",()=>{if(phase==="running")togglePause();});docume
 function network(){const online=navigator.onLine;$("network").textContent=online?"Online":"Offline mode";$("network").classList.toggle("offline",!online);$("back").title=online?"Return to ERP":"ERP needs a network connection"; }
 $("back").addEventListener("click",e=>{e.preventDefault();closeRound(state?.won?"won":"abandoned");try{window.close();}catch(_){}if(navigator.onLine)location.assign("/app");else $("sync-status").textContent="Still offline. Switch back to your original ERP tab.";} );
 window.addEventListener("online",()=>{network();prepare();});window.addEventListener("offline",network);
-const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","game-records.js","game-zone-v2.js"],scope=new URL("./",location.href);
+const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","game-styles.js","game-records.js","game-zone-v2.js"],scope=new URL("./",location.href);
 let preparing=false;
 async function prepare(){if(preparing)return;preparing=true;$("prepare").disabled=true;
  try{if(!("serviceWorker" in navigator)||!("caches" in window))throw Error("Unsupported browser");
@@ -228,27 +258,27 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v9")){const cache=await caches.open("abe-game-zone-v9");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v10")){const cache=await caches.open("abe-game-zone-v10");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
 }
 // Genuine scene previews, generated by the same offline renderers as the games.
-function renderPreviews(){
+function renderPreviews(only=null){
  for(const b of all("[data-game]")){
   const host=b.querySelector?.(".art");if(!host)continue;
-  const id=b.dataset.game;const thumb=document.createElement("canvas");thumb.width=420;thumb.height=240;const q=thumb.getContext("2d");if(!q)continue;
+  const id=b.dataset.game;if(only&&id!==only)continue;const skin=selectedSkin(id);b.title="Graphics: "+S.name(id,skin);const thumb=document.createElement("canvas");thumb.width=420;thumb.height=240;const q=thumb.getContext("2d");if(!q)continue;
   try{
    q.setTransform(420/720,0,0,240/480,0,0);
    let x;
-   if(id==="snake"){x=E.snake(()=>.4);x.body=[{x:14,y:7},{x:13,y:7},{x:12,y:7},{x:11,y:7},{x:11,y:8},{x:11,y:9},{x:10,y:9},{x:9,y:9},{x:8,y:9},{x:8,y:10},{x:8,y:11}];x.food={x:17,y:7};E.drawSnake(q,x);}
-   else if(id==="hockey"){x=E.hockey(4,720);x.player.x=245;x.player.y=270;x.cpu.x=490;x.cpu.y=205;x.puck.x=350;x.puck.y=234;x.playerGoals=2;x.cpuGoals=1;x.serve=0;E.drawHockey(q,x);}
-   else if(id==="car"){x=E.runner("car");x.elapsed=3;x.objects=[{x:180,y:132},{x:540,y:210},{x:360,y:20}];E.drawCar(q,x);}
-   else if(id==="brick"){x=E.brick();x.bx=340;x.by=250;E.drawBrick(q,x);}
-   else if(id==="fruit"){x=E.fruit(1,720);x.objects=Array.from({length:5},(_,i)=>({x:95+i%3*245,y:112+Math.floor(i/3)*170,r:42,color:i,bomb:false,rot:i*.25}));x.pieces=[{x:530,y:275,r:42,color:2,rot:.2,side:-1},{x:598,y:270,r:42,color:2,rot:-.3,side:1}];x.trail=[{x:485,y:290,xx:635,yy:245,life:.2}];x.combo=3;x.comboTime=.5;E.drawFruit(q,x);}
-   else if(id==="bubble"){x=E.bubble(4);E.bubbleAim(x,240,190);E.drawBubble(q,x);}
-   else if(id==="galaxy"){x=E.galaxy(6,720);x.elapsed=4;x.shots=[{x:353,y:310},{x:367,y:310},{x:353,y:355},{x:367,y:355}];x.powerups=[{x:420,y:260}];x.boost=7;E.drawGalaxy(q,x);}
-   else if(id==="cards"){q.fillStyle="#253d38";q.fillRect(0,0,720,480);for(let k=0;k<7;k++){q.save();q.translate(180+k*57,235+Math.abs(k-3)*13);q.rotate((k-3)*.12);q.shadowColor="#0009";q.shadowBlur=15;q.fillStyle="#eeeade";q.fillRect(-62,-94,124,188);q.shadowBlur=0;q.strokeStyle="#a7a394";q.strokeRect(-57,-89,114,178);q.fillStyle=k%2?"#912e36":"#1b292e";q.font="bold 54px Georgia";q.textAlign="center";q.fillText(["♠","♥","♣","♦","♠","♥","♣"][k],0,18);q.font="bold 20px Georgia";q.fillText("A",-42,-62);q.restore();}}
+   if(id==="snake"){x=E.snake(()=>.4);x.body=[{x:14,y:7},{x:13,y:7},{x:12,y:7},{x:11,y:7},{x:11,y:8},{x:11,y:9},{x:10,y:9},{x:9,y:9},{x:8,y:9},{x:8,y:10},{x:8,y:11}];x.food={x:17,y:7};S.draw(id,skin,q,x);}
+   else if(id==="hockey"){x=E.hockey(4,720);x.player.x=245;x.player.y=270;x.cpu.x=490;x.cpu.y=205;x.puck.x=350;x.puck.y=234;x.playerGoals=2;x.cpuGoals=1;x.serve=0;S.draw(id,skin,q,x);}
+   else if(id==="car"){x=E.runner("car");x.elapsed=3;x.objects=[{x:180,y:132},{x:540,y:210},{x:360,y:20}];S.draw(id,skin,q,x);}
+   else if(id==="brick"){x=E.brick();x.bx=340;x.by=250;S.draw(id,skin,q,x);}
+   else if(id==="fruit"){x=E.fruit(1,720);x.objects=Array.from({length:5},(_,i)=>({x:95+i%3*245,y:112+Math.floor(i/3)*170,r:42,color:i,bomb:false,rot:i*.25}));x.pieces=[{x:530,y:275,r:42,color:2,rot:.2,side:-1},{x:598,y:270,r:42,color:2,rot:-.3,side:1}];x.trail=[{x:485,y:290,xx:635,yy:245,life:.2}];x.combo=3;x.comboTime=.5;S.draw(id,skin,q,x);}
+   else if(id==="bubble"){x=E.bubble(4);E.bubbleAim(x,240,190);S.draw(id,skin,q,x);}
+   else if(id==="galaxy"){x=E.galaxy(6,720);x.elapsed=4;x.shots=[{x:353,y:310},{x:367,y:310},{x:353,y:355},{x:367,y:355}];x.powerups=[{x:420,y:260}];x.boost=7;S.draw(id,skin,q,x);}
+   else if(id==="cards"){const pal=S.cardPalette(skin);q.fillStyle=pal.table;q.fillRect(0,0,720,480);for(let k=0;k<7;k++){q.save();q.translate(180+k*57,235+Math.abs(k-3)*13);q.rotate((k-3)*.12);q.shadowColor="#0009";q.shadowBlur=15;q.fillStyle=pal.face;q.fillRect(-62,-94,124,188);q.shadowBlur=0;q.strokeStyle=pal.line;q.strokeRect(-57,-89,114,178);q.fillStyle=k%2?pal.red:pal.ink;q.font="bold 54px Georgia";q.textAlign="center";q.fillText(["♠","♥","♣","♦","♠","♥","♣"][k],0,18);q.font="bold 20px Georgia";q.fillText("A",-42,-62);q.restore();}}
    else continue;
    thumb.setAttribute("aria-hidden","true");thumb.className="game-thumb";host.replaceChildren(thumb);host.classList.add("has-preview");
   }catch(err){console.warn("Game preview:",id,err);}

@@ -198,3 +198,27 @@ html[data-appearance="light"] .game-card[data-game="fighter"] strong::after{back
 @media(max-width:800px){.arena .arena-head{min-height:26px;gap:4px}.arena .arena-head h2{font-size:13px}.arena .arena-head p{display:none}.arena .stats>div{gap:3px;padding:3px 5px}.arena .stats strong{font-size:13px}.arena .stats small{font-size:9px}.arena .sr-status{flex-basis:auto}.arena .arena-toolbar .quiet{min-height:27px}.arena .arena-toolbar .appearance-choice{min-height:25px}}
 @media(max-width:580px){.game-card,.game-card:has(.art.has-preview){grid-template-columns:52px minmax(0,1fr);gap:6px;padding:6px;min-height:57px}.game-card .art,.game-card .art.has-preview{width:52px;height:36px}.arena .arena-toolbar #full-game span{display:none}.arena .arena-toolbar #full-game{min-width:28px}.arena .stats>div{padding:3px 4px}.arena .stats strong{font-size:12px}.arena .stats small{font-size:8px}}
 @media(max-height:470px) and (orientation:landscape){.arena,.arena:fullscreen{padding:2px;gap:3px}.arena .arena-toolbar{min-height:25px}.arena .arena-head p,.arena .sr-status{display:none}.arena .controls button{min-height:25px;padding:3px 6px}}
+
+/* Restore the original two-line break headline; independent per-game skin controls. */
+.hero h1{font-size:clamp(36px,5vw,68px);line-height:1.03;letter-spacing:-.055em;margin:10px 0 14px}
+.style-hint{margin-top:6px;font-size:12px;color:var(--muted)}
+.style-hint strong{color:var(--accent);font-weight:650}
+.arena .arena-toolbar .game-style-control{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:10px;color:var(--muted)}
+.arena .game-style-control select{font:650 11px/1.2 system-ui,sans-serif;background:#172334;color:var(--ink);border:1px solid var(--line);padding:3px 5px;min-height:27px;max-width:138px;border-radius:6px;cursor:pointer}
+.arena .game-style-control select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-appearance="light"] .arena .game-style-control select{background:#fff;color:var(--ink)}
+.arena[data-game="cards"][data-game-style="royal"] .memory.cards{background:radial-gradient(ellipse at 50% 35%,#7a3948,#3d1c2b 85%)}
+.arena[data-game="cards"][data-game-style="royal"] .memory.cards button:not(.revealed){background:repeating-linear-gradient(45deg,#6f2b43 0 3px,#8e4457 3px 5px,#511e34 5px 8px);border-color:#e4c78e;box-shadow:inset 0 0 0 2px #bb8f57,inset 0 0 0 5px #6e2940,0 3px 10px #0008}
+.arena[data-game="cards"][data-game-style="royal"] .memory.cards button:not(.revealed)::after{border-color:#d4b77b}
+.arena[data-game="cards"][data-game-style="royal"] .memory.cards button.revealed{background:linear-gradient(135deg,#fff8e5,#f1dfba);border-color:#efd49f;color:#44263b}
+.arena[data-game="cards"][data-game-style="royal"] .memory.cards button.revealed:is([data-symbol="1"],[data-symbol="2"],[data-symbol="4"]){color:#a32d4b}
+.arena[data-game="cards"][data-game-style="royal"] .memory.cards button.matched{background:#dbcca2;border-color:#d5b774;color:#496143}
+.arena[data-game="cards"][data-game-style="neon"] .memory.cards{background:radial-gradient(ellipse at center,#203c61,#111329 86%)}
+.arena[data-game="cards"][data-game-style="neon"] .memory.cards button:not(.revealed){background:repeating-linear-gradient(135deg,#172949 0 2px,#244068 2px 4px,#101c39 4px 8px);border-color:#659cce;box-shadow:inset 0 0 0 2px #557cb2,inset 0 0 0 5px #162743,0 0 10px #59c8ff22}
+.arena[data-game="cards"][data-game-style="neon"] .memory.cards button:not(.revealed)::after{border-color:#85c6ea;background:repeating-linear-gradient(45deg,#8cf2ff16 0 1px,transparent 1px 6px)}
+.arena[data-game="cards"][data-game-style="neon"] .memory.cards button.revealed{background:linear-gradient(145deg,#203c5f,#14233d);border-color:#7edff9;color:#a9f5ff;box-shadow:inset 0 0 15px #5bdeff20,0 0 12px #4dbeef44;text-shadow:0 0 6px currentColor}
+.arena[data-game="cards"][data-game-style="neon"] .memory.cards button.revealed:is([data-symbol="1"],[data-symbol="2"],[data-symbol="4"]){color:#ff9dcb;border-color:#f597ce}
+.arena[data-game="cards"][data-game-style="neon"] .memory.cards button.matched{background:#183f48;border-color:#6be4bd;color:#a3f4db}
+@media(max-width:1050px){.arena .game-style-control select{max-width:118px;font-size:10px}}
+@media(max-width:800px){.arena .arena-toolbar{flex-wrap:wrap;row-gap:3px}.arena .game-style-control select{min-height:27px}.arena .game-style-control{margin-left:auto}}
+@media(max-width:400px){.arena .game-style-control span{display:none}.arena .game-style-control select{max-width:108px}.arena #close-game span{font-size:10px}.arena .game-style-control{margin-left:0}}
