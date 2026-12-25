@@ -2,7 +2,7 @@
 (function(){
 "use strict";
 const R=window.AbeGameRecords, valid=s=>/^[a-f0-9]{64}$/.test(s||""), audioKey=id=>"abe-game-zone:audio:v1:"+id;
-let owner=null,settings={effects:false,music:false},context=null,gesture=false,active=new Set(),timer=0,noteIndex=0,lastCue=new Map(),musicNodes=new Set();
+let owner=null,settings={effects:false,music:false},context=null,gesture=false,active=new Map(),timer=0,noteIndex=0,musicGame="",noiseBuffer=null,lastCue=new Map(),musicNodes=new Set();
 function account(){
  const id=valid(R.owner())?R.owner():"guest";
  if(id===owner)return;
@@ -37,6 +37,39 @@ function tone(freq,duration,volume,kind="sine",delay=0,endFreq=null,music=false)
  o.onended=()=>{musicNodes.delete(o);try{o.disconnect();g.disconnect();}catch(_){}};
  o.start(now);o.stop(now+duration+.02);
 }
+// Small filtered impact transients imitate physical wooden counters and dice.
+// These are synthesized, not recordings, and require no additional assets.
+function knock(kind,variant=0){
+ if(!settings.effects||!gesture||document.hidden||!context||context.state!=="running")return;
+ const wood=kind==="step",land=kind==="settle";
+ try{
+  if(!noiseBuffer){
+   noiseBuffer=context.createBuffer(1,Math.ceil(context.sampleRate*.13),context.sampleRate);
+   const samples=noiseBuffer.getChannelData(0);
+   let seed=9137;
+   for(let i=0;i<samples.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;samples[i]=(seed/2147483648-1);}
+  }
+  const src=context.createBufferSource(),f=context.createBiquadFilter(),gain=context.createGain(),now=context.currentTime;
+  src.buffer=noiseBuffer;f.type="bandpass";f.frequency.value=wood?1450+variant%3*170:land?1950:2300+variant%4*240;f.Q.value=wood?.8:1.25;
+  const len=wood?.055:land?.085:.045;
+  gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(wood?.14:land?.18:.12,now+.002);gain.gain.exponentialRampToValueAtTime(.0001,now+len);
+  src.connect(f);f.connect(gain);gain.connect(context.destination);
+  src.onended=()=>{try{src.disconnect();f.disconnect();gain.disconnect();}catch(_){}};
+  src.start(now);src.stop(now+len+.002);
+ }catch(_){}
+ tone(wood?480+variant%3*55:land?620:760+variant%4*65,.045,wood?.04:.023,"triangle",0,wood?230:330);
+}
+const ludoProgress=new WeakMap();
+function ludoFrame(anim,elapsed=anim?.elapsed||0){
+ if(!anim||!["roll","move"].includes(anim.kind))return;
+ let index=anim.kind==="roll"?Math.min(7,Math.floor(elapsed/.115)):Math.min(anim.steps.length-1,Math.floor(elapsed/.145));
+ const last=ludoProgress.get(anim)??-1;
+ if(elapsed>=anim.duration&&anim.kind==="roll")index=8;
+ if(index<=last)return;
+ ludoProgress.set(anim,index);
+ // One sound per actual animation step, never a burst of missed sounds after a pause.
+ knock(anim.kind==="move"?"step":index===8?"settle":"rattle",index);
+}
 const sounds={
  start:[[330,.10,.037,"triangle"],[495,.14,.035,"triangle",.09],[660,.19,.032,"sine",.19]],
  action:[[440,.085,.021,"triangle",0,520]],
@@ -60,8 +93,23 @@ function cue(kind){
 // A short original arpeggio arrangement with sparse, quiet bass and lead.
 const chords=[[196,247,294,392],[164.81,220,261.63,329.63],[174.61,220,261.63,349.23],[146.83,196,246.94,293.66]];
 const order=[0,2,1,3,2,1,3,2];
+// Original, soft plucked-board-game melody in 3/4, distinct from the arcade loop.
+const ludoChords=[[261.63,329.63,392,523.25],[220,261.63,329.63,440],[174.61,261.63,349.23,440],[196,246.94,293.66,392]];
+const ludoMelody=[4,2,3,1,2,0,3,2,4,2,1,0,2,3,4,3,2,1,3,2,1,2,0,-1];
+function ludoMusic(){
+ const i=noteIndex%24,beat=i%6,chord=ludoChords[Math.floor(i/6)];
+ if(beat===0)tone(chord[0]/2,.32,.016,"sine",0,null,true);
+ if(beat===2||beat===4){tone(chord[1],.16,.009,"triangle",0,null,true);tone(chord[2],.20,.006,"sine",.018,null,true);}
+ const note=ludoMelody[i];if(note>=0){
+  const f=note===4?chord[3]*1.12246:chord[note];
+  tone(f*2,.13,.012,"triangle",0,null,true);
+  tone(f*2,.075,.005,"sine",.012,null,true);
+ }
+ noteIndex=(i+1)%24;
+}
 function musicTick(){
  if(!settings.music||!active.size||document.hidden||!context||context.state!=="running"){stopMusic();return;}
+ if(musicGame==="ludo"){ludoMusic();return;}
  const chord=chords[Math.floor(noteIndex/8)%chords.length],i=noteIndex%8;
  if(i%2===0)tone(chord[order[i]]*2,.22,.011,"triangle",0,null,true);
  if(i===0||i===4)tone(chord[0]/2,.38,.015,"sine",0,null,true);
@@ -75,10 +123,12 @@ function stopMusic(){
 }
 function syncMusic(){
  if(settings.music&&gesture&&active.size&&!document.hidden&&context?.state==="running"){
-  if(!timer){musicTick();timer=setInterval(musicTick,235);}
+  const next=[...active.values()].at(-1)||"arcade";
+  if(next!==musicGame){stopMusic();musicGame=next;noteIndex=0;}
+  if(!timer){musicTick();timer=setInterval(musicTick,musicGame==="ludo"?265:235);}
  }else stopMusic();
 }
-function activity(id,on){if(active.has(id)===!!on)return;if(on)active.add(id);else active.delete(id);syncMusic();}
+function activity(id,on,game="arcade"){if(on&&active.get(id)===game||!on&&!active.has(id))return;if(on)active.set(id,game);else active.delete(id);syncMusic();}
 for(const b of document.querySelectorAll("[data-arcade-audio]"))b.addEventListener("click",()=>{
  account();const kind=b.dataset.arcadeAudio;if(!["effects","music"].includes(kind))return;
  settings[kind]=!settings[kind];persist();render();gesture=true;unlock();syncMusic();if(kind==="effects"&&settings.effects)cue("action");
@@ -90,6 +140,6 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic()
 window.addEventListener("pagehide",()=>{active.clear();stopMusic();});
 window.addEventListener("abe-game-profile-changing",()=>{active.clear();stopMusic();settings={effects:false,music:false};owner=null;render();});
 window.addEventListener("abe-game-records",account);
-window.AbeArcadeAudio=Object.freeze({cue,activity});
+window.AbeArcadeAudio=Object.freeze({cue,activity,ludoFrame});
 account();
 })();

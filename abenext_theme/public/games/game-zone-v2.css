@@ -679,3 +679,44 @@ html[data-appearance][data-theme] .primary:hover{background:var(--strong);color:
 .help-dialog-head h2{font-size:18px;margin:0}.help-dialog-head button{flex-shrink:0;min-height:36px}
 @media(max-width:760px){.help-options,.help-games{grid-template-columns:1fr}.ludo-turn-info{flex-basis:100%}.ludo-controls{gap:6px;padding:7px}.ludo-token-buttons{flex:1;justify-content:flex-start}.arena .controls .ludo-controls button{min-height:35px;font-size:11px;padding:5px 8px}}
 @media(max-height:490px) and (orientation:landscape){.arena[data-game="ludo"] .ludo-controls{padding:4px;gap:4px}.arena[data-game="ludo"] .ludo-turn-info strong{font-size:11px}.arena[data-game="ludo"] .ludo-turn-info small{display:none}.arena .controls .ludo-controls button{min-height:29px;padding:4px 7px}}
+
+/* v22: keep Ludo actions above the board; pause never obscures the board. */
+#arena[data-game="ludo"]{
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto auto minmax(0,1fr);
+ gap:6px;
+}
+#arena[data-game="ludo"] .arena-toolbar{grid-row:1;grid-column:1/-1}
+#arena[data-game="ludo"] .controls{
+ grid-row:2;grid-column:1/-1;display:flex;align-items:center;gap:7px;
+ flex-wrap:nowrap;min-width:0;max-width:100%;margin:0;
+}
+#arena[data-game="ludo"] .controls>.actions{flex:0 0 auto;display:flex;align-items:center;gap:5px}
+#arena[data-game="ludo"] .ludo-controls{flex:1 1 auto;width:auto;min-width:0;padding:6px 9px}
+#arena[data-game="ludo"] .ludo-turn-info{flex:1 1 180px}
+#arena[data-game="ludo"] .ludo-token-buttons{flex:0 1 auto}
+#arena[data-game="ludo"] .play-area{grid-row:3;grid-column:1/-1;min-height:0;overflow:hidden}
+#arena[data-game="ludo"] .cover,
+html[data-appearance="light"] #arena[data-game="ludo"] .cover{
+ inset:auto auto 50% 50%;transform:translate(-50%,50%);width:min(340px,calc(100% - 16px));
+ max-height:calc(100% - 12px);overflow:auto;gap:8px;padding:14px;
+ border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);
+ box-shadow:0 8px 38px #0007;backdrop-filter:none
+}
+#arena[data-game="ludo"] .cover strong{font-size:clamp(20px,3vw,30px)}
+#arena[data-game="ludo"] .cover p{font-size:13px;line-height:1.4;margin:0}
+#arena[data-game="ludo"] .cover button{min-height:36px;padding:7px 13px}
+@media(max-width:850px){
+ #arena[data-game="ludo"] .controls{flex-wrap:wrap}
+ #arena[data-game="ludo"] .ludo-controls{flex:1 1 100%}
+ #arena[data-game="ludo"] .ludo-turn-info{flex:1 1 100%}
+ #arena[data-game="ludo"] .controls>.actions button{min-height:33px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #arena[data-game="ludo"]{gap:3px}
+ #arena[data-game="ludo"] .controls{flex-wrap:nowrap;gap:4px}
+ #arena[data-game="ludo"] .ludo-controls{padding:4px;gap:4px;flex:1 1 auto}
+ #arena[data-game="ludo"] .ludo-turn-info{flex:1 1 115px}
+ #arena[data-game="ludo"] .ludo-turn-info small{display:none}
+ #arena[data-game="ludo"] .controls button{min-height:28px;font-size:11px;padding:4px 6px}
+}

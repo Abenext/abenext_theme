@@ -95,7 +95,7 @@ function stopAnimation(){if(animation)window.cancelAnimationFrame(animation);ani
 function animate(t){
  animation=0;if((!actionActive()&&!ludoAnim)||!lobbyVisible()||document.hidden)return;
  if(ludoAnim){
-  ludoAnim.elapsed=Math.min(ludoAnim.duration,Math.max(0,(t-ludoAt)/1000));
+  ludoAnim.elapsed=Math.min(ludoAnim.duration,Math.max(0,(t-ludoAt)/1000));A.ludoFrame(ludoAnim);
   if(ludoAnim.elapsed>=ludoAnim.duration){const done=ludoAnim;ludoAnim=null;if(done.captured?.length)A.cue("capture");if(current?.status==="Finished")A.cue(current.board.winner===current.seat?"win":"lose");paint();schedule();return;}
   paintBoard();
  }else if(t-lastFrame>=33){lastFrame=t;paintBoard();}
@@ -137,7 +137,7 @@ function accept(result){
  }else{previous=null;liveInput=null;}
  const same=current?.code===result.code,old=same?current:null;
  if(!same||result.game!=="ludo"){ludoAnim=null;ludoLast="";}
- else if(result.revision>old.revision){ludoAnim=null;if(old.status==="Playing"&&result.revision===old.revision+1&&lobbyVisible()&&!document.hidden){ludoAnim=N.ludoTransition(old.board,result.board);if(ludoAnim){ludoAt=performance.now();ludoLast=ludoAnim.label;A.cue(ludoAnim.kind==="roll"?"dice":"token");}}else ludoLast="Board synchronized."; }
+ else if(result.revision>old.revision){ludoAnim=null;if(old.status==="Playing"&&result.revision===old.revision+1&&lobbyVisible()&&!document.hidden){ludoAnim=N.ludoTransition(old.board,result.board);if(ludoAnim){ludoAt=performance.now();ludoLast=ludoAnim.label;A.ludoFrame(ludoAnim);}}else ludoLast="Board synchronized."; }
  if(lobbyVisible()&&result.status==="Playing"&&(!old||old.status!=="Playing"))A.cue("start");
  if(lobbyVisible()&&!ludoAnim&&result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
  else if(lobbyVisible()&&old&&result.status==="Playing"&&result.revision>old.revision){
@@ -145,7 +145,7 @@ function accept(result){
   else if(result.game==="car"&&result.board.players[result.seat-1].hits>old.board.players[result.seat-1].hits)A.cue("miss");
   else if(!L.isLive(result.game)&&result.game!=="ludo")A.cue("action");
  }
- current=result;A.activity("online",lobbyVisible()&&current.status==="Playing"&&(!L.isLive(current.game)||current.board.phase==="playing")&&navigator.onLine);paint();schedule();
+ current=result;A.activity("online",lobbyVisible()&&current.status==="Playing"&&(!L.isLive(current.game)||current.board.phase==="playing")&&navigator.onLine,current.game);paint();schedule();
 }
 function renderRooms(){
  const sel=$("room-list"),old=sel.value;sel.replaceChildren();
