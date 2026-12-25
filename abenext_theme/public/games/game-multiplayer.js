@@ -72,7 +72,7 @@ function controls(){
   const actor=ludoAnim?.seat||b.turn,turn=(current.status==="Playing"&&b.winner===null||!!ludoAnim)?(actor===1?"blue":"red"):"neutral";
   if(panel.dataset.turn!==turn)panel.dataset.turn=turn;
   const text=current.status==="Waiting"?"Waiting for your friend.":current.status==="Playing"?(busy?"Waiting for the server…":N.ludoHint(b,current.seat,ludoAnim,true)):ludoAnim?N.ludoHint(b,current.seat,ludoAnim,true):current.status==="Finished"?N.ludoHint(b,current.seat,null,true):"Room "+current.status.toLowerCase()+".";
-  const note=ludoAnim?"Please wait for the animation.":enabled&&b.phase==="move"?"Click a glowing token on the board, or its marked destination.":ludoLast||"Roll six to bring a token out of base.";
+  const note=(ludoAnim?"Please wait for the animation.":enabled&&b.phase==="move"?"Click a glowing token or marked destination.":ludoLast||"Roll six to leave base.")+" · "+N.ludoHomeStatus(ludoAnim?.from||b,current.seat);
   for(const [id,value] of [["room-ludo-turn",text],["room-ludo-last",note]])if($(id).textContent!==value)$(id).textContent=value;
   $("room-ludo-roll").textContent=ludoAnim?.kind==="roll"?"Rolling…":"Roll Dice";
   $("room-ludo-roll").disabled=!(enabled&&b.phase==="roll");

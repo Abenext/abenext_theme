@@ -333,7 +333,7 @@ function syncLudoPanel(){
  if(panel.dataset.turn!==turn)panel.dataset.turn=turn;
  if($("arena").dataset.ludoTurn!==turn)$("arena").dataset.ludoTurn=turn;
  const text=phase==="ready"?"Choose Play with Computer or Play Online.":phase==="paused"?"Paused — press Resume to continue.":N.ludoHint(b,1,state.anim,false);
- const note=state.anim?"Please wait for the animation to finish.":enabled&&b.phase==="move"?"Click a glowing token on the board, or its marked destination.":state.lastLudo||"Roll a six to bring a token out of base.";
+ const note=(state.anim?"Please wait for the animation to finish.":enabled&&b.phase==="move"?"Click a glowing token or marked destination.":state.lastLudo||"Roll a six to leave base.")+" · "+N.ludoHomeStatus(state.anim?.from||b,1);
  for(const [id,value] of [["solo-ludo-turn",text],["solo-ludo-last",note]])if($(id).textContent!==value)$(id).textContent=value;
  const roll=$("solo-ludo-roll"),label=state.anim?.kind==="roll"?"Rolling…":"Roll Dice";
  if(roll.textContent!==label)roll.textContent=label;roll.disabled=!(enabled&&b.phase==="roll");
@@ -392,7 +392,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v24")){const cache=await caches.open("abe-game-zone-v24");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v25")){const cache=await caches.open("abe-game-zone-v25");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}

@@ -64,13 +64,32 @@ def initial(game):
         return {"board": [0]*9, "turn": 1, "winner": None}
     if game == "ludo":
         return {"tokens": [[-1]*4, [-1]*4], "turn": 1, "dice": 0,
-                "phase": "roll", "winner": None, "message": "Roll the dice"}
+                "phase": "roll", "winner": None, "message": "Roll the dice",
+                "captures": [0, 0]}
     raise ValueError("Unsupported online game")
+
+
+def home_open(b, seat=None):
+    """Grandfather existing online rooms created before the capture rule."""
+    captures = b.get("captures")
+    return captures is None or captures[(b["turn"] if seat is None else seat)-1] > 0
+
+
+def destination(b, p, seat=None):
+    """A locked token takes another circuit instead of entering home."""
+    if p == -1:
+        return 0 if b["dice"] == 6 else None
+    if p < 0 or p >= 57:
+        return None
+    next_cell = p + b["dice"]
+    if p < 52 and not home_open(b, seat):
+        return next_cell % 52
+    return next_cell if next_cell <= 57 else None
 
 
 def legal_tokens(b):
     return [i for i, p in enumerate(b["tokens"][b["turn"]-1])
-            if (p == -1 and b["dice"] == 6) or (0 <= p < 57 and p+b["dice"] <= 57)]
+            if destination(b, p) is not None]
 
 
 def apply(game, b, seat, action, roll):
@@ -111,8 +130,10 @@ def apply(game, b, seat, action, roll):
         raise ValueError("Invalid token move")
     t, other = seat-1, 2-seat
     p = b["tokens"][t][i]
-    v = 0 if p == -1 else p+b["dice"]
+    v = destination(b, p, seat)
+    wrapped = p >= 0 and v < p
     b["tokens"][t][i] = v
+    was_open = home_open(b, seat)
     captured = False
     if v < 52:
         cell = (v+t*26) % 52
@@ -121,10 +142,14 @@ def apply(game, b, seat, action, roll):
                 if 0 <= q < 52 and (q+other*26) % 52 == cell:
                     b["tokens"][other][j] = -1
                     captured = True
+                    if b.get("captures") is not None:
+                        b["captures"][t] += 1
     if all(p == 57 for p in b["tokens"][t]):
         b["winner"], b["phase"], b["message"] = seat, "over", "All tokens home!"
         return
     if b["dice"] != 6 and not captured:
         b["turn"] = 3-seat
     b["phase"] = "roll"
-    b["message"] = "Captured! Roll again" if captured else "Six! Roll again" if b["dice"] == 6 else "Roll the dice"
+    b["message"] = (("Captured! Roll again" if was_open else "Captured! Home unlocked. Roll again")
+                    if captured else "Home locked · another lap" if wrapped
+                    else "Six! Roll again" if b["dice"] == 6 else "Roll the dice")

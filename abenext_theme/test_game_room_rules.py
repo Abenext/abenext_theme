@@ -21,16 +21,61 @@ class TestRoomRules(unittest.TestCase):
         r.apply("ludo", b, 1, {"type":"roll"}, lambda: 2)
         r.apply("ludo", b, 1, {"type":"move","index":0}, lambda: 1)
         self.assertEqual(b["tokens"][1][0], -1)
+        self.assertEqual(b["captures"], [1, 0])
+        self.assertTrue(r.home_open(b, 1))
+        self.assertFalse(r.home_open(b, 2))
         self.assertEqual(b["turn"], 1)
 
     def test_wrong_turn_and_exact_finish(self):
         b = r.initial("ludo")
         with self.assertRaises(ValueError):
             r.apply("ludo", b, 2, {"type":"roll"}, lambda: 6)
+        b["captures"][0] = 1
         b["tokens"][0] = [57,57,57,56]
         r.apply("ludo", b, 1, {"type":"roll"}, lambda: 1)
         r.apply("ludo", b, 1, {"type":"move","index":3}, lambda: 1)
         self.assertEqual(b["winner"], 1)
+
+    def test_capture_required_to_enter_home_for_both_players(self):
+        for seat in (1, 2):
+            for p, die in [(51, 1), (49, 6), (51, 6)]:
+                b = r.initial("ludo")
+                b["turn"] = seat
+                b["tokens"][seat-1] = [p, -1, -1, -1]
+                r.apply("ludo", b, seat, {"type": "roll"}, lambda: die)
+                r.apply("ludo", b, seat, {"type": "move", "index": 0}, lambda: 1)
+                self.assertEqual(b["tokens"][seat-1][0], (p+die) % 52)
+                self.assertFalse(r.home_open(b, seat))
+                self.assertIn("another lap", b["message"])
+            b = r.initial("ludo")
+            b["turn"], b["phase"], b["dice"] = seat, "move", 1
+            b["tokens"][seat-1] = [51, -1, -1, -1]
+            b["captures"][seat-1] = 1
+            self.assertEqual(r.legal_tokens(b), [0])
+            r.apply("ludo", b, seat, {"type": "move", "index": 0}, lambda: 6)
+            self.assertEqual(b["tokens"][seat-1][0], 52)
+
+    def test_capture_count_safe_square_and_legacy_room(self):
+        b = r.initial("ludo")
+        b["tokens"] = [[6, -1, -1, -1], [34, -1, -1, -1]]
+        r.apply("ludo", b, 1, {"type": "roll"}, lambda: 2)
+        r.apply("ludo", b, 1, {"type": "move", "index": 0}, lambda: 1)
+        self.assertEqual(b["tokens"][1][0], 34)
+        self.assertEqual(b["captures"], [0, 0])
+        self.assertFalse(r.home_open(b, 1))
+        b = r.initial("ludo")
+        b["tokens"] = [[2, -1, -1, -1], [30, 30, -1, -1]]
+        r.apply("ludo", b, 1, {"type": "roll"}, lambda: 2)
+        r.apply("ludo", b, 1, {"type": "move", "index": 0}, lambda: 1)
+        self.assertEqual(b["captures"], [2, 0])
+        self.assertEqual(b["tokens"][1][:2], [-1, -1])
+        b = r.initial("ludo")
+        del b["captures"]
+        b["tokens"][0][0] = 51
+        r.apply("ludo", b, 1, {"type": "roll"}, lambda: 1)
+        r.apply("ludo", b, 1, {"type": "move", "index": 0}, lambda: 1)
+        self.assertEqual(b["tokens"][0][0], 52)
+        self.assertNotIn("captures", b)
 
     def test_chess_fools_mate(self):
         b = r.initial("chess")

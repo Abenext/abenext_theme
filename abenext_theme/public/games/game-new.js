@@ -14,28 +14,63 @@ function ticClick(s,x,y){if(s.over||s.game.turn!==1)return;const a=hit("tic",s.g
 function ticStep(s,dt){if(s.over||s.game.turn!==2)return;s.wait-=dt;if(s.wait<=0){ticAI(s.game,s.level);endBoard(s,s.game.winner);}}
 /* Two-player Ludo: four pieces each, 52 shared cells, five home-lane cells
    and final home at progress 57. Roll 6 to enter, exact roll to finish.
-   Safe cells don't capture. Extra roll on six or capture; no blockades. */
+   Capture an opponent once to unlock your home lane. Safe cells do not
+   capture. Extra roll on six or capture; no blockades. */
 const track=[[6,13],[6,12],[6,11],[6,10],[6,9],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8],[0,7],[0,6],[1,6],[2,6],[3,6],[4,6],[5,6],[6,5],[6,4],[6,3],[6,2],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[9,6],[10,6],[11,6],[12,6],[13,6],[14,6],[14,7],[14,8],[13,8],[12,8],[11,8],[10,8],[9,8],[8,9],[8,10],[8,11],[8,12],[8,13],[8,14],[7,14],[6,14]];
 const safe=new Set([0,8,13,21,26,34,39,47]);
-function ludoState(){return {tokens:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:1,dice:0,phase:"roll",winner:null,message:"Roll the dice"};}
-function ludoValid(b){return b.tokens[b.turn-1].flatMap((v,i)=>v===-1?(b.dice===6?[i]:[]):v<57&&v+b.dice<=57?[i]:[]);}
-function ludoRoll(b,d){if(b.winner!==null||b.phase!=="roll"||!Number.isInteger(d)||d<1||d>6)return false;b.dice=d;b.phase="move";if(!ludoValid(b).length){b.message="No legal move · roll "+d;b.turn=3-b.turn;b.phase="roll";}else b.message="Choose a token";return true;}
-function ludoMove(b,i){if(b.winner!==null||b.phase!=="move"||!ludoValid(b).includes(i))return false;const t=b.turn-1,other=1-t,p=b.tokens[t][i];const v=p===-1?0:p+b.dice;b.tokens[t][i]=v;let captured=false;if(v<52){const g=(v+t*26)%52;if(!safe.has(g))for(let j=0;j<4;j++){const q=b.tokens[other][j];if(q>=0&&q<52&&(q+other*26)%52===g){b.tokens[other][j]=-1;captured=true;}}}if(b.tokens[t].every(x=>x===57)){b.winner=b.turn;b.phase="over";b.message="All tokens home!";return true;}if(b.dice!==6&&!captured)b.turn=3-b.turn;b.phase="roll";b.message=captured?"Captured! Roll again":b.dice===6?"Six! Roll again":"Roll the dice";return true;}
+function ludoState(){return {tokens:[[-1,-1,-1,-1],[-1,-1,-1,-1]],captures:[0,0],turn:1,dice:0,phase:"roll",winner:null,message:"Roll the dice"};}
+// Existing online rooms without the captures field retain their original rules.
+function ludoHomeOpen(b,seat=b.turn){return !Array.isArray(b.captures)||b.captures[seat-1]>0;}
+function ludoHomeStatus(b,seat=b.turn){return !Array.isArray(b.captures)?"Home open (existing room rules)":ludoHomeOpen(b,seat)?"Home unlocked · "+b.captures[seat-1]+" captured":"Home locked — capture one opponent token first.";}
+// Locked tokens take another circuit instead of entering home.
+function ludoDestination(b,v,seat=b.turn){
+ if(v===-1)return b.dice===6?0:null;
+ if(v<0||v>=57)return null;
+ const next=v+b.dice;
+ if(v<52&&!ludoHomeOpen(b,seat))return next%52;
+ return next<=57?next:null;
+}
+function ludoValid(b){return b.tokens[b.turn-1].flatMap((v,i)=>ludoDestination(b,v)!==null?[i]:[]);}
+function ludoRoll(b,d){
+ if(b.winner!==null||b.phase!=="roll"||!Number.isInteger(d)||d<1||d>6)return false;
+ b.dice=d;b.phase="move";
+ if(!ludoValid(b).length){b.message="No legal move · roll "+d;b.turn=3-b.turn;b.phase="roll";}
+ else b.message="Choose a token";
+ return true;
+}
+function ludoCapturedIndices(b,t,v){
+ if(v<0||v>=52)return [];
+ const cell=(v+t*26)%52;
+ if(safe.has(cell))return [];
+ return b.tokens[1-t].flatMap((q,j)=>q>=0&&q<52&&(q+(1-t)*26)%52===cell?[j]:[]);
+}
+function ludoMove(b,i){
+ if(b.winner!==null||b.phase!=="move"||!ludoValid(b).includes(i))return false;
+ const t=b.turn-1,other=1-t,p=b.tokens[t][i],v=ludoDestination(b,p),wasOpen=ludoHomeOpen(b),wrapped=p>=0&&v<p;
+ const victims=ludoCapturedIndices(b,t,v),captured=victims.length>0;
+ b.tokens[t][i]=v;
+ for(const j of victims)b.tokens[other][j]=-1;
+ if(captured&&Array.isArray(b.captures))b.captures[t]+=victims.length;
+ if(b.tokens[t].every(x=>x===57)){b.winner=b.turn;b.phase="over";b.message="All tokens home!";return true;}
+ if(b.dice!==6&&!captured)b.turn=3-b.turn;
+ b.phase="roll";b.message=captured?(!wasOpen?"Captured! Home unlocked. Roll again":"Captured! Roll again"):wrapped?"Home locked · another lap":b.dice===6?"Six! Roll again":"Roll the dice";return true;
+}
 // Animation is presentation-only. The same rule functions decide every result.
-const copyLudo=b=>({...b,tokens:b.tokens.map(row=>row.slice())});
+const copyLudo=b=>({...b,tokens:b.tokens.map(row=>row.slice()),...(Array.isArray(b.captures)?{captures:b.captures.slice()}:{})});
 function ludoTransition(before,after){
  if(!before||!after||before.winner!==null)return null;
  const seat=before.turn,t=seat-1;
  const index=before.tokens[t].findIndex((v,i)=>v!==after.tokens[t][i]);
  if(index>=0){
   const from=before.tokens[t][index],to=after.tokens[t][index];
-  if(before.phase!=="move"||to<=from||to>57)return null;
-  const steps=from<0?[from,to]:Array.from({length:to-from+1},(_,i)=>from+i);
+  const wrapped=from>=0&&from<52&&to<from&&!ludoHomeOpen(before,seat);
+  if(before.phase!=="move"||to<0||(!wrapped&&to<=from)||to>57)return null;
+  const steps=from<0?[from,to]:wrapped?Array.from({length:before.dice+1},(_,i)=>(from+i)%52):Array.from({length:to-from+1},(_,i)=>from+i);
   const captured=before.tokens[1-t].flatMap((v,i)=>v>=0&&after.tokens[1-t][i]===-1?[i]:[]);
   const moveTime=(steps.length-1)*.145;
   return {kind:"move",seat,index,steps,captured,from:copyLudo(before),to:copyLudo(after),
           elapsed:0,moveTime,duration:moveTime+(captured.length?.32:0)+.14,
-          label:(seat===1?"Blue":"Red")+" moved token "+(index+1)+(from<0?" out of base":" "+(to-from)+" steps")+(captured.length?" · captured "+captured.length+" token"+(captured.length>1?"s":""):"")};
+          label:(seat===1?"Blue":"Red")+" moved token "+(index+1)+(from<0?" out of base":" "+(steps.length-1)+" steps")+(wrapped?" · extra lap":"")+(captured.length?" · captured "+captured.length+" token"+(captured.length>1?"s":""):"")};
  }
  if(before.phase==="roll"&&after.winner===null&&after.dice>=1&&after.dice<=6)
   return {kind:"roll",seat,from:copyLudo(before),to:copyLudo(after),elapsed:0,duration:.95,label:(seat===1?"Blue":"Red")+" rolled "+after.dice};
@@ -46,7 +81,7 @@ function ludoHint(b,you=1,anim=null,online=false){
  if(b.winner!==null)return b.winner===you?"You won! All four tokens are home.":(online?"Opponent":"Computer")+" won.";
  const who=b.turn===you?"Your turn":online?"Opponent's turn":"Computer's turn";
  if(b.phase==="move")return who+" · "+b.dice+" rolled. "+(b.turn===you?"Click a glowing token or marked landing.":"Choosing a token.");
- return who+" · "+(b.message?.startsWith("No legal")?"No legal move on previous roll. ":b.message?.startsWith("Captured")?"Capture bonus! ":b.message?.startsWith("Six")?"Six! Bonus roll. ":"")+(b.turn===you?"Press Roll Dice.":"Waiting for dice.");
+ return who+" · "+(b.message?.startsWith("No legal")?"No legal move on previous roll. ":b.message?.startsWith("Home locked")?"Home locked: another lap. ":b.message?.startsWith("Captured")?(b.message.includes("Home unlocked")?"Home unlocked! Bonus roll. ":"Capture bonus! "):b.message?.startsWith("Six")?"Six! Bonus roll. ":"")+(b.turn===you?"Press Roll Dice.":"Waiting for dice.");
 }
 function ludo(level=1){return {level,score:0,over:false,won:false,draw:false,game:ludoState(),wait:.5,anim:null,lastLudo:""};}
 function runLudoAction(s,a){
@@ -68,7 +103,16 @@ function ludoStep(s,dt){
  s.wait-=dt;if(s.wait>0)return;
  const b=s.game;
  if(b.phase==="roll")runLudoAction(s,{type:"roll"});
- else{const moves=ludoValid(b);if(moves.length){let i=moves[0];if(Math.random()<.25+s.level*.07)i=moves.reduce((a,n)=>{const x=b.tokens[1][n],y=b.tokens[1][a];return x===-1||y!==-1&&x>y?n:a;},i);runLudoAction(s,{type:"move",index:i});}}
+ else{
+  const moves=ludoValid(b);
+  if(moves.length){
+   const captures=moves.filter(i=>ludoCapturedIndices(b,1,ludoDestination(b,b.tokens[1][i],2)).length);
+   let i=moves[0];
+   if(captures.length&&(!ludoHomeOpen(b,2)||Math.random()<.6+s.level*.035))i=captures.reduce((a,n)=>ludoCapturedIndices(b,1,ludoDestination(b,b.tokens[1][n],2)).length>ludoCapturedIndices(b,1,ludoDestination(b,b.tokens[1][a],2)).length?n:a,captures[0]);
+   else if(Math.random()<.25+s.level*.07)i=moves.reduce((a,n)=>{const x=b.tokens[1][n],y=b.tokens[1][a];return x===-1||y!==-1&&x>y?n:a;},i);
+   runLudoAction(s,{type:"move",index:i});
+  }
+ }
 }
 
 function chess(level=1){return {level,score:0,over:false,won:false,draw:false,game:new root.Chess(),selected:null,wait:.35};}
@@ -105,7 +149,7 @@ function ludoTargets(b,seat=b.turn){
  if(b.winner!==null||b.phase!=="move"||b.turn!==seat||![1,2].includes(seat))return [];
  const t=seat-1,positions=tokenLayout(b);
  return ludoValid(b).map(index=>{
-  const v=b.tokens[t][index],dest=v<0?0:v+b.dice;
+  const v=b.tokens[t][index],dest=ludoDestination(b,v,seat);
   const [x,y]=positions[t][index],point=tokenXY(t,dest,index);
   return {index,x,y,dest,tx:point[0],ty:point[1]};
  });
@@ -196,6 +240,12 @@ function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
  for(let i=0;i<5;i++){laneColor(7,13-i,cols[0]);laneColor(7,1+i,cols[1]);laneColor(1+i,7,cols[2]);laneColor(13-i,7,cols[3]);}
  for(const [i,col] of [[0,cols[0]],[26,cols[1]],[13,cols[2]],[39,cols[3]]])laneColor(...track[i],col);
  for(const i of safe){const [X,Y]=xy(...track[i]);star(c,X,Y,7,[0,13,26,39].includes(i)?"#ffffff":"#9aa8bd");}
+ for(const t of [0,1])if(!ludoHomeOpen(b,t+1)){
+  const [lx,ly]=xy(7,t===0?13:1);
+  rect(c,lx-9,ly-3,18,13,3,"#172333d9","#fff2b0");
+  c.beginPath();c.arc(lx,ly-4,5,Math.PI,TAU);c.strokeStyle="#fff2b0";c.lineWidth=2;c.stroke();
+  ellipse(c,lx,ly+3,1.6,2,"#ffedb5");
+ }
  const [cx,cy]=xy(7,7);
  poly(c,[[cx-42,cy-42],[cx+42,cy-42],[cx,cy]],cols[1],"#fff");
  poly(c,[[cx-42,cy+42],[cx+42,cy+42],[cx,cy]],cols[0],"#fff");
@@ -227,13 +277,14 @@ function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
  function player(t,x){
   const active=playing&&actor===t+1;
   if(active)glow(c,x+65,96,82,cols[t]+"65");
-  rect(c,x,42,130,108,10,active?grad(c,x,42,x+130,150,[[0,cols[t]],[1,"#132039"]]):"#0f1929c9",active?"#fff3bb":"#ffffff35");
+  rect(c,x,42,130,119,10,active?grad(c,x,42,x+130,161,[[0,cols[t]],[1,"#132039"]]):"#0f1929c9",active?"#fff3bb":"#ffffff35");
   ellipse(c,x+22,64,10,10,cols[t],"#fff");
   txt(c,x+39,68,t+1===you?"YOU":online?"FRIEND":"COMPUTER",12,ink,"left");
   txt(c,x+12,89,(t===0?"BLUE":"RED")+(active?" · TURN":" · WAIT"),11,active?"#fff":"#b6c4d7","left");
   const home=b.tokens[t].filter(v=>v===57).length,base=b.tokens[t].filter(v=>v<0).length;
   txt(c,x+12,111,home+" / 4 HOME",12,ink,"left");
-  txt(c,x+12,133,active?(t+1===you?"YOUR TURN":online?"OPPONENT TURN":"COMPUTER TURN"):base+" IN BASE",10,active?"#fff4bc":"#bdc9d9","left");
+  txt(c,x+12,132,active?(t+1===you?"YOUR TURN":online?"OPPONENT TURN":"COMPUTER TURN"):base+" IN BASE",10,active?"#fff4bc":"#bdc9d9","left");
+  const open=ludoHomeOpen(b,t+1);txt(c,x+12,149,open?"HOME OPEN":"HOME LOCKED",10,open?"#a4f4be":"#ffde81","left");
  }
  player(0,10);player(1,580);
  const roll=anim?.kind==="roll",face=roll?(e>=anim.duration-.18?anim.to.dice:1+Math.floor(e*17)%6):b.dice;
@@ -244,14 +295,85 @@ function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
  txt(c,645,286,label,12,ink);
  if(face&&!anim)txt(c,645,321,"ROLLED "+face,11,"#fff");
  txt(c,75,184,"HOW TO PLAY",11,"#d3dfed");
- ["Roll 6 to leave base","Click a glowing token","Or its marked landing","Stars are safe","Exact roll to finish"].forEach((v,i)=>txt(c,75,205+i*20,v,10,"#e2e8f2"));
+ ["Roll 6 to leave base","Click a glowing token","Or its marked landing","Stars are safe",...(Array.isArray(b.captures)?["Capture 1 for home"]:[]),"Exact roll to finish"].forEach((v,i)=>txt(c,75,205+i*19,v,10,"#e2e8f2"));
  txt(c,75,318,"2 PLAYERS",12,"#d5e2f2");txt(c,75,337,"4 TOKENS EACH",10,"#d5e2f2");
  if(!anim&&b.dice===6&&b.phase==="move")txt(c,645,335,"SIX! MOVE TOKEN",11,"#ffdd77");
  else if(!anim&&b.message?.startsWith("Six"))txt(c,645,335,"SIX! BONUS ROLL",11,"#ffdd77");
  txt(c,360,469,ludoHint(actual,you,anim,online),12,ink);
 }
 function hit(id,b,x,y){if(id==="tic"){const a=Math.floor((x-210)/100),z=Math.floor((y-87)/100);return a>=0&&a<3&&z>=0&&z<3?{type:"move",index:z*3+a}:null;}if(id==="ludo")return ludoBoardHit(b,x,y);return null;}
-const glyph={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
+// Original, font-independent carved chess pieces in a 64x64 coordinate space.
+const chessOutlines={
+ p:"M19 49 Q18 46 23 42 Q28 36 29 28 L35 28 Q36 36 41 42 Q46 46 45 49 Z",
+ r:"M18 49 L20 43 L23 39 L24 23 L17 19 L17 7 L24 7 L24 13 L28 13 L28 7 L36 7 L36 13 L40 13 L40 7 L47 7 L47 19 L40 23 L41 39 L44 43 L46 49 Z",
+ n:"M17 49 Q20 41 24 35 L30 25 Q26 26 21 31 L13 28 Q10 26 12 21 L23 11 L23 4 L31 9 Q42 7 47 19 Q52 30 47 49 Z",
+ b:"M19 49 Q19 44 24 40 Q29 34 29 27 L35 27 Q35 34 40 40 Q45 44 45 49 Z",
+ q:"M17 49 Q18 44 24 39 L26 30 L17 13 L25 21 L27 10 L32 19 L37 10 L39 21 L47 13 L38 30 L40 39 Q46 44 47 49 Z",
+ k:"M18 49 Q18 44 24 39 L27 31 Q16 28 16 19 Q16 12 24 12 Q28 12 32 18 Q36 12 40 12 Q48 12 48 19 Q48 28 37 31 L40 39 Q46 44 46 49 Z"
+};
+// Path commands deliberately limited to M/L/Q/C/Z, supported by every canvas.
+function chessPath(c,path){
+ const tokens=path.match(/[MLQCZ]|-?\d+(?:\.\d+)?/g);let i=0;
+ c.beginPath();
+ while(i<tokens.length){
+  const op=tokens[i++],n=()=>Number(tokens[i++]);
+  if(op==="M")c.moveTo(n(),n());
+  else if(op==="L")c.lineTo(n(),n());
+  else if(op==="Q")c.quadraticCurveTo(n(),n(),n(),n());
+  else if(op==="C")c.bezierCurveTo(n(),n(),n(),n(),n(),n());
+  else if(op==="Z")c.closePath();else throw Error("Invalid chess artwork");
+ }
+}
+function drawChessPiece(c,p,x,y,size,skin){
+ const white=p.color==="w",neo=skin==="neon",s=size/64;
+ const ink=white?"#554637":neo?"#101623":"#101116",shine=white?"#fffdf4":neo?"#829ebd":"#92928f",mid=white?"#e8dcc4":neo?"#435774":"#414348",shade=white?"#b5a082":neo?"#15243b":"#202126";
+ c.save();c.translate(x-size/2,y-size/2);c.scale(s,s);
+ ellipse(c,33,58,23,4.7,"#10101946");
+ const paint=(path)=>{chessPath(c,path);c.fillStyle=grad(c,12,10,50,52,[[0,shine],[.29,mid],[.69,mid],[1,shade]]);c.fill();c.lineWidth=1.6;c.strokeStyle=ink;c.lineJoin="round";c.lineCap="round";c.stroke();};
+ const mark=(path,col=ink,width=1.5)=>{chessPath(c,path);c.strokeStyle=col;c.lineWidth=width;c.lineCap="round";c.lineJoin="round";c.stroke();};
+ const sphere=(cx,cy,r)=>ellipse(c,cx,cy,r,r,grad(c,cx-r,cy-r,cx+r,cy+r,[[0,shine],[.44,mid],[1,shade]]),ink);
+ paint(chessOutlines[p.type]||chessOutlines.p);
+ if(p.type==="p"){sphere(32,19,9);paint("M24 29 Q32 26 40 29 L39 33 L25 33 Z");}
+ if(p.type==="r"){paint("M18 19 L46 19 L42 24 L22 24 Z");mark("M25 37 L39 37");mark("M28 26 L28 36",shine,1.2);}
+ if(p.type==="n"){
+  mark("M29 11 Q39 12 42 21 Q45 31 40 43",ink,2.6);
+  mark("M32 14 Q39 17 40 26",shine,1.4);mark("M14 25 L23 26",ink,1.6);
+  sphere(25,17,1.6);ellipse(c,24.8,17,1,1,ink);mark("M25 7 L28 13",ink,1.4);
+ }
+ if(p.type==="b"){
+  paint("M32 6 Q21 14 22 23 Q23 29 32 29 Q41 29 42 23 Q43 14 32 6 Z");
+  sphere(32,5,3.1);mark("M37 13 L30 23",ink,2.6);paint("M24 29 L40 29 L39 33 L25 33 Z");
+ }
+ if(p.type==="q"){
+  for(const [cx,cy] of [[17,12],[27,9],[37,9],[47,12]])sphere(cx,cy,3);
+  sphere(32,7,3.1);paint("M24 28 Q32 25 40 28 L39 34 Q32 31 25 34 Z");
+  mark("M27 39 Q32 37 37 39",shine,1.3);
+ }
+ if(p.type==="k"){
+  paint("M29 3 L35 3 L35 7 L40 7 L40 12 L35 12 L35 18 L29 18 L29 12 L24 12 L24 7 L29 7 Z");
+  mark("M32 19 L32 29",ink,1.7);paint("M25 29 Q32 27 39 29 L38 34 L26 34 Z");
+ }
+ paint("M17 48 Q32 45 47 48 L50 52 L49 56 Q32 60 15 56 L14 52 Z");
+ paint("M15 54 Q32 57 49 54 L52 58 Q52 61 32 61 Q12 61 12 58 Z");
+ mark("M18 51 Q32 49 46 51",shine,1.3);
+ c.restore();
+}
+function chessSquareArt(c,x,y,w,light,skin,row,col){
+ const neo=skin==="neon",marble=skin==="marble",wood=!neo&&!marble;
+ const base=neo?(light?"#486e8e":"#1d314a"):marble?(light?"#f2f1e9":"#728089"):(light?"#e7cca0":"#92643e");
+ rect(c,x,y,w,w,0,wood?grad(c,x,y,x+w,y+w,[[0,light?"#f3deb8":"#a4784f"],[.55,base],[1,light?"#d7b78a":"#795034"]]):base);
+ if(neo)return;
+ // Deterministic subtle grain; clipped to each square and stable across frames.
+ c.save();c.beginPath();c.rect(x,y,w,w);c.clip();
+ let seed=(row+1)*1381+(col+3)*719;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ for(let i=0;i<(wood?9:3);i++){
+  const t=rand()*w,drift=(rand()-.5)*9;
+  c.beginPath();c.moveTo(x+t,y);c.bezierCurveTo(x+t+drift,y+w*.3,x+t-drift,y+w*.7,x+t+drift*.3,y+w);
+  c.strokeStyle=wood?(light?(i%2?"#fff7df42":"#86501d18"):(i%2?"#eac99b25":"#42200e24")):(light?"#858b8920":"#cbd5df22");
+  c.lineWidth=.45+rand()*1.4;c.stroke();
+ }
+ c.restore();
+}
 // Keep the player's own side nearest the bottom in online games.
 function chessSquare(x,y,seat=1){
  const file=Math.floor((x-150)/52.5),rank=Math.floor((y-30)/52.5);
@@ -259,22 +381,18 @@ function chessSquare(x,y,seat=1){
  return "abcdefgh"[seat===1?file:7-file]+(seat===1?8-rank:rank+1);
 }
 function drawChess(c,s,k,seat=1,online=false){
- const neo=k==="neon",m=k==="marble",light=neo?"#3d7499":m?"#e6e4dc":"#e7c99a",dark=neo?"#17274d":m?"#717e86":"#93644b";
+ const neo=k==="neon",m=k==="marble";
  background(c,W,neo?"#091027":"#26313a",neo?"#2c1754":"#493b30");
- rect(c,143,23,434,434,5,neo?"#3b6691":m?"#a6abb0":"#725139","#d2c8ae");
+ rect(c,140,23,440,440,8,"#0005");rect(c,143,23,434,434,5,neo?"#3b6691":m?"#a6abb0":grad(c,143,23,577,457,[[0,"#bd9058"],[.45,"#614122"],[1,"#a97c4a"]]),"#e4d0a8");
  const g=s.game,board=g.board(),my=seat===1?"w":"b";
  const targets=s.selected&&g.turn()===my&&!s.over?g.moves({square:s.selected,verbose:true}).map(a=>a.to):[];
  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
   const X=150+x*52.5,Y=30+y*52.5,fx=seat===1?x:7-x,fy=seat===1?y:7-y,sq="abcdefgh"[fx]+(8-fy);
-  rect(c,X,Y,52.5,52.5,0,(x+y)%2?dark:light);
+  chessSquareArt(c,X,Y,52.5,(x+y)%2===0,k,y,x);
   if(s.last?.includes(sq))rect(c,X+1,Y+1,50.5,50.5,1,"#e3ba5a44");
   if(s.selected===sq)rect(c,X+2,Y+2,48.5,48.5,2,"#e9bf5370","#ffe687");
   const p=board[fy][fx];
-  if(p){
-   c.save();c.font="43px 'DejaVu Sans','Segoe UI Symbol','Arial Unicode MS',serif";c.textAlign="center";c.textBaseline="middle";
-   c.lineWidth=1.4;c.strokeStyle=p.color==="w"?"#26333b":"#e6e4da";c.fillStyle=p.color==="w"?"#fff5de":neo?"#121c32":"#252c31";
-   c.strokeText(glyph[p.color][p.type],X+26,Y+27);c.fillText(glyph[p.color][p.type],X+26,Y+27);c.restore();
-  }
+  if(p)drawChessPiece(c,p,X+26.25,Y+26.25,49,k);
   if(targets.includes(sq)){if(p){c.beginPath();c.arc(X+26,Y+26,21,0,TAU);c.strokeStyle="#5de0a5";c.lineWidth=3;c.stroke();}else ellipse(c,X+26,Y+26,7,7,"#4ad19499");}
  }
  for(let i=0;i<8;i++){txt(c,176+i*52.5,469,"abcdefgh"[seat===1?i:7-i],10,"#ddd");txt(c,137,60+i*52.5,String(seat===1?8-i:i+1),10,"#ddd");}
@@ -311,5 +429,5 @@ function drawOnline(id,c,b,seat,selected=null,skin="classic",anim=null){
   drawChess(c,{game:new root.Chess(b.fen),selected,last,over:b.winner!==null,won:b.winner===seat,draw:b.winner===0},skin,seat,true);
  }
 }
-root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets});
+root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets,ludoHomeOpen,ludoHomeStatus,ludoDestination});
 })(typeof window!=="undefined"?window:globalThis);
