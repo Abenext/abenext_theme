@@ -137,3 +137,29 @@ html[data-appearance="light"] .arena .cover p{color:#46566d}
 @media(max-width:700px){.top-actions .appearance-choice{padding:5px 7px;font-size:11px}.game-appearance{padding:2px}.arena-toolbar .appearance-choice{min-height:26px}}
 @media(max-width:390px){.top-actions .appearance-choice span{display:none}.arena-toolbar{gap:3px}.arena-toolbar .appearance-choice{padding:4px 5px}}
 @media(prefers-reduced-motion:reduce){.appearance-choice{transition:none}}
+
+/* Arcade Studio v7. Compact tiles with a real gameplay thumbnail, not oversized icons. */
+.studio-brand{background:linear-gradient(150deg,#40516d,#101e2d);border:1px solid #9ab8c65a;color:#daf1fc}
+.hero h1{font-size:clamp(32px,4.6vw,58px);margin:9px 0 12px}
+.game-card,.game-card:has(.art.has-preview){display:grid;grid-template-columns:82px minmax(0,1fr) 12px;grid-template-rows:auto;align-items:center;gap:10px;padding:9px 10px;min-height:75px;overflow:hidden;border-radius:11px}
+.game-card .art,.game-card .art.has-preview{grid-column:auto;display:grid;place-items:center;width:82px;height:54px;aspect-ratio:auto;border-radius:6px;margin:0;background:#15232d;box-shadow:0 2px 8px #0003;overflow:hidden}
+.game-card .game-thumb{width:100%;height:100%;object-fit:cover}
+.game-card:has(.has-preview)>span:nth-child(2){padding:0;min-width:0}
+.game-card:has(.has-preview) .go{padding:0;text-align:center}
+.game-card strong,.game-card:has(.has-preview) strong{font-size:13px;line-height:1.25;white-space:normal}
+.game-card small,.game-card:has(.has-preview) small{font-size:10px;line-height:1.3;white-space:normal}
+.game-card[data-game="fighter"] .art{border:1px solid #70b9d477}
+.game-card[data-game="fighter"] strong::after{content:"AI";display:inline-block;font-size:8px;vertical-align:middle;color:#b9e7fa;background:#285168;border-radius:3px;padding:2px 4px;margin-left:4px;letter-spacing:.5px}
+.fighter-controls{display:flex;flex:0 0 auto;align-items:center;gap:6px;flex-wrap:wrap}
+.fighter-controls button{touch-action:none;user-select:none}
+.fighter-controls button:active{background:var(--strong);color:#fff}
+.fighter-controls kbd{font:650 10px system-ui;opacity:.72;margin-left:3px}
+.arena[data-game="fighter"] .play-area{background:#07111c;border-color:#41677c}
+.arena[data-game="fighter"] .cover{backdrop-filter:blur(1px)}
+.arena .memory.cards button:not(.revealed){background:repeating-linear-gradient(135deg,#142b3a 0 2px,#203d4f 2px 4px,#112332 4px 7px);box-shadow:inset 0 0 0 2px #9cbac8,inset 0 0 0 5px #162e40,0 3px 10px #0007}
+.arena .memory.cards button:not(.revealed)::after{border:1px solid #c0dce0;background:repeating-linear-gradient(-45deg,#e4f4f51a 0 1px,transparent 1px 7px);border-radius:20%}
+html[data-appearance="light"] .studio-brand{color:white;background:linear-gradient(150deg,#45687b,#20374d)}
+html[data-appearance="light"] .game-card[data-game="fighter"] strong::after{background:#d9edf6;color:#205369}
+@media(max-width:1100px){.game-card,.game-card:has(.art.has-preview){grid-template-columns:66px minmax(0,1fr) 10px;gap:8px}.game-card .art,.game-card .art.has-preview{width:66px;height:46px}}
+@media(max-width:580px){.game-card,.game-card:has(.art.has-preview){grid-template-columns:56px minmax(0,1fr);gap:7px;padding:7px;min-height:65px}.game-card .art,.game-card .art.has-preview{width:56px;height:42px}.game-card .go{display:none}.game-card strong,.game-card:has(.has-preview) strong{font-size:12px}.game-card small,.game-card:has(.has-preview) small{font-size:9px}.fighter-controls kbd{display:none}.fighter-controls button{padding:6px 8px}.fighter-controls{gap:4px}}
+@media(max-width:360px){.games{grid-template-columns:1fr}}
