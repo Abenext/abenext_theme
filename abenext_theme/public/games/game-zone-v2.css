@@ -20,3 +20,54 @@ body{margin:0;background:radial-gradient(ellipse at 90% 0,var(--glow),transparen
 .arena .play-area canvas{cursor:crosshair}
 .arena .stats{flex-wrap:wrap;justify-content:end}
 @media(max-width:600px){.arena .stats>div{min-width:55px}.arena .memory.cards{width:min(100%,420px)}.memory.cards button{min-height:42px}}
+
+/* Arcade v4: let the board consume the available viewport, not the HUD.
+   Keep the canvas in its natural aspect ratio and use the JS pixel-density fit. */
+html:has(.arena:not([hidden])){overflow:hidden}
+.game-card{min-height:86px;background:linear-gradient(135deg,var(--panel),color-mix(in srgb,var(--panel) 80%,var(--glow)));border-radius:15px;padding:14px;box-shadow:0 6px 22px #0002}
+.game-card .art{width:54px;height:54px;border-radius:14px;font-size:31px;text-shadow:0 2px 8px #0006;box-shadow:inset 0 1px 2px #fff3,0 5px 14px #0004}
+.game-card:hover{box-shadow:0 8px 28px color-mix(in srgb,var(--glow) 55%,transparent);transform:translateY(-3px)}
+.snake-art{background:linear-gradient(135deg,#146350,#1e9273);color:#d0ffe4}
+.space-art{background:linear-gradient(135deg,#294a95,#5434a4);color:#d4f4ff}
+.car-art{background:linear-gradient(135deg,#9a4165,#a65b27);color:#fff0c8}
+.card-art{background:linear-gradient(135deg,#563da8,#ad488a);color:#f6e3ff}
+.brick-art{background:linear-gradient(135deg,#a16635,#a3406c);color:#fff0aa}
+.galaxy-art{background:radial-gradient(circle at 32% 24%,#398cca,#6331ad 58%,#201a57);color:#b7fbff}
+.arena,.arena:fullscreen{height:100vh;height:100dvh;width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:clamp(6px,1vw,15px);overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#273758,#0a1022 65%);}
+.arena .arena-toolbar{grid-row:1;grid-column:1;gap:6px;align-items:center;white-space:nowrap}
+.arena .arena-toolbar .eyebrow,.arena .arena-head .eyebrow{display:none}
+.arena .arena-head{grid-row:1;grid-column:2;min-width:0;align-items:center;gap:8px}
+.arena .arena-head h2{font-size:clamp(16px,1.4vw,23px);margin:0 0 2px}
+.arena .arena-head p{font-size:11px;line-height:1.3}
+.arena .stats{flex-wrap:nowrap;gap:5px}
+.arena .stats>div{min-width:62px;padding:5px 10px;white-space:nowrap}
+.arena .stats strong{font-size:20px;line-height:1.15}
+.arena .quiet,.arena .primary{padding:8px 12px}
+.arena .play-area{grid-row:2;grid-column:1/-1;min-width:0;min-height:0;max-height:none;width:100%;height:100%;overflow:hidden;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;position:relative;border-radius:12px;background:radial-gradient(ellipse at center,#1a2c52 0,#101c37 48%,#080e1e 100%);border:1px solid #526e9666}
+.arena[data-game="snake"] .play-area{background:radial-gradient(ellipse,#143e3f,#081f2a 65%)}
+.arena[data-game="car"] .play-area{background:radial-gradient(ellipse,#253957,#100f26 70%)}
+.arena[data-game="fruit"] .play-area{background:radial-gradient(ellipse,#482849,#101b29 70%)}
+.arena[data-game="bubble"] .play-area{background:radial-gradient(ellipse,#37275e,#131a36 70%)}
+.arena .play-area canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto;min-width:0;min-height:0;aspect-ratio:3/2;object-fit:contain;box-shadow:0 0 40px #0007;border-radius:8px;cursor:crosshair}
+.arena .controls{grid-row:3;grid-column:1/-1;min-width:0;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.arena .directions button{width:38px;height:35px;font-size:19px}
+.arena .sr-status{flex:0 1 auto;min-width:0;font-size:11px;margin-left:auto}
+.arena .cover{background:radial-gradient(ellipse at center,#0c1325c9,#0a1227a6);backdrop-filter:blur(2px)}
+.arena .cover .primary{padding:12px 23px;box-shadow:0 5px 22px #0005}
+.arena .memory.cards{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));width:100%;height:100%;max-width:100%;max-height:100%;min-width:0;min-height:0;overflow:hidden;padding:8px;gap:clamp(4px,1vmin,12px);aspect-ratio:auto}
+.arena .memory.cards button{position:relative;min-height:0;height:100%;width:100%;aspect-ratio:auto;border-radius:clamp(8px,1.4vmin,16px);background:radial-gradient(circle at 30% 25%,#4657ad,#292657 60%,#1a2444);border:1px solid #a0a9f978;box-shadow:inset 0 1px 1px #ffffff40,0 3px 8px #0004;font-size:clamp(19px,5vmin,52px);text-shadow:0 2px 9px #0006;transition:background .15s,transform .15s}
+.arena .memory.cards button:not(:disabled):hover{border-color:#c6d8ff;transform:scale(.97)}
+.arena .memory.cards button.revealed{background:linear-gradient(145deg,#40569e,#1d3158);border-color:#9bd6ff;color:#f4fbff}
+.arena .memory.cards button.revealed[data-symbol="0"]{color:#b1f1ff}.arena .memory.cards button.revealed[data-symbol="1"]{color:#ff8db4}.arena .memory.cards button.revealed[data-symbol="2"]{color:#ffc97a}.arena .memory.cards button.revealed[data-symbol="3"]{color:#a4f4c1}.arena .memory.cards button.revealed[data-symbol="4"]{color:#fff19e}.arena .memory.cards button.revealed[data-symbol="5"]{color:#dabaff}
+.arena .memory.cards button.matched{background:linear-gradient(145deg,#216c60,#183f46);border-color:#6ee2ad;box-shadow:inset 0 0 18px #50e0aa22;color:#afffce;opacity:1}
+@media(max-width:800px){
+ .game-card{min-height:74px;padding:9px}.game-card .art{width:40px;height:40px;font-size:24px}
+ .arena,.arena:fullscreen{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;padding:6px}
+ .arena .arena-toolbar{grid-row:1;grid-column:1}.arena .arena-head{grid-row:2;grid-column:1}
+ .arena .play-area{grid-row:3}.arena .controls{grid-row:4}
+ .arena .arena-toolbar button{padding:6px 9px}.arena .stats>div{min-width:48px;padding:3px 6px}.arena .stats strong{font-size:17px}
+ .arena .arena-head p{font-size:10px}.arena .arena-head h2{font-size:16px}.arena .quiet,.arena .primary{font-size:12px;padding:7px 10px}
+ .arena .sr-status{flex-basis:100%;margin:0;font-size:10px}
+}
+@media(max-height:470px) and (orientation:landscape){.arena,.arena:fullscreen{gap:4px;padding:4px}.arena .arena-head p,.arena .sr-status{display:none}.arena .arena-toolbar button{padding:5px 7px}.arena .controls button{padding:5px 8px}.arena .directions button{height:30px;width:34px}.arena .stats strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.arena .memory.cards button,.game-card{transition:none}}

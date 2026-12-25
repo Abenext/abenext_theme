@@ -1,6 +1,6 @@
 /* Scope and cache allowlist: game assets only, never ERP pages or API data. */
 "use strict";
-const CACHE="abe-game-zone-v3";
+const CACHE="abe-game-zone-v4";
 const PREFIX="abe-game-zone-";
 const FILES=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-records.js","game-zone-v2.js"];
 const urls=FILES.map(name=>new URL(name,self.registration.scope).href);

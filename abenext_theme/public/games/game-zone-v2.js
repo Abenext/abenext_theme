@@ -11,7 +11,7 @@ const games={
  brick:{name:"Brick Breaker",help:"Move the paddle with your mouse or arrow keys. Clear the bricks to unlock harder levels."},
  fruit:{name:"Fruit Slice",help:"Swipe the mouse or touch screen to slice fruit. Avoid the bombs!"},
  bubble:{name:"Bubble Shooter",help:"Aim with the mouse and click to shoot. Match three or more bubbles."},
- pinball:{name:"Neon Pinball",help:"Hold the left or right half to activate the flippers; arrow keys work too."}
+ galaxy:{name:"Galaxy Blaster",help:"Move your mouse to steer and fire automatically. Destroy enemy ships, dodge blasts and collect power-ups."}
 };
 const marks=["♠","♥","♦","♣","★","●","▲","◆","☀","✿","✦","⬟"];
 const themes=["water","abenext","amna","elastic","royal","emerald","titanium","channeltek","test"];
@@ -31,7 +31,7 @@ function closeRound(outcome="abandoned"){
  R.save({id:rr.id,game:rr.game,score:Math.min(100000000,Math.max(0,Math.floor(scoreNow()))),seconds:Math.min(86400,Math.floor(activeSeconds)),outcome,level:Math.max(1,Math.min(10,Number(state?.level||1)),outcome==="won"&&["cards","brick"].includes(current)?stageLevel:1)},rr.owner);
 }
 function full(el){try{if(!document.fullscreenElement&&el.requestFullscreen)Promise.resolve(el.requestFullscreen()).catch(()=>{});}catch(_){}}
-function openArena(kind){select(kind);$("arena").hidden=false;full($("arena"));$("cover-start").focus({preventScroll:true});}
+function openArena(kind){select(kind);$("arena").hidden=false;fitBoard();draw();full($("arena"));requestAnimationFrame(()=>{fitBoard();draw();});$("cover-start").focus({preventScroll:true});}
 function closeArena(){closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;if(document.fullscreenElement===$("arena"))document.exitFullscreen?.().catch(()=>{});renderProfile();}
 function renderProfile(){
  const data=R.summary(),rows=Object.values(data),s=R.snapshot();
@@ -54,23 +54,23 @@ let displayedBest=null;
 function stats(refresh=false){if(refresh)displayedBest=best();$("score-label").textContent=current==="cards"?"Moves":"Score";$("score").textContent=String(scoreNow());$("best").textContent=displayedBest===null?"—":String(displayedBest);$("best-label").textContent=current==="cards"?"Best moves":"Best";$("level").textContent=String(state?.level||1)+"/10";}
 function status(t){$("game-status").textContent=t;}
 function overlay(title,desc,button){$("cover-title").textContent=title;$("cover-text").textContent=desc;$("cover-start").textContent=button;cover.hidden=false;}
-function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;for(const k of Object.keys(keys))delete keys[k];}
+function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;drag=null;pointerTarget=null;for(const k of Object.keys(keys))delete keys[k];}
 function startLoop(){if(!raf)raf=requestAnimationFrame(tick);}
 function fresh(){
  if(current==="cards"){const x=E.cards(Math.random,stageLevel>=7?12:stageLevel>=4?10:8);x.level=stageLevel;return x;}
  if(current==="brick"){const x=E.brick();x.level=stageLevel;x.vx*=1+stageLevel*.08;x.vy*=1+stageLevel*.08;return x;}
- if(["fruit","bubble","pinball"].includes(current))return E[current](stageLevel);
+ if(["fruit","bubble","galaxy"].includes(current))return E[current](stageLevel);
  const x=current==="snake"?E.snake():E.runner(current);x.level=1;return x;
 }
-function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
+function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;$("arena").dataset.game=kind;stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
  all("[data-game]").forEach(b=>{const active=b.dataset.game===kind;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
  $("game-title").textContent=games[kind].name;$("instructions").textContent=games[kind].help;
  canvas.hidden=isGrid();memory.hidden=!isGrid();$("directions").hidden=noDirs();memory.className="memory "+kind;flagMode=false;$("flag-mode").hidden=kind!=="mines";$("flag-mode").textContent="Flag mode: Off";$("flag-mode").setAttribute("aria-pressed","false");
- all("[data-dir]").forEach(b=>{b.hidden=["car","brick","pinball"].includes(kind)&&["up","down"].includes(b.dataset.dir);});
+ all("[data-dir]").forEach(b=>{b.hidden=["car","brick"].includes(kind)&&["up","down"].includes(b.dataset.dir);});
  $("pause").disabled=true;$("pause").textContent="Pause";
  if(isGrid())buildGrid();draw();stats(true);overlay("Ready to play?","Press Start Game to begin.","Start Game");status("Ready: "+games[kind].name);
 }
-function start(){closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh();phase="running";acc=missTime=activeSeconds=0;roundRecord={id:R.randomID(),game:current,owner:R.owner()};cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";if(isGrid()){buildGrid();if(current!=="tiles")cardButtons[0]?.focus();}else canvas.focus({preventScroll:true});draw();stats(true);status("Game started.");startLoop();}
+function start(){closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh();phase="running";acc=missTime=activeSeconds=0;roundRecord={id:R.randomID(),game:current,owner:R.owner()};cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";if(isGrid()){buildGrid();cardButtons[0]?.focus();}else canvas.focus({preventScroll:true});fitBoard();draw();stats(true);status("Game started.");startLoop();}
 function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");}
  else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(isGrid()){if(current!=="tiles")cardButtons.find(b=>!b.disabled)?.focus();}else canvas.focus({preventScroll:true});status("Game resumed.");startLoop();}}
 function finish(win=false){
@@ -78,7 +78,7 @@ function finish(win=false){
  if(win&&staged)stageLevel=Math.min(10,level+1);
  const outcome=win?"won":state.draw?"draw":"lost";
  closeRound(outcome);stats(true);$("pause").disabled=true;$("pause").textContent="Pause";
- if(["fruit","bubble","pinball"].includes(current))stageLevel=Math.max(stageLevel,level);
+ if(["fruit","bubble","galaxy"].includes(current))stageLevel=Math.max(stageLevel,level);
  const next=win&&staged&&level<10;
  const title=next?"Level "+level+" complete!":win?"You cleared Level "+level+"!":state.draw?"Draw":"Game over";
  overlay(title,(current==="cards"?"Moves: "+state.moves+". ":"Score: "+state.score+". ")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
@@ -90,7 +90,7 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  else if(current==="brick"){E.brickStep(state,dt/2,keys);E.brickStep(state,dt/2,keys);}
  else if(current==="fruit")E.fruitStep(state,dt);
  else if(current==="bubble")E.bubbleStep(state,dt);
- else if(current==="pinball")E.pinballStep(state,dt);
+ else if(current==="galaxy")E.galaxyStep(state,dt,pointerTarget?{...keys,target:pointerTarget}:keys);
  else if(!isGrid())E.runnerStep(state,dt,current==="space"&&pointerTarget?{...keys,target:pointerTarget}:keys);
  if(["snake","space","car"].includes(current))state.level=Math.min(10,1+Math.floor(state.score/(current==="snake"?50:100)));
  draw();stats();if(state.over){finish(current==="cards"||!!state.won);return;}startLoop();
@@ -118,10 +118,32 @@ function drawCar(){ctx.fillStyle="#172a26";ctx.fillRect(0,0,720,480);ctx.fillSty
  for(const o of state.objects)vehicle(o.x,o.y,["#df795d","#8da8c5","#e4b35e"][Math.round(o.x/180)%3],false);
  vehicle(state.x,state.y,accent,true);}
 function drawBrick(){ctx.fillStyle="#111b30";ctx.fillRect(0,0,720,480);for(const b of state.blocks)if(b.live)round(b.x,b.y,76,20,5,["#8f7aef","#599dcc","#4fba98","#e9b85f","#dd8c79","#c470b3"][Math.floor((b.y-40)/25)]);round(state.x-58,432,116,12,6,accent);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(state.bx,state.by,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#c4cee1";ctx.font="16px system-ui";ctx.fillText("Lives: "+state.lives,18,467);}
-function draw(){if(isGrid()||!ctx)return;
- if(current==="snake")drawSnake();else if(current==="space")drawSpace();else if(current==="car")drawCar();else if(current==="brick")drawBrick();
- else if(current==="fruit")E.drawFruit(ctx,state);else if(current==="bubble")E.drawBubble(ctx,state);else if(current==="pinball")E.drawPinball(ctx,state);
+// Keep logical coordinates at 720 x 480 while rendering at the available
+// CSS size times device pixel ratio. No stretching or clipped controls.
+function fitBoard(){
+ const area=$("play-area");if($("arena").hidden||!area.clientWidth||!area.clientHeight)return;
+ const w=Math.max(1,area.clientWidth-4),h=Math.max(1,area.clientHeight-4);
+ if(isGrid()){
+  const pairs=(state?.deck?.length||16)/2,cols=pairs>=12?6:pairs>=10?5:4,rows=Math.ceil(pairs*2/cols),size=Math.min(w/cols,h/rows);
+  memory.style.gridTemplateColumns="repeat("+cols+",minmax(0,1fr))";
+  memory.style.gridTemplateRows="repeat("+rows+",minmax(0,1fr))";
+  memory.style.width=Math.floor(size*cols)+"px";memory.style.height=Math.floor(size*rows)+"px";
+  return;
+ }
+ const width=Math.max(1,Math.floor(Math.min(w,h*1.5))),height=Math.max(1,Math.floor(width/1.5)),dpr=Math.min(2.5,Math.max(1,window.devicePixelRatio||1));
+ canvas.style.width=width+"px";canvas.style.height=height+"px";
+ const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
+ if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
 }
+function draw(){if(isGrid()||!ctx||!state)return;
+ ctx.setTransform(canvas.width/720,0,0,canvas.height/480,0,0);
+ const painter={snake:E.drawSnake,space:E.drawSpace,car:E.drawCar,brick:E.drawBrick,fruit:E.drawFruit,bubble:E.drawBubble,galaxy:E.drawGalaxy}[current];
+ if(painter){ctx.save();try{painter(ctx,state);}finally{ctx.restore();}}
+}
+function resizeBoard(){if(!$("arena").hidden){fitBoard();if(phase!=="running")draw();}}
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(resizeBoard).observe($("play-area"));
+window.addEventListener("resize",resizeBoard,{passive:true});
+document.addEventListener("fullscreenchange",resizeBoard);
 function buildGrid(){if(current==="cards"){buildCards();return;}memory.replaceChildren();const n=state.board.length;cardButtons=Array.from({length:n},(_,i)=>{const b=document.createElement(current==="tiles"?"div":"button");if(current!=="tiles"){b.type="button";b.addEventListener("click",()=>gridClick(i,flagMode));if(current==="mines")b.addEventListener("contextmenu",e=>{e.preventDefault();gridClick(i,true);});}memory.append(b);return b;});paintGrid();}
 function paintGrid(){cardButtons.forEach((b,i)=>{const v=state.board[i];if(current==="tiles"){b.textContent=v?String(v):"";b.dataset.value=String(v);b.dataset.high=String(v>=128);}
  else if(current==="tic"){b.textContent=v||"";b.dataset.mark=v;b.disabled=!!v||state.over;b.setAttribute("aria-label","Square "+(i+1)+(v?", "+v:""));}
@@ -129,13 +151,13 @@ function paintGrid(){cardButtons.forEach((b,i)=>{const v=state.board[i];if(curre
 function gridClick(i,flag){if(phase!=="running")return;if(current==="tic")E.ticMove(state,i);else if(current==="mines")E.mineMove(state,i,flag);else return;paintGrid();stats();if(state.over)finish(state.won);}
 
 function buildCards(){memory.replaceChildren();cardButtons=state.deck.map((_,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>flipCard(i));memory.append(b);return b;});paintCards();}
-function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"?";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem","sun","flower","spark","hexagon"][state.deck[i]]:""));b.disabled=matched;});}
+function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"✦";b.dataset.symbol=revealed?String(state.deck[i]%6):"";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem","sun","flower","spark","hexagon"][state.deck[i]]:""));b.disabled=matched;});}
 function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;paintCards();stats();if(result==="miss"){missTime=Math.max(.3,.8-stageLevel*.05);status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
-function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="pinball"){if(d==="left"||d==="right")state.flippers[d]=true;return;}if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
+function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="space"||current==="galaxy")pointerTarget=null;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
 window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
-window.addEventListener("keyup",e=>{const d=keymap[e.key.length===1?e.key.toLowerCase():e.key];if(d){delete keys[d];if(current==="pinball"&&state?.flippers)state.flippers[d]=false;}});
-all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];if(current==="pinball"&&state?.flippers)state.flippers[d]=false;});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["space","brick","pinball"].includes(current))window.setTimeout(()=>{delete keys[d];if(current==="pinball"&&state?.flippers)state.flippers[d]=false;},150);}});});
+window.addEventListener("keyup",e=>{const d=keymap[e.key.length===1?e.key.toLowerCase():e.key];if(d){delete keys[d];}});
+all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["space","brick","galaxy"].includes(current))window.setTimeout(()=>{delete keys[d];},150);}});});
 // Mouse, touch and pen controls for all canvas games.
 function boardPoint(e){const r=canvas.getBoundingClientRect();return {x:Math.max(0,Math.min(720,(e.clientX-r.left)*720/Math.max(1,r.width))),y:Math.max(0,Math.min(480,(e.clientY-r.top)*480/Math.max(1,r.height)))};}
 function pointerAction(e,down){
@@ -145,21 +167,20 @@ function pointerAction(e,down){
   const h=state.body[0],x=p.x-(h.x*30+15),y=p.y-(h.y*30+15);
   const ds=Math.abs(x)>Math.abs(y)?[x>0?"right":"left",y>0?"down":"up"]:[y>0?"down":"up",x>0?"right":"left"];
   for(const d of ds){E.turn(state,d);if(state.turn)break;}
- }else if(current==="space")pointerTarget=p;
+ }else if(current==="space"||current==="galaxy")pointerTarget=p;
  else if(current==="car")E.lane(state,Math.max(0,Math.min(2,Math.round((p.x-180)/180)))-state.lane);
  else if(current==="brick")state.x=Math.max(58,Math.min(662,p.x));
  else if(current==="bubble"){E.bubbleAim(state,p.x,p.y);if(down)E.bubbleShoot(state);}
- else if(current==="pinball"&&down)state.flippers[p.x<360?"left":"right"]=true;
  else if(current==="fruit"&&down){drag=p;E.fruitSwipe(state,p.x,p.y,p.x,p.y);}
 }
 canvas.addEventListener("pointerdown",e=>{if(phase!=="running")return;e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(_){}pointerAction(e,true);});
 canvas.addEventListener("pointermove",e=>{
  if(phase!=="running")return;const p=boardPoint(e);
  if(current==="fruit"&&drag){E.fruitSwipe(state,drag.x,drag.y,p.x,p.y);drag=p;}
- else if(["space","car","brick","bubble"].includes(current))pointerAction(e,false);
+ else if(["space","car","brick","bubble","galaxy"].includes(current))pointerAction(e,false);
 });
-for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>{drag=null;if(current==="pinball"&&state?.flippers){state.flippers.left=false;state.flippers.right=false;}});
-canvas.addEventListener("pointerleave",()=>{if(current==="space")pointerTarget=null;});
+for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>{drag=null;});
+canvas.addEventListener("pointerleave",()=>{if(current==="space"||current==="galaxy")pointerTarget=null;});
 
 all("[data-game]").forEach(b=>b.addEventListener("click",()=>openArena(b.dataset.game)));
 $("close-game").addEventListener("click",closeArena);$("full-game").addEventListener("click",()=>full($("arena")));$("full-zone").addEventListener("click",()=>full(document.documentElement));
@@ -180,7 +201,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  let reg=await navigator.serviceWorker.getRegistration(scope.href);
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  let ready=false;
- for(let i=0;i<60;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v3")){const cache=await caches.open("abe-game-zone-v3");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<60;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v4")){const cache=await caches.open("abe-game-zone-v4");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Cache incomplete");
  $("offline-ready").textContent="Ready for offline play";
  }catch(_){$("offline-ready").textContent="Offline access not confirmed. Connect once and try again.";}finally{preparing=false;$("prepare").disabled=false;}
