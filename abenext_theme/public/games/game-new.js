@@ -2,7 +2,7 @@
 (function(root){
 "use strict";
 const H=480, W=720, TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const catalog={tic:[["classic","Neon Arena"],["paper","Paper & Ink"],["metal","Midnight Steel"]],ludo:[["classic","Club Ludo"],["royal","Royal Board"],["neon","Neon Ludo"]],chess:[["classic","Walnut Chess"],["marble","Marble Club"],["neon","Cyber Chess"]],runner:[["classic","Neon City"],["sunset","Sunset Boulevard"],["desert","Desert Run"]]};
+const catalog={tic:[["classic","Neon Arena"],["paper","Paper & Ink"],["metal","Midnight Steel"]],ludo:[["classic","Classic Ludo"],["royal","Royal Board"],["neon","Neon Ludo"]],chess:[["classic","Walnut Chess"],["marble","Marble Club"],["neon","Cyber Chess"]],runner:[["classic","Neon City"],["sunset","Sunset Boulevard"],["desert","Desert Run"]]};
 const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function ticState(){return {board:Array(9).fill(0),turn:1,winner:null};}
 function ticMove(b,i){if(!Number.isInteger(i)||i<0||i>8||b.board[i]||b.winner!==null)return false;b.board[i]=b.turn;const line=wins.find(q=>q.every(j=>b.board[j]===b.turn));if(line){b.winner=b.turn;b.line=line;}else if(b.board.every(Boolean))b.winner=0;else b.turn=3-b.turn;return true;}
@@ -21,9 +21,56 @@ function ludoState(){return {tokens:[[-1,-1,-1,-1],[-1,-1,-1,-1]],turn:1,dice:0,
 function ludoValid(b){return b.tokens[b.turn-1].flatMap((v,i)=>v===-1?(b.dice===6?[i]:[]):v<57&&v+b.dice<=57?[i]:[]);}
 function ludoRoll(b,d){if(b.winner!==null||b.phase!=="roll"||!Number.isInteger(d)||d<1||d>6)return false;b.dice=d;b.phase="move";if(!ludoValid(b).length){b.message="No legal move · roll "+d;b.turn=3-b.turn;b.phase="roll";}else b.message="Choose a token";return true;}
 function ludoMove(b,i){if(b.winner!==null||b.phase!=="move"||!ludoValid(b).includes(i))return false;const t=b.turn-1,other=1-t,p=b.tokens[t][i];const v=p===-1?0:p+b.dice;b.tokens[t][i]=v;let captured=false;if(v<52){const g=(v+t*26)%52;if(!safe.has(g))for(let j=0;j<4;j++){const q=b.tokens[other][j];if(q>=0&&q<52&&(q+other*26)%52===g){b.tokens[other][j]=-1;captured=true;}}}if(b.tokens[t].every(x=>x===57)){b.winner=b.turn;b.phase="over";b.message="All tokens home!";return true;}if(b.dice!==6&&!captured)b.turn=3-b.turn;b.phase="roll";b.message=captured?"Captured! Roll again":b.dice===6?"Six! Roll again":"Roll the dice";return true;}
-function ludo(level=1){return {level,score:0,over:false,won:false,draw:false,game:ludoState(),wait:.55};}
-function ludoClick(s,x,y){if(s.over||s.game.turn!==1)return;const a=hit("ludo",s.game,x,y);if(!a)return;if(a.type==="roll")ludoRoll(s.game,1+Math.floor(Math.random()*6));else if(ludoMove(s.game,a.index))s.score=s.game.tokens[0].reduce((n,p)=>n+Math.max(0,p+1),0);if(s.game.winner!==null){s.over=true;s.won=s.game.winner===1;if(s.won)s.score+=100;}s.wait=.55;}
-function ludoStep(s,dt){if(s.over||s.game.turn!==2)return;s.wait-=dt;if(s.wait>0)return;const b=s.game;if(b.phase==="roll")ludoRoll(b,1+Math.floor(Math.random()*6));else{const moves=ludoValid(b);if(moves.length){let i=moves[0];if(Math.random()<.25+s.level*.07)i=moves.reduce((a,n)=>{const x=b.tokens[1][n],y=b.tokens[1][a];return x===-1||y!==-1&&x>y?n:a;},i);ludoMove(b,i);}}s.wait=.55;if(b.winner!==null){s.over=true;s.won=b.winner===1;}}
+// Animation is presentation-only. The same rule functions decide every result.
+const copyLudo=b=>({...b,tokens:b.tokens.map(row=>row.slice())});
+function ludoTransition(before,after){
+ if(!before||!after||before.winner!==null)return null;
+ const seat=before.turn,t=seat-1;
+ const index=before.tokens[t].findIndex((v,i)=>v!==after.tokens[t][i]);
+ if(index>=0){
+  const from=before.tokens[t][index],to=after.tokens[t][index];
+  if(before.phase!=="move"||to<=from||to>57)return null;
+  const steps=from<0?[from,to]:Array.from({length:to-from+1},(_,i)=>from+i);
+  const captured=before.tokens[1-t].flatMap((v,i)=>v>=0&&after.tokens[1-t][i]===-1?[i]:[]);
+  const moveTime=(steps.length-1)*.145;
+  return {kind:"move",seat,index,steps,captured,from:copyLudo(before),to:copyLudo(after),
+          elapsed:0,moveTime,duration:moveTime+(captured.length?.32:0)+.14,
+          label:(seat===1?"Blue":"Red")+" moved token "+(index+1)+(from<0?" out of base":" "+(to-from)+" steps")+(captured.length?" · captured "+captured.length+" token"+(captured.length>1?"s":""):"")};
+ }
+ if(before.phase==="roll"&&after.winner===null&&after.dice>=1&&after.dice<=6)
+  return {kind:"roll",seat,from:copyLudo(before),to:copyLudo(after),elapsed:0,duration:.95,label:(seat===1?"Blue":"Red")+" rolled "+after.dice};
+ return null;
+}
+function ludoHint(b,you=1,anim=null,online=false){
+ if(anim)return (anim.seat===you?"You":online?"Opponent":"Computer")+(anim.kind==="roll"?" rolling the dice…":" moving a token…");
+ if(b.winner!==null)return b.winner===you?"You won! All four tokens are home.":(online?"Opponent":"Computer")+" won.";
+ const who=b.turn===you?"Your turn":online?"Opponent's turn":"Computer's turn";
+ if(b.phase==="move")return who+" · "+b.dice+" rolled. "+(b.turn===you?"Choose a highlighted token.":"Choosing a token.");
+ return who+" · "+(b.message?.startsWith("No legal")?"No legal move on previous roll. ":b.message?.startsWith("Captured")?"Capture bonus! ":b.message?.startsWith("Six")?"Six! Bonus roll. ":"")+(b.turn===you?"Press Roll Dice.":"Waiting for dice.");
+}
+function ludo(level=1){return {level,score:0,over:false,won:false,draw:false,game:ludoState(),wait:.5,anim:null,lastLudo:""};}
+function runLudoAction(s,a){
+ if(s.over||s.anim||s.game.winner!==null||!a)return false;
+ const before=copyLudo(s.game),ok=a.type==="roll"?ludoRoll(s.game,1+Math.floor(Math.random()*6)):a.type==="move"&&ludoMove(s.game,a.index);
+ if(!ok)return false;
+ s.anim=ludoTransition(before,s.game);s.lastLudo=s.anim?.label||"";
+ s.score=s.game.tokens[0].reduce((n,p)=>n+Math.max(0,p+1),0);
+ if(s.game.winner!==null){s.won=s.game.winner===1;if(s.won)s.score+=100;if(!s.anim)s.over=true;}
+ s.wait=.38;
+ return true;
+}
+function ludoAction(s,a){return s.game.turn===1&&runLudoAction(s,a);}
+function ludoClick(s,x,y){if(s.over||s.anim||s.game.turn!==1)return false;return ludoAction(s,hit("ludo",s.game,x,y));}
+function ludoStep(s,dt){
+ if(s.over)return;
+ if(s.anim){s.anim.elapsed=Math.min(s.anim.duration,s.anim.elapsed+Math.max(0,dt));if(s.anim.elapsed>=s.anim.duration){s.anim=null;if(s.game.winner!==null)s.over=true;}return;}
+ if(s.game.turn!==2)return;
+ s.wait-=dt;if(s.wait>0)return;
+ const b=s.game;
+ if(b.phase==="roll")runLudoAction(s,{type:"roll"});
+ else{const moves=ludoValid(b);if(moves.length){let i=moves[0];if(Math.random()<.25+s.level*.07)i=moves.reduce((a,n)=>{const x=b.tokens[1][n],y=b.tokens[1][a];return x===-1||y!==-1&&x>y?n:a;},i);runLudoAction(s,{type:"move",index:i});}}
+}
+
 function chess(level=1){return {level,score:0,over:false,won:false,draw:false,game:new root.Chess(),selected:null,wait:.35};}
 function checkChess(s){if(!s.game.game_over())return;s.over=true;s.draw=!s.game.in_checkmate();s.won=!s.draw&&s.game.turn()==="b";if(s.won)s.score+=500;else if(s.draw)s.score+=50;}
 const pieceValue={p:100,n:320,b:330,r:500,q:900,k:0};
@@ -45,17 +92,93 @@ function background(c,w,a,b){c.fillStyle=grad(c,0,0,w,H,[[0,a],[1,b]]);c.fillRec
 function drawTic(c,b,k="classic",you=1){const paper=k==="paper",metal=k==="metal";const a=paper?"#eee3ce":metal?"#18232e":"#080f29",z=paper?"#d2be9d":metal?"#364455":"#3b1256";background(c,W,a,z);const ink=paper?"#483c32":"#d6e4ff",cross=paper?"#b43e3e":metal?"#e9a86b":"#ff498d",ring=paper?"#3b6881":metal?"#7ac5d8":"#59e1ff";glow(c,360,245,230,paper?"#fff7e477":"#3b62f449");for(let y=0;y<3;y++)for(let x=0;x<3;x++){const i=y*3+x,xx=210+x*100,yy=87+y*100;rect(c,xx+4,yy+4,92,92,9,paper?"#f7ebd9":metal?"#1b2938":"#161a3b",paper?"#aa947a":"#7c91c16b");if(b.line?.includes(i))rect(c,xx+5,yy+5,90,90,8,paper?"#bed3ab":"#244d52");const v=b.board[i];if(v===1){if(!paper)glow(c,xx+50,yy+50,42,cross+"44");c.save();c.lineCap="round";line(c,xx+27,yy+27,xx+73,yy+73,cross,8);line(c,xx+73,yy+27,xx+27,yy+73,cross,8);c.restore();}else if(v===2){if(!paper)glow(c,xx+50,yy+50,45,ring+"44");c.beginPath();c.arc(xx+50,yy+50,29,0,TAU);c.strokeStyle=ring;c.lineWidth=8;c.stroke();}}txt(c,360,53,"TIC  /  TAC  /  TOE",20,ink);txt(c,360,431,b.winner===null?(b.turn===you?"YOUR TURN":"OPPONENT'S TURN"):b.winner===0?"DRAW":b.winner===you?"YOU WIN":"OPPONENT WINS",15,ink);}
 const boardX=150,boardY=24,cell=28;
 const xy=(x,y)=>[boardX+(x+.5)*cell,boardY+(y+.5)*cell];
-function tokenXY(t,v,i){if(v<0){const base=t===0?[1,10]:[10,1];return xy(base[0]+(i%2)*2,base[1]+Math.floor(i/2)*2);}if(v<52)return xy(...track[(v+t*26)%52]);if(v===57)return xy(7+(t===0?-.35:.35),7+(i-1.5)*.23);return xy(7,t===0?13-(v-52):1+(v-52));}
-function drawLudo(c,b,k="classic",you=1){const neo=k==="neon",royal=k==="royal",a=neo?"#07172d":royal?"#3e2034":"#192f3e",z=neo?"#2d124b":royal?"#725136":"#48666d",wood=neo?"#16223f":royal?"#d8bc83":"#f1e5cf",ink=neo?"#d9e9ff":"#fff6dc",cols=neo?["#49d6ff","#ff61b8"]:["#327ccb","#d0444e"];background(c,W,a,z);rect(c,boardX-7,boardY-7,434,434,9,wood,neo?"#9b72ed":"#e4c395");for(let y=0;y<15;y++)for(let x=0;x<15;x++){const base=neo?"#101a36":"#f8f5e9";rect(c,boardX+x*cell,boardY+y*cell,cell,cell,0,base,neo?"#314262":"#c7baa3");}for(const [x,y,w,h,col] of [[0,9,6,6,cols[0]],[9,0,6,6,cols[1]],[0,0,6,6,neo?"#656531":"#d1b34b"],[9,9,6,6,neo?"#24634b":"#52a06b"]]){rect(c,boardX+x*cell+1,boardY+y*cell+1,w*cell-2,h*cell-2,3,col);rect(c,boardX+(x+.8)*cell,boardY+(y+.8)*cell,(w-1.6)*cell,(h-1.6)*cell,5,neo?"#131c34":"#f6efda");}
- for(let i=0;i<52;i++){const [x,y]=track[i];if(safe.has(i)){const [X,Y]=xy(x,y);ellipse(c,X,Y,5,5,neo?"#858caa":"#c0aa75");}}
- for(let t=0;t<2;t++){for(let i=0;i<5;i++){const [X,Y]=xy(7,t===0?13-i:1+i);rect(c,X-13,Y-13,26,26,0,cols[t]);}for(let i=0;i<4;i++){const [X,Y]=tokenXY(t,-1,i);ellipse(c,X,Y,12,12,neo?"#263650":"#d7d2c3",cols[t]);}}
- const [cx,cy]=xy(7,7);poly(c,[[cx-42,cy-42],[cx+42,cy-42],[cx,cy]],cols[1]);poly(c,[[cx-42,cy+42],[cx+42,cy+42],[cx,cy]],cols[0]);poly(c,[[cx-42,cy-42],[cx-42,cy+42],[cx,cy]],"#d1b34b");poly(c,[[cx+42,cy-42],[cx+42,cy+42],[cx,cy]],"#52a06b");
- const legal=b.turn===you&&b.phase==="move"?ludoValid(b):[];
- for(let t=0;t<2;t++)for(let i=0;i<4;i++){const v=b.tokens[t][i],p=tokenXY(t,v,i),X=p[0],Y=p[1];if(t===you-1&&legal.includes(i))glow(c,X,Y,23,"#f4de6599");ellipse(c,X+2,Y+3,12,12,"#0007");ellipse(c,X,Y,12,12,grad(c,X-9,Y-10,X+10,Y+12,[[0,"#ffffff"],[.28,cols[t]],[1,neo?"#253457":"#423944"]]),"#fff9");ellipse(c,X-2,Y-3,6,6,cols[t]);txt(c,X,Y+3,String(i+1),9,"#fff");}
- txt(c,77,84,you===1?"YOU":"PLAYER 1",12,ink);txt(c,646,84,you===2?"YOU":"PLAYER 2",12,ink);txt(c,77,103,b.tokens[0].filter(x=>x===57).length+" / 4 HOME",10,ink);txt(c,646,103,b.tokens[1].filter(x=>x===57).length+" / 4 HOME",10,ink);
- rect(c,600,180,92,104,9,neo?"#17294d":"#293c49","#adbdc8");rect(c,620,190,52,52,7,"#fcf3dd");const spots={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};for(const [x,y] of spots[b.dice||1])ellipse(c,646+x*13,216+y*13,3.6,3.6,"#293345");txt(c,646,262,b.turn===you&&b.phase==="roll"?"ROLL DICE":"WAIT",11,ink);txt(c,360,468,b.winner!==null?(b.winner===you?"YOU WIN":"OPPONENT WINS"):b.turn===you?b.message:"Opponent's turn",13,ink);
+function tokenXY(t,v,i){if(v<0){const base=t===0?[1.5,10.5]:[10.5,1.5];return xy(base[0]+(i%2)*2,base[1]+Math.floor(i/2)*2);}if(v<52)return xy(...track[(v+t*26)%52]);if(v===57)return xy(7+(t===0?-.35:.35),7+(i-1.5)*.23);return xy(7,t===0?13-(v-52):1+(v-52));}
+function tokenLayout(b){
+ const out=b.tokens.map((row,t)=>row.map((v,i)=>tokenXY(t,v,i))),groups=new Map();
+ for(let t=0;t<2;t++)for(let i=0;i<4;i++){const p=out[t][i];const k=p.join(",");if(!groups.has(k))groups.set(k,[]);groups.get(k).push([t,i]);}
+ for(const group of groups.values())if(group.length>1)group.forEach(([t,i],j)=>{const angle=j*TAU/group.length;out[t][i]=[out[t][i][0]+Math.cos(angle)*7,out[t][i][1]+Math.sin(angle)*7];});
+ return out;
 }
-function hit(id,b,x,y){if(id==="tic"){const a=Math.floor((x-210)/100),z=Math.floor((y-87)/100);return a>=0&&a<3&&z>=0&&z<3?{type:"move",index:z*3+a}:null;}if(id==="ludo"){if(b.phase==="roll")return x>=590&&x<=705&&y>=168&&y<=290?{type:"roll"}:null;const t=b.turn-1;let best=Infinity,choice=-1;for(const i of ludoValid(b)){const [X,Y]=tokenXY(t,b.tokens[t][i],i),d=Math.hypot(X-x,Y-y);if(d<best){best=d;choice=i;}}return best<19?{type:"move",index:choice}:null;}return null;}
+function star(c,x,y,r,color){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,v=i%2?r*.43:r;p.push([x+Math.cos(a)*v,y+Math.sin(a)*v]);}poly(c,p,color);}
+const diceSpots={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+function drawDice(c,x,y,n,roll=0){
+ c.save();c.translate(x,y);if(roll)c.rotate(Math.sin(roll*33)*.24);
+ rect(c,-37,-31,74,75,12,"#0005");
+ rect(c,-36,-36,72,72,12,grad(c,-36,-36,36,36,[[0,"#fff"],[.55,"#fffdf5"],[1,"#d5dce8"]]),"#e8edf5");
+ if(n)for(const [a,b] of diceSpots[n]||diceSpots[1])ellipse(c,a*20,b*20,5,5,"#202637");else txt(c,0,10,"?",29,"#9ba4b5");
+ c.restore();
+}
+function drawLudo(c,actual,k="classic",you=1,anim=null,online=false){
+ const neo=k==="neon",royal=k==="royal",a=neo?"#0a1533":royal?"#2c142b":"#192334",z=neo?"#391450":royal?"#79502c":"#34415a";
+ const b=anim?anim.from:actual,cols=neo?["#299fe9","#f04e86","#ffce4e","#48c681"]:["#2473dc","#e34243","#f3c329","#39ac62"],ink="#f6f8ff";
+ const reduced=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ background(c,W,a,z);
+ rect(c,boardX-9,boardY-9,438,438,13,"#0005");rect(c,boardX-5,boardY-5,430,430,8,royal?"#e7c785":"#f5f5f0","#d8dce4");
+ // Fifteen by fifteen cross; inactive corners retain the traditional colors.
+ for(let y=0;y<15;y++)for(let x=0;x<15;x++)rect(c,boardX+x*cell,boardY+y*cell,cell,cell,0,neo?"#dfe9f5":"#fffefa","#a8b0bc");
+ const corners=[[0,9,0],[9,0,1],[0,0,2],[9,9,3]];
+ for(const [x,y,i] of corners){
+  const X=boardX+x*cell,Y=boardY+y*cell,col=cols[i];
+  rect(c,X+1,Y+1,166,166,4,col);
+  rect(c,X+19,Y+19,130,130,14,"#fffdf5");
+  for(let j=0;j<4;j++){const px=X+(2+j%2*2)*cell,py=Y+(2+Math.floor(j/2)*2)*cell;ellipse(c,px,py,14,14,col+"24",col);}
+  if(i>=2){rect(c,X+32,Y+69,104,30,9,"#ffffffee");txt(c,X+84,Y+87,"INACTIVE",11,"#526070");}
+ }
+ // Colored starting squares and home lanes, marked safe cells.
+ const laneColor=(x,y,col)=>rect(c,boardX+x*cell+1,boardY+y*cell+1,cell-2,cell-2,0,col);
+ for(let i=0;i<5;i++){laneColor(7,13-i,cols[0]);laneColor(7,1+i,cols[1]);laneColor(1+i,7,cols[2]);laneColor(13-i,7,cols[3]);}
+ for(const [i,col] of [[0,cols[0]],[26,cols[1]],[13,cols[2]],[39,cols[3]]])laneColor(...track[i],col);
+ for(const i of safe){const [X,Y]=xy(...track[i]);star(c,X,Y,7,[0,13,26,39].includes(i)?"#ffffff":"#9aa8bd");}
+ const [cx,cy]=xy(7,7);
+ poly(c,[[cx-42,cy-42],[cx+42,cy-42],[cx,cy]],cols[1],"#fff");
+ poly(c,[[cx-42,cy+42],[cx+42,cy+42],[cx,cy]],cols[0],"#fff");
+ poly(c,[[cx-42,cy-42],[cx-42,cy+42],[cx,cy]],cols[2],"#fff");
+ poly(c,[[cx+42,cy-42],[cx+42,cy+42],[cx,cy]],cols[3],"#fff");
+ const positions=tokenLayout(b),target=anim?tokenLayout(anim.to):positions,legal=!anim&&b.turn===you&&b.phase==="move"?ludoValid(b):[];
+ const e=anim?.elapsed||0;
+ for(let t=0;t<2;t++)for(let i=0;i<4;i++){
+  let [X,Y]=positions[t][i],lift=0;const v=b.tokens[t][i],col=cols[t];
+  if(anim?.kind==="move"){
+   if(t===anim.seat-1&&i===anim.index){
+    const n=anim.steps.length-1,p=Math.min(n,e/.145),j=Math.min(n-1,Math.floor(p)),f=Math.min(1,p-j);
+    const from=j===0?positions[t][i]:tokenXY(t,anim.steps[j],i),to=j+1===n?target[t][i]:tokenXY(t,anim.steps[j+1],i);
+    X=from[0]+(to[0]-from[0])*f;Y=from[1]+(to[1]-from[1])*f;lift=reduced?0:Math.sin(f*Math.PI)*6;
+   }else if(t!==anim.seat-1&&anim.captured.includes(i)&&e>=anim.moveTime){
+    const f=clamp((e-anim.moveTime)/.32,0,1);
+    X+=(target[t][i][0]-X)*f;Y+=(target[t][i][1]-Y)*f;lift=reduced?0:Math.sin(f*Math.PI)*11;
+   }
+  }
+  const movable=t===you-1&&legal.includes(i),r=v===57?8:11;
+  if(movable){glow(c,X,Y,25,"#fff075b0");ellipse(c,X,Y,16,16,"#fff2"," #fbd74b".trim());c.beginPath();c.arc(X,Y,15,0,TAU);c.strokeStyle="#a56b00";c.lineWidth=2;c.stroke();}
+  ellipse(c,X+2,Y+4,r,r*.75,"#0005");
+  ellipse(c,X,Y-lift,r,r,grad(c,X-r,Y-lift-r,X+r,Y-lift+r,[[0,"#ffffff"],[.24,col],[.75,col],[1,"#17243b"]]),"#fff");
+  ellipse(c,X,Y-lift-1,r*.53,r*.53,col);txt(c,X,Y-lift+3,String(i+1),9,"#fff");
+ }
+ function player(t,x){
+  const active=b.turn===t+1&&b.winner===null;
+  rect(c,x,42,130,108,10,active?cols[t]+"35":"#0f1929a6",active?cols[t]:"#ffffff35");
+  ellipse(c,x+22,64,10,10,cols[t],"#fff");
+  txt(c,x+39,68,t+1===you?"YOU":online?"FRIEND":"COMPUTER",12,ink,"left");
+  txt(c,x+12,89,(t===0?"BLUE":"RED")+(active?" · TURN":""),11,active?"#fff":"#b6c4d7","left");
+  const home=b.tokens[t].filter(v=>v===57).length,base=b.tokens[t].filter(v=>v<0).length;
+  txt(c,x+12,111,home+" / 4 HOME",12,ink,"left");
+  txt(c,x+12,133,base+" IN BASE",10,"#bdc9d9","left");
+ }
+ player(0,10);player(1,580);
+ const roll=anim?.kind==="roll",face=roll?(e>=anim.duration-.18?anim.to.dice:1+Math.floor(e*17)%6):b.dice;
+ rect(c,583,166,124,143,12,"#101a2cdd",!anim&&b.turn===you&&b.phase==="roll"?"#fff2a5":"#ffffff40");
+ drawDice(c,645,216,face,roll&&!reduced?e:0);
+ const label=anim?(roll?"ROLLING…":"MOVING…"):b.winner!==null?"FINISHED":b.turn!==you?"WAIT":b.phase==="roll"?"ROLL DICE":"MOVE TOKEN";
+ rect(c,591,265,108,34,8,!anim&&b.turn===you&&b.phase==="roll"?cols[you-1]:"#26354d");
+ txt(c,645,286,label,12,ink);
+ txt(c,75,184,"HOW TO PLAY",11,"#d3dfed");
+ ["Roll 6 to leave base","Pick a glowing token","Stars are safe","Exact roll to finish"].forEach((v,i)=>txt(c,75,205+i*20,v,10,"#e2e8f2"));
+ txt(c,75,318,"2 PLAYERS",12,"#d5e2f2");txt(c,75,337,"4 TOKENS EACH",10,"#d5e2f2");
+ if(!anim&&b.dice===6&&b.phase==="move")txt(c,645,335,"SIX! MOVE TOKEN",11,"#ffdd77");
+ else if(!anim&&b.message?.startsWith("Six"))txt(c,645,335,"SIX! BONUS ROLL",11,"#ffdd77");
+ txt(c,360,469,ludoHint(actual,you,anim,online),12,ink);
+}
+function hit(id,b,x,y){if(id==="tic"){const a=Math.floor((x-210)/100),z=Math.floor((y-87)/100);return a>=0&&a<3&&z>=0&&z<3?{type:"move",index:z*3+a}:null;}if(id==="ludo"){if(b.phase==="roll")return x>=583&&x<=707&&y>=166&&y<=309?{type:"roll"}:null;const t=b.turn-1;let best=Infinity,choice=-1;for(const i of ludoValid(b)){const [X,Y]=tokenLayout(b)[t][i],d=Math.hypot(X-x,Y-y);if(d<best){best=d;choice=i;}}return best<19?{type:"move",index:choice}:null;}return null;}
 const glyph={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
 // Keep the player's own side nearest the bottom in online games.
 function chessSquare(x,y,seat=1){
@@ -107,14 +230,14 @@ function drawRunner(c,s,k){const w=s.w,desert=k==="desert",sun=k==="sunset",hori
  for(let j=0;j<18;j++){const z=((j/18+s.elapsed*.45)%1),t=1-z,p=t*t,y=horizon+p*336;for(const side of [-1,1]){const x=mid+side*(18+248*p);line(c,x,y,x+side*(6+12*p),y,desert?"#faf0cd":sun?"#ffbca1":"#ff70d3",Math.max(1,4*p));}for(const n of [.5,1.5]){const [x,Y,sc]=project(n,z);line(c,x,Y,x+(n-1)*sc*6,Y+sc*23,"#f4d26b",Math.max(1,sc*4));}}
  for(const a of s.objects.slice().sort((a,b)=>b.z-a.z)){const [x,y,p]=project(a.lane,a.z);if(a.type==="coin"){glow(c,x,y-22*p,22*p,"#ffdf6688");ellipse(c,x,y-24*p,14*p,18*p,"#f7ba3c","#fff0a1");ellipse(c,x,y-24*p,9*p,13*p,"#db8f29","#fce7a2");}else{ellipse(c,x,y+5*p,42*p,9*p,"#0005");rect(c,x-43*p,y-43*p,86*p,43*p,4*p,grad(c,x,y-43*p,x,y,[[0,"#fef3e5"],[1,"#9da6b0"]]),"#d9dce5");for(let q=-1;q<2;q++)poly(c,[[x+(q*26-11)*p,y-42*p],[x+(q*26+4)*p,y-42*p],[x+(q*26-7)*p,y-3*p],[x+(q*26-22)*p,y-3*p]],"#ed663b");}}
  const [x,y]=project(s.x,.04),yy=y-s.jump,walk=Math.sin(s.elapsed*13)*15;ellipse(c,x,y+8,26,8,"#0006");const limb=(a,b,X,Y,col,n)=>{c.save();c.lineCap="round";line(c,a,b,X,Y,col,n);c.restore();};limb(x-8,yy-39,x-15+walk*.5,yy-8,"#b16f45",12);limb(x+8,yy-39,x+14-walk*.5,yy-4,"#d98e56",12);limb(x-16+walk*.5,yy-7,x-8+walk*.5,yy,"#dce8f4",10);limb(x+14-walk*.5,yy-3,x+19-walk*.5,yy+2,"#dce8f4",10);rect(c,x-18,yy-78,36,45,11,grad(c,x-16,yy-70,x+16,yy-37,[[0,"#71e0ed"],[.4,"#258fb4"],[1,"#16446f"]]));limb(x-17,yy-69,x-27-walk*.2,yy-43,"#d58d5d",11);limb(x+17,yy-69,x+25+walk*.2,yy-47,"#b97850",11);ellipse(c,x,yy-91,14,16,grad(c,x-11,yy-105,x+10,yy-78,[[0,"#ffda9b"],[1,"#a66a44"]]));ellipse(c,x,yy-99,13,6,"#3d3037");txt(c,22,25,"DISTANCE  "+Math.floor(s.distance),12,"#fff","left");txt(c,w-22,25,"COINS  "+s.coins,12,"#ffe19e","right");}
-function draw(id,k,c,s){if(id==="tic")drawTic(c,s.game,k);else if(id==="ludo")drawLudo(c,s.game,k);else if(id==="chess")drawChess(c,s,k);else if(id==="runner")drawRunner(c,s,k);}
-function drawOnline(id,c,b,seat,selected=null,skin="classic"){
+function draw(id,k,c,s){if(id==="tic")drawTic(c,s.game,k);else if(id==="ludo")drawLudo(c,s.game,k,1,s.anim);else if(id==="chess")drawChess(c,s,k);else if(id==="runner")drawRunner(c,s,k);}
+function drawOnline(id,c,b,seat,selected=null,skin="classic",anim=null){
  if(id==="tic")drawTic(c,b,skin,seat);
- else if(id==="ludo")drawLudo(c,b,skin,seat);
+ else if(id==="ludo")drawLudo(c,b,skin,seat,anim,true);
  else if(id==="chess"){
   const last=typeof b.last_uci==="string"?[b.last_uci.slice(0,2),b.last_uci.slice(2,4)]:[];
   drawChess(c,{game:new root.Chess(b.fen),selected,last,over:b.winner!==null,won:b.winner===seat,draw:b.winner===0},skin,seat,true);
  }
 }
-root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid});
+root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid});
 })(typeof window!=="undefined"?window:globalThis);

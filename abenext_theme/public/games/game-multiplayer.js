@@ -6,10 +6,10 @@ const api="/api/method/abenext_theme.game_rooms.",profileApi="/api/method/abenex
 const A=window.AbeArcadeAudio;
 const names={tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",car:"Car Racing",hockey:"Air Hockey"};
 let current=null,csrf="",owner=null,epoch=0,timer=0,busy=false,polling=false,finalized=null,selected=null,rooms=[],listedProfile=null,listBusy=false,listRequest=0;
-let liveInput=null,previous=null,snapshotAt=0,serverAt=0,animation=0,lastFrame=0,pollDelay=0;
+let liveInput=null,previous=null,snapshotAt=0,serverAt=0,animation=0,lastFrame=0,pollDelay=0,ludoAnim=null,ludoAt=0,ludoLast="";
 const canvas=$("room-board"),ctx=canvas.getContext("2d");
 const live=()=>!!current&&["Waiting","Playing"].includes(current.status);
-const turn=()=>!!current&&current.status==="Playing"&&current.board.turn===current.seat;
+const turn=()=>!!current&&!ludoAnim&&current.status==="Playing"&&current.board.turn===current.seat;
 const validCode=s=>/^[A-F0-9]{12}$/.test(s);
 const validProfile=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 const actionGame=()=>!!current&&L.isLive(current.game);
@@ -17,7 +17,7 @@ const actionActive=()=>actionGame()&&current.status==="Playing";
 const lobbyVisible=()=>!$("online-lobby").hidden&&$("arena").hidden;
 function say(s){for(const id of ["room-status","room-live-status"])if($(id).textContent!==s)$(id).textContent=s;}
 function cancelPoll(){if(timer)clearTimeout(timer);timer=0;}
-function schedule(){cancelPoll();if(live()&&lobbyVisible()&&!document.hidden&&navigator.onLine)timer=setTimeout(refresh,pollDelay||(actionActive()?250:2000));}
+function schedule(){cancelPoll();if(live()&&!ludoAnim&&lobbyVisible()&&!document.hidden&&navigator.onLine)timer=setTimeout(refresh,pollDelay||(actionActive()?250:current?.game==="ludo"?850:2000));}
 async function request(url,params={},post=false){
  if(!navigator.onLine)throw Error("You are offline. Reconnect to play with a friend.");
  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);
@@ -64,13 +64,20 @@ function controls(){
  $("room-detach").disabled=busy||!current;
  $("room-promotion-label").hidden=current?.game!=="chess";
  $("room-promotion").disabled=busy||!yourTurn||!navigator.onLine;
- const actionKey=yourTurn&&!busy&&navigator.onLine&&current.game==="ludo"?current.code+":"+current.revision:"none";
- if($("room-actions").dataset.actionKey===actionKey)return;
- $("room-actions").dataset.actionKey=actionKey;$("room-actions").replaceChildren();
- if(actionKey==="none")return;
- const b=current.board,actions=b.phase==="roll"?[{type:"roll",label:"Roll dice"}]:N.ludoValid(b).map(i=>({type:"move",index:i,label:"Token "+(i+1)}));
- for(const a of actions){const button=document.createElement("button");button.type="button";button.className="quiet";button.textContent=a.label;button.addEventListener("click",()=>play({type:a.type,index:a.index}));$("room-actions").append(button);}
+ const isLudo=current?.game==="ludo",panel=$("room-ludo-panel");panel.hidden=!isLudo;
+ if(isLudo){
+  const b=current.board,enabled=yourTurn&&!busy&&navigator.onLine&&lobbyVisible();
+  const text=current.status==="Waiting"?"Waiting for your friend.":current.status==="Playing"?(busy?"Waiting for the server…":N.ludoHint(b,current.seat,ludoAnim,true)):ludoAnim?N.ludoHint(b,current.seat,ludoAnim,true):current.status==="Finished"?N.ludoHint(b,current.seat,null,true):"Room "+current.status.toLowerCase()+".";
+  const note=ludoAnim?"Please wait for the animation.":ludoLast||"Roll six to bring a token out of base.";
+  for(const [id,value] of [["room-ludo-turn",text],["room-ludo-last",note]])if($(id).textContent!==value)$(id).textContent=value;
+  $("room-ludo-roll").textContent=ludoAnim?.kind==="roll"?"Rolling…":"Roll Dice";
+  $("room-ludo-roll").disabled=!(enabled&&b.phase==="roll");
+  const legal=enabled&&b.phase==="move"?N.ludoValid(b):[];
+  for(const button of document.querySelectorAll("[data-room-ludo-token]"))button.disabled=!legal.includes(Number(button.dataset.roomLudoToken));
+  $("room-help").textContent="Roll Dice, then select a glowing token or its numbered button. Six to leave base; exact roll to reach Home.";
+ }
 }
+
 function paintBoard(){
  if(!current||!lobbyVisible())return;
  ctx.save();try{
@@ -81,16 +88,20 @@ function paintBoard(){
    let b=L.interpolate(current.game,previous,current.board,Math.min(1,Math.max(0,age/180)));
    if(actionActive()&&(!navigator.onLine||age>2200))b={...b,phase:"paused"};
    L.draw(current.game,ctx,b,current.seat,skin,serverAt+Math.max(0,age)/1000);
-  }else N.drawOnline(current.game,ctx,current.board,current.seat,selected,skin);
+  }else N.drawOnline(current.game,ctx,current.board,current.seat,selected,skin,ludoAnim);
  }finally{ctx.restore();}
 }
 function stopAnimation(){if(animation)window.cancelAnimationFrame(animation);animation=0;}
 function animate(t){
- animation=0;if(!actionActive()||!lobbyVisible()||document.hidden)return;
- if(t-lastFrame>=33){lastFrame=t;paintBoard();}
+ animation=0;if((!actionActive()&&!ludoAnim)||!lobbyVisible()||document.hidden)return;
+ if(ludoAnim){
+  ludoAnim.elapsed=Math.min(ludoAnim.duration,Math.max(0,(t-ludoAt)/1000));
+  if(ludoAnim.elapsed>=ludoAnim.duration){const done=ludoAnim;ludoAnim=null;if(done.captured?.length)A.cue("capture");if(current?.status==="Finished")A.cue(current.board.winner===current.seat?"win":"lose");paint();schedule();return;}
+  paintBoard();
+ }else if(t-lastFrame>=33){lastFrame=t;paintBoard();}
  animation=window.requestAnimationFrame(animate);
 }
-function startAnimation(){if(actionActive()&&lobbyVisible()&&!animation&&!document.hidden)animation=window.requestAnimationFrame(animate);else if(!actionActive()||!lobbyVisible()||document.hidden)stopAnimation();}
+function startAnimation(){if((actionActive()||ludoAnim)&&lobbyVisible()&&!animation&&!document.hidden)animation=window.requestAnimationFrame(animate);else if((!actionActive()&&!ludoAnim)||!lobbyVisible()||document.hidden)stopAnimation();}
 function paint(){
  if(!current){$("room-match").hidden=true;controls();return;}
  const b=current.board;
@@ -101,7 +112,9 @@ function paint(){
  setupStyle();paintBoard();startAnimation();
  if(!navigator.onLine)say("Offline. Reconnect to resume your match.");
  else if(current.status==="Waiting")say("Waiting for another ERP user. Share this room code.");
+ else if(ludoAnim)say(N.ludoHint(b,current.seat,ludoAnim,true));
  else if(actionActive())say(L.status(b));
+ else if(current.status==="Playing"&&current.game==="ludo")say(N.ludoHint(b,current.seat,null,true));
  else if(current.status==="Playing")say((turn()?"Your turn. ":"Opponent's turn. ")+(turn()?(current.game==="ludo"?b.message:current.game==="chess"?"Select a piece and highlighted square.":"Choose an empty square."):"The board refreshes automatically.")+(b.last_move?" Last move: "+b.last_move+".":""));
  else if(current.status==="Finished"){
   say((b.winner===0?"Draw!":b.winner===current.seat?"You won!":"Opponent won.")+(b.reason?" ("+b.reason+")":""));
@@ -123,12 +136,14 @@ function accept(result){
   }
  }else{previous=null;liveInput=null;}
  const same=current?.code===result.code,old=same?current:null;
+ if(!same||result.game!=="ludo"){ludoAnim=null;ludoLast="";}
+ else if(result.revision>old.revision){ludoAnim=null;if(old.status==="Playing"&&result.revision===old.revision+1&&lobbyVisible()&&!document.hidden){ludoAnim=N.ludoTransition(old.board,result.board);if(ludoAnim){ludoAt=performance.now();ludoLast=ludoAnim.label;A.cue(ludoAnim.kind==="roll"?"dice":"token");}}else ludoLast="Board synchronized."; }
  if(lobbyVisible()&&result.status==="Playing"&&(!old||old.status!=="Playing"))A.cue("start");
- if(lobbyVisible()&&result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
+ if(lobbyVisible()&&!ludoAnim&&result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
  else if(lobbyVisible()&&old&&result.status==="Playing"&&result.revision>old.revision){
   if(result.game==="hockey"&&result.board.points.join(",")!==old.board.points.join(","))A.cue("score");
   else if(result.game==="car"&&result.board.players[result.seat-1].hits>old.board.players[result.seat-1].hits)A.cue("miss");
-  else if(!L.isLive(result.game))A.cue("action");
+  else if(!L.isLive(result.game)&&result.game!=="ludo")A.cue("action");
  }
  current=result;A.activity("online",lobbyVisible()&&current.status==="Playing"&&(!L.isLive(current.game)||current.board.phase==="playing")&&navigator.onLine);paint();schedule();
 }
@@ -167,7 +182,7 @@ async function enter(mode,roomCode=null){
  finally{if(mark===epoch){busy=false;controls();schedule();}}
 }
 async function refresh(){
- if(busy||polling||!current||!lobbyVisible()||document.hidden||!navigator.onLine){schedule();return;}
+ if(busy||polling||ludoAnim||!current||!lobbyVisible()||document.hidden||!navigator.onLine){schedule();return;}
  const mark=epoch,code=current.code;polling=true;
  try{
   const result=actionActive()?await request(api+"live_tick",{code,profile_id:owner,controls:JSON.stringify(liveInput||L.neutral(current.game,current.seat))},true):await request(api+"state",{code});
@@ -183,10 +198,13 @@ async function play(action){
  finally{if(mark===epoch){busy=false;controls();schedule();}}
 }
 function reset(){
- A.activity("online",false);epoch++;cancelPoll();stopAnimation();current=null;selected=null;csrf="";owner=null;busy=false;liveInput=null;previous=null;pollDelay=0;
+ A.activity("online",false);epoch++;cancelPoll();stopAnimation();current=null;selected=null;csrf="";owner=null;busy=false;liveInput=null;previous=null;pollDelay=0;ludoAnim=null;ludoLast="";
  if(document.fullscreenElement===$("room-match"))document.exitFullscreen?.().catch(()=>{});
  paint();
 }
+$("room-ludo-roll").addEventListener("click",()=>{if(current?.game==="ludo")play({type:"roll"});});
+for(const b of document.querySelectorAll("[data-room-ludo-token]"))b.addEventListener("click",()=>{if(current?.game==="ludo")play({type:"move",index:Number(b.dataset.roomLudoToken)});});
+$("room-how").addEventListener("click",()=>{if(current)window.AbeGameHelp.show(current.game,"online");});
 $("room-create").addEventListener("click",()=>enter("create"));
 $("room-join").addEventListener("click",()=>enter("join"));
 $("room-resume").addEventListener("click",()=>enter("resume"));
@@ -216,7 +234,7 @@ function inputAt(e){
 canvas.addEventListener("pointermove",e=>{if(inputAt(e))e.preventDefault();});
 for(const button of document.querySelectorAll("[data-room-lane]"))button.addEventListener("click",()=>{if(actionActive()&&current.game==="car"){liveInput={lane:Number(button.dataset.roomLane)};controls();canvas.focus({preventScroll:true});}});
 canvas.addEventListener("pointerdown",e=>{
- if(e.isPrimary===false)return;
+ if(e.isPrimary===false||$("room-help-dialog").open)return;
  if(inputAt(e)){canvas.focus({preventScroll:true});try{canvas.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();return;}
  if(!turn()||busy||!navigator.onLine)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
@@ -226,7 +244,7 @@ canvas.addEventListener("pointerdown",e=>{
  }
  const a=N.hit(current.game,current.board,x,y);if(a){e.preventDefault();play(a);}
 });
-canvas.addEventListener("keydown",e=>{
+canvas.addEventListener("keydown",e=>{if($("room-help-dialog").open)return;
  if(actionActive()&&navigator.onLine&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){
   e.preventDefault();const dx=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0,dy=e.key==="ArrowUp"?-1:e.key==="ArrowDown"?1:0;
   if(current.game==="car"){liveInput={lane:Math.max(0,Math.min(2,(liveInput?.lane??1)+dx))};controls();}
@@ -237,8 +255,8 @@ window.addEventListener("online",async()=>{controls();refreshRooms(true);if(curr
 window.addEventListener("offline",()=>{A.activity("online",false);cancelPoll();controls();say("Offline. Single-player games remain available.");});
 window.addEventListener("abe-game-profile-changing",e=>{clearRooms();if(owner&&e.detail?.to===owner)return;reset();say("ERP account changed. Create or resume a room again.");});
 window.addEventListener("abe-game-records",()=>{const s=R.snapshot();if(!s.linked)return;if(owner&&R.owner()!==owner){reset();clearRooms();say("ERP account changed. Create or resume a room again.");}if(listedProfile!==R.owner()&&!listBusy)refreshRooms(true);});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){A.activity("online",false);cancelPoll();stopAnimation();}else if(current&&lobbyVisible()){startAnimation();refresh();}});
-window.addEventListener("abe-zone-section",e=>{if(e.detail?.section!=="online-lobby"){A.activity("online",false);cancelPoll();stopAnimation();return;}refreshRooms(true);if(current){paint();if(live())refresh();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){A.activity("online",false);cancelPoll();stopAnimation();ludoAnim=null;}else if(current&&lobbyVisible()){startAnimation();refresh();}});
+window.addEventListener("abe-zone-section",e=>{if(e.detail?.section!=="online-lobby"){A.activity("online",false);cancelPoll();stopAnimation();ludoAnim=null;return;}refreshRooms(true);if(current){paint();if(live())refresh();}});
 window.addEventListener("pagehide",()=>{A.activity("online",false);cancelPoll();stopAnimation();});
 window.addEventListener("pageshow",()=>{if(current&&!document.hidden){startAnimation();refresh();}});
 controls();if(!navigator.onLine)say("Offline. Connect to ERP to play with another user.");else if(R.snapshot().linked)refreshRooms(true);

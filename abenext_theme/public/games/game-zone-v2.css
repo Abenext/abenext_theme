@@ -642,3 +642,40 @@ html[data-appearance][data-theme] .arena .stats>div{background:var(--panel);bord
 /* The existing player ID rule has higher specificity than generic pills. */
 html[data-appearance][data-theme] .top .top-actions #player{color:#fff}
 html[data-appearance][data-theme] .primary:hover{background:var(--strong);color:var(--on-strong);box-shadow:0 0 0 2px var(--accent)}
+
+/* v21: an explicit Ludo action strip and accessible offline game guides. */
+@media(min-width:1001px){.dashboard-nav.section-nav{grid-template-columns:repeat(7,minmax(0,1fr))}}
+#cover-online[hidden],.ludo-controls[hidden]{display:none!important}
+#cover-online{margin-top:5px;min-height:40px}
+.ludo-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ludo-turn-info{flex:1 1 230px;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.ludo-turn-info strong{font-size:14px;line-height:1.35;color:var(--ink)}
+.ludo-turn-info small{font-size:12px;color:var(--muted);line-height:1.35}
+.ludo-token-buttons{display:flex;gap:5px;flex-wrap:wrap}
+.ludo-token-buttons button:not(:disabled){color:var(--ink);background:color-mix(in srgb,#eac34f 24%,var(--panel));border-color:#c89426;box-shadow:0 0 0 1px #d9ab4144}
+.ludo-controls button:disabled{opacity:.48;cursor:not-allowed}
+.ludo-controls .ludo-roll,.arena .controls .ludo-controls button{min-height:40px;font-size:13px;padding:8px 11px;white-space:nowrap}
+.arena[data-game="ludo"] .controls{flex-wrap:wrap;gap:6px}
+.arena[data-game="ludo"] .ludo-controls{flex:1 1 500px}
+.arena[data-game="ludo"] #game-status{display:none}
+#room-ludo-panel{max-width:1000px;margin:6px auto}
+.help-intro{padding:12px 0;border-bottom:1px solid var(--line)}
+.help-intro h3,.help-subhead{font-size:17px;margin:8px 0 12px}
+.help-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.help-options>div{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.help-options h3{font-size:14px;margin:0 0 6px}.help-options p{font-size:12px;line-height:1.6;color:var(--muted)}
+.help-games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+.help-game{border:1px solid var(--line);border-radius:9px;background:var(--bg);overflow:hidden}
+.help-game summary{cursor:pointer;padding:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.help-game summary::before{content:"+";color:var(--accent);font-weight:800}
+.help-game[open] summary::before{content:"−"}
+.help-game summary strong{flex:1;font-size:15px}.help-game summary small{color:var(--muted);font-size:11px}
+.help-game[open] summary{border-bottom:1px solid var(--line);background:var(--panel)}
+.help-body{padding:12px 16px;line-height:1.6;font-size:14px;color:var(--ink)}
+.help-body h3{font-size:15px;margin:12px 0 4px}.help-body p{margin:0 0 7px}.help-body ol{padding-left:23px;margin:5px 0 10px}.help-body li{margin:6px 0}.help-mode{font-size:12px;font-weight:700;color:var(--accent)}
+.arcade-help-dialog{width:min(650px,calc(100% - 28px));max-height:85dvh;overflow:auto;position:fixed;margin:auto;inset:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;z-index:10000;box-shadow:0 18px 70px #0008}
+.arcade-help-dialog::backdrop{background:#050b18aa}
+.help-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;padding:13px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}
+.help-dialog-head h2{font-size:18px;margin:0}.help-dialog-head button{flex-shrink:0;min-height:36px}
+@media(max-width:760px){.help-options,.help-games{grid-template-columns:1fr}.ludo-turn-info{flex-basis:100%}.ludo-controls{gap:6px;padding:7px}.ludo-token-buttons{flex:1;justify-content:flex-start}.arena .controls .ludo-controls button{min-height:35px;font-size:11px;padding:5px 8px}}
+@media(max-height:490px) and (orientation:landscape){.arena[data-game="ludo"] .ludo-controls{padding:4px;gap:4px}.arena[data-game="ludo"] .ludo-turn-info strong{font-size:11px}.arena[data-game="ludo"] .ludo-turn-info small{display:none}.arena .controls .ludo-controls button{min-height:29px;padding:4px 7px}}
