@@ -13,6 +13,7 @@ from abenext_theme.game_zone import _user, profile_key, DT as ROUND_DT
 from abenext_theme import game_room_rules as rules
 
 DT = "Abenext Game Room"
+ONLINE_GAMES = ("tic", "ludo", "chess")
 FIELDS = ("name", "game", "player_one", "player_two", "status", "board_json", "revision", "expires_at", "creation")
 
 
@@ -42,14 +43,21 @@ def _expired(room):
     return get_datetime(room.expires_at) <= now_datetime()
 
 
+def _display_name(user):
+    if not user:
+        return None
+    return (frappe.db.get_value("User", user, "full_name") or "Player " + profile_key(user)[:8].upper())[:120]
+
+
 def _view(room, user):
     seat = _seat(room, user)
     status = "Expired" if _expired(room) and room.status in ("Waiting", "Playing") else room.status
+    other = room.player_two if seat == 1 else room.player_one
     return {"code": room.name, "game": room.game, "seat": seat,
             "status": status, "revision": int(room.revision or 0),
             "board": json.loads(room.board_json),
-            "opponent": ("Player " + profile_key(room.player_two if seat == 1 else room.player_one)[:8].upper())
-            if room.player_two else None}
+            "opponent": _display_name(other), "you": _display_name(user),
+            "profile": profile_key(user)}
 
 
 def _update(room, **values):
@@ -69,6 +77,8 @@ def _record(room, board):
     for seat, user in ((1, room.player_one), (2, room.player_two)):
         outcome = "draw" if winner == 0 else "won" if winner == seat else "lost"
         score = (100 if outcome == "won" else 30 if outcome == "draw" else 0)
+        if room.game == "chess":
+            score = 500 if outcome == "won" else 50 if outcome == "draw" else 0
         if room.game == "ludo":
             score = sum(max(0, p+1) for p in board["tokens"][seat-1]) + (100 if outcome == "won" else 0)
         key = hashlib.sha256(("room:" + room.name + ":" + str(seat)).encode()).hexdigest()
@@ -85,16 +95,20 @@ def _record(room, board):
 @frappe.whitelist(methods=["POST"])
 def create(game):
     user = _user()
-    if game not in ("tic", "ludo"):
+    if game not in ONLINE_GAMES:
         frappe.throw("This game is not available for online rooms.")
     # Serialize creation for each user and limit room churn.
     frappe.db.sql("select name from `tabUser` where name=%s for update", (user,))
     now = now_datetime()
     if frappe.db.count(DT, {"player_one": user, "creation": [">=", now-timedelta(days=1)]}) >= 30:
         frappe.throw("Daily room limit reached. Join an existing room instead.")
+    try:
+        board = rules.initial(game)
+    except ValueError as exc:
+        frappe.throw(str(exc))
     code = secrets.token_hex(6).upper()
     doc = frappe.get_doc({"doctype": DT, "name": code, "game": game, "player_one": user,
-                          "status": "Waiting", "board_json": json.dumps(rules.initial(game)),
+                          "status": "Waiting", "board_json": json.dumps(board),
                           "revision": 0, "expires_at": now+timedelta(hours=12)})
     doc.insert(ignore_permissions=True, set_name=code)
     return _view(_room(code), user)
@@ -151,8 +165,26 @@ def leave(code):
     elif not _expired(room) and room.status == "Playing":
         board = json.loads(room.board_json)
         board["winner"] = 3-seat
+        if room.game == "chess":
+            board["reason"] = "resignation"
         if room.game == "ludo":
             board["phase"] = "over"
         _update(room, status="Finished", board_json=json.dumps(board))
         _record(room, board)
     return _view(room, user)
+
+
+@frappe.whitelist(methods=["GET"])
+def my_rooms():
+    """Only the current user's unexpired, non-finished rooms."""
+    user = _user()
+    sql = ("select " + ", ".join(FIELDS) + " from `tabAbenext Game Room`"
+           " where (player_one=%s or player_two=%s)"
+           " and status in ('Waiting','Playing') and expires_at > %s"
+           " order by modified desc limit 20")
+    rows = frappe.db.sql(sql, (user, user, now_datetime()), as_dict=True)
+    return {"profile": profile_key(user), "rooms": [
+        {"code": row.name, "game": row.game, "status": row.status,
+         "opponent": _display_name(row.player_two if row.player_one == user else row.player_one),
+         "your_turn": bool(row.status == "Playing" and json.loads(row.board_json).get("turn") == _seat(row, user))}
+        for row in rows]}

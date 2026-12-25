@@ -385,3 +385,19 @@ html[data-appearance="light"] .games.premium-library .game-card{background:linea
 @media(max-width:1080px){.games.premium-library{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:790px){.games.premium-library{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.room-entry{grid-template-columns:1fr}.library-heading h2{font-size:22px}.games.premium-library .game-card strong{font-size:13px}}
 @media(max-width:400px){.games.premium-library{gap:6px}.games.premium-library .game-card,.games.premium-library .game-card:has(.art.has-preview){padding:5px;gap:6px}.games.premium-library .game-card .go{padding:5px 6px;font-size:10px}.games.premium-library .game-card small{font-size:9px}}
+
+/* Online match v14: private match recovery, player names and chess controls. */
+.games.premium-library .game-card[data-game="chess"] .art{outline:1px solid #7cc8ed80;outline-offset:-1px}
+.room-resume{margin:0 0 10px}
+.room-resume>p{font-size:11px;margin-top:7px}
+.room-list-count{color:var(--muted);font-weight:500;margin-left:4px}
+.room-play-settings{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.room-play-settings label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:650}
+.room-play-settings select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-height:35px;max-width:180px}
+#room-live-status{font-size:13px;flex:1 1 180px;text-align:right;color:var(--ink)}
+.room-danger{border-color:#c2656d80}
+#room-match:fullscreen{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%;height:100%;padding:10px;background:var(--bg);color:var(--ink);overflow:auto;margin:0;border:0}
+#room-match:fullscreen .room-match-head,#room-match:fullscreen .room-play-settings{width:100%;flex:0 0 auto}
+#room-match:fullscreen #room-board{width:min(100%,calc((100vh - 165px) * 1.5));height:auto;flex:0 0 auto;max-width:100%;margin:4px auto}
+#room-match:fullscreen #room-actions{flex:0 0 auto}
+@media(max-width:760px){.room-code-actions{gap:4px}.room-code-actions button{font-size:11px;padding:7px}.room-play-settings{gap:7px}#room-live-status{text-align:left;flex-basis:100%}#room-match:fullscreen #room-board{width:min(100%,calc((100vh - 220px) * 1.5))}}

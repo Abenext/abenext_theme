@@ -57,7 +57,48 @@ function drawLudo(c,b,k="classic",you=1){const neo=k==="neon",royal=k==="royal",
 }
 function hit(id,b,x,y){if(id==="tic"){const a=Math.floor((x-210)/100),z=Math.floor((y-87)/100);return a>=0&&a<3&&z>=0&&z<3?{type:"move",index:z*3+a}:null;}if(id==="ludo"){if(b.phase==="roll")return x>=590&&x<=705&&y>=168&&y<=290?{type:"roll"}:null;const t=b.turn-1;let best=Infinity,choice=-1;for(const i of ludoValid(b)){const [X,Y]=tokenXY(t,b.tokens[t][i],i),d=Math.hypot(X-x,Y-y);if(d<best){best=d;choice=i;}}return best<19?{type:"move",index:choice}:null;}return null;}
 const glyph={w:{k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},b:{k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}};
-function drawChess(c,s,k){const neo=k==="neon",m=k==="marble",light=neo?"#3d7499":m?"#e6e4dc":"#e7c99a",dark=neo?"#17274d":m?"#717e86":"#93644b";background(c,W,neo?"#091027":"#26313a",neo?"#2c1754":"#493b30");rect(c,143,23,434,434,5,neo?"#3b6691":m?"#a6abb0":"#725139","#d2c8ae");const g=s.game,board=g.board();const targets=s.selected?g.moves({square:s.selected,verbose:true}).map(a=>a.to):[];for(let y=0;y<8;y++)for(let x=0;x<8;x++){const X=150+x*52.5,Y=30+y*52.5,sq="abcdefgh"[x]+(8-y);rect(c,X,Y,52.5,52.5,0,(x+y)%2?dark:light);if(s.selected===sq)rect(c,X+2,Y+2,48.5,48.5,2,"#e9bf5370","#ffe687");if(targets.includes(sq))ellipse(c,X+26,Y+26,7,7,"#4ad19499");const p=board[y][x];if(p){c.save();c.font="43px 'DejaVu Sans','Segoe UI Symbol','Arial Unicode MS',serif";c.textAlign="center";c.textBaseline="middle";c.lineWidth=1.4;c.strokeStyle=p.color==="w"?"#26333b":"#e6e4da";c.fillStyle=p.color==="w"?"#fff5de":neo?"#121c32":"#252c31";c.strokeText(glyph[p.color][p.type],X+26,Y+27);c.fillText(glyph[p.color][p.type],X+26,Y+27);c.restore();}}for(let i=0;i<8;i++){txt(c,176+i*52.5,469,"abcdefgh"[i],10,"#ddd");txt(c,137,60+i*52.5,String(8-i),10,"#ddd");}txt(c,74,65,"CHESS",14);txt(c,74,86,"LEVEL "+s.level,10,"#b4c6d6");txt(c,646,65,s.over?(s.won?"YOU WIN":s.draw?"DRAW":"CHECKMATE"):g.turn()==="w"?"YOUR TURN":"CPU TURN",12);if(g.in_check())txt(c,646,88,"CHECK",11,"#ffd387");}
+// Keep the player's own side nearest the bottom in online games.
+function chessSquare(x,y,seat=1){
+ const file=Math.floor((x-150)/52.5),rank=Math.floor((y-30)/52.5);
+ if(file<0||file>7||rank<0||rank>7)return null;
+ return "abcdefgh"[seat===1?file:7-file]+(seat===1?8-rank:rank+1);
+}
+function drawChess(c,s,k,seat=1,online=false){
+ const neo=k==="neon",m=k==="marble",light=neo?"#3d7499":m?"#e6e4dc":"#e7c99a",dark=neo?"#17274d":m?"#717e86":"#93644b";
+ background(c,W,neo?"#091027":"#26313a",neo?"#2c1754":"#493b30");
+ rect(c,143,23,434,434,5,neo?"#3b6691":m?"#a6abb0":"#725139","#d2c8ae");
+ const g=s.game,board=g.board(),my=seat===1?"w":"b";
+ const targets=s.selected&&g.turn()===my&&!s.over?g.moves({square:s.selected,verbose:true}).map(a=>a.to):[];
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+  const X=150+x*52.5,Y=30+y*52.5,fx=seat===1?x:7-x,fy=seat===1?y:7-y,sq="abcdefgh"[fx]+(8-fy);
+  rect(c,X,Y,52.5,52.5,0,(x+y)%2?dark:light);
+  if(s.last?.includes(sq))rect(c,X+1,Y+1,50.5,50.5,1,"#e3ba5a44");
+  if(s.selected===sq)rect(c,X+2,Y+2,48.5,48.5,2,"#e9bf5370","#ffe687");
+  const p=board[fy][fx];
+  if(p){
+   c.save();c.font="43px 'DejaVu Sans','Segoe UI Symbol','Arial Unicode MS',serif";c.textAlign="center";c.textBaseline="middle";
+   c.lineWidth=1.4;c.strokeStyle=p.color==="w"?"#26333b":"#e6e4da";c.fillStyle=p.color==="w"?"#fff5de":neo?"#121c32":"#252c31";
+   c.strokeText(glyph[p.color][p.type],X+26,Y+27);c.fillText(glyph[p.color][p.type],X+26,Y+27);c.restore();
+  }
+  if(targets.includes(sq)){if(p){c.beginPath();c.arc(X+26,Y+26,21,0,TAU);c.strokeStyle="#5de0a5";c.lineWidth=3;c.stroke();}else ellipse(c,X+26,Y+26,7,7,"#4ad19499");}
+ }
+ for(let i=0;i<8;i++){txt(c,176+i*52.5,469,"abcdefgh"[seat===1?i:7-i],10,"#ddd");txt(c,137,60+i*52.5,String(seat===1?8-i:i+1),10,"#ddd");}
+ txt(c,74,65,"CHESS",14);txt(c,74,86,online?(seat===1?"YOU: WHITE":"YOU: BLACK"):"LEVEL "+s.level,10,"#b4c6d6");
+ txt(c,646,65,s.over?(s.won?"YOU WIN":s.draw?"DRAW":online?"YOU LOST":"CHECKMATE"):g.turn()===my?"YOUR TURN":online?"OPPONENT":"CPU TURN",12);
+ if(g.in_check()&&!s.over)txt(c,646,88,"CHECK",11,"#ffd387");
+}
+function onlineChessClick(b,seat,selected,x,y,promotion="q"){
+ if(!b||b.winner!==null||b.turn!==seat)return {selected:null,action:null};
+ const g=new root.Chess(b.fen),my=seat===1?"w":"b",sq=chessSquare(x,y,seat);
+ if(!sq)return {selected:null,action:null};
+ const p=g.get(sq);
+ if(p?.color===my)return {selected:sq,action:null};
+ if(!selected)return {selected:null,action:null};
+ const options=g.moves({square:selected,verbose:true}).filter(m=>m.to===sq);
+ const move=options.find(m=>!m.promotion||m.promotion===promotion)||options.find(m=>m.promotion==="q");
+ if(!move)return {selected:null,action:null};
+ return {selected:null,action:{type:"move",uci:move.from+move.to+(move.promotion||"")}};
+}
 function drawRunner(c,s,k){const w=s.w,desert=k==="desert",sun=k==="sunset",horizon=144,mid=w/2,road=360;const sky=desert?["#ffe0ac","#f5a45c"]:sun?["#472955","#ff985f"]:["#1c185c","#e751b2"];background(c,w,sky[0],sky[1]);glow(c,mid+120,115,100,desert?"#fff1ab88":"#ffba8f88");ellipse(c,mid+120,115,36,36,desert?"#fff4cf":"#ffb89e");
  const rng=n=>{let a=n;return ()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296;};};const r=rng(2481);
  for(let side of [-1,1]){for(let i=0;i<20;i++){const z=i/20,x=mid+side*(48+z*w*.56),height=30+r()*110*(.35+z),width=14+z*48;if(desert){poly(c,[[x-width,horizon],[x,horizon-height*.57],[x+width*1.2,horizon]],i%2?"#b97b54":"#d39c61");}else{rect(c,x-width/2,horizon-height,width,height,0,i%3===0?"#38416c":sun?"#694356":"#303268");for(let j=0;j<5;j++)rect(c,x-width/2+4,horizon-height+7+j*13,Math.max(2,width-8),3,0,i%3?"#eaa9a04f":"#71d9f577");}}}
@@ -67,6 +108,13 @@ function drawRunner(c,s,k){const w=s.w,desert=k==="desert",sun=k==="sunset",hori
  for(const a of s.objects.slice().sort((a,b)=>b.z-a.z)){const [x,y,p]=project(a.lane,a.z);if(a.type==="coin"){glow(c,x,y-22*p,22*p,"#ffdf6688");ellipse(c,x,y-24*p,14*p,18*p,"#f7ba3c","#fff0a1");ellipse(c,x,y-24*p,9*p,13*p,"#db8f29","#fce7a2");}else{ellipse(c,x,y+5*p,42*p,9*p,"#0005");rect(c,x-43*p,y-43*p,86*p,43*p,4*p,grad(c,x,y-43*p,x,y,[[0,"#fef3e5"],[1,"#9da6b0"]]),"#d9dce5");for(let q=-1;q<2;q++)poly(c,[[x+(q*26-11)*p,y-42*p],[x+(q*26+4)*p,y-42*p],[x+(q*26-7)*p,y-3*p],[x+(q*26-22)*p,y-3*p]],"#ed663b");}}
  const [x,y]=project(s.x,.04),yy=y-s.jump,walk=Math.sin(s.elapsed*13)*15;ellipse(c,x,y+8,26,8,"#0006");const limb=(a,b,X,Y,col,n)=>{c.save();c.lineCap="round";line(c,a,b,X,Y,col,n);c.restore();};limb(x-8,yy-39,x-15+walk*.5,yy-8,"#b16f45",12);limb(x+8,yy-39,x+14-walk*.5,yy-4,"#d98e56",12);limb(x-16+walk*.5,yy-7,x-8+walk*.5,yy,"#dce8f4",10);limb(x+14-walk*.5,yy-3,x+19-walk*.5,yy+2,"#dce8f4",10);rect(c,x-18,yy-78,36,45,11,grad(c,x-16,yy-70,x+16,yy-37,[[0,"#71e0ed"],[.4,"#258fb4"],[1,"#16446f"]]));limb(x-17,yy-69,x-27-walk*.2,yy-43,"#d58d5d",11);limb(x+17,yy-69,x+25+walk*.2,yy-47,"#b97850",11);ellipse(c,x,yy-91,14,16,grad(c,x-11,yy-105,x+10,yy-78,[[0,"#ffda9b"],[1,"#a66a44"]]));ellipse(c,x,yy-99,13,6,"#3d3037");txt(c,22,25,"DISTANCE  "+Math.floor(s.distance),12,"#fff","left");txt(c,w-22,25,"COINS  "+s.coins,12,"#ffe19e","right");}
 function draw(id,k,c,s){if(id==="tic")drawTic(c,s.game,k);else if(id==="ludo")drawLudo(c,s.game,k);else if(id==="chess")drawChess(c,s,k);else if(id==="runner")drawRunner(c,s,k);}
-function drawOnline(id,c,b,seat){if(id==="tic")drawTic(c,b,"classic",seat);else if(id==="ludo")drawLudo(c,b,"classic",seat);}
-root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid});
+function drawOnline(id,c,b,seat,selected=null,skin="classic"){
+ if(id==="tic")drawTic(c,b,skin,seat);
+ else if(id==="ludo")drawLudo(c,b,skin,seat);
+ else if(id==="chess"){
+  const last=typeof b.last_uci==="string"?[b.last_uci.slice(0,2),b.last_uci.slice(2,4)]:[];
+  drawChess(c,{game:new root.Chess(b.fen),selected,last,over:b.winner!==null,won:b.winner===seat,draw:b.winner===0},skin,seat,true);
+ }
+}
+root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid});
 })(typeof window!=="undefined"?window:globalThis);

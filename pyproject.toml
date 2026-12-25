@@ -8,6 +8,7 @@ requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
+    "chess==1.11.2", # Server-side legal chess moves (GPL-3.0-or-later).
     # "frappe~=15.0.0" # Installed and managed by bench.
 ]
 

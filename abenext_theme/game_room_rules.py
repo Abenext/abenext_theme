@@ -3,7 +3,63 @@ SAFE = {0, 8, 13, 21, 26, 34, 39, 47}
 LINES = ((0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6))
 
 
+
+# Keep imports lazy so an optional dependency failure does not break existing
+# Ludo or Tic-Tac-Toe rooms on a server awaiting the dependency install.
+def _chess():
+    try:
+        import chess
+    except ImportError as exc:
+        raise ValueError("Online Chess requires the chess==1.11.2 server dependency.") from exc
+    return chess
+
+
+def _chess_initial():
+    g = _chess().Board()
+    return {"fen": g.fen(), "moves": [], "turn": 1, "winner": None, "reason": ""}
+
+
+def _chess_apply(b, seat, action):
+    chess = _chess()
+    uci = action.get("uci")
+    if action.get("type") != "move" or not isinstance(uci, str) or not 4 <= len(uci) <= 5:
+        raise ValueError("Invalid chess move")
+    history = b["moves"]
+    if not isinstance(history, list) or len(history) >= 1000:
+        raise ValueError("Chess move limit reached")
+    # Replay server-stored UCI history for correct repetition and castling rights.
+    g = chess.Board()
+    for item in history:
+        g.push_uci(item)
+    if g.fen() != b["fen"] or (1 if g.turn else 2) != seat:
+        raise ValueError("Chess position is out of sync")
+    move = chess.Move.from_uci(uci)
+    if move not in g.legal_moves:
+        raise ValueError("Illegal chess move")
+    san = g.san(move)
+    g.push(move)
+    history.append(move.uci())
+    b["fen"] = g.fen()
+    b["turn"] = 1 if g.turn else 2
+    b["last_move"] = san
+    b["last_uci"] = move.uci()
+    # Automatic draws in this casual mode after actual threefold repetition
+    # or fifty moves; official claim-based procedure is intentionally omitted.
+    outcome = g.outcome(claim_draw=False)
+    if outcome is not None:
+        b["winner"] = 0 if outcome.winner is None else 1 if outcome.winner else 2
+        b["reason"] = outcome.termination.name.replace("_", " ").lower()
+    elif g.is_repetition(3):
+        b["winner"], b["reason"] = 0, "threefold repetition"
+    elif g.is_fifty_moves():
+        b["winner"], b["reason"] = 0, "fifty-move rule"
+    elif len(history) >= 1000:
+        b["winner"], b["reason"] = 0, "casual move limit"
+
+
 def initial(game):
+    if game == "chess":
+        return _chess_initial()
     if game == "tic":
         return {"board": [0]*9, "turn": 1, "winner": None}
     if game == "ludo":
@@ -22,6 +78,8 @@ def apply(game, b, seat, action, roll):
         raise ValueError("Not your turn")
     if not isinstance(action, dict):
         raise ValueError("Invalid action")
+    if game == "chess":
+        return _chess_apply(b, seat, action)
     kind, i = action.get("type"), action.get("index")
     if game == "tic":
         if kind != "move" or type(i) is not int or not 0 <= i < 9 or b["board"][i]:
