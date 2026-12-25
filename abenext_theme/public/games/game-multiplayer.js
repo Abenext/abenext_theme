@@ -48,6 +48,17 @@ function setupStyle(){
  const key=owner+":"+current.game;
  if(el.dataset.roomStyle!==key){el.replaceChildren();for(const [value,label] of S.options(current.game)){const o=document.createElement("option");o.value=value;o.textContent=label;el.append(o);}el.dataset.roomStyle=key;el.value=styleValue();}
 }
+function chessRoomPhase(){return !navigator.onLine?"offline":current?.status==="Playing"?"running":current?.status==="Waiting"?"waiting":current?.status==="Finished"?"over":"ready";}
+function syncChessRoom(){
+ const panel=$("room-chess-panel"),shown=current?.game==="chess";panel.hidden=!shown;
+ if(!shown)return;
+ const b=current.board,phase=chessRoomPhase(),v=N.chessTurnView(b.turn===1?"w":"b",current.seat,phase,b.last_move||"",false,phase==="over"?(b.winner===0?"Draw":b.winner===current.seat?"You won!":"Opponent won"):"");
+ panel.dataset.turn=v.turn;
+ const label=(side)=>side===current.seat?"You":"Opponent";
+ for(const [id,value] of [["room-chess-white","White · "+label(1)],["room-chess-black","Black · "+label(2)],["room-chess-white-state",v.white],["room-chess-black-state",v.black],["room-chess-turn",v.title],["room-chess-last",busy?"Waiting for server…":v.note]]){
+  if($(id).textContent!==value)$(id).textContent=value;
+ }
+}
 function controls(){
  const active=live(),yourTurn=turn();
  $("room-create").disabled=busy||active||!navigator.onLine;
@@ -67,6 +78,7 @@ function controls(){
  const isLudo=current?.game==="ludo",panel=$("room-ludo-panel");panel.hidden=!isLudo;
  if($("room-match").dataset.game!==(current?.game||""))canvas.style.cursor="";
  $("room-match").dataset.game=current?.game||"";
+ syncChessRoom();
  if(isLudo){
   const b=current.board,enabled=yourTurn&&!busy&&navigator.onLine&&lobbyVisible();
   const actor=ludoAnim?.seat||b.turn,turn=(current.status==="Playing"&&b.winner===null||!!ludoAnim)?(actor===1?"blue":"red"):"neutral";
@@ -92,7 +104,7 @@ function paintBoard(){
    let b=L.interpolate(current.game,previous,current.board,Math.min(1,Math.max(0,age/180)));
    if(actionActive()&&(!navigator.onLine||age>2200))b={...b,phase:"paused"};
    L.draw(current.game,ctx,b,current.seat,skin,serverAt+Math.max(0,age)/1000);
-  }else N.drawOnline(current.game,ctx,current.board,current.seat,selected,skin,ludoAnim);
+  }else N.drawOnline(current.game,ctx,current.board,current.seat,selected,skin,ludoAnim,current.game==="chess"?chessRoomPhase():"running");
  }finally{ctx.restore();}
 }
 function stopAnimation(){if(animation)window.cancelAnimationFrame(animation);animation=0;}

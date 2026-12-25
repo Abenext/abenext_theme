@@ -115,12 +115,12 @@ function ludoStep(s,dt){
  }
 }
 
-function chess(level=1){return {level,score:0,over:false,won:false,draw:false,game:new root.Chess(),selected:null,wait:.35};}
+function chess(level=1){return {level,score:0,over:false,won:false,draw:false,game:new root.Chess(),selected:null,last:[],lastMove:"",wait:.35};}
 function checkChess(s){if(!s.game.game_over())return;s.over=true;s.draw=!s.game.in_checkmate();s.won=!s.draw&&s.game.turn()==="b";if(s.won)s.score+=500;else if(s.draw)s.score+=50;}
 const pieceValue={p:100,n:320,b:330,r:500,q:900,k:0};
 function chessEval(g){let v=0;for(const row of g.board())for(const p of row)if(p)v+=(p.color==="b"?1:-1)*pieceValue[p.type];return v;}
-function chessClick(s,x,y){if(s.over||s.game.turn()!=="w")return;const file=Math.floor((x-150)/52.5),rank=Math.floor((y-30)/52.5);if(file<0||file>7||rank<0||rank>7)return;const sq="abcdefgh"[file]+(8-rank),p=s.game.get(sq);if(p?.color==="w"){s.selected=sq;return;}if(!s.selected)return;const m=s.game.move({from:s.selected,to:sq,promotion:"q"});if(m){if(m.captured)s.score+=Math.floor(pieceValue[m.captured]/10);s.selected=null;s.wait=.4;checkChess(s);}else s.selected=null;}
-function chessStep(s,dt){if(s.over||s.game.turn()!=="b")return;s.wait-=dt;if(s.wait>0)return;const g=s.game,moves=g.moves({verbose:true});if(!moves.length){checkChess(s);return;}let best=-Infinity,choices=[];for(const m of moves){g.move(m);let v=chessEval(g)+(g.in_checkmate()?100000:0)+(g.in_check()?12:0)+Math.random()*Math.max(1,70-s.level*6);if(s.level>=6&&!g.game_over()){let worst=Infinity;const reply=g.moves({verbose:true});for(const a of reply){g.move(a);worst=Math.min(worst,chessEval(g)-(g.in_checkmate()?100000:0));g.undo();}if(worst!==Infinity)v=worst;}g.undo();if(v>best){best=v;choices=[m];}else if(v===best)choices.push(m);}g.move(choices[Math.floor(Math.random()*choices.length)]);checkChess(s);}
+function chessClick(s,x,y){if(s.over||s.game.turn()!=="w")return;const file=Math.floor((x-150)/52.5),rank=Math.floor((y-30)/52.5);if(file<0||file>7||rank<0||rank>7)return;const sq="abcdefgh"[file]+(8-rank),p=s.game.get(sq);if(p?.color==="w"){s.selected=sq;return;}if(!s.selected)return;const m=s.game.move({from:s.selected,to:sq,promotion:"q"});if(m){if(m.captured)s.score+=Math.floor(pieceValue[m.captured]/10);s.selected=null;s.last=[m.from,m.to];s.lastMove=m.san;s.wait=.9;checkChess(s);}else s.selected=null;}
+function chessStep(s,dt){if(s.over||s.game.turn()!=="b")return;s.wait-=dt;if(s.wait>0)return;const g=s.game,moves=g.moves({verbose:true});if(!moves.length){checkChess(s);return;}let best=-Infinity,choices=[];for(const m of moves){g.move(m);let v=chessEval(g)+(g.in_checkmate()?100000:0)+(g.in_check()?12:0)+Math.random()*Math.max(1,70-s.level*6);if(s.level>=6&&!g.game_over()){let worst=Infinity;const reply=g.moves({verbose:true});for(const a of reply){g.move(a);worst=Math.min(worst,chessEval(g)-(g.in_checkmate()?100000:0));g.undo();}if(worst!==Infinity)v=worst;}g.undo();if(v>best){best=v;choices=[m];}else if(v===best)choices.push(m);}const chosen=g.move(choices[Math.floor(Math.random()*choices.length)]);if(chosen){s.last=[chosen.from,chosen.to];s.lastMove=chosen.san;}checkChess(s);}
 function runner(level=1,w=720){return {w:clamp(Math.round(w)||720,600,1600),level,score:0,over:false,won:false,lane:1,x:1,jump:0,vy:0,elapsed:0,distance:0,spawn:.3,objects:[],coins:0,startLevel:level};}
 function runnerJump(s){if(s.jump<=0){s.jump=1;s.vy=300;}}
 function runnerClick(s,x,y,down){if(s.over)return;s.lane=clamp(Math.round((x/s.w)*3-.5),0,2);if(down)runnerJump(s);}
@@ -360,8 +360,8 @@ function drawChessPiece(c,p,x,y,size,skin){
 }
 function chessSquareArt(c,x,y,w,light,skin,row,col){
  const neo=skin==="neon",marble=skin==="marble",wood=!neo&&!marble;
- const base=neo?(light?"#486e8e":"#1d314a"):marble?(light?"#f2f1e9":"#728089"):(light?"#e7cca0":"#92643e");
- rect(c,x,y,w,w,0,wood?grad(c,x,y,x+w,y+w,[[0,light?"#f3deb8":"#a4784f"],[.55,base],[1,light?"#d7b78a":"#795034"]]):base);
+ const base=neo?(light?"#486e8e":"#1d314a"):marble?(light?"#e6e5de":"#68747c"):(light?"#d9bd92":"#886042");
+ rect(c,x,y,w,w,0,wood?grad(c,x,y,x+w,y+w,[[0,light?"#e7cfa8":"#9a704d"],[.55,base],[1,light?"#ceb187":"#704a30"]]):base);
  if(neo)return;
  // Deterministic subtle grain; clipped to each square and stable across frames.
  c.save();c.beginPath();c.rect(x,y,w,w);c.clip();
@@ -369,7 +369,7 @@ function chessSquareArt(c,x,y,w,light,skin,row,col){
  for(let i=0;i<(wood?9:3);i++){
   const t=rand()*w,drift=(rand()-.5)*9;
   c.beginPath();c.moveTo(x+t,y);c.bezierCurveTo(x+t+drift,y+w*.3,x+t-drift,y+w*.7,x+t+drift*.3,y+w);
-  c.strokeStyle=wood?(light?(i%2?"#fff7df42":"#86501d18"):(i%2?"#eac99b25":"#42200e24")):(light?"#858b8920":"#cbd5df22");
+  c.strokeStyle=wood?(light?(i%2?"#fff7df24":"#86501d13"):(i%2?"#eac99b1a":"#42200e1c")):(light?"#858b8920":"#cbd5df22");
   c.lineWidth=.45+rand()*1.4;c.stroke();
  }
  c.restore();
@@ -384,21 +384,40 @@ function drawChess(c,s,k,seat=1,online=false){
  const neo=k==="neon",m=k==="marble";
  background(c,W,neo?"#091027":"#26313a",neo?"#2c1754":"#493b30");
  rect(c,140,23,440,440,8,"#0005");rect(c,143,23,434,434,5,neo?"#3b6691":m?"#a6abb0":grad(c,143,23,577,457,[[0,"#bd9058"],[.45,"#614122"],[1,"#a97c4a"]]),"#e4d0a8");
- const g=s.game,board=g.board(),my=seat===1?"w":"b";
- const targets=s.selected&&g.turn()===my&&!s.over?g.moves({square:s.selected,verbose:true}).map(a=>a.to):[];
+ const g=s.game,board=g.board(),my=seat===1?"w":"b",active=s.over||s.viewPhase&&s.viewPhase!=="running"?null:g.turn();
+ const targets=s.selected&&active===my&&!s.over?g.moves({square:s.selected,verbose:true}).map(a=>a.to):[];
  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
   const X=150+x*52.5,Y=30+y*52.5,fx=seat===1?x:7-x,fy=seat===1?y:7-y,sq="abcdefgh"[fx]+(8-fy);
   chessSquareArt(c,X,Y,52.5,(x+y)%2===0,k,y,x);
-  if(s.last?.includes(sq))rect(c,X+1,Y+1,50.5,50.5,1,"#e3ba5a44");
+  if(s.last?.includes(sq))rect(c,X+1,Y+1,50.5,50.5,1,"#e9bb4b50","#e7c35c");
   if(s.selected===sq)rect(c,X+2,Y+2,48.5,48.5,2,"#e9bf5370","#ffe687");
   const p=board[fy][fx];
+  if(p?.type==="k"&&p.color===g.turn()&&g.in_check()&&!s.over)rect(c,X+1,Y+1,50.5,50.5,2,"#e3404160","#ff7772");
   if(p)drawChessPiece(c,p,X+26.25,Y+26.25,49,k);
   if(targets.includes(sq)){if(p){c.beginPath();c.arc(X+26,Y+26,21,0,TAU);c.strokeStyle="#5de0a5";c.lineWidth=3;c.stroke();}else ellipse(c,X+26,Y+26,7,7,"#4ad19499");}
  }
  for(let i=0;i<8;i++){txt(c,176+i*52.5,469,"abcdefgh"[seat===1?i:7-i],10,"#ddd");txt(c,137,60+i*52.5,String(seat===1?8-i:i+1),10,"#ddd");}
- txt(c,74,65,"CHESS",14);txt(c,74,86,online?(seat===1?"YOU: WHITE":"YOU: BLACK"):"LEVEL "+s.level,10,"#b4c6d6");
- txt(c,646,65,s.over?(s.won?"YOU WIN":s.draw?"DRAW":online?"YOU LOST":"CHECKMATE"):g.turn()===my?"YOUR TURN":online?"OPPONENT":"CPU TURN",12);
- if(g.in_check()&&!s.over)txt(c,646,88,"CHECK",11,"#ffd387");
+
+ // Player cards use stable side colors across solo and both online orientations.
+ function player(color,x){
+  const isMe=color===my,on=active===color,white=color==="w",hue=white?"#1853c4":"#bf3028",name=isMe?"YOU":online?"OPPONENT":"COMPUTER";
+  if(on)glow(c,x+65,94,72,hue+"45");
+  rect(c,x,42,130,104,10,on?grad(c,x,42,x+130,146,[[0,hue],[1,"#18283e"]]):"#152131e8",on?"#ffe3a3":"#ffffff30");
+  ellipse(c,x+20,63,10,10,white?"#fff6df":"#303039","#e7e1d7");
+  txt(c,x+36,67,name,11,"#fff","left");
+  txt(c,x+11,88,white?"WHITE":"BLACK",13,"#e9edf5","left");
+  txt(c,x+11,111,s.over?"FINISHED":!active?"READY / PAUSED":on?"TURN NOW":"WAITING",11,on?"#fff0ad":"#b4c2d4","left");
+  if(on&&g.in_check())txt(c,x+11,131,"IN CHECK",11,"#ffcfab","left");
+  else if(on)txt(c,x+11,131,isMe?"YOUR MOVE":online?"THEIR MOVE":"THINKING…",10,"#fff","left");
+ }
+ player(my,10);player(my==="w"?"b":"w",580);
+ txt(c,75,183,"HOW TO PLAY",11,"#e2e7ef");
+ ["Select your piece","Choose a marked square","Protect your king"].forEach((v,i)=>txt(c,75,204+i*19,v,10,"#d4dce7"));
+ txt(c,75,282,online?"ONLINE MATCH":"LEVEL "+s.level,11,"#d4dce7");
+ const label=s.over?(s.draw?"DRAW":s.won?"YOU WON":"YOU LOST"):active?active===my?"YOUR TURN":online?"OPPONENT TURN":"COMPUTER TURN":s.viewPhase==="paused"?"PAUSED":"READY";
+ txt(c,645,180,label,11,active===my?"#bfd8ff":active?"#ffc7c0":"#d4dce7");
+ if(s.lastMove){txt(c,645,210,"LAST MOVE",10,"#b5c4d6");txt(c,645,231,s.lastMove,16,"#fff");}
+
 }
 function onlineChessClick(b,seat,selected,x,y,promotion="q"){
  if(!b||b.winner!==null||b.turn!==seat)return {selected:null,action:null};
@@ -421,13 +440,20 @@ function drawRunner(c,s,k){const w=s.w,desert=k==="desert",sun=k==="sunset",hori
  for(const a of s.objects.slice().sort((a,b)=>b.z-a.z)){const [x,y,p]=project(a.lane,a.z);if(a.type==="coin"){glow(c,x,y-22*p,22*p,"#ffdf6688");ellipse(c,x,y-24*p,14*p,18*p,"#f7ba3c","#fff0a1");ellipse(c,x,y-24*p,9*p,13*p,"#db8f29","#fce7a2");}else{ellipse(c,x,y+5*p,42*p,9*p,"#0005");rect(c,x-43*p,y-43*p,86*p,43*p,4*p,grad(c,x,y-43*p,x,y,[[0,"#fef3e5"],[1,"#9da6b0"]]),"#d9dce5");for(let q=-1;q<2;q++)poly(c,[[x+(q*26-11)*p,y-42*p],[x+(q*26+4)*p,y-42*p],[x+(q*26-7)*p,y-3*p],[x+(q*26-22)*p,y-3*p]],"#ed663b");}}
  const [x,y]=project(s.x,.04),yy=y-s.jump,walk=Math.sin(s.elapsed*13)*15;ellipse(c,x,y+8,26,8,"#0006");const limb=(a,b,X,Y,col,n)=>{c.save();c.lineCap="round";line(c,a,b,X,Y,col,n);c.restore();};limb(x-8,yy-39,x-15+walk*.5,yy-8,"#b16f45",12);limb(x+8,yy-39,x+14-walk*.5,yy-4,"#d98e56",12);limb(x-16+walk*.5,yy-7,x-8+walk*.5,yy,"#dce8f4",10);limb(x+14-walk*.5,yy-3,x+19-walk*.5,yy+2,"#dce8f4",10);rect(c,x-18,yy-78,36,45,11,grad(c,x-16,yy-70,x+16,yy-37,[[0,"#71e0ed"],[.4,"#258fb4"],[1,"#16446f"]]));limb(x-17,yy-69,x-27-walk*.2,yy-43,"#d58d5d",11);limb(x+17,yy-69,x+25+walk*.2,yy-47,"#b97850",11);ellipse(c,x,yy-91,14,16,grad(c,x-11,yy-105,x+10,yy-78,[[0,"#ffda9b"],[1,"#a66a44"]]));ellipse(c,x,yy-99,13,6,"#3d3037");txt(c,22,25,"DISTANCE  "+Math.floor(s.distance),12,"#fff","left");txt(c,w-22,25,"COINS  "+s.coins,12,"#ffe19e","right");}
 function draw(id,k,c,s){if(id==="tic")drawTic(c,s.game,k);else if(id==="ludo")drawLudo(c,s.game,k,1,s.anim);else if(id==="chess")drawChess(c,s,k);else if(id==="runner")drawRunner(c,s,k);}
-function drawOnline(id,c,b,seat,selected=null,skin="classic",anim=null){
+function drawOnline(id,c,b,seat,selected=null,skin="classic",anim=null,roomPhase="running"){
  if(id==="tic")drawTic(c,b,skin,seat);
  else if(id==="ludo")drawLudo(c,b,skin,seat,anim,true);
  else if(id==="chess"){
   const last=typeof b.last_uci==="string"?[b.last_uci.slice(0,2),b.last_uci.slice(2,4)]:[];
-  drawChess(c,{game:new root.Chess(b.fen),selected,last,over:b.winner!==null,won:b.winner===seat,draw:b.winner===0},skin,seat,true);
+  drawChess(c,{game:new root.Chess(b.fen),selected,last,lastMove:b.last_move||"",viewPhase:roomPhase,over:b.winner!==null,won:b.winner===seat,draw:b.winner===0},skin,seat,true);
  }
 }
-root.AbeNewGames=Object.freeze({catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets,ludoHomeOpen,ludoHomeStatus,ludoDestination});
+function chessTurnView(side,seat,phase,last="",check=false,result=""){
+ const turn=phase==="running"?(side==="w"?"white":"black"):"neutral",mine=(side==="w"?1:2)===seat;
+ const active=turn!=="neutral";
+ const title=active?(mine?"Your turn":result==="computer"?"Computer's turn":"Opponent's turn")+" — "+(turn==="white"?"White":"Black")+(check?" · Check!":""):phase==="paused"?"Paused — press Resume":phase==="waiting"?"Waiting for opponent":phase==="offline"?"Offline — reconnect to resume":phase==="over"?(result||"Match finished"):"Ready to play";
+ const note=active?(mine?"Select a piece and a highlighted square.":result==="computer"?"Computer is thinking…":"Waiting for opponent's move.")+(last?" Last move: "+last+".":""):phase==="over"?(last?"Last move: "+last+".":"Match complete."):phase==="ready"?"White moves first.":phase==="paused"?"Board stays visible.":"";
+ return {turn,title,note,white:active?turn==="white"?"TURN NOW":"WAITING":phase==="over"?"FINISHED":"READY",black:active?turn==="black"?"TURN NOW":"WAITING":phase==="over"?"FINISHED":"READY"};
+}
+root.AbeNewGames=Object.freeze({chessTurnView,catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets,ludoHomeOpen,ludoHomeStatus,ludoDestination});
 })(typeof window!=="undefined"?window:globalThis);

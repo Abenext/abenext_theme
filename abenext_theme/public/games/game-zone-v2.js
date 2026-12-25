@@ -15,7 +15,7 @@ const games={
  galaxy:{name:"Galaxy Blaster",help:"Move your mouse to steer and fire automatically. Destroy enemy ships, dodge blasts and collect power-ups."},
  tic:{name:"Tic-Tac-Toe",help:"Click an empty square. Get three in a row against the computer, or play a friend in Online Multiplayer."},
  ludo:{name:"Ludo",help:"Roll Dice, then click a glowing token or its marked landing on the board. Bring all four tokens home."},
- chess:{name:"Chess",help:"Select a white piece and a legal destination. Play the computer; pawns promote to queens. For online chess, use Online Multiplayer."},
+ chess:{name:"Chess",help:"Watch the turn bar. Select a white piece and a highlighted square. Use Online Multiplayer to play a friend."},
  runner:{name:"Endless Runner",help:"Move the mouse across three lanes. Click or press Up to jump. Collect coins and avoid obstacles."}
 };
 const marks=["♠","♥","♦","♣","★","●","▲","◆","☀","✿","✦","⬟"];
@@ -171,8 +171,8 @@ function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won
  if(isGrid())buildGrid();draw();stats(true);if(kind==="ludo")overlay("Ludo","Choose computer or online play. Roll a six to bring a token out of base.","Play with Computer");else overlay("Ready to play?","Press Start Game to begin.","Start Game");status("Ready: "+games[kind].name);syncLudoPanel();
 }
 function start(){closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh();phase="running";acc=missTime=activeSeconds=0;roundRecord={id:R.randomID(),game:current,owner:R.owner()};cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";if(isGrid()){buildGrid();cardButtons[0]?.focus();}else canvas.focus({preventScroll:true});fitBoard();draw();stats(true);status("Game started.");A.cue("start");startLoop();}
-function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";if(current==="ludo")cover.hidden=true;else overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");syncLudoPanel();A.cue("pause");}
- else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(isGrid()){if(current!=="tiles")cardButtons.find(b=>!b.disabled)?.focus();}else canvas.focus({preventScroll:true});status("Game resumed.");syncLudoPanel();startLoop();}}
+function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";if(["ludo","chess"].includes(current))cover.hidden=true;else overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");syncLudoPanel();syncChessPanel();if(current==="chess")draw();A.cue("pause");}
+ else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(isGrid()){if(current!=="tiles")cardButtons.find(b=>!b.disabled)?.focus();}else canvas.focus({preventScroll:true});status("Game resumed.");syncLudoPanel();syncChessPanel();startLoop();}}
 function finish(win=false){
  stopLoop();phase="over";const level=state.level||1,staged=["cards","brick","hockey","galaxy","tic","ludo","chess"].includes(current);
  if(win&&staged)stageLevel=Math.min(10,level+1);
@@ -182,7 +182,7 @@ function finish(win=false){
  const next=win&&staged&&level<10;
  const title=next?"Level "+level+" complete!":win?"You cleared Level "+level+"!":state.draw?"Draw":"Game over";
  overlay(title,(current==="cards"?"Moves: "+state.moves+". ":"Score: "+state.score+". ")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
- status(title);syncLudoPanel();A.cue(win?"win":state.draw?"draw":"lose");
+ status(title);syncLudoPanel();syncChessPanel();A.cue(win?"win":state.draw?"draw":"lose");
 }
 function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;activeSeconds+=dt;const before=scoreNow();
  if(current==="snake"){acc+=dt;const interval=Math.max(.055,.145-state.score*.00018);while(acc>=interval&&!state.over){acc-=interval;E.snakeStep(state);}}
@@ -246,7 +246,7 @@ function fitBoard(){
  const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
  if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
 }
-function draw(){syncLudoPanel();if(isGrid()||!ctx||!state)return;
+function draw(){syncLudoPanel();syncChessPanel();if(isGrid()||!ctx||!state)return;
  ctx.setTransform(canvas.width/(state.w||720),0,0,canvas.height/480,0,0);
  ctx.save();try{S.draw(current,selectedSkin(current),ctx,state);}finally{ctx.restore();}
 }
@@ -326,6 +326,18 @@ for(const ev of ["pointercancel","lostpointercapture"])canvas.addEventListener(e
 canvas.addEventListener("pointerleave",()=>{if(activePointer===null&&(current==="galaxy"||current==="hockey"))pointerTarget=null;});
 
 // Accessible Ludo buttons mirror the same board actions, not a second rule engine.
+function syncChessPanel(){
+ const panel=$("solo-chess-panel"),shown=current==="chess"&&!!state?.game;
+ panel.hidden=!shown;
+ if(!shown){delete $("arena").dataset.chessTurn;return;}
+ state.viewPhase=phase;
+ const g=state.game,v=N.chessTurnView(g.turn(),1,phase,state.lastMove||"",phase==="running"&&g.in_check(),phase==="over"?(state.draw?"Draw":state.won?"You won!":"Computer won"):"computer");
+ if(panel.dataset.turn!==v.turn)panel.dataset.turn=v.turn;
+ if($("arena").dataset.chessTurn!==v.turn)$("arena").dataset.chessTurn=v.turn;
+ for(const [id,value] of [["solo-chess-white","White · You"],["solo-chess-black","Black · Computer"],["solo-chess-white-state",v.white],["solo-chess-black-state",v.black],["solo-chess-turn",v.title],["solo-chess-last",v.note]]){
+  if($(id).textContent!==value)$(id).textContent=value;
+ }
+}
 function syncLudoPanel(){
  const panel=$("solo-ludo-panel"),shown=current==="ludo"&&!!state?.game;panel.hidden=!shown;if(!shown){delete $("arena").dataset.ludoTurn;return;}
  const b=state.game,enabled=phase==="running"&&!state.anim&&!state.over&&b.winner===null&&b.turn===1;
@@ -344,8 +356,8 @@ function soloLudo(a){if(current!=="ludo"||phase!=="running")return;if(N.ludoActi
 $("solo-ludo-roll").addEventListener("click",()=>soloLudo({type:"roll"}));
 all("[data-solo-ludo-token]").forEach(b=>b.addEventListener("click",()=>soloLudo({type:"move",index:Number(b.dataset.soloLudoToken)})));
 let ludoHelpResume=false;
-$("game-how").addEventListener("click",()=>{$("game-menu").open=false;ludoHelpResume=current==="ludo"&&phase==="running";if(phase==="running")togglePause();window.AbeGameHelp.show(current,"solo");});
-$("game-help-dialog").addEventListener("close",()=>{const resume=ludoHelpResume;ludoHelpResume=false;if(resume&&current==="ludo"&&phase==="paused"&&!document.hidden&&!$("arena").hidden)togglePause();});
+$("game-how").addEventListener("click",()=>{$("game-menu").open=false;ludoHelpResume=["ludo","chess"].includes(current)&&phase==="running";if(phase==="running")togglePause();window.AbeGameHelp.show(current,"solo");});
+$("game-help-dialog").addEventListener("close",()=>{const resume=ludoHelpResume;ludoHelpResume=false;if(resume&&["ludo","chess"].includes(current)&&phase==="paused"&&!document.hidden&&!$("arena").hidden)togglePause();});
 $("cover-online").addEventListener("click",()=>{if(current!=="ludo"||phase!=="ready")return;closeArena();openZone("online-lobby");$("room-game").value="ludo";$("room-game").focus({preventScroll:true});});
 
 // Exclusive dashboard sections: keep the same DOM, profile, filters and rooms.
@@ -378,9 +390,9 @@ $("flag-mode").addEventListener("click",()=>{flagMode=!flagMode;$("flag-mode").t
 $("sync-now").addEventListener("click",()=>R.sync());$("leader-game").addEventListener("change",loadLeader);$("leader-refresh").addEventListener("click",loadLeader);
 window.addEventListener("abe-game-records",()=>{renderProfile();if(state)stats(true);});window.addEventListener("abe-game-profile-changing",()=>{if(roundRecord){closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;if(document.fullscreenElement===$("arena"))document.exitFullscreen?.().catch(()=>{});}});
 window.addEventListener("pagehide",()=>{closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;});
-document.addEventListener("fullscreenchange",()=>{if(current!=="ludo"&&!document.fullscreenElement&&!$("arena").hidden&&phase==="running")togglePause();});
+document.addEventListener("fullscreenchange",()=>{if(!["ludo","chess"].includes(current)&&!document.fullscreenElement&&!$("arena").hidden&&phase==="running")togglePause();});
 $("restart").addEventListener("click",start);$("pause").addEventListener("click",togglePause);$("cover-start").addEventListener("click",()=>phase==="paused"?togglePause():start());
-window.addEventListener("blur",()=>{if(current!=="ludo"&&phase==="running")togglePause();});document.addEventListener("visibilitychange",()=>{if(document.hidden&&phase==="running")togglePause();});
+window.addEventListener("blur",()=>{if(!["ludo","chess"].includes(current)&&phase==="running")togglePause();});document.addEventListener("visibilitychange",()=>{if(document.hidden&&phase==="running")togglePause();});
 function network(){const online=navigator.onLine;$("network").textContent=online?"Online":"Offline mode";$("network").classList.toggle("offline",!online);$("back").title=online?"Return to ERP":"ERP needs a network connection"; }
 $("back").addEventListener("click",e=>{e.preventDefault();closeRound(state?.won?"won":"abandoned");try{window.close();}catch(_){}if(navigator.onLine)location.assign("/app");else $("sync-status").textContent="Still offline. Switch back to your original ERP tab.";} );
 window.addEventListener("online",()=>{network();prepare();});window.addEventListener("offline",network);
@@ -392,7 +404,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v25")){const cache=await caches.open("abe-game-zone-v25");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v26")){const cache=await caches.open("abe-game-zone-v26");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
