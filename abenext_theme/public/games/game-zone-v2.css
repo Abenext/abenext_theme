@@ -163,3 +163,10 @@ html[data-appearance="light"] .game-card[data-game="fighter"] strong::after{back
 @media(max-width:1100px){.game-card,.game-card:has(.art.has-preview){grid-template-columns:66px minmax(0,1fr) 10px;gap:8px}.game-card .art,.game-card .art.has-preview{width:66px;height:46px}}
 @media(max-width:580px){.game-card,.game-card:has(.art.has-preview){grid-template-columns:56px minmax(0,1fr);gap:7px;padding:7px;min-height:65px}.game-card .art,.game-card .art.has-preview{width:56px;height:42px}.game-card .go{display:none}.game-card strong,.game-card:has(.has-preview) strong{font-size:12px}.game-card small,.game-card:has(.has-preview) small{font-size:9px}.fighter-controls kbd{display:none}.fighter-controls button{padding:6px 8px}.fighter-controls{gap:4px}}
 @media(max-width:360px){.games{grid-template-columns:1fr}}
+
+/* Official Abenext logo from the company website; readable text fallback offline. */
+.brand .brand-wordmark{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;flex-shrink:0}
+.brand .abenext-brand-logo{display:block;width:144px;height:44px;object-fit:contain;object-position:center;background:#fff;border-radius:6px;padding:3px 6px}
+.brand .brand-wordmark small{font-size:9px;letter-spacing:2px;margin:1px 0 0;align-self:center}
+.brand #abenext-brand-fallback{font-size:19px;font-weight:800;letter-spacing:1.6px}
+@media(max-width:700px){.brand .abenext-brand-logo{width:116px;height:37px}.brand .brand-wordmark small{font-size:8px}.brand #abenext-brand-fallback{font-size:16px}}

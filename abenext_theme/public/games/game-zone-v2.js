@@ -238,7 +238,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v7")){const cache=await caches.open("abe-game-zone-v7");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v8")){const cache=await caches.open("abe-game-zone-v8");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
@@ -265,5 +265,16 @@ function renderPreviews(){
  }
 }
 
+// Do not make game startup or offline readiness depend on a remote logo.
+function initBrandLogo(){
+ const img=$("abenext-brand-logo"),fallback=$("abenext-brand-fallback");
+ if(!img||!fallback)return;
+ function show(loaded){img.hidden=!loaded;fallback.hidden=loaded;}
+ img.addEventListener("load",()=>show(img.naturalWidth>0));
+ img.addEventListener("error",()=>show(false));
+ if(img.complete)show(img.naturalWidth>0);
+ window.addEventListener("online",()=>{if(img.complete&&!img.naturalWidth)img.src=img.getAttribute("src");});
+}
+initBrandLogo();
 $("prepare").addEventListener("click",prepare);network();select("snake");renderProfile();renderPreviews();prepare();R.sync().then(loadLeader);
 })();
