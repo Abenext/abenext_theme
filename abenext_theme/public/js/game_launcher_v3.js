@@ -1,0 +1,102 @@
+/* Desk-only Game Zone launcher. Keep one visible control across navbar variants. */
+(function(){
+"use strict";
+if(window.__abeGameLauncher||!/^\/app(?:\/|$)/.test(location.pathname))return;
+window.__abeGameLauncher=true;
+const base="/assets/abenext_theme/games/",themes=new Set(["water","abenext","amna","elastic","royal","emerald","titanium","channeltek","test"]);
+const slotId="abe-game-launcher-slot";
+let item,link,label,queued=false,preparing=false,observer;
+function prewarm(){
+ if(preparing||!navigator.onLine||!("serviceWorker" in navigator))return;
+ preparing=true;
+ navigator.serviceWorker.register(base+"sw.js",{scope:base,updateViaCache:"none"}).catch(()=>{}).finally(()=>{preparing=false;});
+}
+function make(){
+ if(item)return;
+ item=document.createElement("li");item.id=slotId;item.className="abe-game-nav-item nav-item";
+ link=document.createElement("a");link.className="abe-game-launcher";link.target="_blank";link.rel="noopener noreferrer";
+ link.setAttribute("aria-label","Abenext Game Zone");
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+ for(const [k,v] of Object.entries({viewBox:"0 0 24 24",width:"20",height:"20",fill:"none",stroke:"currentColor","stroke-width":"1.85","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",focusable:"false"}))svg.setAttribute(k,v);
+ const outline=document.createElementNS(ns,"path");outline.setAttribute("d","M7.1 6.5h9.8a4.6 4.6 0 0 1 4.4 3.8l.9 5a3 3 0 0 1-5 2.8L15 16h-6l-2.2 2.1a3 3 0 0 1-5-2.8l.9-5a4.6 4.6 0 0 1 4.4-3.8Z");
+ const controls=document.createElementNS(ns,"path");controls.setAttribute("d","M7.5 10v4m-2-2h4m6-1h.01m2.5 2.5h.01");controls.setAttribute("stroke-width","2.1");
+ svg.append(outline,controls);label=document.createElement("span");link.append(svg,label);item.append(link);
+}
+function visible(el){
+ if(!el?.isConnected)return false;
+ const r=el.getBoundingClientRect();
+ if(r.width<1||r.height<1||r.right<=0||r.bottom<=0||r.left>=window.innerWidth||r.top>=window.innerHeight)return false;
+ for(let a=el;a&&a.nodeType===1;a=a.parentElement){
+  const s=getComputedStyle(a);
+  if(a.hidden||s.display==="none"||s.visibility==="hidden"||s.visibility==="collapse"||Number(s.opacity)===0)return false;
+ }
+ return true;
+}
+function fullyVisible(el){
+ if(!visible(el))return false;
+ const r=el.getBoundingClientRect(),tolerance=1;
+ if(r.left< -tolerance||r.right>window.innerWidth+tolerance||r.top< -tolerance||r.bottom>window.innerHeight+tolerance)return false;
+ for(let a=el.parentElement;a&&a!==document.body;a=a.parentElement){
+  const s=getComputedStyle(a),b=a.getBoundingClientRect();
+  const clipped=v=>/^(hidden|clip|scroll|auto|overlay)$/.test(v);
+  if(clipped(s.overflowX)&&(r.left<b.left-tolerance||r.right>b.right+tolerance))return false;
+  if(clipped(s.overflowY)&&(r.top<b.top-tolerance||r.bottom>b.bottom+tolerance))return false;
+ }
+ return true;
+}
+const anchorSelector=".dropdown-notifications, .dropdown-help, .dropdown-avatar, .navbar-notifications, [data-menu='notifications']";
+function candidates(){
+ return Array.from(document.querySelectorAll(".navbar .navbar-nav, .navbar ul.nav, .navbar .navbar-right, .navbar .navbar-actions"))
+  .filter(n=>!n.closest("#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb, .dropdown-menu")&&!n.matches("#navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb")&&visible(n))
+  .sort((a,b)=>Number(!!b.querySelector(anchorSelector))-Number(!!a.querySelector(anchorSelector))||b.getBoundingClientRect().right-a.getBoundingClientRect().right);
+}
+function setFloating(on){
+ item.classList.toggle("abe-game-floating",on);
+ if(on){item.classList.remove("abe-game-icon-only");if(item.parentNode!==document.body)document.body.append(item);}
+}
+function update(){
+ const t=document.documentElement.dataset.theme,theme=themes.has(t)?t:"abenext",profile=window.frappe?.boot?.abenext_game_profile;
+ const href=base+"play.html#theme="+theme+(/^[a-f0-9]{64}$/.test(profile||"")?"&profile="+profile:"");
+ if(link.getAttribute("href")!==href)link.setAttribute("href",href);
+ const online=navigator.onLine,txt=online?"Game Zone":"Offline Games";
+ if(label.textContent!==txt)label.textContent=txt;
+ link.title=online?"Open Abenext Game Zone in a new tab":"Open offline games in a new tab";
+ item.classList.toggle("abe-game-offline",!online);
+}
+function mount(){
+ if(!document.body)return;
+ make();update();
+ const choices=candidates();
+ for(const nav of choices){
+  setFloating(false);
+  // Prefer the visible notification/help/profile group, before its first control.
+  const anchor=Array.from(nav.children).find(n=>n!==item&&(n.matches(anchorSelector)||n.querySelector(anchorSelector)))||Array.from(nav.children).find(n=>n!==item);
+  if(item.parentNode!==nav)nav.insertBefore(item,anchor||null);
+  item.classList.toggle("abe-game-icon-only",window.innerWidth<1080);
+  if(fullyVisible(link))return;
+  item.classList.add("abe-game-icon-only");
+  if(fullyVisible(link))return;
+ }
+ // Some custom pages hide or clip the navbar. Remain usable without changing it.
+ setFloating(true);
+}
+function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;mount();});}
+function ownNode(n){return n===item||!!(item&&n&&item.contains(n));}
+function init(){
+ mount();
+ observer=new MutationObserver(records=>{
+  if(records.some(r=>{
+   if(ownNode(r.target))return false;
+   if(r.type==="attributes")return r.target===document.documentElement||!!r.target.closest?.(".navbar, .navbar-collapse");
+   return [...r.addedNodes,...r.removedNodes].some(n=>!ownNode(n));
+  }))queue();
+ });
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden"]});
+ observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+ window.addEventListener("resize",queue,{passive:true});
+ window.addEventListener("online",()=>{mount();prewarm();});
+ window.addEventListener("offline",mount);
+ if("requestIdleCallback" in window)window.requestIdleCallback(prewarm,{timeout:2500});else setTimeout(prewarm,800);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
