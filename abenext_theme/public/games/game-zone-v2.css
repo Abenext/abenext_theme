@@ -95,3 +95,45 @@ html:has(.arena:not([hidden])){overflow:hidden}
 .game-card:has(.has-preview) small{font-size:11px}
 @media(max-width:700px){.arena,.arena:fullscreen{padding:3px;gap:4px}.top-actions #player{max-width:34vw;font-size:10px}.game-card:has(.art.has-preview){gap:6px;padding:5px 5px 9px}.game-card:has(.has-preview) small{font-size:9px}.arena .memory.cards button{border-width:2px}}
 @media(max-height:460px) and (orientation:landscape){.arena .controls{gap:3px}.arena .memory.cards{padding:3px;gap:4px}}
+
+/* Game Zone appearance: UI-only, independent of Desk branding and game art. */
+.game-appearance{display:inline-flex;flex-shrink:0;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#090f1b80}
+.appearance-choice{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 9px;min-height:30px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--muted);font:650 12px/1.2 system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.appearance-choice svg{flex:none;display:block}
+.appearance-choice:hover{color:var(--ink);background:#ffffff0c}
+.appearance-choice[aria-pressed="true"]{background:#2b394d;border-color:#506078;color:#f5f8ff;box-shadow:0 1px 4px #0003}
+html[data-appearance="light"]{color-scheme:light;--accent:#5146ae;--strong:#5146ae;--glow:#dce5fb;--bg:#f4f6fa;--panel:#ffffff;--line:#d6dde8;--ink:#192538;--muted:#536278}
+html[data-appearance="light"][data-theme="water"]{--accent:#116b86;--strong:#116b86;--glow:#d7edf6}
+html[data-appearance="light"]:is([data-theme="amna"],[data-theme="test"],[data-theme="elastic"]){--accent:#9c2848;--strong:#a52c4b;--glow:#f7dce4}
+html[data-appearance="light"][data-theme="royal"]{--accent:#6e359e;--strong:#6e359e;--glow:#eadcf7}
+html[data-appearance="light"][data-theme="emerald"]{--accent:#17684d;--strong:#17684d;--glow:#d8efe5}
+html[data-appearance="light"][data-theme="titanium"]{--accent:#455972;--strong:#455972;--glow:#e2e8f0}
+html[data-appearance="light"][data-theme="channeltek"]{--accent:#98501d;--strong:#98501d;--glow:#f9e7d2}
+html[data-appearance="light"] body{background:radial-gradient(ellipse at 90% 0,var(--glow),transparent 48%),var(--bg)}
+html[data-appearance="light"] .top{background:#ffffffd9;border-bottom-color:var(--line)}
+html[data-appearance="light"] .brand-icon{background:var(--strong);color:white}
+html[data-appearance="light"] .top-actions #player{color:var(--ink)}
+html[data-appearance="light"] .pill,html[data-appearance="light"] .back,html[data-appearance="light"] .quiet{background:#fff;color:var(--ink);border-color:var(--line)}
+html[data-appearance="light"] .quiet:hover,html[data-appearance="light"] .back:hover{background:#eef2f8;border-color:var(--accent)}
+html[data-appearance="light"] .primary{background:var(--strong);color:white;border-color:transparent}
+html[data-appearance="light"] .ready,html[data-appearance="light"] .profile-panel{background:#fff;border-color:var(--line);box-shadow:0 4px 18px #263b5510}
+html[data-appearance="light"] .profile-stats>div,html[data-appearance="light"] .personal-games>div,html[data-appearance="light"] .stats>div{background:#f7f9fc;border-color:var(--line)}
+html[data-appearance="light"] .profile-head select{background:#fff;color:var(--ink);border-color:var(--line)}
+html[data-appearance="light"] .game-card,html[data-appearance="light"] .game-card:has(.art.has-preview){background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 3px 12px #20345012}
+html[data-appearance="light"] .game-card.selected{border-color:var(--accent);background:color-mix(in srgb,#fff 94%,var(--strong))}
+html[data-appearance="light"] .game-card:hover{border-color:var(--accent);box-shadow:0 7px 20px #253b5522}
+html[data-appearance="light"] .game-card .art.has-preview{box-shadow:0 2px 6px #253b5525}
+html[data-appearance="light"] .game-appearance{background:#eaf0f7;border-color:#d2dce9}
+html[data-appearance="light"] .appearance-choice{color:#52627a}
+html[data-appearance="light"] .appearance-choice:hover{color:#192538;background:#dce6f1}
+html[data-appearance="light"] .appearance-choice[aria-pressed="true"]{color:var(--accent);background:#fff;border-color:var(--line);box-shadow:0 1px 4px #21344b15}
+html[data-appearance="light"] .arena,html[data-appearance="light"] .arena:fullscreen{background:#eef2f7;color:var(--ink)}
+html[data-appearance="light"] .arena .play-area{border-color:#aebdcb}
+html[data-appearance="light"] .arena .directions button{background:#fff;border-color:#d0dbe7;color:var(--ink)}
+html[data-appearance="light"] .arena .directions button:active{background:var(--strong);color:#fff}
+html[data-appearance="light"] .arena .cover{background:radial-gradient(ellipse at center,#f6f8f9eb,#e9eef4b3);color:var(--ink)}
+html[data-appearance="light"] .arena .cover p{color:#46566d}
+@media(max-width:1050px){.arena-toolbar .appearance-choice span{display:none}.arena-toolbar .appearance-choice{padding:5px 7px}}
+@media(max-width:700px){.top-actions .appearance-choice{padding:5px 7px;font-size:11px}.game-appearance{padding:2px}.arena-toolbar .appearance-choice{min-height:26px}}
+@media(max-width:390px){.top-actions .appearance-choice span{display:none}.arena-toolbar{gap:3px}.arena-toolbar .appearance-choice{padding:4px 5px}}
+@media(prefers-reduced-motion:reduce){.appearance-choice{transition:none}}

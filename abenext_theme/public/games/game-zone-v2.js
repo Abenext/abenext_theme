@@ -20,6 +20,25 @@ function get(k){try{return localStorage.getItem(keyPrefix+k);}catch(_){return nu
 function put(k,v){try{localStorage.setItem(keyPrefix+k,String(v));}catch(_){}}
 const theme=new URLSearchParams(location.hash.slice(1)).get("theme")||get("theme");
 if(themes.includes(theme)){document.documentElement.dataset.theme=theme;put("theme",theme);}
+// Game Zone appearance is independent of ERP branding. Local preference
+// is namespaced to the current game profile and follows account changes.
+let appearanceOwner=null;
+function appearanceKey(owner){return "appearance:"+(/^[a-f0-9]{64}$/.test(owner||"")?owner:"guest");}
+function applyAppearance(mode,persist=false){
+ mode=mode==="light"?"light":"dark";
+ document.documentElement.dataset.appearance=mode;
+ for(const button of all("button[data-appearance]"))button.setAttribute("aria-pressed",String(button.dataset.appearance===mode));
+ if(persist)put(appearanceKey(R.owner()),mode);
+}
+function syncAppearance(){
+ const owner=R.owner()||"guest";
+ if(owner!==appearanceOwner){appearanceOwner=owner;applyAppearance(get(appearanceKey(owner)));}
+}
+for(const button of all("button[data-appearance]"))button.addEventListener("click",()=>applyAppearance(button.dataset.appearance,true));
+window.addEventListener("abe-game-records",syncAppearance);
+window.addEventListener("storage",event=>{if(event.key===keyPrefix+appearanceKey(R.owner()))applyAppearance(event.newValue);});
+syncAppearance();
+
 const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#a99bff";
 let current="snake",state,phase="ready",raf=0,last=0,acc=0,missTime=0,cardButtons=[],roundRecord=null,activeSeconds=0,flagMode=false,stageLevel=1,drag=null,pointerTarget=null;
 const isGrid=()=>current==="cards";
@@ -206,7 +225,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v5")){const cache=await caches.open("abe-game-zone-v5");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v6")){const cache=await caches.open("abe-game-zone-v6");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
