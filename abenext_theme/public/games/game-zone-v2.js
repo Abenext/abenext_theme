@@ -1,7 +1,7 @@
 /* Standalone Game Zone. No ERP API, account data or credentials. */
 (function(){
 "use strict";
-const E={...window.AbeGameEngine,...window.AbeExtraGames,...window.AbeGraphicGames,...window.AbeArcadeV9},S=window.AbeGameStyles,R=window.AbeGameRecords,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const E={...window.AbeGameEngine,...window.AbeExtraGames,...window.AbeGraphicGames,...window.AbeArcadeV9},S=window.AbeGameStyles,N=window.AbeNewGames,R=window.AbeGameRecords,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
 const canvas=$("board"),ctx=canvas.getContext("2d"),memory=$("memory"),cover=$("cover"),keys={};
 const games={
  snake:{name:"Snake Game",help:"Collect fruit to level up. Use arrow keys, WASD, touch buttons or click the direction to turn."},
@@ -11,7 +11,11 @@ const games={
  brick:{name:"Brick Breaker",help:"Move the paddle with your mouse or arrow keys. Clear the bricks to unlock harder levels."},
  fruit:{name:"Fruit Slice",help:"Swipe the mouse or touch screen to slice fruit. Avoid the bombs!"},
  bubble:{name:"Bubble Shooter",help:"Aim with the mouse and click to shoot. Match three or more bubbles."},
- galaxy:{name:"Galaxy Blaster",help:"Move your mouse to steer and fire automatically. Destroy enemy ships, dodge blasts and collect power-ups."}
+ galaxy:{name:"Galaxy Blaster",help:"Move your mouse to steer and fire automatically. Destroy enemy ships, dodge blasts and collect power-ups."},
+ tic:{name:"Tic-Tac-Toe",help:"Click an empty square. Get three in a row against the computer, or play a friend in Online Multiplayer."},
+ ludo:{name:"Ludo",help:"Click Roll Dice and a highlighted token. Get all four pieces home; roll six to enter. Online rooms are also available."},
+ chess:{name:"Chess",help:"Select a white piece and a legal destination. Play the computer; pawns promote to queens."},
+ runner:{name:"Endless Runner",help:"Move the mouse across three lanes. Click or press Up to jump. Collect coins and avoid obstacles."}
 };
 const marks=["♠","♥","♦","♣","★","●","▲","◆","☀","✿","✦","⬟"];
 const themes=["water","abenext","amna","elastic","royal","emerald","titanium","channeltek","test"];
@@ -42,7 +46,7 @@ syncAppearance();
 const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#a99bff";
 let current="snake",state,phase="ready",raf=0,last=0,acc=0,missTime=0,cardButtons=[],roundRecord=null,activeSeconds=0,flagMode=false,stageLevel=1,drag=null,pointerTarget=null;
 const isGrid=()=>current==="cards";
-const noDirs=()=>["cards","fruit","bubble"].includes(current);
+const noDirs=()=>["cards","fruit","bubble","tic","ludo","chess"].includes(current);
 const scoreNow=()=>current==="cards"?state.moves:state.score;
 // Style preferences belong to individual games and local ERP profiles.
 // Changing one skin never creates a round or changes its score, level or position.
@@ -78,7 +82,7 @@ window.addEventListener("storage",event=>{
 function closeRound(outcome="abandoned"){
  if(!roundRecord)return;
  const rr=roundRecord;roundRecord=null;
- R.save({id:rr.id,game:rr.game,score:Math.min(100000000,Math.max(0,Math.floor(scoreNow()))),seconds:Math.min(86400,Math.floor(activeSeconds)),outcome,level:Math.max(1,Math.min(10,Number(state?.level||1)),outcome==="won"&&["cards","brick","hockey","galaxy"].includes(current)?stageLevel:1)},rr.owner);
+ R.save({id:rr.id,game:rr.game,score:Math.min(100000000,Math.max(0,Math.floor(scoreNow()))),seconds:Math.min(86400,Math.floor(activeSeconds)),outcome,level:Math.max(1,Math.min(10,Number(state?.level||1)),outcome==="won"&&["cards","brick","hockey","galaxy","tic","ludo","chess"].includes(current)?stageLevel:1)},rr.owner);
 }
 function full(el){try{if(!document.fullscreenElement&&el.requestFullscreen)Promise.resolve(el.requestFullscreen()).catch(()=>{});}catch(_){}}
 function openArena(kind){$("arena").hidden=false;select(kind);fitBoard();draw();full($("arena"));requestAnimationFrame(()=>{fitBoard();draw();});$("cover-start").focus({preventScroll:true});}
@@ -112,6 +116,8 @@ function fresh(){
  if(current==="cards"){const x=E.cards(Math.random,stageLevel>=7?12:stageLevel>=4?10:8);x.level=stageLevel;return x;}
  if(current==="brick"){const x=E.brick();x.level=stageLevel;x.vx*=1+stageLevel*.08;x.vy*=1+stageLevel*.08;return x;}
  if(["fruit","bubble","galaxy","hockey"].includes(current))return E[current](stageLevel,worldWidth());
+ if(current==="runner")return N.runner(stageLevel,worldWidth());
+ if(["tic","ludo","chess"].includes(current))return N[current](stageLevel);
  const x=current==="snake"?E.snake():E.runner(current);x.level=1;return x;
 }
 function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won?"won":"abandoned");stopLoop();current=kind;$("arena").dataset.game=kind;syncSkinControl();stageLevel=Math.min(10,Math.max(1,Number(R.summary()[kind]?.level||1)));pointerTarget=null;drag=null;state=fresh();phase="ready";acc=missTime=0;
@@ -127,11 +133,11 @@ function start(){closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh
 function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");}
  else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(isGrid()){if(current!=="tiles")cardButtons.find(b=>!b.disabled)?.focus();}else canvas.focus({preventScroll:true});status("Game resumed.");startLoop();}}
 function finish(win=false){
- stopLoop();phase="over";const level=state.level||1,staged=["cards","brick","hockey","galaxy"].includes(current);
+ stopLoop();phase="over";const level=state.level||1,staged=["cards","brick","hockey","galaxy","tic","ludo","chess"].includes(current);
  if(win&&staged)stageLevel=Math.min(10,level+1);
  const outcome=win?"won":state.draw?"draw":"lost";
  closeRound(outcome);stats(true);$("pause").disabled=true;$("pause").textContent="Pause";
- if(["fruit","bubble"].includes(current))stageLevel=Math.max(stageLevel,level);
+ if(["fruit","bubble","runner"].includes(current))stageLevel=Math.max(stageLevel,level);
  const next=win&&staged&&level<10;
  const title=next?"Level "+level+" complete!":win?"You cleared Level "+level+"!":state.draw?"Draw":"Game over";
  overlay(title,(current==="cards"?"Moves: "+state.moves+". ":"Score: "+state.score+". ")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
@@ -146,6 +152,8 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  else if(current==="galaxy")E.galaxyStep(state,dt,pointerTarget?{...keys,target:pointerTarget}:keys);
  else if(current==="hockey")E.hockeyStep(state,dt,pointerTarget?{...keys,target:pointerTarget}:keys);
  else if(current==="car")E.runnerStep(state,dt,keys);
+ else if(current==="runner")N.runnerStep(state,dt,keys);
+ else if(["tic","ludo","chess"].includes(current))N[current+"Step"](state,dt);
  if(["snake","car"].includes(current))state.level=Math.min(10,1+Math.floor(state.score/(current==="snake"?50:100)));
  draw();stats();if(state.over){finish(current==="cards"||!!state.won);return;}startLoop();
 }
@@ -213,7 +221,7 @@ function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
 window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||["SELECT","OPTION","INPUT","TEXTAREA"].includes(e.target?.tagName))return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
 window.addEventListener("keyup",e=>{const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d)delete keys[d];});
-all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["hockey","brick","galaxy"].includes(current))window.setTimeout(()=>{delete keys[d];},150);}});});
+all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["hockey","brick","galaxy","runner"].includes(current))window.setTimeout(()=>{delete keys[d];},150);}});});
 // Mouse, touch and pen controls for all canvas games.
 function boardPoint(e){const r=canvas.getBoundingClientRect();const w=state?.w||720;return {x:Math.max(0,Math.min(w,(e.clientX-r.left)*w/Math.max(1,r.width))),y:Math.max(0,Math.min(480,(e.clientY-r.top)*480/Math.max(1,r.height)))};}
 function pointerAction(e,down){
@@ -228,16 +236,19 @@ function pointerAction(e,down){
  else if(current==="brick")state.x=Math.max(58,Math.min(662,p.x));
  else if(current==="bubble"){E.bubbleAim(state,p.x,p.y);if(down)E.bubbleShoot(state);}
  else if(current==="fruit"&&down){drag=p;E.fruitSwipe(state,p.x,p.y,p.x,p.y);}
+ else if(current==="runner")N.runnerClick(state,p.x,p.y,down);
+ else if(down&&["tic","ludo","chess"].includes(current))N[current+"Click"](state,p.x,p.y);
 }
 canvas.addEventListener("pointerdown",e=>{if(phase!=="running")return;e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(_){}pointerAction(e,true);});
 canvas.addEventListener("pointermove",e=>{
  if(phase!=="running")return;const p=boardPoint(e);
  if(current==="fruit"&&drag){E.fruitSwipe(state,drag.x,drag.y,p.x,p.y);drag=p;}
- else if(["car","brick","bubble","galaxy","hockey"].includes(current))pointerAction(e,false);
+ else if(["car","brick","bubble","galaxy","hockey","runner"].includes(current))pointerAction(e,false);
 });
 for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>{drag=null;});
 canvas.addEventListener("pointerleave",()=>{if(current==="galaxy"||current==="hockey")pointerTarget=null;});
 
+all("[data-scroll-to]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.scrollTo)?.scrollIntoView({behavior:"smooth",block:"start"})));
 all("[data-game]").forEach(b=>b.addEventListener("click",()=>openArena(b.dataset.game)));
 $("close-game").addEventListener("click",closeArena);$("full-game").addEventListener("click",()=>full($("arena")));$("full-zone").addEventListener("click",()=>full(document.documentElement));
 $("flag-mode").addEventListener("click",()=>{flagMode=!flagMode;$("flag-mode").textContent="Flag mode: "+(flagMode?"On":"Off");$("flag-mode").setAttribute("aria-pressed",String(flagMode));});
@@ -250,7 +261,7 @@ window.addEventListener("blur",()=>{if(phase==="running")togglePause();});docume
 function network(){const online=navigator.onLine;$("network").textContent=online?"Online":"Offline mode";$("network").classList.toggle("offline",!online);$("back").title=online?"Return to ERP":"ERP needs a network connection"; }
 $("back").addEventListener("click",e=>{e.preventDefault();closeRound(state?.won?"won":"abandoned");try{window.close();}catch(_){}if(navigator.onLine)location.assign("/app");else $("sync-status").textContent="Still offline. Switch back to your original ERP tab.";} );
 window.addEventListener("online",()=>{network();prepare();});window.addEventListener("offline",network);
-const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","game-styles.js","game-records.js","game-zone-v2.js"],scope=new URL("./",location.href);
+const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-new.js","game-styles.js","game-records.js","game-zone-v2.js","game-multiplayer.js"],scope=new URL("./",location.href);
 let preparing=false;
 async function prepare(){if(preparing)return;preparing=true;$("prepare").disabled=true;
  try{if(!("serviceWorker" in navigator)||!("caches" in window))throw Error("Unsupported browser");
@@ -258,7 +269,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v12")){const cache=await caches.open("abe-game-zone-v12");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v13")){const cache=await caches.open("abe-game-zone-v13");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
@@ -278,6 +289,10 @@ function renderPreviews(only=null){
    else if(id==="fruit"){x=E.fruit(1,720);x.objects=Array.from({length:5},(_,i)=>({x:95+i%3*245,y:112+Math.floor(i/3)*170,r:42,color:i,bomb:false,rot:i*.25}));x.pieces=[{x:530,y:275,r:42,color:2,rot:.2,side:-1},{x:598,y:270,r:42,color:2,rot:-.3,side:1}];x.trail=[{x:485,y:290,xx:635,yy:245,life:.2}];x.combo=3;x.comboTime=.5;S.draw(id,skin,q,x);}
    else if(id==="bubble"){x=E.bubble(4);E.bubbleAim(x,240,190);S.draw(id,skin,q,x);}
    else if(id==="galaxy"){x=E.galaxy(6,720);x.elapsed=4;x.shots=[{x:353,y:310},{x:367,y:310},{x:353,y:355},{x:367,y:355}];x.powerups=[{x:420,y:260}];x.boost=7;S.draw(id,skin,q,x);}
+   else if(id==="tic"){x=N.tic(1);x.game.board=[1,2,0,0,1,2,2,0,1];x.game.winner=1;x.game.line=[0,4,8];S.draw(id,skin,q,x);}
+   else if(id==="ludo"){x=N.ludo(2);x.game.tokens=[[4,16,-1,-1],[2,11,30,-1]];x.game.dice=6;S.draw(id,skin,q,x);}
+   else if(id==="chess"){x=N.chess(1);x.game.move("e4");x.game.move("e5");x.game.move("Nf3");x.game.move("Nc6");S.draw(id,skin,q,x);}
+   else if(id==="runner"){x=N.runner(1,720);x.elapsed=2;x.distance=45;x.coins=3;x.objects=[{lane:0,z:.27,type:"barrier"},{lane:2,z:.45,type:"barrier"},{lane:1,z:.52,type:"coin"},{lane:1,z:.28,type:"coin"}];S.draw(id,skin,q,x);}
    else if(id==="cards"){const pal=S.cardPalette(skin);q.fillStyle=pal.table;q.fillRect(0,0,720,480);for(let k=0;k<7;k++){q.save();q.translate(180+k*57,235+Math.abs(k-3)*13);q.rotate((k-3)*.12);q.shadowColor="#0009";q.shadowBlur=15;q.fillStyle=pal.face;q.fillRect(-62,-94,124,188);q.shadowBlur=0;q.strokeStyle=pal.line;q.strokeRect(-57,-89,114,178);q.fillStyle=k%2?pal.red:pal.ink;q.font="bold 54px Georgia";q.textAlign="center";q.fillText(["♠","♥","♣","♦","♠","♥","♣"][k],0,18);q.font="bold 20px Georgia";q.fillText("A",-42,-62);q.restore();}}
    else continue;
    thumb.setAttribute("aria-hidden","true");thumb.className="game-thumb";host.replaceChildren(thumb);host.classList.add("has-preview");

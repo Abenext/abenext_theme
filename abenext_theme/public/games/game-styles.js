@@ -3,9 +3,10 @@
 "use strict";
 const A=root.AbeArcadeV9,PI=Math.PI,TAU=2*PI,H=480,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const catalog={
+ ...root.AbeNewGames.catalog,
  snake:[["classic","Forest"],["retro","Retro Grid"],["neon","Cyber Snake"]],
  hockey:[["classic","Ice Arena"],["champion","Championship"],["neon","Neon Table"]],
- car:[["classic","Street Racing"],["desert","Desert Highway"],["night","Night City"]],
+ car:[["classic","Street Racing"],["desert","Desert Highway"],["night","Night City"],["perspective","Perspective Highway"]],
  cards:[["classic","Classic Cards"],["royal","Royal Casino"],["neon","Neon Cards"]],
  brick:[["classic","Glossy Bricks"],["retro","Retro Arcade"],["neon","Neon Breaker"]],
  fruit:[["classic","Wooden Dojo"],["tropical","Tropical Garden"],["slate","Black Slate"]],
@@ -79,8 +80,19 @@ function galaxy(c,s,k){const w=s.w,neo=k==="neon";surface(c,"galaxy-"+k,w,q=>{bg
  for(const p of s.powerups){glow(c,p.x,p.y,23,"#4af5cb70");poly(c,[[p.x,p.y-12],[p.x+11,p.y],[p.x,p.y+12],[p.x-11,p.y]],"#6becc7","#e7ffff");text(c,p.x,p.y+3,"+",13,"#184c61","center");}
  if(s.hit===0||Math.floor(s.hit*12)%2===0){glow(c,s.x,s.y+19,25,"#6bf4ff55");craft(c,s.x,s.y,53,neo?"#55e9ff":"#a4e8bd",false,neo);}particles(c,s);for(let i=0;i<s.lives;i++)text(c,20+i*18,21,"◆",13,"#7ce5f9");if(s.boost>0)text(c,w-18,21,"DOUBLE FIRE  "+Math.ceil(s.boost)+"s",11,"#ffdf8e","right");
 }
+function perspectiveCar(c,s){
+ const mid=360,horizon=135;bg(c,720,"#0c1639","#6b3869");glow(c,470,118,123,"#f7a56566");ellipse(c,470,118,40,40,"#f3b67b");
+ const rnd=rng(591);for(let i=0;i<38;i++){const side=i%2?1:-1,x=mid+side*(30+rnd()*340),w=12+rnd()*43,h=25+rnd()*108;rect(c,x-w/2,horizon-h,w,h,0,i%3?"#182645":"#293455");for(let k=0;k<6;k++)rect(c,x-w/2+4,horizon-h+8+k*13,Math.max(1,w-8),2,0,i%2?"#f7cd8866":"#58cbf566");}
+ poly(c,[[0,480],[mid-35,horizon],[mid+35,horizon],[720,480]],"#27364b");poly(c,[[34,480],[mid-20,horizon],[mid+20,horizon],[686,480]],gradient(c,0,horizon,0,480,[[0,"#39475b"],[1,"#0d1727"]]));
+ for(const n of [-1,1]){line(c,mid+n*22,horizon,mid+n*326,480,"#85e6fa",3);for(let j=0;j<18;j++){const t=(j/18+(s.elapsed||0)*.45)%1,p=t*t,y=horizon+p*345,x=mid+n*(23+p*303);line(c,x,y,x+n*(2+17*p),y,"#ffbf87",Math.max(1,p*5));}}
+ for(let j=0;j<20;j++){const t=(j/20+(s.elapsed||0)*.52)%1,p=t*t,y=horizon+p*345;for(const n of [-1,1])line(c,mid+n*(7+110*p),y,mid+n*(8+116*p),y+5+20*p,"#dce9ef88",1+4*p);}
+ function carRear(x,y,k,player){const col=player?"#45a6cb":"#c85554";ellipse(c,x,y+9*k,59*k,15*k,"#0009");poly(c,[[x-46*k,y-6*k],[x-35*k,y-48*k],[x+35*k,y-48*k],[x+46*k,y-6*k]],gradient(c,x-48*k,y,x+48*k,y,[[0,"#20324a"],[.3,col],[.72,"#a8dae8"],[1,"#142235"]]),"#b2d6e888");poly(c,[[x-25*k,y-46*k],[x-17*k,y-65*k],[x+17*k,y-65*k],[x+25*k,y-46*k]],"#2d4a66","#b8dceb");rect(c,x-48*k,y-20*k,96*k,26*k,5*k,"#172637","#62819a");for(const n of [-1,1]){glow(c,x+n*31*k,y-13*k,20*k,"#ff4b5988");rect(c,x+n*31*k-13*k,y-17*k,26*k,7*k,2*k,"#ff6170");rect(c,x+n*38*k-8*k,y+1*k,16*k,10*k,2*k,"#080e18");}rect(c,x-13*k,y-9*k,26*k,6*k,1*k,"#d8dce4");if(player){for(const n of [-1,1])glow(c,x+n*24*k,y+12*k,23*k,"#6ec5ff55");}}
+ for(const o of [...s.objects].sort((a,b)=>a.y-b.y)){const p=clamp((o.y+60)/446,0,1.22),k=.15+.85*p;carRear(mid+(o.x-mid)*k,horizon+p*280,k,false);}
+ carRear(s.x,420,1,true);text(c,20,24,"PERSPECTIVE HIGHWAY",12,"#d4e8ff");text(c,700,24,"LANE "+(s.lane+1),12,"#c4ecff","right");
+}
+
 const alternate={snake,car,brick,hockey,bubble,fruit,galaxy};
-function draw(id,k,c,s){k=normal(id,k);if(k==="classic")defaults[id]?.(c,s);else alternate[id]?.(c,s,k);}
+function draw(id,k,c,s){k=normal(id,k);if(root.AbeNewGames.catalog[id])root.AbeNewGames.draw(id,k,c,s);else if(id==="car"&&k==="perspective")perspectiveCar(c,s);else if(k==="classic")defaults[id]?.(c,s);else alternate[id]?.(c,s,k);}
 function cardPalette(k){k=normal("cards",k);return k==="royal"?{table:"#592b3b",back:"#702d45",face:"#fff4d6",line:"#d6ac63",ink:"#432337",red:"#a72d4a"}:k==="neon"?{table:"#111f3f",back:"#192f58",face:"#17283f",line:"#75e5fb",ink:"#98f1ff",red:"#ff86c5"}:{table:"#253d38",back:"#29475a",face:"#eeeade",line:"#a7a394",ink:"#1b292e",red:"#912e36"};}
 root.AbeGameStyles=Object.freeze({options,normal,name,draw,cardPalette});
 })(typeof window!=="undefined"?window:globalThis);

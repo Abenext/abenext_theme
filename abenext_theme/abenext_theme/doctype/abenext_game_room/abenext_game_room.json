@@ -1,0 +1,78 @@
+{
+  "doctype": "DocType",
+  "name": "Abenext Game Room",
+  "module": "Abenext Theme",
+  "autoname": "prompt",
+  "engine": "InnoDB",
+  "field_order": [
+    "game",
+    "player_one",
+    "player_two",
+    "status",
+    "revision",
+    "expires_at",
+    "board_json"
+  ],
+  "fields": [
+    {
+      "fieldname": "game",
+      "fieldtype": "Select",
+      "options": "tic\nludo",
+      "label": "Game",
+      "reqd": 1
+    },
+    {
+      "fieldname": "player_one",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Player One",
+      "reqd": 1,
+      "search_index": 1
+    },
+    {
+      "fieldname": "player_two",
+      "fieldtype": "Link",
+      "options": "User",
+      "label": "Player Two"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "options": "Waiting\nPlaying\nFinished\nCancelled",
+      "label": "Status",
+      "reqd": 1,
+      "default": "Waiting"
+    },
+    {
+      "fieldname": "revision",
+      "fieldtype": "Int",
+      "label": "Revision",
+      "default": "0"
+    },
+    {
+      "fieldname": "expires_at",
+      "fieldtype": "Datetime",
+      "label": "Expires At",
+      "reqd": 1
+    },
+    {
+      "fieldname": "board_json",
+      "fieldtype": "Long Text",
+      "label": "Board State",
+      "reqd": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    }
+  ],
+  "track_changes": 0,
+  "allow_rename": 0,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "actions": [],
+  "links": [],
+  "states": []
+}
