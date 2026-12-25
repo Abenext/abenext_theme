@@ -1,4 +1,4 @@
-"""User-scoped casual game results. All scores are client-reported."""
+"""User-scoped arcade results and history. Solo scores are client-reported."""
 import hashlib
 import json
 import re
@@ -100,3 +100,38 @@ def leaderboard(game):
     agg = "min" if game == "cards" else "max"
     rows = frappe.get_all(DT, filters=filters, fields=["player", f"{agg}(score) as best"], group_by="player", order_by="best asc, player asc" if game == "cards" else "best desc, player asc", limit_page_length=20)
     return [{"rank": i + 1, "player": "You" if row.player == user else "Player " + profile_key(row.player)[:8].upper(), "best": int(row.best)} for i, row in enumerate(rows)]
+
+
+@frappe.whitelist(methods=["GET"])
+def history(game="all", outcome="all", page=1):
+    """Only the active ERP user's rounds; no caller-supplied player identity."""
+    from abenext_theme.game_history_rules import PAGE_SIZE, filters_for, public_row
+
+    user = _user()
+    try:
+        filters, page, offset = filters_for(user, GAMES, game, outcome, page)
+    except ValueError as exc:
+        frappe.throw(str(exc))
+    rows = frappe.get_all(DT, filters=filters,
+                          fields=["name", "game", "score", "seconds", "level", "outcome", "creation"],
+                          order_by="creation desc, name desc", limit_start=offset,
+                          limit_page_length=PAGE_SIZE+1)
+    more = len(rows) > PAGE_SIZE
+    rows = rows[:PAGE_SIZE]
+    # Room results use deterministic IDs. Identify only this page's own
+    # finished online rounds without modifying legacy records.
+    matches = {}
+    if rows and frappe.db.exists("DocType", "Abenext Game Room"):
+        keys = [r.name for r in rows]
+        placeholders = ", ".join(["%s"] * len(keys))
+        for seat, own, other in ((1, "player_one", "player_two"), (2, "player_two", "player_one")):
+            expr = "sha2(concat('room:',m.name,':"+str(seat)+"'),256)"
+            sql = ("select "+expr+" as round_id, m."+other+" as opponent"
+                   " from `tabAbenext Game Room` m"
+                   " where m."+own+"=%s and m.status='Finished'"
+                   " and "+expr+" in ("+placeholders+")")
+            for m in frappe.db.sql(sql, (user, *keys), as_dict=True):
+                matches[m.round_id] = "Player "+profile_key(m.opponent)[:8].upper() if m.opponent else "Online opponent"
+    return {"profile": profile_key(user), "game": game, "outcome": outcome,
+            "page": page, "has_more": more and page < 1000,
+            "rows": [public_row(row, matches.get(row.name)) for row in rows]}

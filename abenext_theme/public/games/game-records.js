@@ -28,7 +28,7 @@ function summary(id=owner){
 }
 function displayName(){return owner==="guest"?"":((verifiedOwner===owner||!navigator.onLine)?(get(key(owner,"display-name"))||""):"");}
 function emit(){window.dispatchEvent(new CustomEvent("abe-game-records",{detail:snapshot()}));}
-function save(row,id){if(!row||!id)return;put(key(id,"round:"+row.id),JSON.stringify(row));emit();if(id===owner&&navigator.onLine)sync();}
+function save(row,id){if(!row||!id)return;put(key(id,"round:"+row.id),JSON.stringify({...row,recorded_at:row.recorded_at||new Date().toISOString()}));emit();if(id===owner&&navigator.onLine)sync();}
 function randomID(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,"0")).join("");}
 async function call(method,options={}){
  const controller=new AbortController(),timer=window.setTimeout(()=>controller.abort(),15000);
@@ -69,8 +69,20 @@ async function sync(){
  }catch(_){linked=false;csrf="";verifiedOwner=null;}finally{busy=false;emit();}
 }
 async function leaderboard(game){if(!navigator.onLine)throw Error("Offline");return call("leaderboard?game="+encodeURIComponent(game));}
+async function history(game="all",outcome="all",page=1){
+ if(!navigator.onLine||!linked)throw Error("ERP connection required");
+ const target=owner,p=await call("history?"+new URLSearchParams({game,outcome,page:String(page)}).toString());
+ if(target!==owner||!linked||p?.profile!==target||p.game!==game||p.outcome!==outcome||p.page!==page||!Array.isArray(p.rows))throw Error("History profile changed");
+ if(page===1&&game==="all"&&outcome==="all")put(key(target,"history"),JSON.stringify({saved_at:new Date().toISOString(),rows:p.rows.slice(0,25)}));
+ return p;
+}
+function historyCache(){try{if(navigator.onLine&&!linked&&owner!=="guest")return null;return JSON.parse(get(key(owner,"history"))||"null");}catch(_){return null;}}
+function pendingHistory(){
+ if(navigator.onLine&&!linked&&owner!=="guest")return [];
+ return entries(owner).map(r=>({id:r.id,game:r.game,score:r.score,seconds:r.seconds,level:r.level||1,outcome:r.outcome,recorded_at:r.recorded_at||null,mode:"pending"})).sort((a,b)=>String(b.recorded_at||"").localeCompare(String(a.recorded_at||"")));
+}
 function snapshot(){return {owner,displayName:displayName(),linked,busy,storageOK,pending:entries(owner).length};}
-window.AbeGameRecords=Object.freeze({owner:()=>owner,summary,save,randomID,sync,leaderboard,snapshot});
+window.AbeGameRecords=Object.freeze({owner:()=>owner,summary,save,randomID,sync,leaderboard,history,historyCache,pendingHistory,snapshot});
 window.addEventListener("online",sync);
 window.addEventListener("offline",emit);
 window.addEventListener("storage",e=>{if(e.key?.startsWith(root))emit();});

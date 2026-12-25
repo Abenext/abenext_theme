@@ -3,6 +3,7 @@
 "use strict";
 const $=id=>document.getElementById(id),N=window.AbeNewGames,S=window.AbeGameStyles,R=window.AbeGameRecords,L=window.AbeLiveGames;
 const api="/api/method/abenext_theme.game_rooms.",profileApi="/api/method/abenext_theme.game_zone.profile";
+const A=window.AbeArcadeAudio;
 const names={tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",car:"Car Racing",hockey:"Air Hockey"};
 let current=null,csrf="",owner=null,epoch=0,timer=0,busy=false,polling=false,finalized=null,selected=null,rooms=[],listedProfile=null,listBusy=false,listRequest=0;
 let liveInput=null,previous=null,snapshotAt=0,serverAt=0,animation=0,lastFrame=0,pollDelay=0;
@@ -62,8 +63,10 @@ function controls(){
  $("room-detach").disabled=busy||!current;
  $("room-promotion-label").hidden=current?.game!=="chess";
  $("room-promotion").disabled=busy||!yourTurn||!navigator.onLine;
- $("room-actions").replaceChildren();
- if(!yourTurn||busy||!navigator.onLine||current.game!=="ludo")return;
+ const actionKey=yourTurn&&!busy&&navigator.onLine&&current.game==="ludo"?current.code+":"+current.revision:"none";
+ if($("room-actions").dataset.actionKey===actionKey)return;
+ $("room-actions").dataset.actionKey=actionKey;$("room-actions").replaceChildren();
+ if(actionKey==="none")return;
  const b=current.board,actions=b.phase==="roll"?[{type:"roll",label:"Roll dice"}]:N.ludoValid(b).map(i=>({type:"move",index:i,label:"Token "+(i+1)}));
  for(const a of actions){const button=document.createElement("button");button.type="button";button.className="quiet";button.textContent=a.label;button.addEventListener("click",()=>play({type:a.type,index:a.index}));$("room-actions").append(button);}
 }
@@ -118,7 +121,15 @@ function accept(result){
    previous=current.board;snapshotAt=performance.now();serverAt=result.server_time||Date.now()/1000;
   }
  }else{previous=null;liveInput=null;}
- current=result;paint();schedule();
+ const same=current?.code===result.code,old=same?current:null;
+ if(result.status==="Playing"&&(!old||old.status!=="Playing"))A.cue("start");
+ if(result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
+ else if(old&&result.status==="Playing"&&result.revision>old.revision){
+  if(result.game==="hockey"&&result.board.points.join(",")!==old.board.points.join(","))A.cue("score");
+  else if(result.game==="car"&&result.board.players[result.seat-1].hits>old.board.players[result.seat-1].hits)A.cue("miss");
+  else if(!L.isLive(result.game))A.cue("action");
+ }
+ current=result;A.activity("online",current.status==="Playing"&&(!L.isLive(current.game)||current.board.phase==="playing")&&navigator.onLine);paint();schedule();
 }
 function renderRooms(){
  const sel=$("room-list"),old=sel.value;sel.replaceChildren();
@@ -160,7 +171,7 @@ async function refresh(){
  try{
   const result=actionActive()?await request(api+"live_tick",{code,profile_id:owner,controls:JSON.stringify(liveInput||L.neutral(current.game,current.seat))},true):await request(api+"state",{code});
   if(mark===epoch){pollDelay=0;accept(result);}
- }catch(e){if(mark===epoch){pollDelay=2000;say(e.message||"Connection interrupted. Reconnect to resume.");}}
+ }catch(e){if(mark===epoch){A.activity("online",false);pollDelay=2000;say(e.message||"Connection interrupted. Reconnect to resume.");}}
  finally{polling=false;if(mark===epoch)schedule();}
 }
 async function play(action){
@@ -171,7 +182,7 @@ async function play(action){
  finally{if(mark===epoch){busy=false;controls();schedule();}}
 }
 function reset(){
- epoch++;cancelPoll();stopAnimation();current=null;selected=null;csrf="";owner=null;busy=false;liveInput=null;previous=null;pollDelay=0;
+ A.activity("online",false);epoch++;cancelPoll();stopAnimation();current=null;selected=null;csrf="";owner=null;busy=false;liveInput=null;previous=null;pollDelay=0;
  if(document.fullscreenElement===$("room-match"))document.exitFullscreen?.().catch(()=>{});
  paint();
 }
@@ -195,7 +206,7 @@ $("room-leave").addEventListener("click",async()=>{
  catch(e){if(mark===epoch){busy=false;say(e.message||"Unable to leave.");controls();schedule();}}
 });
 function inputAt(e){
- if(!actionActive()||busy||!navigator.onLine)return false;
+ if(e.isPrimary===false||!actionActive()||busy||!navigator.onLine)return false;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;
  liveInput=L.command(current.game,current.seat,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);
  for(const el of document.querySelectorAll("[data-room-lane]"))el.setAttribute("aria-pressed",String(liveInput?.lane===Number(el.dataset.roomLane)));
@@ -204,6 +215,7 @@ function inputAt(e){
 canvas.addEventListener("pointermove",e=>{if(inputAt(e))e.preventDefault();});
 for(const button of document.querySelectorAll("[data-room-lane]"))button.addEventListener("click",()=>{if(actionActive()&&current.game==="car"){liveInput={lane:Number(button.dataset.roomLane)};controls();canvas.focus({preventScroll:true});}});
 canvas.addEventListener("pointerdown",e=>{
+ if(e.isPrimary===false)return;
  if(inputAt(e)){canvas.focus({preventScroll:true});try{canvas.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();return;}
  if(!turn()||busy||!navigator.onLine)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
@@ -221,11 +233,11 @@ canvas.addEventListener("keydown",e=>{
  }else if(current?.game==="tic"&&/^[1-9]$/.test(e.key)){e.preventDefault();play({type:"move",index:Number(e.key)-1});}
 });
 window.addEventListener("online",async()=>{controls();refreshRooms(true);if(current&&!busy){const mark=epoch;try{if(await authenticate(mark))refresh();}catch(e){if(mark===epoch){say(e.message);schedule();}}}else if(!current)say("Create or join a private room.");});
-window.addEventListener("offline",()=>{cancelPoll();controls();say("Offline. Single-player games remain available.");});
+window.addEventListener("offline",()=>{A.activity("online",false);cancelPoll();controls();say("Offline. Single-player games remain available.");});
 window.addEventListener("abe-game-profile-changing",e=>{clearRooms();if(owner&&e.detail?.to===owner)return;reset();say("ERP account changed. Create or resume a room again.");});
 window.addEventListener("abe-game-records",()=>{const s=R.snapshot();if(!s.linked)return;if(owner&&R.owner()!==owner){reset();clearRooms();say("ERP account changed. Create or resume a room again.");}if(listedProfile!==R.owner()&&!listBusy)refreshRooms(true);});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelPoll();stopAnimation();}else if(current){startAnimation();refresh();}});
-window.addEventListener("pagehide",()=>{cancelPoll();stopAnimation();});
+window.addEventListener("pagehide",()=>{A.activity("online",false);cancelPoll();stopAnimation();});
 window.addEventListener("pageshow",()=>{if(current&&!document.hidden){startAnimation();refresh();}});
 controls();if(!navigator.onLine)say("Offline. Connect to ERP to play with another user.");else if(R.snapshot().linked)refreshRooms(true);
 // Accepted challenges open only after the user presses Open match.

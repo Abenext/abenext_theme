@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const E={...window.AbeGameEngine,...window.AbeExtraGames,...window.AbeGraphicGames,...window.AbeArcadeV9},S=window.AbeGameStyles,N=window.AbeNewGames,R=window.AbeGameRecords,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const A=window.AbeArcadeAudio;
 const canvas=$("board"),ctx=canvas.getContext("2d"),memory=$("memory"),cover=$("cover"),keys={};
 const games={
  snake:{name:"Snake Game",help:"Collect fruit to level up. Use arrow keys, WASD, touch buttons or click the direction to turn."},
@@ -44,7 +45,7 @@ window.addEventListener("storage",event=>{if(event.key===keyPrefix+appearanceKey
 syncAppearance();
 
 const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#a99bff";
-let current="snake",state,phase="ready",raf=0,last=0,acc=0,missTime=0,cardButtons=[],roundRecord=null,activeSeconds=0,flagMode=false,stageLevel=1,drag=null,pointerTarget=null;
+let current="snake",state,phase="ready",raf=0,last=0,acc=0,missTime=0,cardButtons=[],roundRecord=null,activeSeconds=0,flagMode=false,stageLevel=1,drag=null,pointerTarget=null,activePointer=null,touchOrigin=null;
 const isGrid=()=>current==="cards";
 const noDirs=()=>["cards","fruit","bubble","tic","ludo","chess"].includes(current);
 const scoreNow=()=>current==="cards"?state.moves:state.score;
@@ -86,7 +87,7 @@ function closeRound(outcome="abandoned"){
 }
 function full(el){try{if(!document.fullscreenElement&&el.requestFullscreen)Promise.resolve(el.requestFullscreen()).catch(()=>{});}catch(_){}}
 function openArena(kind){$("arena").hidden=false;select(kind);fitBoard();draw();full($("arena"));requestAnimationFrame(()=>{fitBoard();draw();});$("cover-start").focus({preventScroll:true});}
-function closeArena(){closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;if(document.fullscreenElement===$("arena"))document.exitFullscreen?.().catch(()=>{});renderProfile();}
+function closeArena(){A.activity("solo",false);closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;if(document.fullscreenElement===$("arena"))document.exitFullscreen?.().catch(()=>{});renderProfile();}
 function renderProfile(){
  const data=R.summary(),rows=Object.values(data),s=R.snapshot();
  $("total-played").textContent=String(rows.reduce((n,a)=>n+a.played,0));$("total-time").textContent=(rows.reduce((n,a)=>n+a.seconds,0)/60).toFixed(1);$("total-wins").textContent=String(rows.reduce((n,a)=>n+a.wins,0));$("total-losses").textContent=String(rows.reduce((n,a)=>n+a.losses,0));
@@ -106,11 +107,11 @@ async function loadLeader(){const token=++leaderRequest,host=$("leaderboard"),ga
 }
 function best(){return R.summary()[current]?.best??null;}
 let displayedBest=null;
-function stats(refresh=false){if(refresh)displayedBest=best();$("score-label").textContent=current==="cards"?"Moves":"Score";$("score").textContent=String(scoreNow());$("best").textContent=displayedBest===null?"—":String(displayedBest);$("best-label").textContent=current==="cards"?"Best moves":"Best";$("level").textContent=String(state?.level||1)+"/10";}
+function stats(refresh=false){if(refresh)displayedBest=best();const values={"score-label":current==="cards"?"Moves":"Score","score":String(scoreNow()),"best":displayedBest===null?"—":String(displayedBest),"best-label":current==="cards"?"Best moves":"Best","level":String(state?.level||1)+"/10"};for(const [id,value] of Object.entries(values))if($(id).textContent!==value)$(id).textContent=value;}
 function status(t){$("game-status").textContent=t;}
 function overlay(title,desc,button){$("cover-title").textContent=title;$("cover-text").textContent=desc;$("cover-start").textContent=button;cover.hidden=false;}
-function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;drag=null;pointerTarget=null;for(const k of Object.keys(keys))delete keys[k];}
-function startLoop(){if(!raf)raf=requestAnimationFrame(tick);}
+function stopLoop(){A.activity("solo",false);if(raf)cancelAnimationFrame(raf);raf=0;last=0;drag=null;pointerTarget=null;activePointer=null;touchOrigin=null;for(const k of Object.keys(keys))delete keys[k];}
+function startLoop(){if(!raf){A.activity("solo",true);raf=requestAnimationFrame(tick);}}
 function worldWidth(){const a=$("play-area"),w=a?.clientWidth||0,h=a?.clientHeight||0;return w>0&&h>0?Math.max(360,Math.min(1600,Math.round(480*w/h))):720;}
 function fresh(){
  if(current==="cards"){const x=E.cards(Math.random,stageLevel>=7?12:stageLevel>=4?10:8);x.level=stageLevel;return x;}
@@ -124,13 +125,13 @@ function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won
  all("[data-game]").forEach(b=>{const active=b.dataset.game===kind;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
  $("game-title").textContent=games[kind].name;$("instructions").textContent=games[kind].help;$("instructions").title=games[kind].help;
  canvas.hidden=isGrid();memory.hidden=!isGrid();$("directions").hidden=noDirs();memory.className="memory "+kind;flagMode=false;$("flag-mode").hidden=kind!=="mines";$("flag-mode").textContent="Flag mode: Off";$("flag-mode").setAttribute("aria-pressed","false");
- all("[data-dir]").forEach(b=>{b.hidden=["car","brick"].includes(kind)&&["up","down"].includes(b.dataset.dir);});
+ all("[data-dir]").forEach(b=>{b.hidden=(["car","brick"].includes(kind)&&["up","down"].includes(b.dataset.dir))||(kind==="runner"&&b.dataset.dir==="down");});
  $("pause").disabled=true;$("pause").textContent="Pause";
  
  if(isGrid())buildGrid();draw();stats(true);overlay("Ready to play?","Press Start Game to begin.","Start Game");status("Ready: "+games[kind].name);
 }
-function start(){closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh();phase="running";acc=missTime=activeSeconds=0;roundRecord={id:R.randomID(),game:current,owner:R.owner()};cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";if(isGrid()){buildGrid();cardButtons[0]?.focus();}else canvas.focus({preventScroll:true});fitBoard();draw();stats(true);status("Game started.");startLoop();}
-function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");}
+function start(){closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh();phase="running";acc=missTime=activeSeconds=0;roundRecord={id:R.randomID(),game:current,owner:R.owner()};cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";if(isGrid()){buildGrid();cardButtons[0]?.focus();}else canvas.focus({preventScroll:true});fitBoard();draw();stats(true);status("Game started.");A.cue("start");startLoop();}
+function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");A.cue("pause");}
  else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(isGrid()){if(current!=="tiles")cardButtons.find(b=>!b.disabled)?.focus();}else canvas.focus({preventScroll:true});status("Game resumed.");startLoop();}}
 function finish(win=false){
  stopLoop();phase="over";const level=state.level||1,staged=["cards","brick","hockey","galaxy","tic","ludo","chess"].includes(current);
@@ -141,9 +142,9 @@ function finish(win=false){
  const next=win&&staged&&level<10;
  const title=next?"Level "+level+" complete!":win?"You cleared Level "+level+"!":state.draw?"Draw":"Game over";
  overlay(title,(current==="cards"?"Moves: "+state.moves+". ":"Score: "+state.score+". ")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
- status(title);
+ status(title);A.cue(win?"win":state.draw?"draw":"lose");
 }
-function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;activeSeconds+=dt;
+function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;activeSeconds+=dt;const before=scoreNow();
  if(current==="snake"){acc+=dt;const interval=Math.max(.055,.145-state.score*.00018);while(acc>=interval&&!state.over){acc-=interval;E.snakeStep(state);}}
  else if(current==="cards"){if(missTime>0){missTime-=dt;if(missTime<=0){E.close(state);paintCards();status("Try another pair.");}}}
  else if(current==="brick"){E.brickStep(state,dt/2,keys);E.brickStep(state,dt/2,keys);}
@@ -155,7 +156,7 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  else if(current==="runner")N.runnerStep(state,dt,keys);
  else if(["tic","ludo","chess"].includes(current))N[current+"Step"](state,dt);
  if(["snake","car"].includes(current))state.level=Math.min(10,1+Math.floor(state.score/(current==="snake"?50:100)));
- draw();stats();if(state.over){finish(current==="cards"||!!state.won);return;}startLoop();
+ if(!["car","runner","cards"].includes(current)&&scoreNow()>before)A.cue("score");draw();stats();if(state.over){finish(current==="cards"||!!state.won);return;}startLoop();
 }
 function round(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill();}
 function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
@@ -195,7 +196,7 @@ function fitBoard(){
   memory.style.width=w+"px";memory.style.height=h+"px";
   return;
  }
- const width=w,height=h,dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(5000000/(w*h)));
+ const ratio=(state?.w||720)/480,width=Math.max(1,Math.min(w,h*ratio)),height=Math.max(1,width/ratio),dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(5000000/(width*height)));
  canvas.style.width=width+"px";canvas.style.height=height+"px";
  const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
  if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
@@ -216,8 +217,8 @@ function gridClick(i,flag){if(phase!=="running")return;if(current==="tic")E.ticM
 
 function buildCards(){memory.replaceChildren();cardButtons=state.deck.map((_,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>flipCard(i));memory.append(b);return b;});paintCards();}
 function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"";b.dataset.symbol=revealed?String(state.deck[i]%6):"";b.dataset.suit=revealed?marks[state.deck[i]]:"";b.dataset.rank=revealed?["A","A","A","A","K","Q","J","10","9","8","7","6"][state.deck[i]]:"";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem","sun","flower","spark","hexagon"][state.deck[i]]:""));b.disabled=matched;});}
-function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;paintCards();stats();if(result==="miss"){missTime=Math.max(.3,.8-stageLevel*.05);status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
-function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="galaxy"||current==="hockey")pointerTarget=null;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
+function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;A.cue(result==="miss"?"miss":result==="match"?"match":"action");paintCards();stats();if(result==="miss"){missTime=Math.max(.3,.8-stageLevel*.05);status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
+function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="tiles"){if(E.tileMove(state,d)){paintGrid();stats();if(state.over)finish(state.won);else if(state.won)status("2048 reached! Keep playing.");}return;}if(current==="galaxy"||current==="hockey")pointerTarget=null;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else if(current==="runner"&&["left","right"].includes(d)){if(!repeat)state.lane=Math.max(0,Math.min(2,state.lane+(d==="left"?-1:1)));}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
 window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||["SELECT","OPTION","INPUT","TEXTAREA"].includes(e.target?.tagName))return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
 window.addEventListener("keyup",e=>{const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d)delete keys[d];});
@@ -234,19 +235,40 @@ function pointerAction(e,down){
  }else if(current==="galaxy"||current==="hockey")pointerTarget=p;
  else if(current==="car")E.lane(state,Math.max(0,Math.min(2,Math.round((p.x-180)/180)))-state.lane);
  else if(current==="brick")state.x=Math.max(58,Math.min(662,p.x));
- else if(current==="bubble"){E.bubbleAim(state,p.x,p.y);if(down)E.bubbleShoot(state);}
+ else if(current==="bubble"){E.bubbleAim(state,p.x,p.y);if(down){E.bubbleShoot(state);A.cue("action");}}
  else if(current==="fruit"&&down){drag=p;E.fruitSwipe(state,p.x,p.y,p.x,p.y);}
  else if(current==="runner")N.runnerClick(state,p.x,p.y,down);
- else if(down&&["tic","ludo","chess"].includes(current))N[current+"Click"](state,p.x,p.y);
+ else if(down&&["tic","ludo","chess"].includes(current)){N[current+"Click"](state,p.x,p.y);A.cue("action");}
 }
-canvas.addEventListener("pointerdown",e=>{if(phase!=="running")return;e.preventDefault();try{canvas.setPointerCapture(e.pointerId);}catch(_){}pointerAction(e,true);});
+// A single captured pointer controls the game. Mouse hover remains supported.
+canvas.addEventListener("pointerdown",e=>{
+ if(phase!=="running"||e.isPrimary===false||activePointer!==null)return;
+ e.preventDefault();activePointer=e.pointerId;
+ try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+ if(e.pointerType==="touch"&&(current==="snake"||current==="bubble")){
+  touchOrigin={x:e.clientX,y:e.clientY};if(current==="bubble")pointerAction(e,false);
+ }else pointerAction(e,true);
+});
 canvas.addEventListener("pointermove",e=>{
- if(phase!=="running")return;const p=boardPoint(e);
- if(current==="fruit"&&drag){E.fruitSwipe(state,drag.x,drag.y,p.x,p.y);drag=p;}
+ if(phase!=="running"||e.isPrimary===false||(activePointer!==null&&activePointer!==e.pointerId))return;
+ if(e.pointerType==="touch"&&activePointer===null)return;
+ const p=boardPoint(e);
+ if(current==="snake"&&touchOrigin){
+  const dx=e.clientX-touchOrigin.x,dy=e.clientY-touchOrigin.y;
+  if(Math.hypot(dx,dy)>16){E.turn(state,Math.abs(dx)>Math.abs(dy)?dx>0?"right":"left":dy>0?"down":"up");touchOrigin={x:e.clientX,y:e.clientY,moved:true};}
+ }else if(current==="fruit"&&drag){E.fruitSwipe(state,drag.x,drag.y,p.x,p.y);drag=p;}
  else if(["car","brick","bubble","galaxy","hockey","runner"].includes(current))pointerAction(e,false);
 });
-for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,()=>{drag=null;});
-canvas.addEventListener("pointerleave",()=>{if(current==="galaxy"||current==="hockey")pointerTarget=null;});
+function releasePointer(e,complete){
+ if(activePointer!==e.pointerId)return;
+ if(complete&&phase==="running"&&touchOrigin){
+  if(current==="bubble"||(current==="snake"&&!touchOrigin.moved))pointerAction(e,true);
+ }
+ activePointer=null;touchOrigin=null;drag=null;
+}
+canvas.addEventListener("pointerup",e=>releasePointer(e,true));
+for(const ev of ["pointercancel","lostpointercapture"])canvas.addEventListener(ev,e=>releasePointer(e,false));
+canvas.addEventListener("pointerleave",()=>{if(activePointer===null&&(current==="galaxy"||current==="hockey"))pointerTarget=null;});
 
 all("[data-scroll-to]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.scrollTo)?.scrollIntoView({behavior:"smooth",block:"start"})));
 all("[data-game]").forEach(b=>b.addEventListener("click",()=>openArena(b.dataset.game)));
@@ -261,7 +283,7 @@ window.addEventListener("blur",()=>{if(phase==="running")togglePause();});docume
 function network(){const online=navigator.onLine;$("network").textContent=online?"Online":"Offline mode";$("network").classList.toggle("offline",!online);$("back").title=online?"Return to ERP":"ERP needs a network connection"; }
 $("back").addEventListener("click",e=>{e.preventDefault();closeRound(state?.won?"won":"abandoned");try{window.close();}catch(_){}if(navigator.onLine)location.assign("/app");else $("sync-status").textContent="Still offline. Switch back to your original ERP tab.";} );
 window.addEventListener("online",()=>{network();prepare();});window.addEventListener("offline",network);
-const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-new.js","game-styles.js","game-records.js","game-zone-v2.js","game-live.js","game-multiplayer.js","game-social.js"],scope=new URL("./",location.href);
+const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-new.js","game-styles.js","game-records.js","game-audio.js","game-zone-v2.js","game-live.js","game-multiplayer.js","game-social.js","game-experience.js"],scope=new URL("./",location.href);
 let preparing=false;
 async function prepare(){if(preparing)return;preparing=true;$("prepare").disabled=true;
  try{if(!("serviceWorker" in navigator)||!("caches" in window))throw Error("Unsupported browser");
@@ -269,7 +291,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v16")){const cache=await caches.open("abe-game-zone-v16");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v17")){const cache=await caches.open("abe-game-zone-v17");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
@@ -278,9 +300,9 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
 function renderPreviews(only=null){
  for(const b of all("[data-game]")){
   const host=b.querySelector?.(".art");if(!host)continue;
-  const id=b.dataset.game;if(only&&id!==only)continue;const skin=selectedSkin(id);b.title="Graphics: "+S.name(id,skin);const thumb=document.createElement("canvas");thumb.width=420;thumb.height=240;const q=thumb.getContext("2d");if(!q)continue;
+  const id=b.dataset.game;if(only&&id!==only)continue;const skin=selectedSkin(id);b.title="Graphics: "+S.name(id,skin);const thumb=document.createElement("canvas");thumb.width=960;thumb.height=640;const q=thumb.getContext("2d");if(!q)continue;
   try{
-   q.setTransform(420/720,0,0,240/480,0,0);
+   q.setTransform(960/720,0,0,640/480,0,0);
    let x;
    if(id==="snake"){x=E.snake(()=>.4);x.body=[{x:14,y:7},{x:13,y:7},{x:12,y:7},{x:11,y:7},{x:11,y:8},{x:11,y:9},{x:10,y:9},{x:9,y:9},{x:8,y:9},{x:8,y:10},{x:8,y:11}];x.food={x:17,y:7};S.draw(id,skin,q,x);}
    else if(id==="hockey"){x=E.hockey(4,720);x.player.x=245;x.player.y=270;x.cpu.x=490;x.cpu.y=205;x.puck.x=350;x.puck.y=234;x.playerGoals=2;x.cpuGoals=1;x.serve=0;S.draw(id,skin,q,x);}
@@ -295,9 +317,10 @@ function renderPreviews(only=null){
    else if(id==="runner"){x=N.runner(1,720);x.elapsed=2;x.distance=45;x.coins=3;x.objects=[{lane:0,z:.27,type:"barrier"},{lane:2,z:.45,type:"barrier"},{lane:1,z:.52,type:"coin"},{lane:1,z:.28,type:"coin"}];S.draw(id,skin,q,x);}
    else if(id==="cards"){const pal=S.cardPalette(skin);q.fillStyle=pal.table;q.fillRect(0,0,720,480);for(let k=0;k<7;k++){q.save();q.translate(180+k*57,235+Math.abs(k-3)*13);q.rotate((k-3)*.12);q.shadowColor="#0009";q.shadowBlur=15;q.fillStyle=pal.face;q.fillRect(-62,-94,124,188);q.shadowBlur=0;q.strokeStyle=pal.line;q.strokeRect(-57,-89,114,178);q.fillStyle=k%2?pal.red:pal.ink;q.font="bold 54px Georgia";q.textAlign="center";q.fillText(["♠","♥","♣","♦","♠","♥","♣"][k],0,18);q.font="bold 20px Georgia";q.fillText("A",-42,-62);q.restore();}}
    else continue;
-   thumb.setAttribute("aria-hidden","true");thumb.className="game-thumb";host.replaceChildren(thumb);host.classList.add("has-preview");
+   q.setTransform(1,0,0,1,0,0);const shade=q.createLinearGradient(0,0,0,640);shade.addColorStop(0,"#080f2615");shade.addColorStop(.55,"#00000000");shade.addColorStop(1,"#050b2455");q.fillStyle=shade;q.fillRect(0,0,960,640);thumb.setAttribute("aria-hidden","true");thumb.className="game-thumb";host.replaceChildren(thumb);host.classList.add("has-preview");
   }catch(err){console.warn("Game preview:",id,err);}
  }
+ window.dispatchEvent(new CustomEvent("abe-arcade-previews",{detail:{game:only}}));
 }
 
 // Do not make game startup or offline readiness depend on a remote logo.
