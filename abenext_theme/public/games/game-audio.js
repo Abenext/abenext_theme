@@ -71,6 +71,8 @@ function ludoFrame(anim,elapsed=anim?.elapsed||0){
  knock(anim.kind==="move"?"step":index===8?"settle":"rattle",index);
 }
 const sounds={
+ slice:[[840,.085,.034,"triangle",0,245],[390,.07,.022,"sine",.025,170]],
+ bomb:[[155,.23,.055,"sawtooth",0,45],[82,.30,.035,"triangle",.025,30]],
  start:[[330,.10,.037,"triangle"],[495,.14,.035,"triangle",.09],[660,.19,.032,"sine",.19]],
  action:[[440,.085,.021,"triangle",0,520]],
  match:[[523,.10,.034,"triangle"],[659,.12,.027,"sine",.10]],
@@ -87,7 +89,7 @@ const sounds={
 function cue(kind){
  if(!settings.effects||!gesture||document.hidden||!context||context.state!=="running")return;
  const now=performance.now(),prev=lastCue.get(kind)||-Infinity;
- if(now-prev<(kind==="score"?180:kind==="action"?100:250))return;
+ if(now-prev<(kind==="slice"?65:kind==="score"?180:kind==="action"?100:250))return;
  lastCue.set(kind,now);for(const note of sounds[kind]||sounds.action)tone(...note);
 }
 // A short original arpeggio arrangement with sparse, quiet bass and lead.

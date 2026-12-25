@@ -108,19 +108,77 @@ function drawBubble(c,s){const w=s.w;surface(c,"bubble",w,q=>{bg(q,w,"#c6d9ff","
 
 // FRUIT SLICE: textured fruit-specific silhouettes, wood arena, split pieces and juice.
 const FRUIT=["#bc3630","#ff9a2d","#419445","#d7a338","#e33b49","#87b447"],FLESH=["#ffe4ba","#ffbe50","#e84d58","#ffdb72","#f78d88","#e9efad"];
-function fruit(level=1,w=720){return {w:width(w),level:clamp(level,1,10),startLevel:clamp(level,1,10),score:0,lives:4,objects:[],pieces:[],sparks:[],stains:[],trail:[],elapsed:0,spawn:.25,combo:0,comboTime:0,over:false,won:false};}
-function fruitStep(s,dt,r=Math.random){if(s.over)return;dt=clamp(dt,0,.05);s.elapsed+=dt;s.spawn-=dt;s.comboTime=Math.max(0,s.comboTime-dt);if(s.spawn<=0){const count=r()<.27?3:r()<.5?2:1;for(let i=0;i<count;i++){const x=55+r()*(s.w-110);s.objects.push({x,y:515,vx:(s.w/2-x)*.3+(r()-.5)*150,vy:-500-r()*115-s.level*9,r:25+r()*8,color:rnd(r,6),bomb:r()<.055+s.level*.004,rot:r()*TAU,spin:(r()-.5)*3.5});}s.spawn=Math.max(.38,1-s.level*.049)*(0.8+r()*.4);}
- for(const f of s.objects){f.vy+=640*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.spin*dt;if(f.y>H+60&&f.vy>0&&!f.bomb)s.lives--;}
- s.objects=s.objects.filter(f=>f.y<H+60||f.vy<0);for(const p of s.pieces){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=650*dt;p.rot+=p.spin*dt;p.life-=dt;}s.pieces=s.pieces.filter(p=>p.life>0&&p.y<560);
- particles(s,dt,150);s.trail=s.trail.filter(p=>(p.life-=dt)>0);if(s.lives<=0){s.lives=0;s.over=true;}
+function fruit(level=1,w=720){return {w:width(w),level:clamp(level,1,10),startLevel:clamp(level,1,10),score:0,lives:4,objects:[],pieces:[],sparks:[],stains:[],trail:[],elapsed:0,spawn:.7,combo:0,comboTime:0,blade:null,bladeType:"sword",missed:0,reason:"",over:false,won:false};}
+function fruitStep(s,dt,r=Math.random){
+ if(s.over)return;
+ dt=clamp(dt,0,.05);s.elapsed+=dt;s.spawn-=dt;s.comboTime=Math.max(0,s.comboTime-dt);
+ if(s.spawn<=0){
+  const warm=s.elapsed<5,count=warm?1:r()<.12+s.level*.017?3:r()<.35+s.level*.018?2:1;
+  for(let i=0;i<count;i++){
+   const x=62+r()*(s.w-124),radius=27+r()*9;
+   s.objects.push({x,y:515,vx:(s.w/2-x)*.24+(r()-.5)*85,vy:-550-r()*65-s.level*5,r:radius,color:rnd(r,6),bomb:!warm&&i>0&&r()<.16+s.level*.013,rot:r()*TAU,spin:(r()-.5)*2.9});
+  }
+  s.spawn=(warm?1.18:Math.max(.56,1.20-s.level*.055))*(.85+r()*.3);
+ }
+ for(const f of s.objects){f.vy+=610*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.spin*dt;
+  if(f.x<f.r){f.x=f.r;f.vx=Math.abs(f.vx);}
+  else if(f.x>s.w-f.r){f.x=s.w-f.r;f.vx=-Math.abs(f.vx);}
+  if(f.y>H+60&&f.vy>0&&!f.bomb){s.lives--;s.missed++;}
+ }
+ s.objects=s.objects.filter(f=>f.y<H+60||f.vy<0);
+ for(const p of s.pieces){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=650*dt;p.rot+=p.spin*dt;p.life-=dt;}
+ s.pieces=s.pieces.filter(p=>p.life>0&&p.y<560);
+ particles(s,dt,150);s.trail=s.trail.filter(p=>(p.life-=dt)>0);
+ if(s.lives<=0){s.lives=0;s.over=true;s.reason="No lives left — "+s.missed+" fruit missed.";}
 }
-function fruitSwipe(s,x,y,xx,yy,r=Math.random){if(s.over)return 0;const dx=xx-x,dy=yy-y,n=dx*dx+dy*dy;if(n<4)return 0;s.trail.push({x,y,xx,yy,life:.23});if(s.trail.length>18)s.trail.shift();let hits=0;
- for(const f of s.objects){const t=clamp(((f.x-x)*dx+(f.y-y)*dy)/n,0,1);if(Math.hypot(f.x-x-t*dx,f.y-y-t*dy)>f.r+4)continue;f.cut=true;if(f.bomb){s.over=true;s.won=false;burst(s,f.x,f.y,"#ffd49b",25,r);break;}hits++;s.score+=10;for(const sign of [-1,1])s.pieces.push({...f,side:sign,vx:f.vx+sign*(75+r()*75),vy:f.vy*.5-25,spin:sign*(2+r()*3),life:1.4});burst(s,f.x,f.y,FLESH[f.color],22,r);s.stains.push({x:f.x,y:f.y,r:12+r()*20,color:FRUIT[f.color]});if(s.stains.length>25)s.stains.shift();}
- s.objects=s.objects.filter(f=>!f.cut);if(hits){s.combo=s.comboTime>0?s.combo+hits:hits;s.comboTime=.65;if(s.combo>=3)s.score+=hits*5;}
- const lvl=clamp(s.startLevel+Math.floor(s.score/100),1,10);if(lvl>s.level){s.level=lvl;s.lives=Math.min(5,s.lives+1);}if(!s.over&&s.score>=(11-s.startLevel)*100)s.won=s.over=true;return hits;
+function fruitSwipe(s,x,y,xx,yy,r=Math.random){
+ if(s.over||![x,y,xx,yy].every(Number.isFinite))return 0;
+ const dx=xx-x,dy=yy-y,n=dx*dx+dy*dy,angle=n>=1?Math.atan2(dy,dx):s.blade?.angle??-.8;
+ s.blade={x:xx,y:yy,angle};
+ if(n<4)return 0;
+ s.trail.push({x,y,xx,yy,life:.27});if(s.trail.length>22)s.trail.shift();
+ let hits=0;
+ // Evaluate intersected fruit in actual swipe order, not object creation order.
+ const crossed=s.objects.map(f=>{
+  const t=clamp(((f.x-x)*dx+(f.y-y)*dy)/n,0,1);
+  return {f,t,dist:Math.hypot(f.x-x-t*dx,f.y-y-t*dy)};
+ }).filter(p=>p.dist<=p.f.r+4).sort((p,q)=>p.t-q.t);
+ for(const {f} of crossed){
+  f.cut=true;
+  if(f.bomb){s.over=true;s.won=false;s.reason="Bomb hit — avoid the black bombs!";burst(s,f.x,f.y,"#ffd49b",40,r);break;}
+  hits++;s.score+=10;
+  const normal=angle+PI/2,nx=Math.cos(normal),ny=Math.sin(normal);
+  for(const sign of [-1,1]){
+   const speed=75+r()*65;
+   s.pieces.push({...f,x:f.x+nx*sign*4,y:f.y+ny*sign*4,rot:normal,side:sign,vx:f.vx+sign*nx*speed,vy:f.vy*.5-20+sign*ny*speed,spin:sign*(1.4+r()*2.4),life:1.5});
+  }
+  burst(s,f.x,f.y,FLESH[f.color],28,r);
+  s.stains.push({x:f.x,y:f.y,r:12+r()*20,color:FRUIT[f.color]});if(s.stains.length>25)s.stains.shift();
+ }
+ s.objects=s.objects.filter(f=>!f.cut);
+ if(hits){s.combo=s.comboTime>0?s.combo+hits:hits;s.comboTime=.65;if(s.combo>=3)s.score+=hits*5;}
+ const lvl=clamp(s.startLevel+Math.floor(s.score/100),1,10);
+ if(lvl>s.level){s.level=lvl;s.lives=Math.min(5,s.lives+1);}
+ if(!s.over&&s.score>=(11-s.startLevel)*100)s.won=s.over=true;
+ return hits;
 }
 function fruitArt(c,x,y,r,k,rot,half=0,bomb=false){c.save();c.translate(x,y);c.rotate(rot);const R=r;const body=FRUIT[k]||FRUIT[0];if(bomb){ball(c,0,0,R,"#354552");rect(c,-6,-R-5,12,8,2,"#98a3aa");line(c,0,-R-5,8,-R-12,"#c39d55",3);glow(c,8,-R-12,13,"#ffb84a99");c.restore();return;}
- if(half){c.save();c.rotate(half*.28);ellipse(c,0,0,R,R*.86,body);ellipse(c,half*2,0,R*.9,R*.75,FLESH[k]);ellipse(c,half*2,0,R*.7,R*.59,k===2?"#eb4d5b":k===1?"#ffb02f":FLESH[k]);const seed=seeded(31+k);for(let i=0;i<12;i++){const a=seed()*TAU,v=seed()*R*.55;ellipse(c,Math.cos(a)*v,Math.sin(a)*v,1.15,2,k===2?"#262d29":k===0||k===5?"#805037":"#fff3c0");}if(k===1)for(let i=0;i<8;i++)line(c,0,0,Math.cos(i*TAU/8)*R*.7,Math.sin(i*TAU/8)*R*.58,"#ffe4a4",.8);c.restore();c.restore();return;}
+ if(half){
+  c.save();c.scale(half,1);
+  const halfPath=(rx,ry)=>{c.beginPath();c.ellipse(0,0,rx,ry,0,-PI/2,PI/2);c.closePath();};
+  halfPath(R,R*.92);c.fillStyle=grad(c,0,-R,R,R,[[0,"#fff7d9"],[.18,body],[.72,body],[1,"#26221d"]]);c.fill();
+  halfPath(R*.86,R*.8);c.fillStyle=grad(c,0,-R,R*.85,R*.7,[[0,"#fff7cc"],[.27,FLESH[k]],[1,k===2?"#bb263d":FLESH[k]]]);c.fill();
+  c.save();halfPath(R*.84,R*.78);c.clip();
+  const seed=seeded(31+k);
+  if(k===1){for(let i=-3;i<=3;i++)line(c,0,0,Math.cos(i*PI/6)*R*.85,Math.sin(i*PI/6)*R*.8,"#fff0b6",1.3);}
+  else for(let i=0;i<(k===2?14:7);i++){
+   const angle=(seed()-.5)*PI,v=(.15+seed()*.64)*R;
+   ellipse(c,Math.cos(angle)*v,Math.sin(angle)*v,1.2,2.1,k===2?"#28201c":k===0||k===5?"#825334":"#fff5c7");
+  }
+  c.restore();ellipse(c,0,0,Math.max(2,R*.11),R*.81,"#fff0ce70");
+  line(c,0,-R*.89,0,R*.89,"#fff8dfbb",1.2);
+  c.restore();c.restore();return;
+ }
  const g=c.createRadialGradient(-R*.34,-R*.42,1,0,0,R*1.15);g.addColorStop(0,k===2?"#a9d86c":k===3?"#fbe69a":"#ffe5ad");g.addColorStop(.27,body);g.addColorStop(.76,body);g.addColorStop(1,["#6f1520","#a74e14","#1a4f2e","#805620","#8a1430","#3b6a32"][k]);
  c.beginPath();
  if(k===0){c.moveTo(0,-R*.72);c.bezierCurveTo(-R,-R*1.22,-R*1.22,R*.17,-R*.52,R*.83);c.bezierCurveTo(-R*.16,R*1.04,-R*.12,R*.85,0,R*.9);c.bezierCurveTo(R*.35,R*1.12,R*1.22,R*.34,R*.87,-R*.36);c.bezierCurveTo(R*.55,-R*1.05,R*.19,-R,0,-R*.72);}
@@ -137,10 +195,42 @@ function fruitArt(c,x,y,r,k,rot,half=0,bomb=false){c.save();c.translate(x,y);c.r
  else{line(c,0,-R*.71,R*.11,-R*1.03,"#705131",2.5);poly(c,[[0,-R*.82],[R*.36,-R*1.18],[R*.72,-R*.98],[R*.36,-R*.75]],"#609743","#83b563");}
  c.restore();
 }
+function fruitEffects(c,s,skin="classic"){
+ const w=s.w||720,accent=skin==="slate"?"#94e6ff":skin==="tropical"?"#e0ffc0":"#ffe2a4";
+ for(const p of s.trail||[]){
+  c.save();c.globalAlpha=clamp(p.life*4.2,0,1);c.lineCap="round";
+  c.shadowBlur=13;c.shadowColor=accent;
+  line(c,p.x,p.y,p.xx,p.yy,accent+"80",3+p.life*17);
+  line(c,p.x,p.y,p.xx,p.yy,"#ffffff",1+p.life*6);
+  c.restore();
+ }
+ if(s.blade&&!s.over){
+  const {x,y,angle}=s.blade,knife=s.bladeType==="knife",len=knife?35:53;
+  c.save();c.translate(x,y);c.rotate(angle);
+  c.shadowColor="#0009";c.shadowBlur=5;
+  // The tip is the actual swipe position. The handle trails behind it.
+  poly(c,[[0,0],[-len,-(knife?8:4)],[-len-4,knife?6:4],[-11,knife?6:2]],grad(c,-len,-8,-len,8,[[0,"#8ba3b7"],[.33,"#ffffff"],[.6,"#d5e6ef"],[1,"#61798e"]]),"#273c4d");
+  line(c,-len+1,knife?5:3,-2,0,"#faffff",1.15);
+  c.shadowBlur=0;
+  rect(c,-len-22,-3.5,19,7,2,knife?"#62391f":"#222b38","#d4b687");
+  for(let i=0;i<4;i++)line(c,-len-19+i*4,-2.5,-len-17+i*4,2.5,knife?"#c58d4e":"#bd9856",1.3);
+  rect(c,-len-6,-8,4,16,2,"#d9ac55","#f9df9c");
+  ellipse(c,0,0,2,2,"#fff");
+  c.restore();
+ }
+ const hudW=Math.min(w-18,Math.max(190,100+s.lives*22));
+ rect(c,9,9,hudW,29,8,"#0b1723d9","#ffffff35");
+ text(c,18,28,"LIVES "+s.lives,12,"#fff");
+ for(let i=0;i<s.lives;i++)fruitArt(c,92+i*22,23,8.5,0,0);
+ if(s.combo>=2&&s.comboTime>0){
+  const label=s.combo+" FRUIT COMBO!";
+  rect(c,w/2-104,60,208,36,9,"#152237e0",accent);
+  text(c,w/2,84,label,18,accent,"center");
+ }
+}
 function drawFruit(c,s){const w=s.w;surface(c,"fruit-wood",w,q=>{bg(q,w,"#87502f","#44231b");const r=seeded(416);for(let y=0;y<H;y+=72){q.fillStyle=grad(q,0,y,0,y+72,[[0,"#593422"],[.12,"#95603a"],[.5,"#7d482b"],[.92,"#67402b"],[1,"#3b2119"]]);q.fillRect(0,y,w,72);line(q,0,y,w,y,"#311a13",2);for(let k=0;k<90;k++){const x=r()*w,yy=y+r()*72,len=25+r()*220;q.beginPath();q.moveTo(x,yy);q.bezierCurveTo(x+len*.35,yy+r()*3,x+len*.7,yy-r()*4,x+len,yy);q.strokeStyle=k%3?"#27191329":"#ffd19c28";q.lineWidth=.6+r();q.stroke();}}for(let i=0;i<6;i++){const x=r()*w,y=r()*H;for(let a=0;a<5;a++){q.beginPath();q.ellipse(x,y,7+a*8,2+a*2,0,0,TAU);q.strokeStyle="#391e1649";q.stroke();}}q.fillStyle=radial(q,w/2,H*.45,Math.max(w,H)*.7,[[0,"#00000000"],[.55,"#00000011"],[1,"#180a08bb"]]);q.fillRect(0,0,w,H);});
  for(const a of s.stains){c.globalAlpha=.2;ellipse(c,a.x,a.y,a.r,a.r*.53,a.color);c.globalAlpha=1;}for(const p of s.pieces)fruitArt(c,p.x,p.y,p.r,p.color,p.rot,p.side);for(const f of s.objects)fruitArt(c,f.x,f.y,f.r,f.color,f.rot||0,0,f.bomb);paintParticles(c,s);
- for(const p of s.trail){c.save();c.globalAlpha=clamp(p.life*5,0,1);c.strokeStyle="#f8fcff";c.lineWidth=3+p.life*12;c.lineCap="round";c.shadowBlur=12;c.shadowColor="#ffd47e";c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.xx,p.yy);c.stroke();c.restore();}
- for(let i=0;i<s.lives;i++){fruitArt(c,21+i*26,22,9,0,0);}if(s.combo>=2&&s.comboTime>0){text(c,w/2,112,s.combo+" FRUIT COMBO!",22,"#ffe68e","center");}
+ fruitEffects(c,s,"classic");
 }
 
 // GALAXY BLASTER: enemy formations, diving ships, collectible double-fire and bosses.
@@ -172,5 +262,5 @@ function drawGalaxy(c,s){const w=s.w;surface(c,"galaxy",w,q=>{bg(q,w,"#010615","
 // Existing games retain their tested rules; replace the car sprite art and keep natural snake artwork.
 function drawCar(c,s){G.drawCar?.(c,{...s,objects:[],x:-1000,y:-1000});const draw=(x,y,id,col)=>{ellipse(c,x+3,y+5,30,44,"#00000050");if(!sprite(c,id,x,y,53,83)){rect(c,x-24,y-42,48,84,10,grad(c,x-24,y,x+24,y,[[0,"#1a242e"],[.3,col],[.6,"#cfecf4"],[1,col]]));rect(c,x-18,y-24,36,20,5,"#172d3b");rect(c,x-18,y+12,36,14,4,"#253e4d");}};for(const o of s.objects)draw(o.x,o.y,"car2","#c34f48");draw(s.x,s.y,"car1","#2e83b7");}
 function drawBrick(c,s){G.drawBrick?.(c,{...s,blocks:[],x:-1000,bx:-1000,by:-1000});const colors=["#df4b5a","#ed9b39","#f1cd50","#55b67f","#4595d6","#9f69da"];for(const b of s.blocks)if(b.live){const col=colors[Math.floor((b.y-40)/25)]||colors[0];rect(c,b.x+2,b.y+3,76,20,4,"#0006");rect(c,b.x,b.y,76,20,4,grad(c,b.x,b.y,b.x,b.y+20,[[0,"#f5f7ff"],[.18,col],[.7,col],[1,"#29364f"]]),col);rect(c,b.x+5,b.y+3,66,3,1,"#ffffff6b");}rect(c,s.x-58,432,116,12,6,grad(c,0,432,0,444,[[0,"#e6f7ff"],[.3,"#6baee0"],[1,"#224c78"]]),"#b3d7f4");glow(c,s.bx,s.by,18,"#c5eaff55");ball(c,s.bx,s.by,8,"#b7d3e3");}
-root.AbeArcadeV9=Object.freeze({hockey,hockeyStep,drawHockey,bubble,bubbleAim,bubbleShoot,bubbleStep,drawBubble,fruit,fruitSwipe,fruitStep,drawFruit,galaxy,galaxyStep,drawGalaxy,drawCar,drawBrick,drawSnake:G.drawSnake,fruitArt,sprite});
+root.AbeArcadeV9=Object.freeze({hockey,hockeyStep,drawHockey,bubble,bubbleAim,bubbleShoot,bubbleStep,drawBubble,fruit,fruitSwipe,fruitStep,drawFruit,galaxy,galaxyStep,drawGalaxy,drawCar,drawBrick,drawSnake:G.drawSnake,fruitArt,fruitEffects,sprite});
 })(typeof window!=="undefined"?window:globalThis);
