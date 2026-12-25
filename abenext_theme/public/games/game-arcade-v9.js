@@ -28,7 +28,7 @@ function paintParticles(c,s){for(const p of s.sparks){c.globalAlpha=clamp(p.life
 // AIR HOCKEY: horizontally oriented table, mouse/keyboard, first to five.
 const HR=23,PR=11,HALFGOAL=62;
 function hockey(level=1,w=720){
- w=width(w);return {w,level:clamp(level,1,10),score:0,player:{x:w*.24,y:240,vx:0,vy:0},cpu:{x:w*.76,y:240,vx:0,vy:0},puck:{x:w/2,y:240,vx:-220,vy:55},playerGoals:0,cpuGoals:0,serve:.9,elapsed:0,over:false,won:false,sparks:[],message:"GET READY",cpuMode:"Ready",plan:null,slow:0,lastHit:"",hitSerial:0,wallSerial:0,goalSerial:0,rally:0,trail:[]};
+ w=width(w);return {w,level:clamp(level,1,10),score:0,player:{x:w*.24,y:240,vx:0,vy:0},cpu:{x:w*.76,y:240,vx:0,vy:0},puck:{x:w/2,y:240,vx:-220,vy:55},playerGoals:0,cpuGoals:0,serve:.9,elapsed:0,over:false,won:false,sparks:[],message:"GET READY",cpuMode:"Ready",plan:null,slow:0,lastHit:"",hitSerial:0,wallSerial:0,goalSerial:0,rally:0,trail:[],anchorX:w/2,anchorY:240,anchorTime:0,lastImpact:0};
 }
 const hockeyMargin=27;
 function hockeyReflect(y){
@@ -38,7 +38,7 @@ function hockeyReflect(y){
 // A committed approach and strike, rather than continuously oscillating around the puck.
 function hockeyDecision(s,dt){
  const {w,level,puck:b,cpu:a,player:p}=s,lo=w/2+HR,hi=w-hockeyMargin-HR,low=hockeyMargin+HR,high=H-low;
- const speed=(245+level*25)*Math.min(1.45,Math.max(1,w/720));
+ const speed=(205+level*29)*Math.min(1.45,Math.max(1,w/720));
  const puckSpeed=Math.hypot(b.vx,b.vy),near=b.x>=w/2-5;
  const guardX=clamp(w*.83,lo,hi);
  const limit=(x,y,v,mode)=>{s.cpuMode=mode;return {x:clamp(x,lo,hi),y:clamp(y,low,high),speed:v};};
@@ -53,14 +53,15 @@ function hockeyDecision(s,dt){
  if(!near||(b.vx<-170&&b.x<w*.73)){
   s.plan=null;
   const t=b.vx>80?clamp((guardX-b.x)/b.vx,0,1.2):0;
-  const y=b.vx>80?hockeyReflect(b.y+b.vy*t):240;
+  const accuracy=.60+level*.04;
+  const y=b.vx>80?240+(hockeyReflect(b.y+b.vy*t)-240)*accuracy:240;
   return limit(guardX,clamp(y,106,374),speed*.82,b.vx>80?"Defending":"Recovering");
  }
  // Intercept a fast incoming puck when it is already close to the goal.
  if(b.vx>260&&b.x>w*.64&&a.x>=b.x-8&&b.x<hi-8){
   s.plan=null;
   const x=Math.min(hi,Math.max(b.x+HR+PR+5,guardX)),t=clamp((x-b.x)/b.vx,0,.55);
-  return limit(x,hockeyReflect(b.y+b.vy*t),speed,"Defending");
+  return limit(x,240+(hockeyReflect(b.y+b.vy*t)-240)*(.60+level*.04),speed,"Defending");
  }
  // If the setup is obstructed (especially on a narrow screen), clear a slow puck
  // with a real mallet collision instead of getting stuck seeking the ideal angle.
@@ -101,7 +102,7 @@ function hockeyServe(s,direction,r,message){
  s.player.x=w*.24;s.player.y=240;s.player.vx=s.player.vy=0;
  s.cpu.x=w*.76;s.cpu.y=240;s.cpu.vx=s.cpu.vy=0;
  s.puck={x:w/2,y:240,vx:direction*(225+s.level*13)*Math.min(1.25,Math.max(1,w/720)),vy:(r()-.5)*100};
- s.serve=.95;s.slow=0;s.plan=null;s.trail=[];s.lastHit="";s.message=message;s.cpuMode="Ready";
+ s.serve=.95;s.slow=0;s.plan=null;s.trail=[];s.lastHit="";s.anchorX=w/2;s.anchorY=240;s.anchorTime=0;s.message=message;s.cpuMode="Ready";
 }
 function hockeyStep(s,dt,keys={},r=Math.random){
  if(s.over)return;
@@ -126,7 +127,10 @@ function hockeyStep(s,dt,keys={},r=Math.random){
   if(rel< -1){
    const impulse=-1.92*rel;b.vx+=nx*impulse;b.vy+=ny*impulse;
    const len=Math.hypot(b.vx,b.vy),cap=1050*Math.min(1.15,Math.max(1,w/720));if(len>cap){b.vx*=cap/len;b.vy*=cap/len;}
-   if(impulse>45){s.hitSerial++;s.lastHit=who;s.slow=0;burst(s,b.x,b.y,who==="cpu"?"#ff91b8":"#81edff",7,r);if(who==="cpu")s.plan=null;}
+   if(impulse>45){
+    if(s.elapsed-s.lastImpact>.08||s.lastHit!==who){s.hitSerial++;s.lastHit=who;s.lastImpact=s.elapsed;burst(s,b.x,b.y,who==="cpu"?"#ff91b8":"#81edff",7,r);}
+    if(who==="cpu")s.plan=null;
+   }
   }
  }
  const wall=()=>{if(s.elapsed-(s.lastWall||0)>.06){s.wallSerial++;s.lastWall=s.elapsed;}};
@@ -154,7 +158,9 @@ function hockeyStep(s,dt,keys={},r=Math.random){
  // An abandoned or trapped puck gets a neutral re-serve instead of creeping forever.
  const velocity=Math.hypot(b.vx,b.vy);
  s.slow=velocity<40?s.slow+dt:0;
- if(s.slow>2.4){s.rally++;hockeyServe(s,s.rally%2?1:-1,r,"NEUTRAL RE-SERVE");return;}
+ // Detect rail pinning even when repeated impacts give the puck high instantaneous speed.
+ if(Math.hypot(b.x-s.anchorX,b.y-s.anchorY)>50){s.anchorX=b.x;s.anchorY=b.y;s.anchorTime=0;}else s.anchorTime+=dt;
+ if(s.slow>2.4||s.anchorTime>2.7){s.rally++;hockeyServe(s,s.rally%2?1:-1,r,"NEUTRAL RE-SERVE");return;}
  if(s.trail.length>10)s.trail.shift();s.trail.push({x:b.x,y:b.y});
 }
 function hockeyMallet(c,q,color){ellipse(c,q.x+3,q.y+5,HR+2,HR+2,"#16334c44");ball(c,q.x,q.y,HR,color);ellipse(c,q.x,q.y,13,13,radial(c,q.x-4,q.y-5,18,[[0,"#e5f5fa"],[.3,color],[1,"#152d45"]]));ellipse(c,q.x-4,q.y-5,6,3,"#ffffff68");}
