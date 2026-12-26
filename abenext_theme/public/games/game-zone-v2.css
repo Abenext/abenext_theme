@@ -999,3 +999,27 @@ html[data-appearance="dark"] .chess-turn-panel[data-turn="black"]{--chess-turn-t
  #arena .play-brand-fallback,#room-match .play-brand-fallback{font-size:11px}
  #arena .arena-toolbar .quiet{min-height:30px}
 }
+
+/* PWA install action, platform guidance and trusted offline profile. */
+.top .top-actions .install-app{background:#ffffff;color:#162033;border-color:#ffffff;font-weight:800}
+html[data-appearance][data-theme] .top .top-actions .install-app{background:#fff;color:#182030;border-color:#fff}
+html[data-appearance][data-theme] .top .top-actions .install-app:hover{background:#f1f5f9;color:#182030;border-color:#fff}
+.install-offline-actions{display:flex;flex-wrap:wrap;gap:6px}
+.install-offline-actions button{flex:1 1 auto}
+.install-dialog{width:min(490px,calc(100% - 24px))}
+.install-body{display:grid;gap:13px;padding:16px}
+.install-intro{display:flex;align-items:center;gap:12px}
+.install-intro img{width:64px;height:64px;border-radius:15px;flex:none}
+.install-intro strong{font-size:18px}
+.install-body p{margin:0;line-height:1.5;font-size:13px;color:var(--muted)}
+.install-intro p{font-size:12px;margin-top:4px}
+.install-cache-status,.install-account{padding:11px;display:grid;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:9px}
+.install-cache-status strong,.install-account strong{font-size:13px;color:var(--ink)}
+.install-cache-status span,.install-account small{font-size:12px;line-height:1.4;color:var(--muted)}
+.install-remember{display:flex;align-items:flex-start;gap:7px;font-size:13px;line-height:1.4;color:var(--ink)}
+.install-remember input{margin:3px 0 0;accent-color:var(--strong);flex:none}
+.install-account .quiet{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;min-height:36px}
+.install-body #install-feedback:empty{display:none}
+.install-body #install-feedback{color:var(--ink)}
+.install-body .install-note{font-size:11px}
+.install-dialog [hidden]{display:none!important}

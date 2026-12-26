@@ -23,6 +23,7 @@ const general=[
  ["Menu / Sound / Music","In a solo game, open Menu for Style, Dark/Light, How to Play and audio settings. In Ludo, Dice Sound is a separate on/off switch for dice rolls and landing. Sound controls token clicks and other effects. Music controls the background tune. Settings are saved per profile on this browser."],
  ["Full Screen / Game Zone","Expand the play area or return to the game library. Leaving an unfinished solo game records it as abandoned."],
  ["Dark / Light","Change the appearance; accent colors follow your ERP user's selected theme."],
+ ["Install App","Use Install App in the Game Zone header. Chrome and Edge can show a native install prompt. On iPhone/iPad use Share → Add to Home Screen; on Mac Safari use Add to Dock. Sign in and check offline readiness once inside the installed app."],
  ["Offline play","Open Game Zone online first and wait until offline readiness is confirmed. Solo games work offline; pending results sync when the same ERP account reconnects."],
  ["Play Online / Invite","Choose a game, Create room, share the room code or Invite Link, then have another signed-in user on the same ERP site join. Or use Online Players to challenge someone who is available. Accept a challenge, then Open match."],
  ["Back to lobby / Leave room","Back to lobby keeps the online match available to resume. Leave room during a match concedes it. Rooms expire after 12 hours; live races/hockey pause if either player disconnects."],

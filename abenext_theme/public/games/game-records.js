@@ -14,6 +14,18 @@ function deskTheme(){return normalTheme(get(key(owner,"desk-theme")));}
 function get(k){if(memory.has(k))return memory.get(k);try{return localStorage.getItem(k);}catch(_){storageOK=false;return null;}}
 function put(k,v){try{localStorage.setItem(k,v);memory.delete(k);}catch(_){storageOK=false;memory.set(k,v);}}
 function del(k){memory.delete(k);try{localStorage.removeItem(k);}catch(_){storageOK=false;}}
+const offlineKey=root+"trusted-offline-profile";
+function rememberedOffline(){const v=get(offlineKey);return valid(v)?v:null;}
+function standalone(){return navigator.standalone===true||window.matchMedia?.("(display-mode: standalone)")?.matches===true||window.matchMedia?.("(display-mode: window-controls-overlay)")?.matches===true;}
+// The manifest launch URL never contains a user ID. Restore only an explicitly
+// trusted local profile, only on an offline installed launch. Never authenticate
+// from the remembered ID: server profile verification remains mandatory.
+if(owner==="guest"&&!navigator.onLine&&standalone())owner=rememberedOffline()||"guest";
+function rememberOfflineProfile(enabled){
+ if(!enabled){try{localStorage.removeItem(offlineKey);memory.delete(offlineKey);emit();return true;}catch(_){storageOK=false;emit();return false;}}
+ if(!navigator.onLine||!linked||verifiedOwner!==owner||!valid(owner))return false;
+ try{localStorage.setItem(offlineKey,owner);memory.delete(offlineKey);emit();return true;}catch(_){storageOK=false;emit();return false;}
+}
 function entries(id){
  const prefix=key(id,"round:"),keys=new Set([...memory.keys()].filter(k=>k.startsWith(prefix)));
  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(prefix))keys.add(k);}}catch(_){storageOK=false;}
@@ -36,7 +48,7 @@ function randomID(){return Array.from(crypto.getRandomValues(new Uint8Array(16))
 async function call(method,options={}){
  const controller=new AbortController(),timer=window.setTimeout(()=>controller.abort(),15000);
  let res;try{res=await fetch(api+method,{credentials:"same-origin",cache:"no-store",signal:controller.signal,...options});}finally{window.clearTimeout(timer);}
- if(!res.ok)throw Error("Server unavailable or login required");
+ if(!res.ok){const err=Error("Server unavailable or login required");err.status=res.status;throw err;}
  const body=await res.json();if(body.exc||!Object.hasOwn(body,"message"))throw Error("Server rejected request");return body.message;
 }
 async function sync(){
@@ -45,6 +57,7 @@ async function sync(){
  try{
   const p=await call("profile");
   if(!valid(p.profile)||typeof p.csrf!=="string")throw Error("Invalid profile");
+  if(rememberedOffline()&&rememberedOffline()!==p.profile)del(offlineKey);
   if(owner!==p.profile){
    // Preserve pending results under the old account. The UI closes any active
    // round before changing profile. Guests are deliberately not imported.
@@ -71,7 +84,7 @@ async function sync(){
    for(const id of result.ack)if(batch.some(row=>row.id===id))del(key(target,"round:"+id));
    batch=entries(target).slice(0,100);
   }
- }catch(_){linked=false;csrf="";verifiedOwner=null;}finally{busy=false;emit();}
+ }catch(err){if(err?.status===401||err?.status===403)del(offlineKey);linked=false;csrf="";verifiedOwner=null;}finally{busy=false;emit();}
 }
 async function leaderboard(game){if(!navigator.onLine)throw Error("Offline");return call("leaderboard?game="+encodeURIComponent(game));}
 async function history(game="all",outcome="all",page=1){
@@ -86,8 +99,8 @@ function pendingHistory(){
  if(navigator.onLine&&!linked&&owner!=="guest")return [];
  return entries(owner).map(r=>({id:r.id,game:r.game,score:r.score,seconds:r.seconds,level:r.level||1,outcome:r.outcome,recorded_at:r.recorded_at||null,mode:"pending"})).sort((a,b)=>String(b.recorded_at||"").localeCompare(String(a.recorded_at||"")));
 }
-function snapshot(){return {owner,displayName:displayName(),deskTheme:deskTheme(),linked,busy,storageOK,pending:entries(owner).length};}
-window.AbeGameRecords=Object.freeze({owner:()=>owner,summary,save,randomID,sync,leaderboard,history,historyCache,pendingHistory,snapshot});
+function snapshot(){return {owner,displayName:displayName(),deskTheme:deskTheme(),linked,busy,storageOK,pending:entries(owner).length,offlineRemembered:!!rememberedOffline(),canRememberOffline:!!(navigator.onLine&&linked&&verifiedOwner===owner&&valid(owner)&&storageOK)};}
+window.AbeGameRecords=Object.freeze({owner:()=>owner,summary,save,randomID,sync,leaderboard,history,historyCache,pendingHistory,snapshot,rememberOfflineProfile});
 window.addEventListener("online",sync);
 window.addEventListener("offline",emit);
 window.addEventListener("storage",e=>{if(e.key?.startsWith(root))emit();});
