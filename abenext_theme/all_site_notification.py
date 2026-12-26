@@ -120,7 +120,7 @@ def _remote_feed():
                 result = _download()
             except (requests.RequestException, ValueError, TypeError, AttributeError):
                 result = _unavailable()
-            cache.set_value(CACHE_KEY, result, expires_in_sec=30 if result["available"] else 15)
+            cache.set_value(CACHE_KEY, result, expires_in_sec=30 if result["available"] and result["notices"] else 60)
             return result
     except Exception:
         # Notification availability must never interfere with normal Desk use.
