@@ -1,0 +1,59 @@
+/* Generated from css/workspace-editor-fix.css; native Child Table CSS is excluded. */
+/*
+ * Frappe v15 Workspace (EditorJS) block picker.
+ *
+ * The Templates picker is `.block-list-container.dropdown-list` inside
+ * `.widget.paragraph.edit-mode`, NOT the generic `.ce-popover`.
+ *
+ * Each Abenext theme sets `.widget { overflow: hidden !important; }`
+ * for workspace cards; that clips the paragraph's dropdown even when
+ * the underlying Frappe editor opens it correctly.
+ *
+ * Apply strictly to the Workspace edit canvas, not other ERP widgets.
+ */
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .codex-editor:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .codex-editor__redactor:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block__content:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    overflow: visible !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    position: relative !important;
+    transform: none !important;
+    z-index: auto;
+}
+
+/* Frappe uses the paragraph's focus event to remove the hidden class.
+ * Elevate that block only while the picker is open or text focused. */
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block:has(.block-list-container:not(.hidden)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .ce-block:focus-within:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    position: relative !important;
+    z-index: 120 !important;
+}
+
+/* Keep other cards from covering the opened picker. */
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container.dropdown-list:not(.hidden):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    position: absolute !important;
+    z-index: 1000 !important;
+    display: block !important;
+    overflow-y: auto !important;
+    max-height: min(380px, 65vh);
+    pointer-events: auto !important;
+    transform: none !important;
+}
+
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode .block-list-container .block-list-item:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    cursor: pointer;
+    pointer-events: auto !important;
+}
+
+/* Avoid Frappe EditorJS tool buttons being blocked by cards' hover effects. */
+:is([data-theme="water"], [data-theme="abenext"], :is([data-theme="amna"], [data-theme="test"]), [data-theme="royal"], [data-theme="emerald"], [data-theme="titanium"], [data-theme="channeltek"]) .layout-main-section.edit-mode #editorjs .widget.paragraph.edit-mode:hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    overflow: visible !important;
+    transform: none !important;
+}
+
+/* Do not change Frappe's .hidden behavior when picker is closed. */

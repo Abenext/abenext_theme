@@ -1,0 +1,40 @@
+/* Generated from css/themes/performance-mode-v3.css; native Child Table CSS is excluded. */
+/* Preserve the original palette and functional controls. Only decorative
+ * effects are reduced; previews, notifications, games and native loading
+ * indicators are not disabled. Premium restores the original CSS. */
+html[data-theme][data-ab-performance="fast"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
+html[data-theme][data-ab-performance="fast"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after,
+html[data-theme][data-ab-studio="on"][data-ab-studio-theme][data-ab-studio-animation][data-ab-performance="fast"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
+html[data-theme][data-ab-studio="on"][data-ab-studio-theme][data-ab-studio-animation][data-ab-performance="fast"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after {
+    animation: none !important;
+    will-change: auto !important;
+}
+html[data-theme]:is([data-ab-performance="fast"],[data-ab-performance="balanced"]) .page-head.drop-shadow:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+html[data-theme][data-ab-performance="fast"] .splash.abenext-company-splash .ab-company-orbit:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
+html[data-theme][data-ab-performance="fast"] .splash.abenext-company-splash .ab-company-orbit:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after,
+html[data-theme][data-ab-performance="balanced"] .splash.abenext-company-splash .ab-company-orbit:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after,
+html[data-theme][data-ab-performance="fast"] .splash:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
+html[data-theme][data-ab-performance="fast"] .splash:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after {
+    animation: none !important;
+    will-change: auto !important;
+}
+html[data-theme][data-ab-performance="fast"] [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme][data-ab-performance="fast"] [data-page-route="Workspaces"] .widget.shortcut-widget-box:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    transition: none !important;
+}
+
+/* Fast-mode child table: leave native geometry, focus, validation, dropdowns,
+ * and row selection intact. Avoid transitions on frequently recreated cells. */
+html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form) :is(.grid-row,.data-row,.grid-static-col,.field-area,.form-control,.grid-row-check):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+}
+html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form) :is(.grid-row,.data-row,.grid-static-col,.field-area):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
