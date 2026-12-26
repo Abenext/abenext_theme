@@ -7,7 +7,7 @@ const canvas=$("board"),ctx=canvas.getContext("2d"),cover=$("cover"),keys={};
 const games={
  ludo:{name:"Ludo",help:"Roll Dice, then click a glowing token or its marked landing on the board. Bring all four tokens home."},
  snow:{name:"Snow Adventure",help:"Click, tap, ↑ or Space to jump. Collect coins, avoid obstacles and reach the gate."},
- snake:{name:"Snake Game",help:"Collect fruit to level up. Use arrow keys, WASD, touch buttons or click the direction to turn."},
+ chess:{name:"Chess",help:"Watch the turn bar. Select a white piece and a highlighted square. Use Online Multiplayer to play a friend."},
  hockey:{name:"Air Hockey",help:"Move the blue mallet to defend and strike. Watch the computer aim and counterattack. First to five goals wins."},
  car:{name:"Car Racing",help:"Move your mouse or click a lane to steer. Arrow keys and touch controls also work."},
  brick:{name:"Brick Breaker",help:"Move the paddle with your mouse or arrow keys. Clear the bricks to unlock harder levels."},
@@ -15,7 +15,7 @@ const games={
  bubble:{name:"Bubble Shooter",help:"Aim with the mouse and click to shoot. Match three or more bubbles."},
  galaxy:{name:"Galaxy Blaster",help:"Move your mouse to steer and fire automatically. Destroy enemy ships, dodge blasts and collect power-ups."},
  tic:{name:"Tic-Tac-Toe",help:"Click an empty square. Get three in a row against the computer, or play a friend in Online Multiplayer."},
- chess:{name:"Chess",help:"Watch the turn bar. Select a white piece and a highlighted square. Use Online Multiplayer to play a friend."}
+ snake:{name:"Snake Game",help:"Collect fruit to level up. Use arrow keys, WASD, touch buttons or click the direction to turn."}
 };
 // ERP palette follows the authenticated user; Dark/Light remains independent.
 const palettes=Object.freeze({
@@ -502,7 +502,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v31")){const cache=await caches.open("abe-game-zone-v31");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v32")){const cache=await caches.open("abe-game-zone-v32");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
