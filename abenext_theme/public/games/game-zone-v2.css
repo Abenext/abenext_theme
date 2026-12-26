@@ -1023,3 +1023,56 @@ html[data-appearance][data-theme] .top .top-actions .install-app:hover{backgroun
 .install-body #install-feedback{color:var(--ink)}
 .install-body .install-note{font-size:11px}
 .install-dialog [hidden]{display:none!important}
+
+/* Dashboard v37: compact header, with the same settings menu as solo play.
+   All existing audio and appearance bindings remain shared. */
+.top.zone-compact-header{
+ grid-template-columns:auto minmax(0,1fr);
+ grid-template-areas:"brand actions";gap:12px;
+ position:relative;z-index:24;overflow:visible;
+ padding:10px max(16px,calc((100% - 1320px)/2));
+}
+.top.zone-compact-header .top-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;min-width:0;gap:7px}
+.top.zone-compact-header .brand .abenext-brand-logo{width:202px;height:62px;max-width:100%}
+.top.zone-compact-header .top-actions>.pill,
+.top.zone-compact-header .top-actions>.quiet,
+.top.zone-compact-header .top-actions>.back,
+.top.zone-compact-header #zone-menu-button{height:40px;min-height:40px;padding:0 11px;border-radius:9px;font-size:12px}
+.top.zone-compact-header #player{display:block;line-height:38px;max-width:clamp(100px,17vw,220px)}
+.top.zone-compact-header .zone-menu{flex:0 0 auto;min-width:0}
+html[data-appearance][data-theme] .top.zone-compact-header #zone-menu-button{display:flex;align-items:center;justify-content:center;color:#fff;background:#00000020;border-color:#ffffff58;gap:6px}
+html[data-appearance][data-theme] .top.zone-compact-header .zone-menu[open]>summary,
+html[data-appearance][data-theme] .top.zone-compact-header #zone-menu-button:hover{background:#ffffff25;border-color:#ffffffb0}
+.top.zone-compact-header .zone-menu .game-menu-panel{width:min(276px,calc(100vw - 24px));max-height:calc(100dvh - 110px);top:calc(100% + 8px);z-index:30;color:var(--ink);box-sizing:border-box}
+.top.zone-compact-header .zone-menu .arcade-audio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html[data-appearance][data-theme] .top.zone-compact-header .zone-menu .arcade-audio .quiet{
+ color:var(--ink);background:var(--bg);border:1px solid var(--line);min-width:0;width:100%;height:auto;min-height:36px;padding:7px 5px;font-size:12px
+}
+html[data-appearance][data-theme] .top.zone-compact-header .zone-menu .arcade-audio .quiet:hover,
+html[data-appearance][data-theme] .top.zone-compact-header .zone-menu .arcade-audio .quiet[aria-pressed="true"]{
+ color:var(--ink);background:color-mix(in srgb,var(--strong) 15%,var(--panel));border-color:var(--accent)
+}
+.top.zone-compact-header .zone-menu .game-appearance{display:flex;width:100%;box-sizing:border-box;margin:0}
+.top.zone-compact-header .zone-menu .appearance-choice{flex:1;min-width:0;justify-content:center}
+.top.zone-compact-header .zone-menu .appearance-choice span{display:inline}
+html[data-appearance][data-theme] .top.zone-compact-header .zone-menu :is(button,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1050px){
+ .top.zone-compact-header .brand .abenext-brand-logo{width:180px;height:54px}
+ .top.zone-compact-header .top-actions{gap:5px}
+ .top.zone-compact-header .top-actions>.pill,.top.zone-compact-header .top-actions>.quiet,.top.zone-compact-header .top-actions>.back,.top.zone-compact-header #zone-menu-button{padding:0 8px;font-size:11px}
+}
+@media(max-width:760px){
+ .top.zone-compact-header{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "actions";padding:10px 12px;gap:8px}
+ .top.zone-compact-header .brand .abenext-brand-logo{width:164px;height:50px}
+ .top.zone-compact-header .top-actions{justify-content:flex-end}
+ .top.zone-compact-header .zone-menu .game-menu-panel{max-height:calc(100dvh - 200px)}
+}
+@media(max-width:480px){
+ .top.zone-compact-header .top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .top.zone-compact-header .top-actions>#player,.top.zone-compact-header .top-actions>#network,.top.zone-compact-header .top-actions>.quiet,.top.zone-compact-header .top-actions>.back,.top.zone-compact-header #zone-menu-button{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+ .top.zone-compact-header .zone-menu{width:100%}
+ .top.zone-compact-header .zone-menu .game-menu-panel{max-height:calc(100dvh - 245px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .top.zone-compact-header .zone-menu .game-menu-panel{max-height:calc(100dvh - 100px)}
+}
