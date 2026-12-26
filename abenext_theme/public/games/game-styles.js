@@ -7,7 +7,6 @@ const catalog={
  snake:[["classic","Forest"],["retro","Retro Grid"],["neon","Cyber Snake"]],
  hockey:[["classic","Ice Arena"],["champion","Championship"],["neon","Neon Table"]],
  car:[["classic","Street Racing"],["desert","Desert Highway"],["night","Night City"],["perspective","Perspective Highway"]],
- cards:[["classic","Classic Cards"],["royal","Royal Casino"],["neon","Neon Cards"]],
  brick:[["classic","Glossy Bricks"],["retro","Retro Arcade"],["neon","Neon Breaker"]],
  fruit:[["classic","Wooden Dojo"],["tropical","Tropical Garden"],["slate","Black Slate"]],
  bubble:[["classic","Classic Glass"],["candy","Candy Pop"],["cosmic","Cosmic Bubbles"]],
@@ -92,6 +91,5 @@ function perspectiveCar(c,s){
 
 const alternate={snake,car,brick,hockey,bubble,fruit,galaxy};
 function draw(id,k,c,s){k=normal(id,k);if(root.AbeNewGames.catalog[id])root.AbeNewGames.draw(id,k,c,s);else if(id==="car"&&k==="perspective")perspectiveCar(c,s);else if(k==="classic")defaults[id]?.(c,s);else alternate[id]?.(c,s,k);}
-function cardPalette(k){k=normal("cards",k);return k==="royal"?{table:"#592b3b",back:"#702d45",face:"#fff4d6",line:"#d6ac63",ink:"#432337",red:"#a72d4a"}:k==="neon"?{table:"#111f3f",back:"#192f58",face:"#17283f",line:"#75e5fb",ink:"#98f1ff",red:"#ff86c5"}:{table:"#253d38",back:"#29475a",face:"#eeeade",line:"#a7a394",ink:"#1b292e",red:"#912e36"};}
-root.AbeGameStyles=Object.freeze({options,normal,name,draw,cardPalette});
+root.AbeGameStyles=Object.freeze({options,normal,name,draw});
 })(typeof window!=="undefined"?window:globalThis);

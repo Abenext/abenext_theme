@@ -2,7 +2,7 @@
 (function(root){
 "use strict";
 const H=480, W=720, TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const catalog={tic:[["classic","Neon Arena"],["paper","Paper & Ink"],["metal","Midnight Steel"]],ludo:[["classic","Classic Ludo"],["royal","Royal Board"],["neon","Neon Ludo"]],chess:[["classic","Walnut Chess"],["marble","Marble Club"],["neon","Cyber Chess"]],snow:[["classic","Snow Adventure"]],ocean:[["classic","Ocean Adventure"]],jungle:[["classic","Jungle Adventure"]]};
+const catalog={tic:[["classic","Neon Arena"],["paper","Paper & Ink"],["metal","Midnight Steel"]],ludo:[["classic","Classic Ludo"],["royal","Royal Board"],["neon","Neon Ludo"]],chess:[["classic","Walnut Chess"],["marble","Marble Club"],["neon","Cyber Chess"]],snow:[["classic","Snow Adventure"]]};
 const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function ticState(){return {board:Array(9).fill(0),turn:1,winner:null};}
 function ticMove(b,i){if(!Number.isInteger(i)||i<0||i>8||b.board[i]||b.winner!==null)return false;b.board[i]=b.turn;const line=wins.find(q=>q.every(j=>b.board[j]===b.turn));if(line){b.winner=b.turn;b.line=line;}else if(b.board.every(Boolean))b.winner=0;else b.turn=3-b.turn;return true;}
@@ -121,8 +121,8 @@ const pieceValue={p:100,n:320,b:330,r:500,q:900,k:0};
 function chessEval(g){let v=0;for(const row of g.board())for(const p of row)if(p)v+=(p.color==="b"?1:-1)*pieceValue[p.type];return v;}
 function chessClick(s,x,y){if(s.over||s.game.turn()!=="w")return;const file=Math.floor((x-150)/52.5),rank=Math.floor((y-30)/52.5);if(file<0||file>7||rank<0||rank>7)return;const sq="abcdefgh"[file]+(8-rank),p=s.game.get(sq);if(p?.color==="w"){s.selected=sq;return;}if(!s.selected)return;const m=s.game.move({from:s.selected,to:sq,promotion:"q"});if(m){if(m.captured)s.score+=Math.floor(pieceValue[m.captured]/10);s.selected=null;s.last=[m.from,m.to];s.lastMove=m.san;s.wait=.9;checkChess(s);}else s.selected=null;}
 function chessStep(s,dt){if(s.over||s.game.turn()!=="b")return;s.wait-=dt;if(s.wait>0)return;const g=s.game,moves=g.moves({verbose:true});if(!moves.length){checkChess(s);return;}let best=-Infinity,choices=[];for(const m of moves){g.move(m);let v=chessEval(g)+(g.in_checkmate()?100000:0)+(g.in_check()?12:0)+Math.random()*Math.max(1,70-s.level*6);if(s.level>=6&&!g.game_over()){let worst=Infinity;const reply=g.moves({verbose:true});for(const a of reply){g.move(a);worst=Math.min(worst,chessEval(g)-(g.in_checkmate()?100000:0));g.undo();}if(worst!==Infinity)v=worst;}g.undo();if(v>best){best=v;choices=[m];}else if(v===best)choices.push(m);}const chosen=g.move(choices[Math.floor(Math.random()*choices.length)]);if(chosen){s.last=[chosen.from,chosen.to];s.lastMove=chosen.san;}checkChess(s);}
-// Shared adventure engine. Active worlds have independent public record IDs; legacy runner records remain readable.
-function runner(level=1,w=960,skin="classic"){return root.AbeAdventure.create(level,w,skin);}
+// Snow Adventure engine wrapper; legacy results are retained by the records service.
+function runner(level=1,w=960){return root.AbeAdventure.create(level,w);}
 function runnerClick(s,x,y,down){return root.AbeAdventure.pointer(s,x,y,down);}
 function runnerStep(s,dt,keys={}){return root.AbeAdventure.step(s,dt,keys);}
 function rect(c,x,y,w,h,r,col,stroke){if(w<=0||h<=0)return;c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}}
@@ -432,7 +432,7 @@ function onlineChessClick(b,seat,selected,x,y,promotion="q"){
  return {selected:null,action:{type:"move",uci:move.from+move.to+(move.promotion||"")}};
 }
 function drawRunner(c,s,k){root.AbeAdventure.draw(c,s);}
-function draw(id,k,c,s){if(id==="tic")drawTic(c,s.game,k);else if(id==="ludo")drawLudo(c,s.game,k,1,s.anim);else if(id==="chess")drawChess(c,s,k);else if(["runner","snow","ocean","jungle"].includes(id))drawRunner(c,s,k);}
+function draw(id,k,c,s){if(id==="tic")drawTic(c,s.game,k);else if(id==="ludo")drawLudo(c,s.game,k,1,s.anim);else if(id==="chess")drawChess(c,s,k);else if(id==="snow")drawRunner(c,s,k);}
 function drawOnline(id,c,b,seat,selected=null,skin="classic",anim=null,roomPhase="running"){
  if(id==="tic")drawTic(c,b,skin,seat);
  else if(id==="ludo")drawLudo(c,b,skin,seat,anim,true);

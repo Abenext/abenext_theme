@@ -117,23 +117,18 @@ function ludoMusic(){
  }
  noteIndex=(i+1)%24;
 }
-const adventureTunes={
- snow:{chords:[[261.63,329.63,392],[220,261.63,329.63],[174.61,261.63,349.23],[196,246.94,293.66]],notes:[2,1,0,1,2,-1,1,2,0,1,2,1,1,0,2,-1,2,1,0,2,1,0,1,-1]},
- ocean:{chords:[[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[164.81,207.65,246.94]],notes:[0,-1,2,1,-1,2,1,0,-1,2,-1,1,2,1,-1,0,1,-1,2,-1,1,0,-1,0]},
- jungle:{chords:[[293.66,349.23,440],[233.08,293.66,349.23],[261.63,329.63,392],[220,261.63,329.63]],notes:[0,2,1,2,1,0,2,1,0,2,1,0,2,0,1,2,0,1,2,1,0,2,1,-1]}
-};
-function adventureMusic(kind){
- const song=adventureTunes[kind];if(!song)return;
- const i=noteIndex%24,b=i%6,chord=song.chords[Math.floor(i/6)],note=song.notes[i];
- if(b===0||kind==="jungle"&&b===3)tone(chord[0]/2,.24,.014,"sine",0,null,true);
+const snowTune={chords:[[261.63,329.63,392],[220,261.63,329.63],[174.61,261.63,349.23],[196,246.94,293.66]],notes:[2,1,0,1,2,-1,1,2,0,1,2,1,1,0,2,-1,2,1,0,2,1,0,1,-1]};
+function adventureMusic(){
+ const i=noteIndex%24,b=i%6,chord=snowTune.chords[Math.floor(i/6)],note=snowTune.notes[i];
+ if(b===0)tone(chord[0]/2,.24,.014,"sine",0,null,true);
  if(b===2||b===4)tone(chord[1],.20,.007,"triangle",0,null,true);
- if(note>=0){const f=chord[note]*(kind==="ocean"?1:2);tone(f,kind==="ocean"?.32:.15,.012,kind==="ocean"?"sine":"triangle",0,null,true);}
+ if(note>=0)tone(chord[note]*2,.15,.012,"triangle",0,null,true);
  noteIndex=(i+1)%24;
 }
 function musicTick(){
  if(!settings.music||!active.size||document.hidden||!context||context.state!=="running"){stopMusic();return;}
  if(musicGame==="ludo"){ludoMusic();return;}
- if(musicGame.startsWith("adventure-")){adventureMusic(musicGame.slice(10));return;}
+ if(musicGame==="adventure-snow"){adventureMusic();return;}
  const chord=chords[Math.floor(noteIndex/8)%chords.length],i=noteIndex%8;
  if(i%2===0)tone(chord[order[i]]*2,.22,.011,"triangle",0,null,true);
  if(i===0||i===4)tone(chord[0]/2,.38,.015,"sine",0,null,true);
@@ -149,7 +144,7 @@ function syncMusic(){
  if(settings.music&&gesture&&active.size&&!document.hidden&&context?.state==="running"){
   const next=[...active.values()].at(-1)||"arcade";
   if(next!==musicGame){stopMusic();musicGame=next;noteIndex=0;}
-  if(!timer){musicTick();timer=setInterval(musicTick,musicGame==="adventure-ocean"?320:musicGame==="adventure-snow"?275:musicGame==="adventure-jungle"?195:musicGame==="ludo"?265:235);}
+  if(!timer){musicTick();timer=setInterval(musicTick,musicGame==="adventure-snow"?275:musicGame==="ludo"?265:235);}
  }else stopMusic();
 }
 function activity(id,on,game="arcade"){if(on&&active.get(id)===game||!on&&!active.has(id))return;if(on)active.set(id,game);else active.delete(id);syncMusic();}

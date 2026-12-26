@@ -27,8 +27,5 @@ function runnerStep(s,dt,keys,rng=Math.random){
  for(const o of s.objects){o.y+=speed*dt;if(Math.abs(s.x-o.x)<(o.w/2+23)&&Math.abs(s.y-o.y)<(o.h/2+(s.kind==="car"?35:21))&&!o.hit){o.hit=true;if(o.bonus)s.bonus+=40;else s.over=true;}}
  s.objects=s.objects.filter(o=>!o.hit&&o.y<560);s.score=Math.floor(s.elapsed*10)+s.bonus;
 }
-function cards(rng=Math.random,pairs=8){pairs=Math.max(8,Math.min(12,Math.floor(pairs)||8));const deck=Array.from({length:pairs*2},(_,i)=>i%pairs);for(let i=deck.length-1;i>0;i--){const j=rand(rng,i+1);[deck[i],deck[j]]=[deck[j],deck[i]];}return {deck,open:[],matched:new Set(),moves:0,over:false};}
-function flip(s,i){if(s.over||s.open.length===2||!Number.isInteger(i)||i<0||i>=s.deck.length||s.open.includes(i)||s.matched.has(i))return "ignored";s.open.push(i);if(s.open.length===1)return "first";s.moves++;const [a,b]=s.open;if(s.deck[a]===s.deck[b]){s.matched.add(a);s.matched.add(b);s.open=[];s.over=s.matched.size===s.deck.length;return s.over?"won":"match";}return "miss";}
-function close(s){if(s.open.length===2)s.open=[];}
-root.AbeGameEngine=Object.freeze({snake,turn,snakeStep,runner,lane,runnerStep,cards,flip,close});
+root.AbeGameEngine=Object.freeze({snake,turn,snakeStep,runner,lane,runnerStep});
 })(typeof window!=="undefined"?window:globalThis);

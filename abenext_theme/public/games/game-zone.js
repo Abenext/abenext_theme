@@ -2,9 +2,8 @@
 (function(){
 "use strict";
 const E=window.AbeGameEngine,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
-const canvas=$("board"),ctx=canvas.getContext("2d"),memory=$("memory"),cover=$("cover"),keys={};
-const games={snake:{name:"Snake Game",help:"Arrow keys / WASD or touch arrows. Collect food and avoid walls and your tail."},space:{name:"Space Runner",help:"Arrow keys / WASD or touch arrows. Dodge asteroids and collect crystals."},car:{name:"Car Racing",help:"Left and right arrows / A and D or touch controls. Avoid traffic."},cards:{name:"Card Match",help:"Flip two cards to find matching pairs. Finish in the fewest moves."}};
-const marks=["♠","♥","♦","♣","★","●","▲","◆"];
+const canvas=$("board"),ctx=canvas.getContext("2d"),cover=$("cover"),keys={};
+const games={snake:{name:"Snake Game",help:"Arrow keys / WASD or touch arrows. Collect food and avoid walls and your tail."},space:{name:"Space Runner",help:"Arrow keys / WASD or touch arrows. Dodge asteroids and collect crystals."},car:{name:"Car Racing",help:"Left and right arrows / A and D or touch controls. Avoid traffic."}};
 const themes=["water","abenext","amna","elastic","royal","emerald","titanium","channeltek","test"];
 const keyPrefix="abe-game-zone:v1:";
 function get(k){try{return localStorage.getItem(keyPrefix+k);}catch(_){return null;}}
@@ -12,32 +11,31 @@ function put(k,v){try{localStorage.setItem(keyPrefix+k,String(v));}catch(_){}}
 const theme=new URLSearchParams(location.hash.slice(1)).get("theme")||get("theme");
 if(themes.includes(theme)){document.documentElement.dataset.theme=theme;put("theme",theme);}
 const accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#a99bff";
-let current="snake",state,phase="ready",raf=0,last=0,acc=0,missTime=0,cardButtons=[];
+let current="snake",state,phase="ready",raf=0,last=0,acc=0;
 function best(){const raw=get("best:"+current);if(raw===null)return null;const n=Number(raw);return Number.isSafeInteger(n)&&n>=0?n:null;}
-function saveBest(win=false){if(current==="cards"){if(!win)return;const n=best();if(n===null||state.moves<n)put("best:"+current,state.moves);}else if(state.score>(best()??0))put("best:"+current,state.score);}
-function stats(){if(current!=="cards"&&phase==="running")saveBest();$("score-label").textContent=current==="cards"?"Moves":"Score";$("score").textContent=String(current==="cards"?state.moves:state.score);$("best").textContent=best()===null?"—":String(best());$("best-label").textContent=current==="cards"?"Best moves":"Best";}
+function saveBest(){if(state.score>(best()??0))put("best:"+current,state.score);}
+function stats(){if(phase==="running")saveBest();$("score-label").textContent="Score";$("score").textContent=String(state.score);$("best").textContent=best()===null?"—":String(best());$("best-label").textContent="Best";}
 function status(t){$("game-status").textContent=t;}
 function overlay(title,desc,button){$("cover-title").textContent=title;$("cover-text").textContent=desc;$("cover-start").textContent=button;cover.hidden=false;}
 function stopLoop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0;for(const k of Object.keys(keys))delete keys[k];}
 function startLoop(){if(!raf)raf=requestAnimationFrame(tick);}
-function fresh(){return current==="snake"?E.snake():current==="cards"?E.cards():E.runner(current);}
-function select(kind){if(!Object.hasOwn(games,kind))return;stopLoop();current=kind;state=fresh();phase="ready";acc=missTime=0;
+function fresh(){return current==="snake"?E.snake():E.runner(current);}
+function select(kind){if(!Object.hasOwn(games,kind))return;stopLoop();current=kind;state=fresh();phase="ready";acc=0;
  all("[data-game]").forEach(b=>{const active=b.dataset.game===kind;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active));});
  $("game-title").textContent=games[kind].name;$("instructions").textContent=games[kind].help;
- canvas.hidden=kind==="cards";memory.hidden=kind!=="cards";$("directions").hidden=kind==="cards";
+ canvas.hidden=false;$("directions").hidden=false;
  all("[data-dir]").forEach(b=>{b.hidden=kind==="car"&&["up","down"].includes(b.dataset.dir);});
  $("pause").disabled=true;$("pause").textContent="Pause";
- if(kind==="cards")buildCards();draw();stats();overlay("Ready to play?","Press Start Game to begin.","Start Game");status("Ready: "+games[kind].name);
+ draw();stats();overlay("Ready to play?","Press Start Game to begin.","Start Game");status("Ready: "+games[kind].name);
 }
-function start(){stopLoop();state=fresh();phase="running";acc=missTime=0;cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";if(current==="cards"){buildCards();cardButtons[0]?.focus();}else canvas.focus({preventScroll:true});draw();stats();status("Game started.");startLoop();}
+function start(){stopLoop();state=fresh();phase="running";acc=0;cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";canvas.focus({preventScroll:true});draw();stats();status("Game started.");startLoop();}
 function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");}
- else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";if(current==="cards")cardButtons.find(b=>!b.disabled)?.focus();else canvas.focus({preventScroll:true});status("Game resumed.");startLoop();}}
-function finish(win=false){stopLoop();phase="over";saveBest(win);stats();$("pause").disabled=true;$("pause").textContent="Pause";overlay(win?"All pairs matched!":"Game over",current==="cards"?"Completed in "+state.moves+" moves.":"Final score: "+state.score,"Play Again");status(win?"All cards matched.":"Game over.");}
+ else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";canvas.focus({preventScroll:true});status("Game resumed.");startLoop();}}
+function finish(){stopLoop();phase="over";saveBest();stats();$("pause").disabled=true;$("pause").textContent="Pause";overlay("Game over","Final score: "+state.score,"Play Again");status("Game over.");}
 function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
  if(current==="snake"){acc+=dt;const interval=Math.max(.055,.145-state.score*.00018);while(acc>=interval&&!state.over){acc-=interval;E.snakeStep(state);}}
- else if(current==="cards"){if(missTime>0){missTime-=dt;if(missTime<=0){E.close(state);paintCards();status("Try another pair.");}}}
  else E.runnerStep(state,dt,keys);
- draw();stats();if(state.over){finish(current==="cards");return;}startLoop();
+ draw();stats();if(state.over){finish();return;}startLoop();
 }
 function round(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill();}
 function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
@@ -61,13 +59,10 @@ function drawCar(){ctx.fillStyle="#172a26";ctx.fillRect(0,0,720,480);ctx.fillSty
  for(let y=-78+shift;y<480;y+=78){line(270,y,270,y+37,"#ffffff60",3);line(450,y,450,y+37,"#ffffff60",3);}
  for(const o of state.objects)vehicle(o.x,o.y,["#df795d","#8da8c5","#e4b35e"][Math.round(o.x/180)%3],false);
  vehicle(state.x,state.y,accent,true);}
-function draw(){if(current==="cards")return;if(!ctx)return;if(current==="snake")drawSnake();else if(current==="space")drawSpace();else drawCar();}
-function buildCards(){memory.replaceChildren();cardButtons=state.deck.map((_,i)=>{const b=document.createElement("button");b.type="button";b.addEventListener("click",()=>flipCard(i));memory.append(b);return b;});paintCards();}
-function paintCards(){cardButtons.forEach((b,i)=>{const matched=state.matched.has(i),revealed=matched||state.open.includes(i);b.classList.toggle("matched",matched);b.classList.toggle("revealed",revealed);b.textContent=revealed?marks[state.deck[i]]:"?";b.setAttribute("aria-label","Card "+(i+1)+(matched?", matched ":revealed?", revealed ":", face down")+(revealed?["spade","heart","diamond","club","star","circle","triangle","gem"][state.deck[i]]:""));b.disabled=matched;});}
-function flipCard(i){if(current!=="cards"||phase!=="running")return;const result=E.flip(state,i);if(result==="ignored")return;paintCards();stats();if(result==="miss"){missTime=.75;status("Not a match.");}else if(result==="match")status("Pair matched.");else if(result==="won")finish(true);}
-function move(d,repeat=false){if(phase!=="running"||current==="cards")return;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
+function draw(){if(!ctx)return;if(current==="snake")drawSnake();else if(current==="space")drawSpace();else drawCar();}
+function move(d,repeat=false){if(phase!=="running")return;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
-window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&current!=="cards"){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
+window.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"){e.preventDefault();move(d,e.repeat);}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
 window.addEventListener("keyup",e=>{const d=keymap[e.key.length===1?e.key.toLowerCase():e.key];if(d)delete keys[d];});
 all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>delete keys[d]);b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(current==="space")window.setTimeout(()=>delete keys[d],150);}});});
 all("[data-game]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.game)));
