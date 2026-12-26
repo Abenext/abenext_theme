@@ -35,8 +35,6 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/connection-plus-v2.css",
     "/assets/abenext_theme/css/themes/navbar-identity-motion.css",
     "/assets/abenext_theme/css/themes/test-desk-v6.css",
-    "/assets/abenext_theme/css/themes/theme-studio-v4.css",
-    "/assets/abenext_theme/css/themes/theme-studio-list-density.css",
     "/assets/abenext_theme/css/themes/test-sidebar-refined-v2.css",
     "/assets/abenext_theme/css/themes/test-sidebar-navigator.css",
     "/assets/abenext_theme/css/themes/test-sidebar-hover.css",
@@ -59,23 +57,21 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/desk-final-refinements.css",
     "/assets/abenext_theme/css/themes/theme-switcher-v2.css",
     "/assets/abenext_theme/css/themes/theme-input-fields.css",
-    "/assets/abenext_theme/css/themes/theme-studio-sticky-preview.css",
     "/assets/abenext_theme/css/themes/game-launcher-v3.css",
-    "/assets/abenext_theme/css/themes/all-site-notification-v2.css",
     "/assets/abenext_theme/css/themes/workspace-sidebar-bold-v2.css",
     "/assets/abenext_theme/css/themes/performance-mode-v3.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher_v5.js",
+    # Temporary performance isolation: Studio and central notification runtime paused.
+    "/assets/abenext_theme/js/performance_fast_only_v1.js",
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons_v2.js",
     "/assets/abenext_theme/js/test_desk_v8.js",
-    "/assets/abenext_theme/js/theme_studio_v14.js",
     "/assets/abenext_theme/js/test_sidebar_modern_v2.js",
     "/assets/abenext_theme/js/test_sidebar_navigator_v2.js",
     "/assets/abenext_theme/js/filter_popup_premium.js",
     "/assets/abenext_theme/js/game_launcher_v6.js",
-    "/assets/abenext_theme/js/all_site_notification_v3.js",
 ]
 
 # Add the user's active Company display name/logo to the serialized desk boot.
