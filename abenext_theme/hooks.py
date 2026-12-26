@@ -74,7 +74,7 @@ app_include_js = [
     "/assets/abenext_theme/js/test_sidebar_modern.js",
     "/assets/abenext_theme/js/test_sidebar_navigator.js",
     "/assets/abenext_theme/js/filter_popup_premium.js",
-    "/assets/abenext_theme/js/game_launcher_v4.js",
+    "/assets/abenext_theme/js/game_launcher_v5.js",
     "/assets/abenext_theme/js/all_site_notification_v2.js",
 ]
 
