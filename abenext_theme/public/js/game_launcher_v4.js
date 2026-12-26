@@ -100,14 +100,20 @@ function ownNode(n){return n===item||!!(item&&n&&item.contains(n));}
 function init(){
  mount();
  observer=new MutationObserver(records=>{
-  if(records.some(r=>{
+  // Unrelated form/list mutations must not trigger synchronous layout reads
+  // and a fresh scan of all navbar candidates.
+  if(!item?.isConnected||records.some(r=>{
    if(ownNode(r.target))return false;
    if(r.type==="attributes")return r.target===document.documentElement||!!r.target.closest?.(".navbar, .navbar-collapse");
-   return [...r.addedNodes,...r.removedNodes].some(n=>!ownNode(n));
+   const changed=[...r.addedNodes,...r.removedNodes].filter(n=>!ownNode(n));
+   if(!changed.length)return false;
+   if(r.target.closest?.(".navbar, .navbar-collapse"))return true;
+   return changed.some(n=>n.nodeType===1&&(n.matches?.(".navbar, .navbar-collapse")||n.querySelector?.(".navbar, .navbar-collapse")));
   }))queue();
  });
  observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden"]});
  observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","data-ab-studio","data-ab-studio-theme","style"]});
+ window.frappe?.router?.on?.("change",queue);
  window.addEventListener("focus",queue);
  window.addEventListener("resize",queue,{passive:true});
  window.addEventListener("online",()=>{mount();prewarm();});
