@@ -1,0 +1,30 @@
+/* Workspace sidebar typography V2.
+ * Make labels noticeably bold without changing icon sizes, row spacing,
+ * theme colors, navigation behavior, or native workspace controls. */
+
+/* The native desk sidebar is already a narrow scope. Do not depend on
+ * the current page-route attribute for these workspace label rules. */
+html body .desk-sidebar .standard-sidebar-item .item-anchor,
+html body .desk-sidebar .standard-sidebar-item .sidebar-item-label,
+html body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label,
+html body .desk-sidebar .standard-sidebar-item.selected .item-anchor .sidebar-item-label {
+    font-weight: 800 !important;
+    letter-spacing: -0.012em !important;
+}
+
+/* Override the existing higher-specificity Test sidebar rules for
+ * regular items, selected items, favorites and navigator results. */
+html[data-theme="test"] [data-page-route="Workspaces"]
+.layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode))
+.desk-sidebar :is(.standard-sidebar-item,.standard-sidebar-item.selected,.ab-test-favorite-link,.ab-test-favorite-link.selected,.ab-nav-result,.ab-nav-result.selected)
+:is(.sidebar-item-label,.ab-test-favorite-label,.ab-nav-result-label) {
+    font-weight: 800 !important;
+    letter-spacing: -0.012em !important;
+}
+
+/* Keep the Theme Studio workspace preview consistent with the desk. */
+.abts-root .abts-demo-navitem,
+.abts-root .abts-demo-navitem.selected {
+    font-weight: 800 !important;
+    letter-spacing: -0.012em !important;
+}
