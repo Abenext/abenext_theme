@@ -66,7 +66,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/performance-mode-v3.css",
 ]
 app_include_js = [
-    "/assets/abenext_theme/js/abenext_theme_switcher_v4.js",
+    "/assets/abenext_theme/js/abenext_theme_switcher_v5.js",
     "/assets/abenext_theme/js/company_splash.js",
     "/assets/abenext_theme/js/form_section_icons_v2.js",
     "/assets/abenext_theme/js/test_desk_v8.js",
@@ -95,7 +95,7 @@ web_include_css = [
 after_request = ["abenext_theme.login_response.include_login_assets"]
 
 # Opt-in native/CSS-only Desk comparison; no effect on normal requests.
-update_website_context = ["abenext_theme.desk_diagnostic.apply_desk_comparison"]
+update_website_context = ["abenext_theme.desk_diagnostic.apply_desk_comparison", "abenext_theme.desk_diagnostic.apply_native_desk_assets"]
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "abenext_theme/public/scss/website"

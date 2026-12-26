@@ -46,3 +46,33 @@ def apply_desk_comparison(context):
     if request is None or request.args.get("abenext_test") not in ("native", "css"):
         return None
     return _comparison_context(context, request, frappe.session.user)
+
+
+NATIVE_THEMES = {"light", "dark", "automatic"}
+SWITCHER_PATH = "/assets/abenext_theme/js/abenext_theme_switcher_v5.js"
+
+
+def apply_native_desk_assets(context):
+    """Keep native Desk genuinely lightweight, while retaining the theme picker."""
+    request = getattr(frappe.local, "request", None)
+    if request is None or request.method != "GET" or frappe.session.user == "Guest":
+        return None
+    if request.path != "/app" and not request.path.startswith("/app/"):
+        return None
+    # Explicit comparison modes keep their original behavior.
+    if request.args.get("abenext_test") in ("native", "css"):
+        return None
+    if str(context.get("desk_theme") or "").lower() not in NATIVE_THEMES:
+        return None
+    scripts = context.get("include_js")
+    styles = context.get("include_css")
+    if not isinstance(scripts, (list, tuple)) or not isinstance(styles, (list, tuple)):
+        return None
+    return {
+        "no_cache": 1,
+        "include_css": [path for path in styles if not _is_theme_asset(path)],
+        "include_js": [
+            path for path in scripts
+            if not _is_theme_asset(path) or urlsplit(path).path == SWITCHER_PATH
+        ],
+    }
