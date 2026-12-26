@@ -1,0 +1,26 @@
+/* All-site notification: use spare navbar space, never overlay search or navigation. */
+.abe-site-notice-position{position:relative}
+.abe-site-notice{
+ display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;
+ min-width:0;height:34px;padding:5px 10px;border:1px solid var(--border-color,#d7dde5);
+ border-radius:7px;background:var(--card-bg,#fff);color:var(--text-color,#233247);
+ font:inherit;font-size:12px;font-weight:650;line-height:1.3;cursor:pointer;
+ text-align:left;overflow:hidden;white-space:nowrap;box-shadow:none;
+}
+.abe-site-notice svg{flex:none;color:currentColor}
+.abe-site-notice .abe-site-notice-text{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abe-site-notice .abe-site-notice-count{font-size:10px;flex:none;padding:2px 5px;border-radius:9px;background:rgba(127,127,127,.17);font-weight:750}
+.abe-site-notice .abe-site-notice-count[hidden]{display:none!important}
+.abe-site-notice:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.abe-site-notice:hover{filter:brightness(.97)}
+.abe-site-notice-center{position:absolute!important;top:50%;transform:translateY(-50%);z-index:4;margin:0}
+html:is([data-theme="water"],[data-theme="abenext"],[data-theme="amna"],[data-theme="elastic"],[data-theme="test"],[data-theme="royal"],[data-theme="emerald"],[data-theme="titanium"],[data-theme="channeltek"]) .navbar .abe-site-notice-center{
+ color:#fff!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.32)!important;
+}
+html:is([data-theme="water"],[data-theme="abenext"],[data-theme="amna"],[data-theme="elastic"],[data-theme="test"],[data-theme="royal"],[data-theme="emerald"],[data-theme="titanium"],[data-theme="channeltek"]) .navbar .abe-site-notice-center:hover{background:rgba(255,255,255,.2)!important}
+.abe-site-notice-below{position:relative!important;width:min(calc(100% - 24px),720px);margin:6px auto;height:36px;transform:none}
+.abe-site-notice-list{display:grid;gap:10px}
+.abe-site-notice-item{border:1px solid var(--border-color,#d7dde5);background:var(--card-bg);border-radius:8px;padding:12px}
+.abe-site-notice-item time{font-size:11px;color:var(--text-muted,#64748b);font-weight:600}
+.abe-site-notice-item p{color:var(--text-color);font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 0}
+@media(max-width:767px){.abe-site-notice{font-size:12px;height:32px;padding:5px 8px;gap:6px}}

@@ -1,0 +1,58 @@
+{
+  "doctype": "DocType",
+  "name": "All Site Notification",
+  "module": "Abenext Theme",
+  "autoname": "format:ASN-{#####}",
+  "engine": "InnoDB",
+  "field_order": [
+    "notification",
+    "date",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "notification",
+      "label": "Notification",
+      "fieldtype": "Small Text",
+      "reqd": 1,
+      "in_list_view": 1,
+      "description": "Public announcement for every connected site. Maximum 500 characters. Do not enter confidential, customer, employee or login information."
+    },
+    {
+      "fieldname": "date",
+      "label": "Date",
+      "fieldtype": "Date",
+      "default": "Today",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "description": "Visible from this date while Status is Active (central site date)."
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Inactive\nActive",
+      "default": "Inactive",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "track_changes": 1,
+  "allow_rename": 0,
+  "sort_field": "date",
+  "sort_order": "DESC",
+  "actions": [],
+  "links": [],
+  "states": []
+}
