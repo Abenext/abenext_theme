@@ -1,0 +1,15 @@
+/* Bold workspace navigation labels across all themes.
+ * Keep icons, colors, spacing and navigation behavior unchanged. */
+[data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item .sidebar-item-label,
+[data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-label {
+    font-weight: 700 !important;
+}
+
+/* Match the specificity of Test theme's refined and navigator sidebar
+ * rules, including the selected item, favorites and search results. */
+html[data-theme="test"] [data-page-route="Workspaces"]
+.layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode))
+.desk-sidebar :is(.standard-sidebar-item,.standard-sidebar-item.selected,.ab-test-favorite-link,.ab-test-favorite-link.selected,.ab-nav-result,.ab-nav-result.selected)
+:is(.sidebar-item-label,.ab-test-favorite-label,.ab-nav-result-label) {
+    font-weight: 700 !important;
+}
