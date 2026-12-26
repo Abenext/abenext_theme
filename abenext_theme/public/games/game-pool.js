@@ -156,6 +156,42 @@ function ballArt(c,p){
  if(n){ellipse(c,x,y,4.8,4.8,"#fff9eb");txt(c,String(n),x,y+.25,n>9?6.7:8,"#192029","center");}
  ellipse(c,x-3.5,y-5,2.8,1.6,"#ffffffc0");
 }
+// Cosmetic cue selection is independent of table style and shot physics.
+const cueStyles=Object.freeze({
+ classic:{name:"Classic Maple",wood:["#fff1cb","#d6aa6d","#78502b"],grip:["#795030","#352017","#1a1110"],ring:"#e9c78c",inlay:"#5d3424"},
+ ebony:{name:"Ebony Gold",wood:["#f6dab1","#bd945c","#745034"],grip:["#55535b","#222126","#080a10"],ring:"#f5ca64",inlay:"#d9b265"},
+ carbon:{name:"Carbon Blue",wood:["#8396ad","#43546a","#192632"],grip:["#3c5367","#182b3c","#0a141d"],ring:"#84e3fb",inlay:"#3badd5"},
+ royal:{name:"Royal Rosewood",wood:["#ffe5c3","#d69a69","#854837"],grip:["#aa6558","#682c38","#371723"],ring:"#f4d7b8",inlay:"#e9a47e"}
+});
+function normalCue(id){return typeof id==="string"&&Object.hasOwn(cueStyles,id)?id:"classic";}
+function cueKey(owner){return "abe-game-zone:pool-cue:v1:"+(/^[a-f0-9]{64}$/.test(owner||"")?owner:"guest");}
+const cueMemory=new Map();
+function cuePreference(owner){const key=cueKey(owner);try{const stored=root.localStorage.getItem(key);if(stored!==null)return normalCue(stored);}catch(_){}return cueMemory.get(key)||"classic";}
+function saveCue(owner,id){id=normalCue(id);const key=cueKey(owner);cueMemory.set(key,id);try{root.localStorage.setItem(key,id);}catch(_){}return id;}
+function cueShape(c,x0,y0,x1,y1,fill,stroke){
+ c.beginPath();c.moveTo(x0,-y0);c.lineTo(x1,-y1);c.lineTo(x1,y1);c.lineTo(x0,y0);c.closePath();
+ c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=.6;c.stroke();}
+}
+function cueArt(c,cue,angle,power,style){
+ const t=cueStyles[normalCue(style)],dx=Math.cos(angle),dy=Math.sin(angle),back=R+7+(power||60)*.14;
+ // Fit the butt within the canvas whenever possible. At tight cushions a clipped
+ // cue is preferable to changing its direction or the actual shot.
+ const edge=Math.min(dx>0?(cue.x-5)/dx:dx<0?(W-5-cue.x)/-dx:Infinity,dy>0?(cue.y-5)/dy:dy<0?(H-5-cue.y)/-dy:Infinity);
+ const len=clamp(edge-back,82,194),left=-back-len,right=-back,join=left+len*.43;
+ c.save();c.translate(cue.x,cue.y);c.rotate(angle);
+ c.save();c.translate(1,3);c.globalAlpha=.26;cueShape(c,left,6,right,3,"#050910");c.restore();
+ cueShape(c,left,5.5,join,4.5,grad(c,0,-6,0,6,[[0,t.grip[0]],[.40,t.grip[1]],[1,t.grip[2]]]),"#151921");
+ cueShape(c,join,4.5,right-9,2.8,grad(c,0,-5,0,5,[[0,t.wood[0]],[.38,t.wood[1]],[1,t.wood[2]]]),"#45342c");
+ // Engraved grip, decorative inlays and polished metal joint.
+ for(let i=0;i<7;i++){const x=left+9+i*(join-left-17)/7;line(c,x,-3.4,x+3,3.4,"#ffffff19",.7);}
+ c.beginPath();c.moveTo(join-24,0);c.lineTo(join-9,-3);c.lineTo(join-3,0);c.lineTo(join-9,3);c.closePath();c.fillStyle=t.inlay;c.fill();
+ for(const x of [left+3,left+7,join-3,join+1,join+4])rect(c,x,-4.4,1.4,8.8,.5,t.ring);
+ rect(c,left-2,-5.3,5,10.6,2,"#111820");
+ line(c,join+7,-2.8,right-13,-1.8,"#fff5dca0",.8);
+ rect(c,right-9,-3,7,6,1,grad(c,0,-3,0,3,[[0,"#ffffff"],[1,"#b0b8be"]]));
+ rect(c,right-2,-2.9,3.5,5.8,1,grad(c,0,-3,0,3,[[0,"#9ee4f4"],[1,"#245d8b"]]));
+ c.restore();
+}
 function draw(c,b,skin="classic",view={}){
  const felt=skin==="blue"?"#245a86":skin==="burgundy"?"#853d50":"#197151",light=skin==="blue"?"#397eab":skin==="burgundy"?"#a35966":"#348b63";
  rect(c,0,0,W,H,0,grad(c,0,0,0,H,[[0,"#202c3a"],[1,"#0e1723"]]));
@@ -179,12 +215,9 @@ function draw(c,b,skin="classic",view={}){
   }
   const rail=Math.min(dx>0?(X1-R-cue.x)/dx:dx<0?(X0+R-cue.x)/dx:Infinity,dy>0?(Y1-R-cue.y)/dy:dy<0?(Y0+R-cue.y)/dy:Infinity);
   len=Math.min(len,rail);if(rail<len+.001)hit=null;
-  c.save();c.setLineDash?.([4,6]);line(c,cue.x+dx*R,cue.y+dy*R,cue.x+dx*len,cue.y+dy*len,"#ffffffb9",1.5);c.restore();
+  c.save();c.setLineDash?.([4,6]);line(c,cue.x+dx*R,cue.y+dy*R,cue.x+dx*len,cue.y+dy*len,"#ffffffdf",1.8);c.restore();
   if(hit){const x=cue.x+dx*len,y=cue.y+dy*len,d=Math.hypot(hit.x-x,hit.y-y)||1;c.save();c.strokeStyle="#ffffffb0";c.lineWidth=1;c.beginPath();c.arc(x,y,R,0,TAU);c.stroke();c.setLineDash?.([3,5]);line(c,hit.x,hit.y,hit.x+(hit.x-x)/d*50,hit.y+(hit.y-y)/d*50,"#fff9",1.2);c.restore();}
-  const back=R+12+(view.power||60)*.16;
-  c.save();c.translate(cue.x,cue.y);c.rotate(a);
-  rect(c,-back-173,-4,173,8,3,grad(c,0,-4,0,4,[[0,"#f0d7a5"],[.4,"#bf8b4c"],[1,"#563526"]]),"#765635");
-  rect(c,-back-173,-4,62,8,3,"#29313b");rect(c,-back-8,-3,8,6,1,"#e8e9de");rect(c,-back-2,-3,3,6,1,"#6bb3cb");c.restore();
+  cueArt(c,cue,a,view.power,view.cueStyle);
  }
  for(const p of b.balls)if(!p.out)ballArt(c,p);
  const seat=view.seat||1,n1=seat===1?"YOU":"OPPONENT",n2=seat===2?"YOU":view.online?"OPPONENT":"COMPUTER",active=view.active!==false&&b.winner===null;
@@ -197,5 +230,5 @@ function draw(c,b,skin="classic",view={}){
  txt(c,"8 BALL POOL",360,25,15,"#e6c895","center");
  txt(c,view.moving?"Balls rolling…":b.message||"Aim your cue",360,451,13,"#e8e0cd","center");
 }
-root.AbePool=Object.freeze({initial,create,begin,physics,settle,simulate,step,aim,aimAngle,shoot,chooseShot,draw,remaining,points,validShot,copy});
+root.AbePool=Object.freeze({initial,create,begin,physics,settle,simulate,step,aim,aimAngle,shoot,chooseShot,draw,remaining,points,validShot,copy,cueStyles,normalCue,cuePreference,saveCue});
 })(typeof window!=="undefined"?window:globalThis);

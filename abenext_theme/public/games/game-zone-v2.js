@@ -8,7 +8,7 @@ const games={
  ludo:{name:"Ludo",help:"Roll Dice, then click a glowing token or its marked landing on the board. Bring all four tokens home."},
  snow:{name:"Snow Adventure",help:"Click, tap, ↑ or Space to jump. Collect coins, avoid obstacles and reach the gate."},
  chess:{name:"Chess",help:"Watch the turn bar. Select a white piece and a highlighted square. Use Online Multiplayer to play a friend."},
- pool:{name:"8 Ball Pool",help:"Aim with the mouse or touch, set shot power, then press Shoot. Clear your group before potting the eight."},
+ pool:{name:"8 Ball Pool",help:"Move mouse to aim, left-click to shoot. Set power and choose your cue. Touch: aim then press Shoot."},
  hockey:{name:"Air Hockey",help:"Move the blue mallet to defend and strike. Watch the computer aim and counterattack. First to five goals wins."},
  car:{name:"Car Racing",help:"Move your mouse or click a lane to steer. Arrow keys and touch controls also work."},
  brick:{name:"Brick Breaker",help:"Move the paddle with your mouse or arrow keys. Clear the bricks to unlock harder levels."},
@@ -169,9 +169,11 @@ function fruitLevelChoices(){
 }
 function syncPoolPanel(){
  const panel=$("solo-pool-panel"),show=current==="pool"&&!!state;panel.hidden=!show;if(!show)return;
- state.viewPhase=phase;
+ state.viewPhase=phase;state.cueStyle=P.cuePreference(R.owner());
+ if($("pool-cue").value!==state.cueStyle)$("pool-cue").value=state.cueStyle;
+ $("pool-cue").disabled=!!state.shot;
  const b=state.game,ready=phase==="running"&&!state.shot&&b.turn===1&&!state.over&&!$("game-menu").open&&!$("game-help-dialog").open;
- const title=phase==="ready"?"Ready to break":phase==="paused"?"Paused — press Resume":phase==="over"?(state.draw?"Draw":state.won?"You won!":"Computer won"):state.shot?"Balls rolling…":b.turn===1?"Your turn — aim and shoot":"Computer is aiming…";
+ const title=phase==="ready"?"Ready to break":phase==="paused"?"Paused — press Resume":phase==="over"?(state.draw?"Draw":state.won?"You won!":"Computer won"):state.shot?"Balls rolling…":b.turn===1?"Your turn — left-click to shoot":"Computer is aiming…";
  panel.dataset.turn=phase==="running"?(b.turn===1?"blue":"red"):"neutral";
  for(const [id,v] of [["pool-title",title],["pool-note",b.message],["pool-you",(b.groups[0]||"Open")+" · "+P.remaining(b,1)+" left"],["pool-cpu",(b.groups[1]||"Open")+" · "+P.remaining(b,2)+" left"],["pool-power-label",state.power+"%"]])if($(id).textContent!==v)$(id).textContent=v;
  $("pool-shoot").disabled=!ready;$("pool-power").disabled=!ready;
@@ -180,6 +182,7 @@ function syncPoolPanel(){
 function soloPoolShoot(){if(current!=="pool"||phase!=="running"||$("game-menu").open||$("game-help-dialog").open)return;if(P.shoot(state)){A.cue("pool-shot");draw();}}
 $("pool-power").addEventListener("input",()=>{if(current==="pool"&&!state.shot&&state.game.turn===1){state.power=Number($("pool-power").value);draw();}});
 $("pool-shoot").addEventListener("click",soloPoolShoot);
+$("pool-cue").addEventListener("change",()=>{if(current==="pool"&&state&&!state.shot){P.saveCue(R.owner(),$("pool-cue").value);draw();}});
 function syncHockeyPanel(){
  const panel=$("solo-hockey-panel"),show=current==="hockey"&&!!state;
  panel.hidden=!show;if(!show)return;
@@ -390,7 +393,12 @@ function pointerAction(e,down){
   const h=state.body[0],x=p.x-(h.x*30+15),y=p.y-(h.y*30+15);
   const ds=Math.abs(x)>Math.abs(y)?[x>0?"right":"left",y>0?"down":"up"]:[y>0?"down":"up",x>0?"right":"left"];
   for(const d of ds){E.turn(state,d);if(state.turn)break;}
- }else if(current==="pool"){if(!$("game-menu").open&&!$("game-help-dialog").open){P.aim(state,p.x,p.y);draw();}}
+ }else if(current==="pool"){
+  if(state.shot||state.over||state.game.turn!==1||$("game-menu").open||$("game-help-dialog").open)return;
+  const angle=P.aimAngle(state.game,p.x,p.y);if(angle===null)return;
+  P.aim(state,p.x,p.y);
+  if(down&&e.button===0&&e.pointerType==="mouse")soloPoolShoot();else draw();
+ }
  else if(current==="galaxy"||current==="hockey")pointerTarget=p;
  else if(current==="car")E.lane(state,Math.max(0,Math.min(2,Math.round((p.x-180)/180)))-state.lane);
  else if(current==="brick")state.x=Math.max(58,Math.min(662,p.x));
@@ -522,7 +530,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v33")){const cache=await caches.open("abe-game-zone-v33");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v34")){const cache=await caches.open("abe-game-zone-v34");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}

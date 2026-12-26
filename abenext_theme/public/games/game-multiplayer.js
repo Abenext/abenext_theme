@@ -62,13 +62,15 @@ function syncChessRoom(){
 }
 function syncPoolRoom(){
  const panel=$("room-pool-panel"),shown=current?.game==="pool";panel.hidden=!shown;if(!shown)return;
+ const cue=P.cuePreference(R.owner());if($("room-pool-cue").value!==cue)$("room-pool-cue").value=cue;
+ $("room-pool-cue").disabled=!!poolAnim||busy;
  const b=poolAnim?.board||current.board,ready=turn()&&!busy&&navigator.onLine&&lobbyVisible()&&!$("room-help-dialog").open;
  panel.dataset.turn=poolAnim||current.status==="Playing"?(b.turn===current.seat?"blue":"red"):"neutral";
- const title=poolAnim?"Balls rolling…":busy?"Waiting for server…":current.status==="Waiting"?"Waiting for opponent":current.status==="Finished"?(b.winner===0?"Draw":b.winner===current.seat?"You won!":"Opponent won"):!navigator.onLine?"Offline":ready?"Your turn — aim and shoot":"Opponent's turn";
+ const title=poolAnim?"Balls rolling…":busy?"Waiting for server…":current.status==="Waiting"?"Waiting for opponent":current.status==="Finished"?(b.winner===0?"Draw":b.winner===current.seat?"You won!":"Opponent won"):!navigator.onLine?"Offline":ready?"Your turn — left-click to shoot":"Opponent's turn";
  for(const [id,v] of [["room-pool-title",title],["room-pool-note",b.message],["room-pool-you",(b.groups[current.seat-1]||"Open")+" · "+P.remaining(b,current.seat)+" left"],["room-pool-cpu",(b.groups[2-current.seat]||"Open")+" · "+P.remaining(b,3-current.seat)+" left"],["room-pool-power-label",poolPower+"%"]])if($(id).textContent!==v)$(id).textContent=v;
  $("room-pool-shoot").disabled=!ready;$("room-pool-power").disabled=!ready;
  $("room-pool-power").value=String(poolPower);
- $("room-help").textContent="Aim by moving the mouse or dragging on the table. Adjust power and press Shoot. Wait for the shot replay to finish.";
+ $("room-help").textContent="Move mouse to aim, left-click to shoot. Touch: drag to aim, then press Shoot. Wait for the shot replay to finish.";
 }
 function controls(){
  const active=live(),yourTurn=turn();
@@ -115,7 +117,7 @@ function paintBoard(){
    let b=L.interpolate(current.game,previous,current.board,Math.min(1,Math.max(0,age/180)));
    if(actionActive()&&(!navigator.onLine||age>2200))b={...b,phase:"paused"};
    L.draw(current.game,ctx,b,current.seat,skin,serverAt+Math.max(0,age)/1000);
-  }else if(current.game==="pool")P.draw(ctx,poolAnim?.board||current.board,skin,{seat:current.seat,online:true,active:current.status==="Playing"||!!poolAnim,aim:turn()&&!busy?poolAngle:null,power:poolPower,moving:!!poolAnim});
+  }else if(current.game==="pool")P.draw(ctx,poolAnim?.board||current.board,skin,{seat:current.seat,online:true,active:current.status==="Playing"||!!poolAnim,aim:turn()&&!busy?poolAngle:null,power:poolPower,cueStyle:P.cuePreference(R.owner()),moving:!!poolAnim});
   else N.drawOnline(current.game,ctx,current.board,current.seat,selected,skin,ludoAnim,current.game==="chess"?chessRoomPhase():"running");
  }finally{ctx.restore();}
 }
@@ -268,9 +270,10 @@ function inputAt(e){
  for(const el of document.querySelectorAll("[data-room-lane]"))el.setAttribute("aria-pressed",String(liveInput?.lane===Number(el.dataset.roomLane)));
  return true;
 }
-function aimPoolRoom(e){if(current?.game!=="pool"||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return;const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const a=P.aimAngle(current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);if(a!==null){poolAngle=a;paintBoard();}}
+function aimPoolRoom(e){if(current?.game!=="pool"||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return false;const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;const a=P.aimAngle(current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);if(a===null)return false;poolAngle=a;paintBoard();return true;}
 $("room-pool-power").addEventListener("input",()=>{if(current?.game==="pool"&&turn()){poolPower=Number($("room-pool-power").value);syncPoolRoom();paintBoard();}});
 $("room-pool-shoot").addEventListener("click",()=>{if(current?.game==="pool"&&!$("room-help-dialog").open)play({type:"shot",angle:poolAngle,power:poolPower});});
+$("room-pool-cue").addEventListener("change",()=>{if(current?.game==="pool"&&!poolAnim&&!busy){P.saveCue(R.owner(),$("room-pool-cue").value);syncPoolRoom();paintBoard();}});
 canvas.addEventListener("pointermove",e=>{
  if(current?.game==="pool"){if(e.pointerType==="mouse"||poolDrag===e.pointerId)aimPoolRoom(e);return;}
  if(current?.game==="ludo"){
@@ -289,7 +292,13 @@ for(const button of document.querySelectorAll("[data-room-lane]"))button.addEven
 for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,e=>{if(poolDrag===e.pointerId)poolDrag=null;});
 canvas.addEventListener("pointerdown",e=>{
  if(current?.game==="ludo"||e.isPrimary===false||$("room-help-dialog").open)return;
- if(current?.game==="pool"){if(turn()&&!busy&&navigator.onLine&&e.button===0){poolDrag=e.pointerId;try{canvas.setPointerCapture(e.pointerId);}catch(_){}aimPoolRoom(e);e.preventDefault();}return;}
+ if(current?.game==="pool"){
+  if(e.button===0&&aimPoolRoom(e)){
+   if(e.pointerType==="mouse")play({type:"shot",angle:poolAngle,power:poolPower});
+   else{poolDrag=e.pointerId;try{canvas.setPointerCapture(e.pointerId);}catch(_){}}
+   e.preventDefault();
+  }return;
+ }
  if(inputAt(e)){canvas.focus({preventScroll:true});try{canvas.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();return;}
  if(!turn()||busy||!navigator.onLine)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;

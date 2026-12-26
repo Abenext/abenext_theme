@@ -937,3 +937,17 @@ html[data-appearance="dark"] .chess-turn-panel[data-turn="black"]{--chess-turn-t
 #arena[data-game="pool"] .cover,html[data-appearance="light"] #arena[data-game="pool"] .cover{inset:auto auto 50% 50%;transform:translate(-50%,50%);width:min(340px,calc(100% - 20px));max-height:calc(100% - 16px);overflow:auto;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 10px 44px #0008;backdrop-filter:none}
 @media(max-width:900px){.pool-controls{flex:1 1 100%;flex-wrap:wrap}.pool-message{order:-1;flex:1 1 100%}.pool-power{flex:1}.pool-power input{max-width:none}}
 @media(max-height:490px) and (orientation:landscape){.pool-controls{flex:1 1 auto;flex-wrap:nowrap;padding:3px 5px;gap:4px}.pool-message{order:0;flex:1}.pool-message small,.pool-seat small{display:none}.pool-seat{padding:3px}.pool-seat strong{font-size:10px}}
+
+/* v34: keep the entire Pool control bar accessible at narrower viewport widths. */
+.pool-controls{flex-wrap:wrap;max-width:100%;box-sizing:border-box;gap:7px}
+.pool-message{min-width:120px;flex:1 1 140px}
+.pool-cue{display:grid;gap:3px;min-width:100px;font-size:11px;color:var(--muted)}
+.pool-cue select{box-sizing:border-box;width:100%;max-width:150px;min-height:31px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.pool-power{min-width:86px;flex:0 1 116px}
+.pool-power input{min-width:0}
+.pool-controls #pool-shoot,.pool-controls #room-pool-shoot{flex:0 0 auto}
+#arena[data-game="pool"] .controls>.actions{flex:0 0 auto}
+#arena[data-game="pool"] .pool-controls{flex:1 1 570px;min-width:0}
+#room-pool-panel{width:min(100%,900px)}
+@media(max-width:900px){.pool-message{order:-1;flex:1 1 100%}.pool-power{flex:1 1 100px}.pool-cue{flex:1 1 105px}.pool-cue select{max-width:none}}
+@media(max-height:490px) and (orientation:landscape){.pool-cue select{min-height:27px}.pool-controls{gap:4px}.pool-message{order:0;flex:1 1 90px;min-width:90px}.pool-cue{min-width:85px;flex:0 1 100px}.pool-power{min-width:76px;flex:0 1 85px}}

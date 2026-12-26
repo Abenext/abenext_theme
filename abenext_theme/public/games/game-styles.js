@@ -91,6 +91,6 @@ function perspectiveCar(c,s){
 }
 
 const alternate={snake,car,brick,hockey,bubble,fruit,galaxy};
-function draw(id,k,c,s){k=normal(id,k);if(id==="pool"){root.AbePool.draw(c,s.game,k,{seat:1,aim:s.shot?null:s.game.turn===1?s.angle:null,power:s.power,moving:!!s.shot,active:s.viewPhase!=="paused"&&s.viewPhase!=="over"&&s.viewPhase!=="ready"});return;}if(root.AbeNewGames.catalog[id])root.AbeNewGames.draw(id,k,c,s);else if(id==="car"&&k==="perspective")perspectiveCar(c,s);else if(k==="classic")defaults[id]?.(c,s);else alternate[id]?.(c,s,k);}
+function draw(id,k,c,s){k=normal(id,k);if(id==="pool"){root.AbePool.draw(c,s.game,k,{seat:1,aim:s.shot?null:s.game.turn===1?s.angle:null,power:s.power,cueStyle:s.cueStyle,moving:!!s.shot,active:s.viewPhase!=="paused"&&s.viewPhase!=="over"&&s.viewPhase!=="ready"});return;}if(root.AbeNewGames.catalog[id])root.AbeNewGames.draw(id,k,c,s);else if(id==="car"&&k==="perspective")perspectiveCar(c,s);else if(k==="classic")defaults[id]?.(c,s);else alternate[id]?.(c,s,k);}
 root.AbeGameStyles=Object.freeze({options,normal,name,draw});
 })(typeof window!=="undefined"?window:globalThis);
