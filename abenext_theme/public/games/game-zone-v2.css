@@ -880,14 +880,14 @@ html[data-appearance="dark"] .chess-turn-panel[data-turn="black"]{--chess-turn-t
 @media(max-height:490px) and (orientation:landscape){#arena[data-game="hockey"] .controls{flex-wrap:nowrap}#arena[data-game="hockey"] .hockey-controls{order:0;flex:1 1 auto;padding:3px 5px}.hockey-state small{display:none}.hockey-side strong{font-size:16px}}
 
 /* v29: three adventure worlds use the existing Runner record ID. */
-#arena[data-game="runner"]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:6px}
-#arena[data-game="runner"] .arena-toolbar{grid-row:1;grid-column:1/-1}
-#arena[data-game="runner"] .controls{grid-row:2;grid-column:1/-1;display:flex;align-items:center;flex-wrap:nowrap;gap:7px;min-width:0;max-width:100%;margin:0}
-#arena[data-game="runner"] .controls>.actions{flex:0 0 auto;display:flex;gap:5px}
-#arena[data-game="runner"] .directions{order:3}
-#arena[data-game="runner"] .directions button{width:auto;min-width:42px;padding:4px 11px;white-space:nowrap;min-height:35px;font-size:14px}
-#arena[data-game="runner"] .play-area{grid-row:3;grid-column:1/-1;min-height:0;overflow:hidden;background:#101f2b}
-#arena[data-game="runner"] #game-status,#arena[data-game="runner"] .game-menu-panel .game-style-control{display:none!important}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:6px}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .arena-toolbar{grid-row:1;grid-column:1/-1}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .controls{grid-row:2;grid-column:1/-1;display:flex;align-items:center;flex-wrap:nowrap;gap:7px;min-width:0;max-width:100%;margin:0}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .controls>.actions{flex:0 0 auto;display:flex;gap:5px}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .directions{order:3}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .directions button{width:auto;min-width:42px;padding:4px 11px;white-space:nowrap;min-height:35px;font-size:14px}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .play-area{grid-row:3;grid-column:1/-1;min-height:0;overflow:hidden;background:#101f2b}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) #game-status,#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .game-menu-panel .game-style-control{display:none!important}
 .adventure-controls[hidden]{display:none!important}
 .adventure-controls{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;padding:5px 9px;border:1px solid var(--line);background:var(--panel);border-radius:9px}
 .adventure-status{flex:1;min-width:100px}
@@ -900,9 +900,14 @@ html[data-appearance="dark"] .chess-turn-panel[data-turn="black"]{--chess-turn-t
 .adventure-meter strong{font-size:17px;color:var(--accent)}
 .adventure-progress{width:62px;text-align:center;flex-shrink:0}
 .adventure-progress progress{width:100%;height:8px;accent-color:var(--strong)}
-#arena[data-game="runner"] .cover,html[data-appearance="light"] #arena[data-game="runner"] .cover{inset:auto auto 50% 50%;transform:translate(-50%,50%);width:min(335px,calc(100% - 20px));max-height:calc(100% - 16px);overflow:auto;padding:17px;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 10px 44px #0008;backdrop-filter:none}
-#arena[data-game="runner"] .cover strong{font-size:clamp(20px,3vw,29px)}
-#arena[data-game="runner"] .cover p{font-size:13px;line-height:1.4;margin:0}
-@media(max-width:960px){#arena[data-game="runner"] .controls{flex-wrap:wrap}#arena[data-game="runner"] .adventure-controls{flex:1 1 100%;order:4;flex-wrap:wrap;gap:6px}.adventure-status{flex:1 1 100%}}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .cover,html[data-appearance="light"] #arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .cover{inset:auto auto 50% 50%;transform:translate(-50%,50%);width:min(335px,calc(100% - 20px));max-height:calc(100% - 16px);overflow:auto;padding:17px;gap:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:0 10px 44px #0008;backdrop-filter:none}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .cover strong{font-size:clamp(20px,3vw,29px)}
+#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .cover p{font-size:13px;line-height:1.4;margin:0}
+@media(max-width:960px){#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .controls{flex-wrap:wrap}#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .adventure-controls{flex:1 1 100%;order:4;flex-wrap:wrap;gap:6px}.adventure-status{flex:1 1 100%}}
 @media(max-width:480px){.adventure-progress{display:none}.adventure-controls label{font-size:10px}.adventure-controls select{max-width:100px}}
-@media(max-height:490px) and (orientation:landscape){#arena[data-game="runner"] .controls{flex-wrap:nowrap}#arena[data-game="runner"] .adventure-controls{order:0;flex:1 1 auto;gap:5px;padding:3px 5px}.adventure-status{flex:1 1 80px;min-width:75px}.adventure-status small,.adventure-progress{display:none}.adventure-controls select{min-height:27px}}
+@media(max-height:490px) and (orientation:landscape){#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .controls{flex-wrap:nowrap}#arena:is([data-game="snow"],[data-game="ocean"],[data-game="jungle"]) .adventure-controls{order:0;flex:1 1 auto;gap:5px;padding:3px 5px}.adventure-status{flex:1 1 80px;min-width:75px}.adventure-status small,.adventure-progress{display:none}.adventure-controls select{min-height:27px}}
+
+/* Distinct adventure tiles, including readable art fallback before previews render. */
+.games.premium-library .game-card .snow-art{background:linear-gradient(150deg,#a9c6df,#233a66)}
+.games.premium-library .game-card .ocean-art{background:linear-gradient(150deg,#8cd8a2,#114d67)}
+.games.premium-library .game-card .jungle-art{background:linear-gradient(150deg,#a2cb75,#23584a)}
