@@ -3,6 +3,7 @@
 "use strict";
 const A=root.AbeArcadeV9,PI=Math.PI,TAU=2*PI,H=480,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const catalog={
+ pool:[["classic","Classic Green"],["blue","Blue Club"],["burgundy","Burgundy Lounge"]],
  ...root.AbeNewGames.catalog,
  snake:[["classic","Forest"],["retro","Retro Grid"],["neon","Cyber Snake"]],
  hockey:[["classic","Ice Arena"],["champion","Championship"],["neon","Neon Table"]],
@@ -90,6 +91,6 @@ function perspectiveCar(c,s){
 }
 
 const alternate={snake,car,brick,hockey,bubble,fruit,galaxy};
-function draw(id,k,c,s){k=normal(id,k);if(root.AbeNewGames.catalog[id])root.AbeNewGames.draw(id,k,c,s);else if(id==="car"&&k==="perspective")perspectiveCar(c,s);else if(k==="classic")defaults[id]?.(c,s);else alternate[id]?.(c,s,k);}
+function draw(id,k,c,s){k=normal(id,k);if(id==="pool"){root.AbePool.draw(c,s.game,k,{seat:1,aim:s.shot?null:s.game.turn===1?s.angle:null,power:s.power,moving:!!s.shot,active:s.viewPhase!=="paused"&&s.viewPhase!=="over"&&s.viewPhase!=="ready"});return;}if(root.AbeNewGames.catalog[id])root.AbeNewGames.draw(id,k,c,s);else if(id==="car"&&k==="perspective")perspectiveCar(c,s);else if(k==="classic")defaults[id]?.(c,s);else alternate[id]?.(c,s,k);}
 root.AbeGameStyles=Object.freeze({options,normal,name,draw});
 })(typeof window!=="undefined"?window:globalThis);

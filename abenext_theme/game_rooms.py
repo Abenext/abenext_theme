@@ -15,7 +15,7 @@ from abenext_theme import game_room_rules as rules
 from abenext_theme import game_live as live
 
 DT = "Abenext Game Room"
-ONLINE_GAMES = ("tic", "ludo", "chess") + live.GAMES
+ONLINE_GAMES = ("tic", "ludo", "chess", "pool") + live.GAMES
 FIELDS = ("name", "game", "player_one", "player_two", "status", "board_json", "revision", "expires_at", "creation")
 
 
@@ -85,6 +85,8 @@ def _record(room, board):
             score = int(board["points"][seat-1]) * (100 if room.game == "hockey" else 1) + (100 if outcome == "won" else 0)
         if room.game == "chess":
             score = 500 if outcome == "won" else 50 if outcome == "draw" else 0
+        if room.game == "pool":
+            score = rules.pool.points(board, seat)
         if room.game == "ludo":
             score = sum(max(0, p+1) for p in board["tokens"][seat-1]) + (100 if outcome == "won" else 0)
         key = hashlib.sha256(("room:" + room.name + ":" + str(seat)).encode()).hexdigest()
@@ -206,7 +208,7 @@ def leave(code):
         board["winner"] = 3-seat
         if room.game in live.GAMES:
             live.finish(board, 3-seat, "resignation")
-        if room.game == "chess":
+        if room.game in ("chess", "pool"):
             board["reason"] = "resignation"
         if room.game == "ludo":
             board["phase"] = "over"

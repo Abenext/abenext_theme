@@ -1,4 +1,6 @@
 """Server-authoritative board rules. Pure functions, independent of ERP data."""
+from abenext_theme import game_pool_rules as pool
+
 SAFE = {0, 8, 13, 21, 26, 34, 39, 47}
 LINES = ((0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6))
 
@@ -58,6 +60,8 @@ def _chess_apply(b, seat, action):
 
 
 def initial(game):
+    if game == "pool":
+        return pool.initial()
     if game == "chess":
         return _chess_initial()
     if game == "tic":
@@ -97,6 +101,8 @@ def apply(game, b, seat, action, roll):
         raise ValueError("Not your turn")
     if not isinstance(action, dict):
         raise ValueError("Invalid action")
+    if game == "pool":
+        return pool.apply(b, seat, action)
     if game == "chess":
         return _chess_apply(b, seat, action)
     kind, i = action.get("type"), action.get("index")

@@ -17,7 +17,7 @@
     {
       "fieldname": "game",
       "fieldtype": "Select",
-      "options": "tic\nludo\nchess\ncar\nhockey",
+      "options": "tic\nludo\nchess\ncar\nhockey\npool",
       "label": "Game",
       "reqd": 1
     },

@@ -2,9 +2,9 @@
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),R=window.AbeGameRecords,valid=id=>/^[a-f0-9]{64}$/.test(id||"");
-const names={snake:"Snake",hockey:"Air Hockey",car:"Car Racing",cards:"Card Match (Retired)",brick:"Brick Breaker",fruit:"Fruit Slice",bubble:"Bubble Shooter",galaxy:"Galaxy Blaster",tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",snow:"Snow Adventure",ocean:"Ocean Adventure (Retired)",jungle:"Jungle Adventure (Retired)",runner:"Adventure Game (Legacy)",space:"Space Runner",fighter:"Arena Fighter",pinball:"Pinball",tiles:"2048",mines:"Mines"};
+const names={snake:"Snake",hockey:"Air Hockey",pool:"8 Ball Pool",car:"Car Racing",cards:"Card Match (Retired)",brick:"Brick Breaker",fruit:"Fruit Slice",bubble:"Bubble Shooter",galaxy:"Galaxy Blaster",tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",snow:"Snow Adventure",ocean:"Ocean Adventure (Retired)",jungle:"Jungle Adventure (Retired)",runner:"Adventure Game (Legacy)",space:"Space Runner",fighter:"Arena Fighter",pinball:"Pinball",tiles:"2048",mines:"Mines"};
 const descriptions={car:"Race through the city or challenge a friend.",hockey:"Quick reactions, icy tables and live rivals.",galaxy:"Pilot your ship and protect the galaxy.",chess:"Outthink the computer or a real opponent."};
-const online=new Set(["car","hockey","tic","ludo","chess"]),cards=Array.from(document.querySelectorAll("nav.premium-library .game-card"));
+const online=new Set(["car","hockey","tic","ludo","chess","pool"]),cards=Array.from(document.querySelectorAll("nav.premium-library .game-card"));
 let feature="car",filter="all",historyPage=1,hasMore=false,historyBusy=false,historyTicket=0,historyOwner=null,historyLinked=false,historyReady=false,wasBusy=false,viewed=false;
 const node=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=String(t);return n;};
 function cardFor(id){return cards.find(b=>b.dataset.game===id);}

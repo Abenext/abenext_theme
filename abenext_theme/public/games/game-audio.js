@@ -71,6 +71,9 @@ function ludoFrame(anim,elapsed=anim?.elapsed||0){
  knock(anim.kind==="move"?"step":index===8?"settle":"rattle",index);
 }
 const sounds={
+ "pool-shot":[[270,.055,.038,"triangle",0,105]],
+ "pool-hit":[[570,.035,.028,"triangle",0,220],[160,.045,.018,"sine"]],
+ "pool-pocket":[[200,.10,.032,"triangle",0,70]],
  "adventure-jump":[[350,.11,.026,"triangle",0,720]],
  "adventure-coin":[[880,.07,.028,"sine"],[1320,.13,.022,"triangle",.055]],
  "adventure-hit":[[185,.17,.039,"triangle",0,75]],

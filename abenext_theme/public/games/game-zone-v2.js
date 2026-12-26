@@ -2,12 +2,13 @@
 (function(){
 "use strict";
 const E={...window.AbeGameEngine,...window.AbeExtraGames,...window.AbeGraphicGames,...window.AbeArcadeV9},S=window.AbeGameStyles,N=window.AbeNewGames,R=window.AbeGameRecords,$=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
-const A=window.AbeArcadeAudio,V=window.AbeAdventure;
+const A=window.AbeArcadeAudio,V=window.AbeAdventure,P=window.AbePool;
 const canvas=$("board"),ctx=canvas.getContext("2d"),cover=$("cover"),keys={};
 const games={
  ludo:{name:"Ludo",help:"Roll Dice, then click a glowing token or its marked landing on the board. Bring all four tokens home."},
  snow:{name:"Snow Adventure",help:"Click, tap, ↑ or Space to jump. Collect coins, avoid obstacles and reach the gate."},
  chess:{name:"Chess",help:"Watch the turn bar. Select a white piece and a highlighted square. Use Online Multiplayer to play a friend."},
+ pool:{name:"8 Ball Pool",help:"Aim with the mouse or touch, set shot power, then press Shoot. Clear your group before potting the eight."},
  hockey:{name:"Air Hockey",help:"Move the blue mallet to defend and strike. Watch the computer aim and counterattack. First to five goals wins."},
  car:{name:"Car Racing",help:"Move your mouse or click a lane to steer. Arrow keys and touch controls also work."},
  brick:{name:"Brick Breaker",help:"Move the paddle with your mouse or arrow keys. Clear the bricks to unlock harder levels."},
@@ -84,7 +85,7 @@ syncAppearance();
 const accentColor=()=>getComputedStyle(document.documentElement).getPropertyValue("--desk-primary").trim()||"#5546c4";
 let current="snake",state,phase="ready",raf=0,last=0,acc=0,roundRecord=null,activeSeconds=0,stageLevel=1,drag=null,pointerTarget=null,activePointer=null,touchOrigin=null;
 const isAdventure=id=>id==="snow";
-const noDirs=()=>["fruit","bubble","tic","ludo","chess"].includes(current);
+const noDirs=()=>["fruit","bubble","tic","ludo","chess","pool"].includes(current);
 const scoreNow=()=>state.score;
 // Style preferences belong to individual games and local ERP profiles.
 // Changing one skin never creates a round or changes its score, level or position.
@@ -122,7 +123,7 @@ window.addEventListener("storage",event=>{
 function closeRound(outcome="abandoned"){
  if(!roundRecord)return;
  const rr=roundRecord;roundRecord=null;
- R.save({id:rr.id,game:rr.game,score:Math.min(100000000,Math.max(0,Math.floor(scoreNow()))),seconds:Math.min(86400,Math.floor(activeSeconds)),outcome,level:Math.max(1,Math.min(10,Number(state?.level||1)),outcome==="won"&&["brick","hockey","galaxy","tic","ludo","chess","snow"].includes(current)?stageLevel:1)},rr.owner);
+ R.save({id:rr.id,game:rr.game,score:Math.min(100000000,Math.max(0,Math.floor(scoreNow()))),seconds:Math.min(86400,Math.floor(activeSeconds)),outcome,level:Math.max(1,Math.min(10,Number(state?.level||1)),outcome==="won"&&["brick","hockey","galaxy","tic","ludo","chess","snow","pool"].includes(current)?stageLevel:1)},rr.owner);
 }
 function full(el){try{if(!document.fullscreenElement&&el.requestFullscreen)Promise.resolve(el.requestFullscreen()).catch(()=>{});}catch(_){}}
 function openArena(kind){$("arena").hidden=false;select(kind);fitBoard();draw();full($("arena"));requestAnimationFrame(()=>{fitBoard();draw();});$("cover-start").focus({preventScroll:true});}
@@ -166,6 +167,19 @@ function fruitLevelChoices(){
  }
  select.value=String(Math.min(fruitUnlocked,stageLevel));
 }
+function syncPoolPanel(){
+ const panel=$("solo-pool-panel"),show=current==="pool"&&!!state;panel.hidden=!show;if(!show)return;
+ state.viewPhase=phase;
+ const b=state.game,ready=phase==="running"&&!state.shot&&b.turn===1&&!state.over&&!$("game-menu").open&&!$("game-help-dialog").open;
+ const title=phase==="ready"?"Ready to break":phase==="paused"?"Paused — press Resume":phase==="over"?(state.draw?"Draw":state.won?"You won!":"Computer won"):state.shot?"Balls rolling…":b.turn===1?"Your turn — aim and shoot":"Computer is aiming…";
+ panel.dataset.turn=phase==="running"?(b.turn===1?"blue":"red"):"neutral";
+ for(const [id,v] of [["pool-title",title],["pool-note",b.message],["pool-you",(b.groups[0]||"Open")+" · "+P.remaining(b,1)+" left"],["pool-cpu",(b.groups[1]||"Open")+" · "+P.remaining(b,2)+" left"],["pool-power-label",state.power+"%"]])if($(id).textContent!==v)$(id).textContent=v;
+ $("pool-shoot").disabled=!ready;$("pool-power").disabled=!ready;
+ if(Number($("pool-power").value)!==state.power)$("pool-power").value=String(state.power);
+}
+function soloPoolShoot(){if(current!=="pool"||phase!=="running"||$("game-menu").open||$("game-help-dialog").open)return;if(P.shoot(state)){A.cue("pool-shot");draw();}}
+$("pool-power").addEventListener("input",()=>{if(current==="pool"&&!state.shot&&state.game.turn===1){state.power=Number($("pool-power").value);draw();}});
+$("pool-shoot").addEventListener("click",soloPoolShoot);
 function syncHockeyPanel(){
  const panel=$("solo-hockey-panel"),show=current==="hockey"&&!!state;
  panel.hidden=!show;if(!show)return;
@@ -243,6 +257,7 @@ $("adventure-level").addEventListener("change",()=>{
  stageLevel=level;state=fresh();phase="ready";$("pause").disabled=true;adventureCover();draw();stats(true);
 });
 function fresh(){
+ if(current==="pool")return P.create(stageLevel);
  if(current==="brick"){const x=E.brick();x.level=stageLevel;x.vx*=1+stageLevel*.08;x.vy*=1+stageLevel*.08;return x;}
  if(current==="fruit"){const f=E.fruit(stageLevel,worldWidth());f.bladeType=fruitBladeType();return f;}
  if(["bubble","galaxy","hockey"].includes(current))return E[current](stageLevel,worldWidth());
@@ -261,10 +276,10 @@ function select(kind){if(!Object.hasOwn(games,kind))return;closeRound(state?.won
  draw();stats(true);if(isAdventure(kind))adventureCover();else if(kind==="fruit")overlay("Fruit Slice","Choose your blade and level. Move the mouse or swipe through fruit.","Start Game");else if(kind==="ludo")overlay("Ludo","Choose computer or online play. Roll a six to bring a token out of base.","Play with Computer");else overlay("Ready to play?","Press Start Game to begin.","Start Game");status("Ready: "+games[kind].name);syncLudoPanel();
 }
 function start(){$("game-menu").open=false;closeRound(state?.won?"won":"abandoned");stopLoop();state=fresh();phase="running";acc=activeSeconds=0;roundRecord={id:R.randomID(),game:current,owner:R.owner()};cover.hidden=true;$("pause").disabled=false;$("pause").textContent="Pause";canvas.focus({preventScroll:true});fitBoard();draw();stats(true);status("Game started.");A.cue("start");startLoop();}
-function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";if(["ludo","chess","snow"].includes(current))cover.hidden=true;else overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();if(["chess","fruit","hockey","snow"].includes(current))draw();A.cue("pause");}
- else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";canvas.focus({preventScroll:true});status("Game resumed.");syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();startLoop();}}
+function togglePause(){if(phase==="running"){phase="paused";stopLoop();$("pause").textContent="Resume";if(["ludo","chess","snow","pool"].includes(current))cover.hidden=true;else overlay("Paused","Take your time. Resume whenever you are ready.","Resume");status("Game paused.");syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();if(["chess","fruit","hockey","snow","pool"].includes(current))draw();A.cue("pause");}
+ else if(phase==="paused"){phase="running";cover.hidden=true;$("pause").textContent="Pause";canvas.focus({preventScroll:true});status("Game resumed.");syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();startLoop();}}
 function finish(win=false){
- stopLoop();phase="over";const level=state.level||1,staged=["brick","hockey","galaxy","tic","ludo","chess","snow"].includes(current);
+ stopLoop();phase="over";const level=state.level||1,staged=["brick","hockey","galaxy","tic","ludo","chess","snow","pool"].includes(current);
  if(win&&staged)stageLevel=Math.min(10,level+1);
  const outcome=win?"won":state.draw?"draw":"lost";
  closeRound(outcome);stats(true);$("pause").disabled=true;$("pause").textContent="Pause";
@@ -274,7 +289,7 @@ function finish(win=false){
  const next=win&&staged&&level<10;
  const title=next?"Level "+level+" complete!":win?"You cleared Level "+level+"!":state.draw?"Draw":"Game over";
  overlay(title,("Score: "+state.score+". ")+(current==="fruit"&&state.reason?state.reason+" ":current==="hockey"?"Final goals: "+state.playerGoals+" : "+state.cpuGoals+". ":isAdventure(current)?"Coins: "+state.coinsCollected+". "+(state.reason||"")+" ":"")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
- status(title);syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();A.cue(win?"win":state.draw?"draw":"lose");
+ status(title);syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();A.cue(win?"win":state.draw?"draw":"lose");
 }
 function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;activeSeconds+=dt;const before=scoreNow();
  if(current==="snake"){acc+=dt;const interval=Math.max(.055,.145-state.score*.00018);while(acc>=interval&&!state.over){acc-=interval;E.snakeStep(state);}}
@@ -282,6 +297,10 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  else if(current==="fruit"){const lives=state.lives;E.fruitStep(state,dt);if(state.lives<lives)A.cue("miss");}
  else if(current==="bubble")E.bubbleStep(state,dt);
  else if(current==="galaxy")E.galaxyStep(state,dt,pointerTarget?{...keys,target:pointerTarget}:keys);
+ else if(current==="pool"){
+  const hits=state.hitSerial,pots=state.potSerial,shots=state.shotSerial;
+  P.step(state,dt);if(state.shotSerial!==shots)A.cue("pool-shot");if(state.hitSerial!==hits)A.cue("pool-hit");if(state.potSerial!==pots)A.cue("pool-pocket");
+ }
  else if(current==="hockey"){
   const hits=state.hitSerial,walls=state.wallSerial,goals=state.goalSerial,playerGoals=state.playerGoals;
   const target=pointerTarget&&!$("game-menu").open?{...keys,target:pointerTarget}:keys;
@@ -306,7 +325,7 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  }
  else if(["tic","chess"].includes(current))N[current+"Step"](state,dt);
  if(["snake","car"].includes(current))state.level=Math.min(10,1+Math.floor(state.score/(current==="snake"?50:100)));
- if(!["car","snow","fruit","hockey"].includes(current)&&scoreNow()>before)A.cue("score");draw();stats();if(state.over){finish(!!state.won);return;}startLoop();
+ if(!["car","snow","fruit","hockey","pool"].includes(current)&&scoreNow()>before)A.cue("score");draw();stats();if(state.over){finish(!!state.won);return;}startLoop();
 }
 function round(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill();}
 function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
@@ -341,7 +360,7 @@ function fitBoard(){
  const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
  if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
 }
-function draw(){syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();if(!ctx||!state)return;
+function draw(){syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();if(!ctx||!state)return;
  ctx.setTransform(canvas.width/(state.w||720),0,0,canvas.height/480,0,0);
  ctx.save();try{S.draw(current,selectedSkin(current),ctx,state);}finally{ctx.restore();}
 }
@@ -351,7 +370,7 @@ window.addEventListener("resize",resizeBoard,{passive:true});
 document.addEventListener("fullscreenchange",resizeBoard);
 function move(d,repeat=false){if(phase!=="running"||noDirs())return;if(current==="galaxy"||current==="hockey")pointerTarget=null;if(current==="snake")E.turn(state,d);else if(current==="car"){if(!repeat&&d==="left")E.lane(state,-1);if(!repeat&&d==="right")E.lane(state,1);}else if(isAdventure(current)){if(d==="up"&&!repeat)N.runnerClick(state,0,0,true);}else keys[d]=true;}
 const keymap={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",a:"left",d:"right",w:"up",s:"down"};
-window.addEventListener("keydown",e=>{if($("game-menu").open||$("game-help-dialog").open||$("room-help-dialog").open||e.ctrlKey||e.metaKey||e.altKey||["SELECT","OPTION","INPUT","TEXTAREA"].includes(e.target?.tagName))return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if(key===" "&&isAdventure(current)&&phase==="running"&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)move("up");}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
+window.addEventListener("keydown",e=>{if($("game-menu").open||$("game-help-dialog").open||$("room-help-dialog").open||e.ctrlKey||e.metaKey||e.altKey||["SELECT","OPTION","INPUT","TEXTAREA"].includes(e.target?.tagName))return;const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d&&phase==="running"&&!noDirs()){e.preventDefault();move(d,e.repeat);}else if(key===" "&&current==="pool"&&phase==="running"&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)soloPoolShoot();}else if(key===" "&&isAdventure(current)&&phase==="running"&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)move("up");}else if((key===" "||key==="p")&&["running","paused"].includes(phase)&&e.target?.tagName!=="BUTTON"){e.preventDefault();if(!e.repeat)togglePause();}});
 window.addEventListener("keyup",e=>{const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d)delete keys[d];});
 all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["hockey","brick","galaxy","snow"].includes(current))window.setTimeout(()=>{delete keys[d];},150);}});});
 // Mouse, touch and pen controls for all canvas games.
@@ -371,7 +390,8 @@ function pointerAction(e,down){
   const h=state.body[0],x=p.x-(h.x*30+15),y=p.y-(h.y*30+15);
   const ds=Math.abs(x)>Math.abs(y)?[x>0?"right":"left",y>0?"down":"up"]:[y>0?"down":"up",x>0?"right":"left"];
   for(const d of ds){E.turn(state,d);if(state.turn)break;}
- }else if(current==="galaxy"||current==="hockey")pointerTarget=p;
+ }else if(current==="pool"){if(!$("game-menu").open&&!$("game-help-dialog").open){P.aim(state,p.x,p.y);draw();}}
+ else if(current==="galaxy"||current==="hockey")pointerTarget=p;
  else if(current==="car")E.lane(state,Math.max(0,Math.min(2,Math.round((p.x-180)/180)))-state.lane);
  else if(current==="brick")state.x=Math.max(58,Math.min(662,p.x));
  else if(current==="bubble"){E.bubbleAim(state,p.x,p.y);if(down){E.bubbleShoot(state);A.cue("action");}}
@@ -409,7 +429,7 @@ canvas.addEventListener("pointermove",e=>{
   const r=canvas.getBoundingClientRect();if($("game-menu").open||$("game-help-dialog").open||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){clearFruitBlade();return;}
   if(e.pointerType==="mouse"||activePointer===e.pointerId)fruitPointer(p);
  }
- else if(["car","brick","bubble","galaxy","hockey","snow"].includes(current))pointerAction(e,false);
+ else if(["car","brick","bubble","galaxy","hockey","snow","pool"].includes(current))pointerAction(e,false);
 });
 function releasePointer(e,complete){
  if(activePointer!==e.pointerId)return;
@@ -454,8 +474,8 @@ function soloLudo(a){if(current!=="ludo"||phase!=="running")return;if(N.ludoActi
 $("solo-ludo-roll").addEventListener("click",()=>soloLudo({type:"roll"}));
 all("[data-solo-ludo-token]").forEach(b=>b.addEventListener("click",()=>soloLudo({type:"move",index:Number(b.dataset.soloLudoToken)})));
 let ludoHelpResume=false;
-$("game-how").addEventListener("click",()=>{$("game-menu").open=false;ludoHelpResume=["ludo","chess"].includes(current)&&phase==="running";if(phase==="running")togglePause();window.AbeGameHelp.show(current,"solo");});
-$("game-help-dialog").addEventListener("close",()=>{const resume=ludoHelpResume;ludoHelpResume=false;if(resume&&["ludo","chess"].includes(current)&&phase==="paused"&&!document.hidden&&!$("arena").hidden)togglePause();});
+$("game-how").addEventListener("click",()=>{$("game-menu").open=false;ludoHelpResume=["ludo","chess","pool"].includes(current)&&phase==="running";if(phase==="running")togglePause();window.AbeGameHelp.show(current,"solo");});
+$("game-help-dialog").addEventListener("close",()=>{const resume=ludoHelpResume;ludoHelpResume=false;if(resume&&["ludo","chess","pool"].includes(current)&&phase==="paused"&&!document.hidden&&!$("arena").hidden)togglePause();});
 $("cover-online").addEventListener("click",()=>{if(current!=="ludo"||phase!=="ready")return;closeArena();openZone("online-lobby");$("room-game").value="ludo";$("room-game").focus({preventScroll:true});});
 
 // Exclusive dashboard sections: keep the same DOM, profile, filters and rooms.
@@ -490,11 +510,11 @@ window.addEventListener("abe-game-records",()=>{renderProfile();if(state)stats(t
 window.addEventListener("pagehide",()=>{closeRound(state?.won?"won":"abandoned");stopLoop();phase="ready";$("arena").hidden=true;});
 document.addEventListener("fullscreenchange",()=>{if(!["ludo","chess"].includes(current)&&!document.fullscreenElement&&!$("arena").hidden&&phase==="running")togglePause();});
 $("restart").addEventListener("click",start);$("pause").addEventListener("click",togglePause);$("cover-start").addEventListener("click",()=>phase==="paused"?togglePause():start());
-window.addEventListener("blur",()=>{if(!["ludo","chess"].includes(current)&&phase==="running")togglePause();});document.addEventListener("visibilitychange",()=>{if(document.hidden&&phase==="running")togglePause();});
+window.addEventListener("blur",()=>{if(!["ludo","chess","pool"].includes(current)&&phase==="running")togglePause();});document.addEventListener("visibilitychange",()=>{if(document.hidden&&phase==="running")togglePause();});
 function network(){const online=navigator.onLine;$("network").textContent=online?"Online":"Offline mode";$("network").classList.toggle("offline",!online);$("back").title=online?"Return to ERP":"ERP needs a network connection"; }
 $("back").addEventListener("click",e=>{e.preventDefault();closeRound(state?.won?"won":"abandoned");try{window.close();}catch(_){}if(navigator.onLine)location.assign("/app");else $("sync-status").textContent="Still offline. Switch back to your original ERP tab.";} );
 window.addEventListener("online",()=>{network();prepare();});window.addEventListener("offline",network);
-const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-adventure.js","game-new.js","game-styles.js","game-records.js","game-audio.js","game-help.js","game-zone-v2.js","game-live.js","game-multiplayer.js","game-social.js","game-experience.js"],scope=new URL("./",location.href);
+const files=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-adventure.js","game-new.js","game-pool.js","game-styles.js","game-records.js","game-audio.js","game-help.js","game-zone-v2.js","game-live.js","game-multiplayer.js","game-social.js","game-experience.js"],scope=new URL("./",location.href);
 let preparing=false;
 async function prepare(){if(preparing)return;preparing=true;$("prepare").disabled=true;
  try{if(!("serviceWorker" in navigator)||!("caches" in window))throw Error("Unsupported browser");
@@ -502,7 +522,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v32")){const cache=await caches.open("abe-game-zone-v32");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v33")){const cache=await caches.open("abe-game-zone-v33");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);}finally{preparing=false;$("prepare").disabled=false;}
@@ -516,6 +536,7 @@ function renderPreviews(only=null){
    q.setTransform(960/720,0,0,640/480,0,0);
    let x;
    if(id==="snake"){x=E.snake(()=>.4);x.body=[{x:14,y:7},{x:13,y:7},{x:12,y:7},{x:11,y:7},{x:11,y:8},{x:11,y:9},{x:10,y:9},{x:9,y:9},{x:8,y:9},{x:8,y:10},{x:8,y:11}];x.food={x:17,y:7};S.draw(id,skin,q,x);}
+   else if(id==="pool"){x=P.create(1);x.angle=0;x.power=95;S.draw(id,skin,q,x);}
    else if(id==="hockey"){x=E.hockey(4,720);x.player.x=245;x.player.y=270;x.cpu.x=490;x.cpu.y=205;x.puck.x=350;x.puck.y=234;x.playerGoals=2;x.cpuGoals=1;x.serve=0;S.draw(id,skin,q,x);}
    else if(id==="car"){x=E.runner("car");x.elapsed=3;x.objects=[{x:180,y:132},{x:540,y:210},{x:360,y:20}];S.draw(id,skin,q,x);}
    else if(id==="brick"){x=E.brick();x.bx=340;x.by=250;S.draw(id,skin,q,x);}

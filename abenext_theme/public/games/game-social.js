@@ -3,7 +3,7 @@
 "use strict";
 const $=id=>document.getElementById(id),R=window.AbeGameRecords;
 const api="/api/method/abenext_theme.game_social.",profileAPI="/api/method/abenext_theme.game_zone.profile";
-const names={tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",car:"Car Racing",hockey:"Air Hockey"};
+const names={tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",car:"Car Racing",hockey:"Air Hockey",pool:"8 Ball Pool"};
 const validProfile=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 const validInvite=s=>typeof s==="string"&&/^[A-F0-9]{24}$/.test(s);
 const validRoom=s=>typeof s==="string"&&/^[A-F0-9]{12}$/.test(s);

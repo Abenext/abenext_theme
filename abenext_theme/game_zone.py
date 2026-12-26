@@ -7,7 +7,7 @@ import frappe
 from frappe.sessions import get_csrf_token
 from frappe.utils import now_datetime
 
-GAMES = {"snake", "space", "car", "cards", "brick", "fruit", "bubble", "galaxy", "hockey", "fighter", "pinball", "tiles", "tic", "mines", "ludo", "chess", "runner", "snow", "ocean", "jungle"}  # Keep legacy rounds syncable.
+GAMES = {"snake", "space", "car", "cards", "brick", "fruit", "bubble", "galaxy", "hockey", "fighter", "pinball", "tiles", "tic", "mines", "ludo", "chess", "runner", "snow", "ocean", "jungle", "pool"}  # Keep legacy rounds syncable.
 DT = "Abenext Game Round"
 
 
