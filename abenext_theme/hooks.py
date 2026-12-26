@@ -60,7 +60,7 @@ app_include_css = [
     "/assets/abenext_theme/css/themes/theme-studio-sticky-preview.css",
     "/assets/abenext_theme/css/themes/game-launcher-v3.css",
     "/assets/abenext_theme/css/themes/all-site-notification-v2.css",
-    "/assets/abenext_theme/css/themes/workspace-sidebar-bold.css",
+    "/assets/abenext_theme/css/themes/workspace-sidebar-bold-v2.css",
 ]
 app_include_js = [
     "/assets/abenext_theme/js/abenext_theme_switcher_v2.js",
