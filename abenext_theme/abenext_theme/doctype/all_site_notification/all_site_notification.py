@@ -1,5 +1,6 @@
 import frappe
 from frappe.model.document import Document
+from frappe.utils import getdate
 
 from abenext_theme.all_site_notification import MAX_TEXT, require_publisher
 
@@ -10,6 +11,8 @@ class AllSiteNotification(Document):
         self.notification = (self.notification or "").strip()
         if not self.notification or len(self.notification) > MAX_TEXT:
             frappe.throw("Notification must contain 1 to 500 characters.")
+        if self.end_date and self.date and getdate(self.end_date) < getdate(self.date):
+            frappe.throw("End Date cannot be before Start Date.")
         if self.status not in ("Active", "Inactive"):
             frappe.throw("Select Active or Inactive.")
 

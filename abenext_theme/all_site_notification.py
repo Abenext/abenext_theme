@@ -55,9 +55,11 @@ def _clean_rows(rows):
 
 
 def _local_feed():
+    day = today()
     rows = frappe.get_all(
         DOCTYPE,
-        filters={"status": "Active", "date": ["<=", today()]},
+        filters={"status": "Active", "date": ["<=", day]},
+        or_filters=[["end_date", "is", "not set"], ["end_date", ">=", day]],
         fields=["notification", "date"],
         order_by="date desc, modified desc, name desc",
         limit_page_length=MAX_NOTICES,
