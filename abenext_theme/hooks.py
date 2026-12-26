@@ -94,6 +94,9 @@ web_include_css = [
 # Actual login HTML may use a custom base that ignores web_include hooks.
 after_request = ["abenext_theme.login_response.include_login_assets"]
 
+# Opt-in native/CSS-only Desk comparison; no effect on normal requests.
+update_website_context = ["abenext_theme.desk_diagnostic.apply_desk_comparison"]
+
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "abenext_theme/public/scss/website"
 
