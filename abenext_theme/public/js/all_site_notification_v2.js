@@ -7,7 +7,7 @@ const endpoint="/api/method/abenext_theme.all_site_notification.current";
 const leftSelector=".navbar-home, .navbar-brand, #navbar-breadcrumbs, .navbar-breadcrumbs, .breadcrumb";
 const rightSelector=".search-bar, #navbar-search, .navbar-nav:not(#navbar-breadcrumbs):not(.navbar-breadcrumbs), .navbar-actions, .navbar-right, .navbar-collapse .indicator-pill, .navbar-toggler";
 const MAX=10,MAX_TEXT=500;
-let notices=[],button,label,count,viewport,dialog,host=null,ownedPosition=null,nav=null,observer=null,resizeObserver=null,queued=false,pending=false,timer=0,lastSuccess=0,onlineGeneration=0,available=false;
+let notices=[],button,label,count,viewport,dialog,host=null,ownedPosition=null,nav=null,observer=null,resizeObserver=null,queued=false,pending=false,timer=0,lastSuccess=0,lastAttempt=0,onlineGeneration=0,available=false;
 
 const reducedMotion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
 let activeIndex=0,tickerKey="",motionDisabled=false,dialogVisible=false;
@@ -195,7 +195,7 @@ function init(){
  observer.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","style"]});
  window.addEventListener("resize",queueLayout,{passive:true});
  window.addEventListener("offline",()=>{onlineGeneration++;lastSuccess=0;render([],false);});
- window.addEventListener("online",()=>{refresh(true);});
+ window.addEventListener("online",()=>{lastAttempt=0;refresh(true);});
  document.addEventListener("visibilitychange",()=>{updateMotion();if(!document.hidden){queueLayout();refresh(true);}});
  const onMotionChange=()=>{updateMotion();syncTicker(true);fillDialog();};
  if(reducedMotion?.addEventListener)reducedMotion.addEventListener("change",onMotionChange);else reducedMotion?.addListener?.(onMotionChange);
@@ -206,9 +206,12 @@ function init(){
 }
 function schedule(delay){clearTimeout(timer);timer=setTimeout(()=>refresh(false),delay);}
 async function refresh(immediate){
- if(pending){schedule(5000);return;}
- if(document.hidden||!navigator.onLine){if(!navigator.onLine){lastSuccess=0;render([],false);}schedule(30000);return;}
- clearTimeout(timer);pending=true;
+ if(pending)return;
+ if(document.hidden||!navigator.onLine){if(!navigator.onLine){lastSuccess=0;render([],false);}schedule(60000);return;}
+ // Avoid extra requests when users switch tabs or pageshow fires twice.
+ const elapsed=Date.now()-lastAttempt;
+ if(immediate&&elapsed<20000){schedule(20000-elapsed);return;}
+ clearTimeout(timer);pending=true;lastAttempt=Date.now();
  const generation=onlineGeneration,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),9000);
  let retry=false;
  try{
@@ -225,7 +228,11 @@ async function refresh(immediate){
   // a stale announcement beyond 65 seconds after the last successful poll.
   if(!navigator.onLine||!lastSuccess||Date.now()-lastSuccess>=65000)render([],false);
  }finally{
-  clearTimeout(timeout);pending=false;schedule(retry?10000:25000+Math.floor(Math.random()*5000));
+  clearTimeout(timeout);pending=false;
+  // Keep active notices responsive. Empty and unavailable feeds use a
+  // slower, jittered polling interval to reduce load across all Desk users.
+  const delay=retry?(notices.length?30000:60000):(notices.length?25000:60000);
+  schedule(delay+Math.floor(Math.random()*(notices.length?5000:15000)));
  }
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
