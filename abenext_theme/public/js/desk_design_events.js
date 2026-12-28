@@ -2,9 +2,8 @@
  * No document-wide MutationObserver. Native form/grid handling is unchanged.
  * Retain company splash, filter/group popup header, workspace and section icons.
  */
-/* Temporary performance isolation while Theme Studio is paused.
- * No observers, timers, storage writes, network requests or form hooks.
- * Existing per-user Studio and performance preferences remain untouched. */
+/* Default Fast Mode for consolidated Desk styling.
+ * No observers, timers, storage writes, network requests or form hooks. */
 (function(){
     "use strict";
     if(!/^\/app(?:\/|$)/.test(location.pathname))return;

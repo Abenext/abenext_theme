@@ -17,7 +17,6 @@
         const user=window.frappe?.session?.user||window.frappe?.boot?.user?.name;
         return root.dataset.theme==="test"&&root.dataset.abTestSidebar!=="compact"&&
             typeof user==="string"&&!!user&&user!=="Guest"&&
-            !(root.dataset.abStudio==="on"&&root.dataset.abStudioTheme==="test"&&root.dataset.abStudioTestSearch==="off")&&
             !side.querySelector(".show-control")&&!side.closest(".layout-main")?.querySelector(".layout-main-section.edit-mode");
     }
     function entries(side){
@@ -142,7 +141,7 @@
         return !!e&&(!!e.closest(selector)||e.matches(selector)||!!e.querySelector(selector));
     }
     function start(){
-        new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:["data-theme","data-ab-test-sidebar","data-ab-studio","data-ab-studio-theme","data-ab-studio-test-search"]});
+        new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:["data-theme","data-ab-test-sidebar"]});
         new MutationObserver(records=>{
             if(root.dataset.theme!=="test"||onForm())return;
             if(records.some(r=>relevant(r.target)||Array.from(r.addedNodes||[]).some(relevant)||(r.type==="attributes"&&r.target.matches?.(".layout-main-section"))))schedule();

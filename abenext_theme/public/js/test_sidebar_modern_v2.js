@@ -9,7 +9,7 @@
     let key=null,pins=[],queued=false;
     const active=()=>root.dataset.theme==="test";
     const onForm=()=>{const route=window.frappe?.get_route?.();return Array.isArray(route)&&route.length?route[0]==="Form":!!document.body?.dataset.route?.startsWith("Form/");};
-    const enabled=()=>active()&&!(root.dataset.abStudio==="on"&&root.dataset.abStudioTheme==="test"&&root.dataset.abStudioTestFavorites==="off");
+    const enabled=()=>active();
     function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
     function userKey(){const u=window.frappe?.session?.user||window.frappe?.boot?.user?.name;return typeof u==="string"&&u&&u!=="Guest"?"abenext:test-sidebar-favorites:v1:"+u:null;}
     function load(){
@@ -82,7 +82,7 @@
     function schedule(){if(queued)return;queued=true;window.requestAnimationFrame(sync);}
     function relevant(n){const e=n.nodeType===1?n:n.parentElement;return !!e&&(!!e.closest(selector)||e.matches(selector)||!!e.querySelector(selector));}
     function start(){
-        new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:["data-theme","data-ab-studio","data-ab-studio-theme","data-ab-studio-test-favorites"]});
+        new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:["data-theme"]});
         new MutationObserver(records=>{if(active()&&!onForm()&&records.some(r=>relevant(r.target)||Array.from(r.addedNodes||[]).some(relevant)||(r.type==="attributes"&&r.target.matches?.(".layout-main-section"))))schedule();}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","item-public","item-is-hidden","item-name","href","title"]});
         window.frappe?.router?.on?.("change",schedule);
         window.addEventListener("storage",e=>{if(key&&(e.key===key||e.key===null)){session.delete(key);key=null;schedule();}});

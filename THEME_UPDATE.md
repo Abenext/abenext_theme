@@ -10,5 +10,7 @@ paused feature status.
 Back up the existing checkout and sites before a production rollout. For this
 CSS/JS cleanup, pull the new commit, run `bench build --app abenext_theme`,
 clear site and website caches, and restart Bench. Hard-refresh the browser.
-No database migration is needed for the cleanup itself. Do not uninstall apps
-or delete site data as part of this update.
+No database migration is needed. After a site backup, run
+`bench --site all execute abenext_theme.patches.remove_theme_studio.execute`
+to retire the removed Studio Page from existing sites. Do not uninstall apps
+or delete unrelated site data.
