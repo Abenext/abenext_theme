@@ -12,56 +12,6 @@ FAST_GAME = "/assets/abenext_theme/js/game_launcher_v7.js"
 DESIGN_EVENTS = "/assets/abenext_theme/js/desk_design_events.js"
 LITE_CSS = "/assets/abenext_theme/css/themes/fast-desk-v1.css"
 
-CLASSIC_CSS = [
-    "/assets/abenext_theme/css/themes/water-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/abenext-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/amna-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/royal-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/emerald-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/titanium-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/channeltek-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/navbar-sizing-native-ct-v1.css",
-    "/assets/abenext_theme/css/workspace-editor-fix-native-ct-v1.css",
-    "/assets/abenext_theme/css/sidebar-filter-boxes-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/navbar-drip-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/form-status-badges-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/splash-image-motion-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/company-splash-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/workspace-premium-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-form-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-form-v4-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-form-v5-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/form-section-icons-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/connection-plus-v2-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/navbar-identity-motion-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-desk-v6-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-sidebar-refined-v2-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-sidebar-navigator-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-sidebar-hover-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/workspace-shortcut-badges-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/form-tab-sizing-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/form-sidebar-plus-motion-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/dialog-theme-v1-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/connection-plus-v3-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/list-header-toolbar-colors-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/status-motion-v2-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/link-field-save-motion-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/test-list-premium-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/list-icon-motion-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/filter-report-polish-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/filter-dropdown-motion-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/filter-popup-premium-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/desk-popup-unified-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/section-arrow-motion-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/desk-premium-final-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/desk-final-refinements-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/theme-switcher-v2-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/theme-input-fields-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/game-launcher-v3-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/workspace-sidebar-bold-v2-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/performance-mode-v3-native-ct-v1.css",
-    "/assets/abenext_theme/css/themes/native-child-table-v1.css"
-]
 # Explicit Classic mode restores Test-only interactive preferences and sidebar
 # enhancements. They still use legacy observers, so are not loaded by default.
 CLASSIC_JS = [
@@ -109,11 +59,13 @@ def _selected_context(context, request, user, configured_engine):
     requested = request.args.get("abenext_engine")
     mode = requested if requested in ("fast", "classic", "lite") else configured_engine
 
-    # Retain legacy files in the repository for rollback, but never load the
-    # old 48-file stack. Fast and Classic use the same one-file full design.
-    managed_css = set(THEME_CSS.values()) | set(CLASSIC_CSS) | {LITE_CSS}
+    # One Abenext stylesheet per Desk. Remove stale paths from older
+    # checkouts as well, while leaving Frappe and other apps untouched.
     managed_js = set(CLASSIC_JS) | {DESIGN_EVENTS}
-    base_styles = [v for v in styles if _path(v) not in managed_css]
+    base_styles = [
+        v for v in styles
+        if not _path(v).startswith("/assets/abenext_theme/css/")
+    ]
     base_scripts = [v for v in scripts if _path(v) not in managed_js]
     selected_css = LITE_CSS if mode == "lite" else THEME_CSS[theme]
     if mode != "lite":

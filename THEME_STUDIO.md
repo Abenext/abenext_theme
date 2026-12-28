@@ -1,3 +1,7 @@
+# Historical design notes
+
+These notes describe the development of Theme Studio and earlier Desk versions. The current Theme Studio is paused; its latest sources and saved designs remain available. Old versioned CSS/JS assets referenced below are historical and may be retrieved from Git history (commit `6893d38956c7264dd19f78a7620de5031897dbdc`). Do not use the old deployment or asset paths; see [current Desk maintenance](docs/fast-desk.md).
+
 # ABE Theme Studio V4 (Live)
 
 Open ABE Theme Studio from the user menu, or `/app/theme-studio`, while using Water, Abenext, Elastic, Royal, Emerald, Titanium or Test.

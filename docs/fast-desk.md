@@ -9,9 +9,10 @@ remote font imports removed. The native Child Table palette and exclusion
 guards are retained. Explicit switcher preview selectors are retained.
 
 **Edit the existing theme file for visual changes.** Do not introduce another
-global override stylesheet for each design revision. The old CSS files remain
-for source history and rollback, not normal loading. Separate login and game
-page assets are unaffected.
+global override stylesheet for each design revision. The old CSS overlays and superseded scripts are removed from the current
+checkout. Their source history is available in Git at commit
+`6893d38956c7264dd19f78a7620de5031897dbdc`. Separate login and game page
+assets are unaffected.
 
 - Default / `/app?abenext_engine=fast`: full consolidated CSS for the selected
   theme and the lightweight design-event runtime (company splash, filter/group
@@ -37,3 +38,13 @@ The full files are significantly larger than the Lite fallback. Consolidation
 reduces asset requests, not necessarily CSS rendering cost. Visual comparison
 and performance profiling on a real Frappe Desk are required before broad
 production deployment.
+
+## Repository cleanup
+
+The eight files in `public/css/desk/` are the only maintained full Desk
+stylesheets. The single Lite fallback, current login assets, the latest
+paused Studio/All Site Notification assets and Classic Test scripts remain.
+Obsolete generated CSS overlays, old JavaScript versions and the unused
+standalone legacy login/theme examples have been removed. No DocTypes,
+records, user settings or offline game cache are removed by this change.
+Rebuild and clear the Desk cache after pulling the cleanup commit.

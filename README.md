@@ -2,7 +2,9 @@
 
 Abenext Theme uses the technical app ID `abenext_theme`. This package is for new installations, not an in-place upgrade of the previous app.
 
-Six desk themes: Water, Abenext, Elastic, Royal, Emerald and Titanium.
+Eight custom Desk themes: Water, Abenext, Elastic, Royal, Emerald, Titanium, ChannelTek and Test, plus the three native Frappe themes.
+
+Only the selected full theme stylesheet in `abenext_theme/public/css/desk/` is loaded. See [Desk design and maintenance](docs/fast-desk.md).
 
 ### Installation
 

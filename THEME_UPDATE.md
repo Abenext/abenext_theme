@@ -1,5 +1,14 @@
-# Abenext Theme
+# Abenext Theme updates
 
-Six desk themes: Water, Abenext, Elastic, Royal, Emerald, Titanium. Existing company logo is retained across themes. Built-in Frappe preferences remain valid internally but are hidden in the custom picker. Users on removed themes should select a new theme after deployment. No public website hooks changed. Back up the existing app and site before replacing files. Run bench build --app abenext_theme, bench --site amnaelastic.com migrate, bench --site amnaelastic.com clear-cache, bench restart. Browser hard refresh.
+Current architecture: eight full custom themes and three native Frappe themes.
+Only one full theme CSS is loaded per selected custom theme. For visual changes
+edit the corresponding file under `abenext_theme/public/css/desk/`.
 
-This package uses the new technical app ID `abenext_theme`. Do not install alongside the previous theme app without reviewing migration requirements.
+See [Desk design and maintenance](docs/fast-desk.md) for Lite/Classic options and
+paused feature status.
+
+Back up the existing checkout and sites before a production rollout. For this
+CSS/JS cleanup, pull the new commit, run `bench build --app abenext_theme`,
+clear site and website caches, and restart Bench. Hard-refresh the browser.
+No database migration is needed for the cleanup itself. Do not uninstall apps
+or delete site data as part of this update.

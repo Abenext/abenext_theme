@@ -10,7 +10,7 @@ app_license = "MIT"
 
 # include js, css files in header of desk.html
 # Default: one complete consolidated stylesheet for the selected theme.
-# Legacy CSS is archived; Fast and Classic never load the old CSS stack.
+# Obsolete overlays are removed; Fast and Classic share one theme stylesheet.
 app_include_css = []
 # desk_engines selects exactly one independent stylesheet for the saved theme.
 app_include_js = [
@@ -24,8 +24,6 @@ boot_session = "abenext_theme.boot.set_splash_company"
 override_whitelisted_methods = {
     "frappe.core.doctype.user.user.switch_theme": "abenext_theme.utils.switch_theme"
 }
-# app_include_css = "/assets/abenext_theme/css/abenext_theme.css"
-# app_include_js = "/assets/abenext_theme/js/abenext_theme.js"
 
 # include js, css files in header of web template
 web_include_css = [

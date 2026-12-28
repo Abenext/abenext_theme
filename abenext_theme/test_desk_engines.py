@@ -3,7 +3,7 @@ import unittest
 from types import SimpleNamespace
 
 from abenext_theme.desk_engines import (
-    CLASSIC_CSS, CLASSIC_JS, THEME_CSS, FAST_SWITCHER, FAST_GAME,
+    CLASSIC_JS, THEME_CSS, FAST_SWITCHER, FAST_GAME,
     DESIGN_EVENTS, LITE_CSS, _selected_context,
 )
 from abenext_theme.desk_diagnostic import _comparison_context
@@ -34,7 +34,12 @@ class TestDeskEngines(unittest.TestCase):
 
     def test_old_stack_is_never_loaded(self):
         original = self.context["include_css"][:]
-        self.context["include_css"] += CLASSIC_CSS + list(THEME_CSS.values()) + [LITE_CSS]
+        # Simulate stale asset URLs from a cached pre-consolidation Desk.
+        stale = [
+            "/assets/abenext_theme/css/themes/obsolete-overlay.css",
+            "/assets/abenext_theme/css/obsolete-desk.css",
+        ]
+        self.context["include_css"] += stale + list(THEME_CSS.values()) + [LITE_CSS]
         self.assertEqual(self.select()["include_css"], original + [THEME_CSS["abenext"]])
         self.assertEqual(self.select("classic")["include_css"], original + [THEME_CSS["abenext"]])
 
