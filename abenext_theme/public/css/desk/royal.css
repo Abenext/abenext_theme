@@ -1,28 +1,6 @@
 
 
-/* ---- css/themes/water-native-ct-v1.css ---- */
-/* Modal Header Styling */
-.modal .modal-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fcf3f6;
-    padding: var(--padding-md) var(--padding-lg);
-    border-bottom: 1px solid var(--border-color);
-}
-
 @keyframes abenext-water-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
-
-/* ---- css/themes/abenext-native-ct-v1.css ---- */
-/* Modal Header Styling */
-.modal .modal-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fcf3f6;
-    padding: var(--padding-md) var(--padding-lg);
-    border-bottom: 1px solid var(--border-color);
-}
 
 @keyframes abenext-abenext-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
 
@@ -500,15 +478,6 @@
 }
 
 
-[data-theme="royal"] .grid-heading-row:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    font-size: 12px;
-    font-weight: 500;
-    border-bottom: 1px solid var(--table-border-color);
-    color: var(--text-muted);
-    background-color: #fcf3f6;
-}
-
-
 [data-theme="royal"] .btn-default:hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="royal"] .btn-default:focus:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="royal"] .btn-default:active:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
@@ -752,6 +721,7 @@
 @media(prefers-reduced-motion:reduce) {[data-theme="royal"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {animation:none}
 
 
+
 }
 
 
@@ -790,21 +760,6 @@
 [data-theme="royal"] .comment-input-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     background-color: #f6f8f9;
     color: #6550f5;
-}
-
-[data-theme="royal"] .grid-heading-row:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    background-color: #eff7fc;
-}
-
-/* ---- css/themes/emerald-native-ct-v1.css ---- */
-/* Modal Header Styling */
-.modal .modal-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fcf3f6;
-    padding: var(--padding-md) var(--padding-lg);
-    border-bottom: 1px solid var(--border-color);
 }
 
 @keyframes abenext-emerald-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
@@ -855,6 +810,7 @@
 [data-theme="royal"] .navbar .navbar-brand img:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         max-height: 49px !important;
     }
+
 
 
 }
@@ -1317,6 +1273,7 @@
     }
 
 
+
 }
 
 /* ---- css/themes/form-status-badges-native-ct-v1.css ---- */
@@ -1366,6 +1323,7 @@
         animation: none !important;
         opacity: 1 !important;
     }
+
 
 
 }
@@ -1471,6 +1429,7 @@ body[data-theme="royal"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
     }
 
     .splash > img:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { opacity: 1 !important; transform: none !important; }
+
 
 
 }
@@ -1670,6 +1629,7 @@ html[data-theme="royal"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
     }
 
 
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1678,6 +1638,7 @@ html[data-theme="royal"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
 .splash.abenext-company-splash *:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after {
         animation: none !important;
     }
+
 
 
 }
@@ -1999,7 +1960,9 @@ html[data-theme="royal"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
         }
 
 
+
 }
+
 
 
 }
@@ -2167,6 +2130,7 @@ html[data-theme="royal"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
     [data-theme="royal"] [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         min-height: 58px !important;
     }
+
 
 
 }
@@ -2345,6 +2309,7 @@ html[data-theme="royal"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
         transition: none !important;
         transform: none !important;
     }
+
 
 
 }
@@ -2702,6 +2667,7 @@ html[data-theme="royal"] .std-form-layout .form-tabs-list .form-tabs .nav-item .
     }
 
 
+
 }
 
 
@@ -2748,6 +2714,7 @@ html[data-theme="royal"] .std-form-layout .frappe-control:not(.form-grid *, .gri
     html[data-theme="royal"] .std-form-layout .form-column:not(.form-grid *, .grid-form *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         padding-inline: 7px !important;
     }
+
 
 
 }
@@ -3049,6 +3016,7 @@ html[data-theme="royal"] .navbar:not(:where(.grid-field,.grid-field *,[data-fiel
     }
 
 
+
 }
 
 
@@ -3058,6 +3026,7 @@ html[data-theme="royal"] .navbar:not(:where(.grid-field,.grid-field *,[data-fiel
 html[data-theme="royal"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after {
         animation: none !important;
     }
+
 
 
 }
@@ -3107,6 +3076,7 @@ html[data-theme="royal"] .std-form-layout .form-tabs-list .form-tabs .nav-item .
     html[data-theme="royal"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         padding-inline: 11px !important;
     }
+
 
 
 }
@@ -3163,6 +3133,7 @@ html[data-theme="royal"] .form-sidebar button:is(.add-assignment-btn, .add-attac
 html[data-theme="royal"] .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         transform: none !important;
     }
+
 
 
 }
@@ -3394,10 +3365,12 @@ html[data-theme="royal"] .modal .file-uploader .file-upload-area button.btn-file
     }
 
 
+
 }
 
 @media(max-width: 575px) {
     html[data-theme="royal"] .modal .file-uploader .file-upload-area button.btn-file-upload:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {min-width: 72px; padding: 8px 6px !important;}
+
 
 
 }
@@ -3406,6 +3379,7 @@ html[data-theme="royal"] .modal .file-uploader .file-upload-area button.btn-file
     html[data-theme="royal"] .modal .file-uploader .file-upload-area button.btn-file-upload:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .modal .file-uploader .file-upload-area button.btn-file-upload > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .modal .file-uploader .file-upload-area button.btn-file-upload:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before {transition: none !important; transform: none !important;}
+
 
 
 }
@@ -3498,6 +3472,7 @@ html[data-theme="royal"] .form-documents .document-link > button.btn-new > svg:n
 html[data-theme="royal"] .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { transform: none !important; }
 
 
+
 }
 
 /* ---- css/themes/list-header-toolbar-colors-native-ct-v1.css ---- */
@@ -3581,6 +3556,7 @@ html[data-theme="royal"] .page-head .page-actions .page-icon-group button.icon-b
 html[data-theme="royal"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { transform: none !important; }
+
 
 
 }
@@ -3754,7 +3730,6 @@ html[data-theme="royal"] :is(.frappe-list .result .list-row-container, .page-hea
  * no input, link, custom HTML, grid heading, error cell or document mutation.
  * Unknown statuses get a theme-tinted neutral badge rather than a guessed
  * success/warning meaning. Existing colored custom indicators use native rules. */
-html[data-theme="royal"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     box-sizing: border-box;
     width: fit-content;
@@ -3772,7 +3747,6 @@ html[data-theme="royal"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-cont
     transition: transform .2s ease, box-shadow .22s ease;
 }
 
-html[data-theme="royal"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     transform: translateY(-1px);
     box-shadow: inset 0 0 0 1px var(--ab-workspace-accent), 0 0 0 2px color-mix(in srgb,var(--ab-workspace-accent) 15%,transparent);
@@ -3789,14 +3763,13 @@ html[data-theme="royal"] :is(.frappe-list .result .list-row-container, .page-hea
 html[data-theme="royal"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) :is(.indicator-pill,.indicator-pill-right,.indicator-pill-round):not(.disabled,[aria-disabled="true"],.hide,.hidden,[hidden]):is(:hover,:focus-visible):not(.no-indicator-dot):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
 html[data-theme="royal"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) :is(.indicator-pill,.indicator-pill-right,.indicator-pill-round):not(.disabled,[aria-disabled="true"],.hide,.hidden,[hidden]):is(:hover,:focus-visible).indicator-pill-right:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after,
 html[data-theme="royal"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) .indicator:hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
-html[data-theme="royal"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
-html[data-theme="royal"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         transition: none !important;
         animation: none !important;
         transform: none !important;
     }
+
 
 
 }
@@ -3869,6 +3842,7 @@ html[data-theme="royal"] .frappe-control .link-field:is(:hover,:focus-within):ha
     html[data-theme="royal"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) > svg > use:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { opacity: 0; }
 
 
+
 }
 
 html[data-theme="royal"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
@@ -3897,6 +3871,7 @@ html[data-theme="royal"] .frappe-control .link-field > .link-btn > a:is(.btn-cle
 html[data-theme="royal"] .frappe-control .link-field > .link-btn > a.btn-clear:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .frappe-control .link-field > .link-btn > a.btn-open:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition: none !important; transform: none !important;}
+
 
 
 }
@@ -4026,6 +4001,7 @@ html[data-theme="royal"] .page-container:has(.frappe-list .result > .list-row-he
         transform:none!important;
         transition:none!important;
     }
+
 
 
 }
@@ -4362,6 +4338,7 @@ html[data-theme="royal"] .report-view .datatable-wrapper .datatable .dt-scrollab
     }
 
 
+
 }
 
 
@@ -4466,7 +4443,9 @@ html[data-theme="royal"] :is(.filter-popover.popover,.group-by-popover.popover) 
         }
 
 
+
 }
+
 
 
 }
@@ -4528,6 +4507,7 @@ html[data-theme="royal"] .page-container[data-page-route^="List/"] .filter-selec
 html[data-theme="royal"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg > use:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {opacity:0!important;}
 
 
+
 }
 
 html[data-theme="royal"] :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -4548,6 +4528,7 @@ html[data-theme="royal"] :is(.filter-popover.popover .filter-area .filter-box .r
 html[data-theme="royal"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > .filter-icon > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -4750,6 +4731,7 @@ html[data-theme="royal"] :is(.filter-popover.popover,.group-by-popover.popover) 
     html[data-theme="royal"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons > div:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {margin-inline-start:auto;}
 
 
+
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -4760,6 +4742,7 @@ html[data-theme="royal"] :is(.filter-popover.popover,.group-by-popover.popover) 
 html[data-theme="royal"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -5070,7 +5053,9 @@ html[data-theme="royal"] .multiselect-list .selectable-items > .selectable-item.
 html[data-theme="royal"] .frappe-control[data-fieldtype="Select"]:has(> select.form-control:not([multiple],[size]:not([size="1"]))) > .select-icon:not(.filter-popover *, .group-by-popover *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {display:none!important;}
 
 
+
 }
+
 
 
 }
@@ -5093,6 +5078,7 @@ html[data-theme="royal"] .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role=
 html[data-theme="royal"] .multiselect-list .selectable-items > .selectable-item:not(.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.btn-danger,.btn-warning,.btn-success,.btn-info,.dropdown-divider,.divider):not(:disabled,.disabled,[aria-disabled="true"],[disabled]):is(:hover,:focus,:focus-visible,.active,.highlighted,[aria-selected="true"],[aria-current="page"],[aria-checked="true"]):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .datatable .dt-dropdown__list .dt-dropdown__list-item:not(.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.btn-danger,.btn-warning,.btn-success,.btn-info,.dropdown-divider,.divider):not(:disabled,.disabled,[aria-disabled="true"],[disabled]):is(:hover,:focus,:focus-visible,.active,.highlighted,[aria-selected="true"],[aria-current="page"],[aria-checked="true"]):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] .multiselect-list .selectable-items > .selectable-item:not(.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.btn-danger,.btn-warning,.btn-success,.btn-info,.dropdown-divider,.divider):not(:disabled,.disabled,[aria-disabled="true"],[disabled]).selected:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -5142,6 +5128,7 @@ html[data-theme="royal"] :is(.form-section,.form-dashboard-section) > .section-h
 html[data-theme="royal"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible:not(.collapsed):is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible.collapsed:is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="royal"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible:active > .collapse-indicator > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transform:none!important;transition:none!important;filter:none!important;}
+
 
 
 }
@@ -5394,6 +5381,7 @@ html[data-theme][data-theme="royal"] .modal > .modal-dialog > .modal-content > .
 html[data-theme][data-theme="royal"] .modal > .modal-dialog > .modal-content > .modal-header:not(.hide,.hidden,[hidden]) :is(.btn-modal-close,button.close):not(.hide,.hidden,[hidden]):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         transition:none!important;transform:none!important;
     }
+
 
 
 }
@@ -5716,6 +5704,7 @@ html[data-theme][data-theme="royal"] .form-sidebar .sidebar-menu:has(> :is(.modi
     html[data-theme][data-theme="royal"] .form-footer > .after-save > .new-timeline > .activity-title:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {padding:8px 10px!important;}
 
 
+
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -5726,6 +5715,7 @@ html[data-theme][data-theme="royal"] .form-sidebar .sidebar-menu:is(.form-assign
 html[data-theme][data-theme="royal"] .form-footer > .after-save > .new-timeline > .timeline-items:not(.timeline-actions) > .timeline-item > .timeline-content:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="royal"] .form-footer > .after-save > .new-timeline > .timeline-items:not(.timeline-actions) > .timeline-item:hover > .timeline-content:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="royal"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):is(:hover,:focus-visible):not(.active,[aria-expanded="true"],[aria-pressed="true"]):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -5811,6 +5801,7 @@ html[data-theme][data-theme="royal"] body :is(.page-container .page-head .page-a
 html[data-theme][data-theme="royal"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading).btn-primary:is([data-label^="Add " i],[data-label="Add" i],[data-label^="New " i],[data-label="New" i],:has(> svg > use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"]))):is(:hover,:focus-visible) > svg:has(> use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"])):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="royal"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading).btn-primary:is([data-label^="Add " i],[data-label="Add" i],[data-label^="New " i],[data-label="New" i],:has(> svg > use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"]))):is(:hover,:focus-visible):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="royal"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading).btn-primary:is([data-label^="Add " i],[data-label="Add" i],[data-label^="New " i],[data-label="New" i],:has(> svg > use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"]))):active:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -5998,9 +5989,11 @@ html[data-theme="test"][data-ab-test-appearance="dark"] body :is(.std-form-layou
 @media(max-width:1080px) {#abe-game-launcher-slot:not(.abe-game-floating):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {margin:0 4px!important}
 
 
+
 }
 
 @media(prefers-reduced-motion:reduce) {#abe-game-launcher-slot>.abe-game-launcher:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important}
+
 
 
 }
@@ -6098,21 +6091,6 @@ html[data-theme][data-ab-performance="fast"] .splash:not(:where(.grid-field,.gri
 html[data-theme][data-ab-performance="fast"] [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-ab-performance="fast"] [data-page-route="Workspaces"] .widget.shortcut-widget-box:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     transition: none !important;
-}
-
-
-/* Fast-mode child table: leave native geometry, focus, validation, dropdowns,
- * and row selection intact. Avoid transitions on frequently recreated cells. */
-html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form) :is(.grid-row,.data-row,.grid-static-col,.field-area,.form-control,.grid-row-check):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    transition: none !important;
-    animation: none !important;
-    will-change: auto !important;
-}
-
-html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
-html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form) :is(.grid-row,.data-row,.grid-static-col,.field-area):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
 }
 
 /* ---- css/themes/native-child-table-v1.css ---- */

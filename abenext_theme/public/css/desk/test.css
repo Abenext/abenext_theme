@@ -1,28 +1,6 @@
 
 
-/* ---- css/themes/water-native-ct-v1.css ---- */
-/* Modal Header Styling */
-.modal .modal-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fcf3f6;
-    padding: var(--padding-md) var(--padding-lg);
-    border-bottom: 1px solid var(--border-color);
-}
-
 @keyframes abenext-water-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
-
-/* ---- css/themes/abenext-native-ct-v1.css ---- */
-/* Modal Header Styling */
-.modal .modal-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fcf3f6;
-    padding: var(--padding-md) var(--padding-lg);
-    border-bottom: 1px solid var(--border-color);
-}
 
 @keyframes abenext-abenext-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
 
@@ -487,15 +465,6 @@
 }
 
 
-[data-theme="test"] .grid-heading-row:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    font-size: 12px;
-    font-weight: 500;
-    border-bottom: 1px solid var(--table-border-color);
-    color: var(--text-muted);
-    background-color: #fff0f3;
-}
-
-
 [data-theme="test"] .btn-default:hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="test"] .btn-default:focus:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="test"] .btn-default:active:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
@@ -739,6 +708,7 @@
 @media(prefers-reduced-motion:reduce) {[data-theme="test"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {animation:none}
 
 
+
 }
 
 
@@ -779,10 +749,6 @@
     color: #6550f5;
 }
 
-[data-theme="test"] .grid-heading-row:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    background-color: #eff7fc;
-}
-
 
 /* Elastic logo-matched animated burgundy ribbons; navbar text remains white. */
 [data-theme="test"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
@@ -809,29 +775,7 @@
     color: #9b1129;
 }
 
-/* ---- css/themes/royal-native-ct-v1.css ---- */
-/* Modal Header Styling */
-.modal .modal-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fcf3f6;
-    padding: var(--padding-md) var(--padding-lg);
-    border-bottom: 1px solid var(--border-color);
-}
-
 @keyframes abenext-royal-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
-
-/* ---- css/themes/emerald-native-ct-v1.css ---- */
-/* Modal Header Styling */
-.modal .modal-header:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    position: sticky;
-    top: 0;
-    z-index: 3;
-    background: #fcf3f6;
-    padding: var(--padding-md) var(--padding-lg);
-    border-bottom: 1px solid var(--border-color);
-}
 
 @keyframes abenext-emerald-flow { from {background-position:0% 50%,0% 50%,0% 0%} to {background-position:100% 50%,100% 50%,0% 0%} }
 
@@ -881,6 +825,7 @@
 [data-theme="test"] .navbar .navbar-brand img:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         max-height: 49px !important;
     }
+
 
 
 }
@@ -1343,6 +1288,7 @@
     }
 
 
+
 }
 
 /* ---- css/themes/form-status-badges-native-ct-v1.css ---- */
@@ -1392,6 +1338,7 @@
         animation: none !important;
         opacity: 1 !important;
     }
+
 
 
 }
@@ -1497,6 +1444,7 @@ body[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
     }
 
     .splash > img:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { opacity: 1 !important; transform: none !important; }
+
 
 
 }
@@ -1696,6 +1644,7 @@ html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
     }
 
 
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1704,6 +1653,7 @@ html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
 .splash.abenext-company-splash *:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after {
         animation: none !important;
     }
+
 
 
 }
@@ -2025,7 +1975,9 @@ html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
         }
 
 
+
 }
+
 
 
 }
@@ -2193,6 +2145,7 @@ html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
     [data-theme="test"] [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         min-height: 58px !important;
     }
+
 
 
 }
@@ -2371,6 +2324,7 @@ html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
         transition: none !important;
         transform: none !important;
     }
+
 
 
 }
@@ -2676,14 +2630,6 @@ html[data-theme="test"] .std-form-layout .frappe-control :is(input, textarea, se
     border-color: #bc243e !important;
 }
 
-
-/* Tabs: native scrolling, stickiness, click behavior and active state remain. */
-html[data-theme="test"] .std-form-layout .form-tabs-list:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
-html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    background-color: #fff !important;
-    border-bottom: 1px solid var(--ab-test-border);
-}
-
 html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     background-color: transparent !important;
     color: var(--ab-test-muted);
@@ -2706,18 +2652,6 @@ html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .n
     background-color: #faf3f5 !important;
 }
 
-html[data-theme="test"] .std-form-layout .grid-add-row:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    border: 1px solid rgba(163,13,38,.25);
-    color: var(--ab-test-accent);
-    border-radius: 6px;
-    background: #fff;
-}
-
-html[data-theme="test"] .std-form-layout .grid-add-row:hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    background: var(--ab-test-accent) !important;
-    color: #fff !important;
-}
-
 
 /* Existing primary action: style only, no changes to Save/Submit handling. */
 html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
@@ -2729,11 +2663,6 @@ html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-a
     padding-inline: 16px;
     min-height: 32px;
     box-shadow: 0 2px 6px rgba(163,13,38,.14);
-}
-
-html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-actions .primary-action.btn-primary:not(:disabled):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    background: var(--ab-test-accent-dark) !important;
-    border-color: var(--ab-test-accent-dark) !important;
 }
 
 html[data-theme="test"] .std-form-layout :is(button, a, [tabindex]):focus-visible:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
@@ -2750,6 +2679,7 @@ html[data-theme="test"] .std-form-layout :is(button, a, [tabindex]):focus-visibl
     html[data-theme="test"] .std-form-layout .form-column:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         padding-inline: 7px !important;
     }
+
 
 
 }
@@ -2974,11 +2904,6 @@ html[data-theme="test"] .std-form-layout :is(.grid-add-row, .grid-add-multiple-r
 }
 
 
-html[data-theme="test"] .std-form-layout .grid-add-row:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    border-color: rgba(163,13,38,.45);
-}
-
-
 /* Emphasize existing totals, without moving them or adding calculation logic. */
 html[data-theme="test"] .std-form-layout .frappe-control:not(.form-grid *, .grid-form *):is([data-fieldname="grand_total"], [data-fieldname="rounded_total"]) .control-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     color: var(--ab-test-accent) !important;
@@ -3036,6 +2961,7 @@ html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-a
     html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         padding-inline: 7px !important;
     }
+
 
 
 }
@@ -3200,11 +3126,6 @@ html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-g
 }
 
 
-html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    padding-inline: 8px !important;
-}
-
-
 html[data-theme="test"] .std-form-layout .form-column > .frappe-control:not(.grid-form *, .form-grid *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .std-form-layout .form-column .frappe-control:not(.grid-form *, .form-grid *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     margin-bottom: 5px !important;
@@ -3239,11 +3160,6 @@ html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form
 }
 
 
-html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) select.form-control:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    padding-inline-end: 25px !important;
-}
-
-
 html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) textarea.form-control:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     border: 1px solid var(--ab-test-border) !important;
     background: #fff !important;
@@ -3263,11 +3179,6 @@ html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form
 html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input.form-control:not([type="checkbox"]):not([type="radio"]),select.form-control,textarea.form-control):not(:disabled):not([readonly]):focus:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     border-color: var(--ab-test-accent) !important;
     box-shadow: 0 0 0 2px rgba(163,13,38,.12) !important;
-}
-
-
-html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form-grid *) :is(input,select,textarea).form-control[aria-invalid="true"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    border-color: #bc243e !important;
 }
 
 
@@ -3299,11 +3210,6 @@ html[data-theme="test"] .std-form-layout :is(.grid-add-row,.grid-add-multiple-ro
 }
 
 
-html[data-theme="test"] .std-form-layout .grid-add-row:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    border-color: rgba(163,13,38,.45) !important;
-}
-
-
 html[data-theme="test"] .std-form-layout :is(.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(:disabled):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     background: var(--ab-test-soft) !important;
     border-color: var(--ab-test-accent) !important;
@@ -3332,6 +3238,7 @@ html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-a
     html[data-theme="test"] .std-form-layout .form-section:not(.grid-form *, .form-grid *) > .section-body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { padding-inline: 7px !important; }
 
     html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { padding-inline: 7px !important; }
+
 
 
 }
@@ -3680,6 +3587,7 @@ html[data-theme="test"] #alert-container .desk-alert.ab-test-save-success .alert
     html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { padding-inline: 7px !important; }
 
 
+
 }
 
 /* ---- css/themes/test-form-v5-native-ct-v1.css ---- */
@@ -4021,6 +3929,7 @@ html[data-theme="test"] .std-form-layout .frappe-control:not(.grid-form *, .form
     }
 
 
+
 }
 
 
@@ -4077,6 +3986,7 @@ html[data-theme="test"] .page-container:has(.std-form-layout) .form-timeline .ti
     html[data-theme="test"] .std-form-layout .form-column:not(.grid-form *, .form-grid *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { padding-inline: 7px !important; }
 
     html[data-theme="test"] .form-sidebar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { padding: 8px !important; }
+
 
 
 }
@@ -4312,6 +4222,7 @@ html[data-theme="test"] .page-container:has(.frappe-list) :is(.page-form,.standa
     }
 
 
+
 }
 
 /* Workspace selection remains soft; only the selected native item changes. */
@@ -4437,10 +4348,12 @@ html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Worksp
     }
 
 
+
 }
 
 @media (max-width: 991.98px) {
     html[data-theme="test"] .ab-test-sidebar-toggle:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { display: none; }
+
 
 
 }
@@ -4830,6 +4743,7 @@ html[data-theme="test"] .modal .modal-footer:not(:where(.grid-field,.grid-field 
     html[data-theme="test"] [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.number-widget-box:not(.edit-mode):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { min-height: 80px; }
 
 
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4837,6 +4751,7 @@ html[data-theme="test"] .modal .modal-footer:not(:where(.grid-field,.grid-field 
 html[data-theme="test"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after { animation: none !important; }
 
     html[data-theme="test"] .ab-test-sidebar-toggle:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { transition: none !important; }
+
 
 
 }
@@ -4860,6 +4775,7 @@ html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-si
     html[data-theme="test"]:not([data-ab-test-sidebar="compact"]) [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) > .layout-side-section:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {flex:0 0 var(--abts-side-width,220px)!important;width:var(--abts-side-width,220px)!important;max-width:var(--abts-side-width,220px)!important;}
 
     html[data-theme="test"]:not([data-ab-test-sidebar="compact"]) [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) > .layout-main-section-wrapper:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {flex:1 1 0%!important;min-width:0;max-width:none!important;}
+
 
 
 }
@@ -4950,6 +4866,7 @@ html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Worksp
     html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-favorites-heading:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {justify-content:center;}
 
 
+
 }
 
 @media(max-width:991.98px) {
@@ -4959,15 +4876,18 @@ html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-si
     html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-pin:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {opacity:1;width:28px;height:32px;flex-basis:28px;}
 
 
+
 }
 
 @media(hover:none) {html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-pin:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {opacity:1;}
+
 
 
 }
 
 @media(prefers-reduced-motion:reduce) {html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-favorite-link:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;}
+
 
 
 }
@@ -5097,10 +5017,12 @@ html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Worksp
 html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-favorite-icon:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {margin:0!important;}
 
 
+
 }
 
 @media(max-width:991.98px) {
     html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-pin:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {flex-basis:28px;width:28px;height:32px;font-size:15px;}
+
 
 
 }
@@ -5147,6 +5069,7 @@ html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-si
     html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-sidebar-toggle:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before {content:none;}
 
     html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-test-sidebar-toggle:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {justify-content:center!important;}
+
 
 
 }
@@ -5296,6 +5219,7 @@ html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Worksp
     html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-section .standard-sidebar-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {justify-content:center;}
 
 
+
 }
 
 @media(max-width:991.98px) {
@@ -5305,10 +5229,12 @@ html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-si
     html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .ab-nav-search:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {height:36px;}
 
 
+
 }
 
 @media(prefers-reduced-motion:reduce) {html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar .standard-sidebar-item:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] [data-page-route="Workspaces"] .layout-main:has(.desk-sidebar):not(:has(.desk-sidebar .show-control,.layout-main-section.edit-mode)) .desk-sidebar :is(.ab-test-favorite-link,.ab-nav-result):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;}
+
 
 
 }
@@ -5397,6 +5323,7 @@ html[data-theme="test"][data-ab-test-sidebar="compact"] [data-page-route="Worksp
     }
 
 
+
 }
 
 /* ---- css/themes/workspace-shortcut-badges-native-ct-v1.css ---- */
@@ -5437,6 +5364,7 @@ html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .n
     html[data-theme="test"] .std-form-layout .form-tabs-list .form-tabs .nav-item .nav-link:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         padding-inline: 11px !important;
     }
+
 
 
 }
@@ -5493,6 +5421,7 @@ html[data-theme="test"] .form-sidebar button:is(.add-assignment-btn, .add-attach
 html[data-theme="test"] .form-sidebar button:is(.add-assignment-btn, .add-attachment-btn, .add-tags-btn, .share-doc-btn, .add-review-btn):not(:disabled, [aria-disabled="true"], .disabled):is(:hover, :focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         transform: none !important;
     }
+
 
 
 }
@@ -5735,10 +5664,12 @@ html[data-theme="test"] .modal .file-uploader .file-upload-area button.btn-file-
     }
 
 
+
 }
 
 @media(max-width: 575px) {
     html[data-theme="test"] .modal .file-uploader .file-upload-area button.btn-file-upload:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {min-width: 72px; padding: 8px 6px !important;}
+
 
 
 }
@@ -5747,6 +5678,7 @@ html[data-theme="test"] .modal .file-uploader .file-upload-area button.btn-file-
     html[data-theme="test"] .modal .file-uploader .file-upload-area button.btn-file-upload:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .modal .file-uploader .file-upload-area button.btn-file-upload > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .modal .file-uploader .file-upload-area button.btn-file-upload:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before {transition: none !important; transform: none !important;}
+
 
 
 }
@@ -5843,6 +5775,7 @@ html[data-theme="test"] .form-documents .document-link > button.btn-new > svg:no
 
     html[data-theme="test"] .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .form-documents .document-link > button.btn-new:not(:disabled,[aria-disabled="true"],.disabled,.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { transform: none !important; }
+
 
 
 }
@@ -5947,6 +5880,7 @@ html[data-theme="test"] .page-head .page-actions .page-icon-group button.icon-bt
 html[data-theme="test"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#icon-printer"],[href="#es-line-printer"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .page-head .page-actions .page-icon-group button.icon-btn:has(> svg > use:is([href="#es-line-reload"],[href="#icon-refresh"],[href="#icon-reload"])):not(:disabled,[aria-disabled="true"],.disabled):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { transform: none !important; }
+
 
 
 }
@@ -6130,7 +6064,6 @@ html[data-theme="test"] :is(.frappe-list .result .list-row-container, .page-head
  * no input, link, custom HTML, grid heading, error cell or document mutation.
  * Unknown statuses get a theme-tinted neutral badge rather than a guessed
  * success/warning meaning. Existing colored custom indicators use native rules. */
-html[data-theme="test"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     box-sizing: border-box;
     width: fit-content;
@@ -6148,7 +6081,6 @@ html[data-theme="test"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-contr
     transition: transform .2s ease, box-shadow .22s ease;
 }
 
-html[data-theme="test"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     transform: translateY(-1px);
     box-shadow: inset 0 0 0 1px var(--ab-workspace-accent), 0 0 0 2px color-mix(in srgb,var(--ab-workspace-accent) 15%,transparent);
@@ -6165,14 +6097,13 @@ html[data-theme="test"] :is(.frappe-list .result .list-row-container, .page-head
 html[data-theme="test"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) :is(.indicator-pill,.indicator-pill-right,.indicator-pill-round):not(.disabled,[aria-disabled="true"],.hide,.hidden,[hidden]):is(:hover,:focus-visible):not(.no-indicator-dot):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
 html[data-theme="test"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) :is(.indicator-pill,.indicator-pill-right,.indicator-pill-round):not(.disabled,[aria-disabled="true"],.hide,.hidden,[hidden]):is(:hover,:focus-visible).indicator-pill-right:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after,
 html[data-theme="test"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) .indicator:hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
-html[data-theme="test"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
-html[data-theme="test"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         transition: none !important;
         animation: none !important;
         transform: none !important;
     }
+
 
 
 }
@@ -6186,9 +6117,7 @@ html[data-theme="test"][data-ab-test-animation="off"] :is(.frappe-list .result .
 html[data-theme="test"][data-ab-test-animation="off"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) :is(.indicator-pill,.indicator-pill-right,.indicator-pill-round):not(.disabled,[aria-disabled="true"],.hide,.hidden,[hidden]):is(:hover,:focus-visible):not(.no-indicator-dot):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
 html[data-theme="test"][data-ab-test-animation="off"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) :is(.indicator-pill,.indicator-pill-right,.indicator-pill-round):not(.disabled,[aria-disabled="true"],.hide,.hidden,[hidden]):is(:hover,:focus-visible).indicator-pill-right:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after,
 html[data-theme="test"][data-ab-test-animation="off"] :is(.frappe-list .result .list-row-container, .page-head .title-area, .std-form-layout, .grid-row, .grid-form) .indicator:hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
-html[data-theme="test"][data-ab-test-animation="off"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"][data-ab-test-animation="off"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
-html[data-theme="test"][data-ab-test-animation="off"] .grid-row[data-name] .data-row .grid-static-col:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.error) > .static-area:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"][data-ab-test-animation="off"] :is(.std-form-layout,.grid-form,.grid-row) .frappe-control:is([data-fieldname="status"],[data-fieldname="workflow_state"]):not(.has-error) .control-value:not(:empty):not(:has(*)):hover:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     transition: none !important;
     animation: none !important;
@@ -6263,6 +6192,7 @@ html[data-theme="test"] .frappe-control .link-field:is(:hover,:focus-within):has
     html[data-theme="test"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open) > svg > use:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { opacity: 0; }
 
 
+
 }
 
 html[data-theme="test"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
@@ -6291,6 +6221,7 @@ html[data-theme="test"] .frappe-control .link-field > .link-btn > a:is(.btn-clea
 html[data-theme="test"] .frappe-control .link-field > .link-btn > a.btn-clear:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .frappe-control .link-field > .link-btn > a.btn-open:not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .frappe-control .link-field > .link-btn > a:is(.btn-clear,.btn-open):not(.disabled,[aria-disabled="true"],.hidden,.hide,[hidden]):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition: none !important; transform: none !important;}
+
 
 
 }
@@ -6543,12 +6474,14 @@ html[data-theme="test"] .frappe-list .result:has(> .list-row-head):not(:where(.g
     }
 
 
+
 }
 
 @media(max-width:767.98px) {
     html[data-theme="test"] .frappe-list .result:has(> .list-row-head):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {--ab-pl-height:max(36px, var(--abts-row-height,40px));}
 
     html[data-theme="test"] .frappe-list .result:has(> .list-row-head) > .list-row-container > .list-row .list-subject a[data-doctype]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before {width:13px;height:13px;margin-inline-end:4px;}
+
 
 
 }
@@ -6565,6 +6498,7 @@ html[data-theme="test"] .page-container:has(.frappe-list .result > .list-row-hea
 html[data-theme="test"] .page-container:has(.frappe-list .result > .list-row-head) .list-sidebar .form-control:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         transition:none!important;transform:none!important;
     }
+
 
 
 }
@@ -6705,6 +6639,7 @@ html[data-theme="test"] .page-container:has(.frappe-list .result > .list-row-hea
         transform:none!important;
         transition:none!important;
     }
+
 
 
 }
@@ -7070,6 +7005,7 @@ html[data-theme="test"] .report-view .datatable-wrapper .datatable .dt-scrollabl
     }
 
 
+
 }
 
 html[data-theme="test"][data-ab-test-animation="off"] .page-container:is([data-page-route^="List/"],:has(.frappe-list .result > .list-row-head),:has(.report-view .datatable-wrapper)) .filter-selector .btn-group > .btn:is(.filter-button,.filter-x-button) > .filter-icon :is(svg.icon,svg.es-icon):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -7205,7 +7141,9 @@ html[data-theme="test"] :is(.filter-popover.popover,.group-by-popover.popover) s
         }
 
 
+
 }
+
 
 
 }
@@ -7267,6 +7205,7 @@ html[data-theme="test"] .page-container[data-page-route^="List/"] .filter-select
 html[data-theme="test"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button > .filter-icon > svg > use:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {opacity:0!important;}
 
 
+
 }
 
 html[data-theme="test"] :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -7287,6 +7226,7 @@ html[data-theme="test"] :is(.filter-popover.popover .filter-area .filter-box .re
 html[data-theme="test"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible) > .filter-icon > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.filter-popover.popover .filter-area .filter-box .remove-filter,.group-by-popover.popover .group-by-box .remove-group-by):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .page-container[data-page-route^="List/"] .filter-selector .btn-group > .btn.filter-x-button:not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active > .filter-icon > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -7500,6 +7440,7 @@ html[data-theme="test"] :is(.filter-popover.popover,.group-by-popover.popover) >
     html[data-theme="test"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons > div:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {margin-inline-start:auto;}
 
 
+
 }
 
 /* Test dark palette already flows through the previous dropdown tokens.
@@ -7517,6 +7458,7 @@ html[data-theme="test"] :is(.filter-popover.popover,.group-by-popover.popover) >
 html[data-theme="test"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.filter-popover.popover,.group-by-popover.popover) > .popover-body > :is(.filter-area,.group-by-box) > .filter-action-buttons .btn:is(.add-filter,.clear-filters,.apply-filters):not(:disabled,.disabled,[aria-disabled="true"]):is(:hover,:focus-visible):active:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -7847,7 +7789,9 @@ html[data-theme="test"] .multiselect-list .selectable-items > .selectable-item.s
 html[data-theme="test"] .frappe-control[data-fieldtype="Select"]:has(> select.form-control:not([multiple],[size]:not([size="1"]))) > .select-icon:not(.filter-popover *, .group-by-popover *):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {display:none!important;}
 
 
+
 }
+
 
 
 }
@@ -7870,6 +7814,7 @@ html[data-theme="test"] .awesomplete > :is(ul,[role="listbox"]) > :is(li,[role="
 html[data-theme="test"] .multiselect-list .selectable-items > .selectable-item:not(.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.btn-danger,.btn-warning,.btn-success,.btn-info,.dropdown-divider,.divider):not(:disabled,.disabled,[aria-disabled="true"],[disabled]):is(:hover,:focus,:focus-visible,.active,.highlighted,[aria-selected="true"],[aria-current="page"],[aria-checked="true"]):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .datatable .dt-dropdown__list .dt-dropdown__list-item:not(.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.btn-danger,.btn-warning,.btn-success,.btn-info,.dropdown-divider,.divider):not(:disabled,.disabled,[aria-disabled="true"],[disabled]):is(:hover,:focus,:focus-visible,.active,.highlighted,[aria-selected="true"],[aria-current="page"],[aria-checked="true"]):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] .multiselect-list .selectable-items > .selectable-item:not(.text-danger,.text-warning,.text-success,.text-info,.bg-danger,.bg-warning,.bg-success,.bg-info,.btn-danger,.btn-warning,.btn-success,.btn-info,.dropdown-divider,.divider):not(:disabled,.disabled,[aria-disabled="true"],[disabled]).selected:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -7939,6 +7884,7 @@ html[data-theme="test"] :is(.form-section,.form-dashboard-section) > .section-he
 html[data-theme="test"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible:not(.collapsed):is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible.collapsed:is(:hover,:focus-visible,:focus-within) > .collapse-indicator > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme="test"] :is(.form-section,.form-dashboard-section) > .section-head.collapsible:active > .collapse-indicator > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transform:none!important;transition:none!important;filter:none!important;}
+
 
 
 }
@@ -8198,6 +8144,7 @@ html[data-theme][data-theme="test"] .modal > .modal-dialog > .modal-content > .m
 html[data-theme][data-theme="test"] .modal > .modal-dialog > .modal-content > .modal-header:not(.hide,.hidden,[hidden]) :is(.btn-modal-close,button.close):not(.hide,.hidden,[hidden]):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):is(:hover,:focus-visible) > svg:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
         transition:none!important;transform:none!important;
     }
+
 
 
 }
@@ -8537,6 +8484,7 @@ html[data-theme][data-theme="test"] .form-sidebar .sidebar-menu:has(> :is(.modif
     html[data-theme][data-theme="test"] .form-footer > .after-save > .new-timeline > .activity-title:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {padding:8px 10px!important;}
 
 
+
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -8547,6 +8495,7 @@ html[data-theme][data-theme="test"] .form-sidebar .sidebar-menu:is(.form-assignm
 html[data-theme][data-theme="test"] .form-footer > .after-save > .new-timeline > .timeline-items:not(.timeline-actions) > .timeline-item > .timeline-content:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="test"] .form-footer > .after-save > .new-timeline > .timeline-items:not(.timeline-actions) > .timeline-item:hover > .timeline-content:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="test"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading):is(:hover,:focus-visible):not(.active,[aria-expanded="true"],[aria-pressed="true"]):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -8640,6 +8589,7 @@ html[data-theme][data-theme="test"] body :is(.page-container .page-head .page-ac
 html[data-theme][data-theme="test"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading).btn-primary:is([data-label^="Add " i],[data-label="Add" i],[data-label^="New " i],[data-label="New" i],:has(> svg > use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"]))):is(:hover,:focus-visible) > svg:has(> use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"])):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="test"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading).btn-primary:is([data-label^="Add " i],[data-label="Add" i],[data-label^="New " i],[data-label="New" i],:has(> svg > use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"]))):is(:hover,:focus-visible):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-theme="test"] body :is(.page-container .page-head .page-actions,.page-container .page-form,.modal .modal-content .modal-footer,.modal .modal-body,.form-footer,.std-form-layout .grid-footer,.page-container) :is(button.btn,a.btn,input.btn):is(.btn-primary,.btn-default,.btn-secondary,.btn-light,.btn-outline-primary,.btn-outline-secondary,.grid-add-row,.grid-add-multiple-rows,.grid-upload):not(.btn-link, .btn-reset, .btn-modal-close, .btn-modal-minimize, .close, .btn-file-upload, .btn-danger, .btn-warning, .btn-success, .btn-info, .btn-outline-danger, .btn-outline-warning, .btn-outline-success, .btn-outline-info, .text-danger, .text-warning, .text-success, .text-info, .bg-danger, .bg-warning, .bg-success, .bg-info, .dropdown-item, .btn-social, .filter-popover *, .group-by-popover *, .modal-header *, .popover-header *, .filter-selector *, .sort-selector *, .group-by-selector *, .link-field *, .ql-toolbar *):not(.btn-group *,.btn-group-vertical *,.input-group *):not(:disabled,[disabled],.disabled,[aria-disabled="true"],.btn-loading,.loading).btn-primary:is([data-label^="Add " i],[data-label="Add" i],[data-label^="New " i],[data-label="New" i],:has(> svg > use:is([href="#icon-add"],[href="#es-line-add"],[href="#icon-plus"],[href="#es-line-plus"]))):active:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important;transform:none!important;}
+
 
 
 }
@@ -8832,9 +8782,11 @@ html[data-theme="test"][data-ab-test-appearance="dark"] body :is(.std-form-layou
 @media(max-width:1080px) {#abe-game-launcher-slot:not(.abe-game-floating):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {margin:0 4px!important}
 
 
+
 }
 
 @media(prefers-reduced-motion:reduce) {#abe-game-launcher-slot>.abe-game-launcher:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {transition:none!important}
+
 
 
 }
@@ -8943,21 +8895,6 @@ html[data-theme][data-ab-performance="fast"] .splash:not(:where(.grid-field,.gri
 html[data-theme][data-ab-performance="fast"] [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html[data-theme][data-ab-performance="fast"] [data-page-route="Workspaces"] .widget.shortcut-widget-box:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     transition: none !important;
-}
-
-
-/* Fast-mode child table: leave native geometry, focus, validation, dropdowns,
- * and row selection intact. Avoid transitions on frequently recreated cells. */
-html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form) :is(.grid-row,.data-row,.grid-static-col,.field-area,.form-control,.grid-row-check):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    transition: none !important;
-    animation: none !important;
-    will-change: auto !important;
-}
-
-html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
-html[data-theme][data-ab-performance="fast"] :is(.form-grid,.grid-form) :is(.grid-row,.data-row,.grid-static-col,.field-area):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
 }
 
 /* ---- css/themes/native-child-table-v1.css ---- */
