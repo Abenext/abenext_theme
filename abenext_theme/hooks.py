@@ -9,8 +9,8 @@ app_license = "MIT"
 # ------------------
 
 # include js, css files in header of desk.html
-# Default: one independent stylesheet per selected theme. Classic Desk
-# assets are retained in desk_engines.py for explicit rollback.
+# Default: one complete consolidated stylesheet for the selected theme.
+# Legacy CSS is archived; Fast and Classic never load the old CSS stack.
 app_include_css = []
 # desk_engines selects exactly one independent stylesheet for the saved theme.
 app_include_js = [

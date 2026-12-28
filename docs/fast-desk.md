@@ -1,39 +1,39 @@
-# Abenext Fast Desk (one stylesheet per theme)
- 
-Default for the eight custom themes. The full Frappe Light/Dark/Automatic
-choices remain native. No migrations or new database fields.
+# Abenext Desk: complete design, one stylesheet per theme
 
-- Eight independent source files under `abenext_theme/public/css/desk/`.
-  Only the saved custom theme's one stylesheet is added by `desk_engines.py`.
-  Frappe Light/Dark/Automatic add no Abenext CSS. No CSS imports.
-  All native form and child table CSS/JS is untouched; the application no
-  longer loads the 48 Classic styles or workspace/sidebar/section observers
-  by default. Edit the existing theme file, not a new overlay stylesheet.
-- Switching to or from a custom theme requires a confirmed Desk reload.
-  Unsaved documents are protected by the existing dirty-form guard.
-- Two small JS files: theme switcher and Game Zone link. The game is still
-  prepared inside its own page, and saved scores and profiles are unchanged.
-- Native splash, forms, filters, lists, dialogs and sidebar structure. Gradient
-  navbar, existing palette, workspace title accents and bold workspace labels.
-  Premium motion, custom form/list/dialog styling, special Test sidebar features
-  and custom splash are not loaded in Fast mode.
-- Theme Studio and All Site Notifications remain paused in both modes.
-- Existing login appearance and theme validation hooks are unchanged.
+The eight files in `abenext_theme/public/css/desk/` are the maintained Desk
+styles. Each includes the applicable previous detailed CSS sections, in the
+original cascade order, consolidated from the 48-file Classic configuration
+at commit `9407e5bc9115cfc04b8780ff6fd5df9d5572613c`. Theme-exclusive selectors
+for other palettes and clearly unreachable Child Table overrides were pruned;
+remote font imports removed. The native Child Table palette and exclusion
+guards are retained. Explicit switcher preview selectors are retained.
 
-Compare the previous design without writing a user or site preference:
-`/app?abenext_engine=classic` (requires a custom theme selected).
-Return to `/app?abenext_engine=fast`. The query is only applied to the current
-full Desk response, not persisted by SPA navigation.
- 
-To use the previous engine as a site default (run from the bench):
- 
-```sh
-bench --site YOUR_SITE set-config abenext_desk_engine classic
-bench --site YOUR_SITE clear-cache
-```
- 
-Use `fast` instead of `classic` to restore the default Fast Engine.
-No uninstall or migration. Existing theme preferences are unchanged.
- 
-Regression tests: Python context asset selection, JavaScript syntax and mocked
-theme switching. Live Frappe UI compatibility and speed need site testing.
+**Edit the existing theme file for visual changes.** Do not introduce another
+global override stylesheet for each design revision. The old CSS files remain
+for source history and rollback, not normal loading. Separate login and game
+page assets are unaffected.
+
+- Default / `/app?abenext_engine=fast`: full consolidated CSS for the selected
+  theme and the lightweight design-event runtime (company splash, filter/group
+  popup headers, workspace and section icons). Custom theme animations remain
+  reduced by the existing Fast Mode policy. The workspace observer is scoped to
+  the visible workspace; section icons run on Frappe form events. No global
+  theme MutationObserver in the default runtime.
+- `/app?abenext_engine=lite`: previous minimal static gradient-navbar design,
+  one shared small stylesheet, without the additional visual helpers.
+- `/app?abenext_engine=classic`: same single full stylesheet; on Test theme,
+  enable the older interactive Test settings/favorites/sidebar scripts
+  explicitly. These scripts still have legacy observers and may cost speed.
+- Frappe Light/Dark/Automatic: no Abenext Desk CSS. Native theme choices and
+  saved user preferences unchanged.
+- Theme Studio and All Site Notifications remain paused. Game Zone stays
+  on-demand. Native grid and form logic untouched.
+
+Site-level defaults use `bench --site YOUR_SITE set-config abenext_desk_engine fast`
+(or `lite` or `classic`). A query override is request-local. Save any unsaved
+form before changing a theme (custom switches reload the Desk).
+
+The full files are significantly larger than the Lite fallback. Consolidation
+reduces asset requests, not necessarily CSS rendering cost. Visual comparison
+and performance profiling on a real Frappe Desk are required before broad
+production deployment.

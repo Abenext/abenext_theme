@@ -1,4 +1,4 @@
-"""Select only the saved theme stylesheet, or an explicit Classic rollback.
+"""Select only the saved consolidated Desk stylesheet, or an explicit Lite fallback.
 
 Desk-only, request-local asset lists. No database reads or user setting writes.
 Native Frappe themes keep their native CSS.
@@ -9,6 +9,8 @@ import frappe
 
 FAST_SWITCHER = "/assets/abenext_theme/js/abenext_theme_switcher_v7.js"
 FAST_GAME = "/assets/abenext_theme/js/game_launcher_v7.js"
+DESIGN_EVENTS = "/assets/abenext_theme/js/desk_design_events.js"
+LITE_CSS = "/assets/abenext_theme/css/themes/fast-desk-v1.css"
 
 CLASSIC_CSS = [
     "/assets/abenext_theme/css/themes/water-native-ct-v1.css",
@@ -60,16 +62,12 @@ CLASSIC_CSS = [
     "/assets/abenext_theme/css/themes/performance-mode-v3-native-ct-v1.css",
     "/assets/abenext_theme/css/themes/native-child-table-v1.css"
 ]
+# Explicit Classic mode restores Test-only interactive preferences and sidebar
+# enhancements. They still use legacy observers, so are not loaded by default.
 CLASSIC_JS = [
-    "/assets/abenext_theme/js/abenext_theme_switcher_v5.js",
-    "/assets/abenext_theme/js/performance_fast_only_v1.js",
-    "/assets/abenext_theme/js/company_splash.js",
-    "/assets/abenext_theme/js/form_section_icons_v2.js",
     "/assets/abenext_theme/js/test_desk_v8.js",
     "/assets/abenext_theme/js/test_sidebar_modern_v2.js",
     "/assets/abenext_theme/js/test_sidebar_navigator_v2.js",
-    "/assets/abenext_theme/js/filter_popup_premium.js",
-    "/assets/abenext_theme/js/game_launcher_v6.js"
 ]
 
 THEME_CSS = {
@@ -94,20 +92,6 @@ def _path(value):
         return ""
 
 
-def _replace_assets(values, markers, replacement):
-    """Expand the first owned marker, keeping other applications in order."""
-    result = []
-    added = False
-    for value in values:
-        if _path(value) in markers:
-            if not added:
-                result.extend(replacement)
-                added = True
-        else:
-            result.append(value)
-    return result
-
-
 def _selected_context(context, request, user, configured_engine):
     if request is None or request.method != "GET" or not user or user == "Guest":
         return None
@@ -123,21 +107,23 @@ def _selected_context(context, request, user, configured_engine):
     if not any(_path(v) == FAST_SWITCHER for v in scripts):
         return None
     requested = request.args.get("abenext_engine")
-    mode = requested if requested in ("fast", "classic") else configured_engine
-    # Remove only our previous managed stylesheet paths, never core/other app CSS.
-    managed = set(THEME_CSS.values()) | set(CLASSIC_CSS) | {
-        "/assets/abenext_theme/css/themes/fast-desk-v1.css"
-    }
-    base_styles = [v for v in styles if _path(v) not in managed]
-    if mode == "classic":
-        return {
-            "no_cache": 1,
-            "include_css": base_styles + CLASSIC_CSS,
-            "include_js": _replace_assets(scripts, {FAST_SWITCHER, FAST_GAME}, CLASSIC_JS),
-        }
+    mode = requested if requested in ("fast", "classic", "lite") else configured_engine
+
+    # Retain legacy files in the repository for rollback, but never load the
+    # old 48-file stack. Fast and Classic use the same one-file full design.
+    managed_css = set(THEME_CSS.values()) | set(CLASSIC_CSS) | {LITE_CSS}
+    managed_js = set(CLASSIC_JS) | {DESIGN_EVENTS}
+    base_styles = [v for v in styles if _path(v) not in managed_css]
+    base_scripts = [v for v in scripts if _path(v) not in managed_js]
+    selected_css = LITE_CSS if mode == "lite" else THEME_CSS[theme]
+    if mode != "lite":
+        base_scripts.append(DESIGN_EVENTS)
+        if mode == "classic" and theme == "test":
+            base_scripts.extend(CLASSIC_JS)
     return {
         "no_cache": 1,
-        "include_css": base_styles + [THEME_CSS[theme]],
+        "include_css": base_styles + [selected_css],
+        "include_js": base_scripts,
     }
 
 
