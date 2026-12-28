@@ -34,7 +34,7 @@
 
 /* ---- css/themes/titanium-native-ct-v1.css ---- */
 /* Main Theme Variables - Dual Tone Palette (Red/Pink & Purple) */
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --titanium-red: #303b4b;
     --titanium-purple: #65768a;
 
@@ -53,7 +53,7 @@
 
 
 /* Typography & Global Theme Setup */
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+[data-theme="titanium"],
 [data-theme="titanium"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="titanium"] input:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="titanium"] button:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -65,7 +65,7 @@
 }
 
 
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --primary: var(--titanium-main);
     --dt-primary-color: var(--titanium-main);
     --blue-avatar-bg: var(--titanium-main);
@@ -785,7 +785,7 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --navbar-height: 72px;
 }
 
@@ -802,7 +802,7 @@
 }
 
 @media (max-width: 767px) {
-    [data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    [data-theme="titanium"] {
         --navbar-height: 62px;
     }
 
@@ -818,7 +818,7 @@
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --abenext-page-bg: #d9dfe62b;
 }
 
@@ -1117,7 +1117,7 @@
     text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
 }
 
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --abenext-box-hover-bg: #e9eff5; --abenext-box-hover-ink: #45576a; }
+[data-theme="titanium"] { --abenext-box-hover-bg: #e9eff5; --abenext-box-hover-ink: #45576a; }
 
 
 /* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
@@ -1162,7 +1162,7 @@
     stroke: currentColor !important;
 }
 
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --abenext-navbar-base-start: #303b4b;
     --abenext-navbar-base-end: #65768a;
     --abenext-navbar-line: #c3d0df;
@@ -1178,7 +1178,7 @@
 }
 
 
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --ab-nav-fx-pattern: repeating-linear-gradient(101deg, transparent 0 54px, rgba(242,249,255,.11) 55px 56px, transparent 57px 111px), linear-gradient(110deg, transparent 33%, rgba(236,247,255,.14) 51%, transparent 67%);
     --ab-nav-fx-size: 220px 100%, 350px 100%;
     --ab-nav-fx-aura: rgba(194,217,241,.20);
@@ -1277,7 +1277,7 @@
 }
 
 /* ---- css/themes/form-status-badges-native-ct-v1.css ---- */
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --ab-status-unsaved-bg: #eaf0f6;
     --ab-status-unsaved-color: #40546d;
     --ab-status-unsaved-border: #c6d3e1;
@@ -1341,7 +1341,7 @@
  */
 :root:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 154, 167, 193; }
 
-html[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="titanium"],
 body[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 163, 184, 212; }
 
 
@@ -1447,7 +1447,7 @@ body[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype
     --ab-company-glow: 99, 117, 217;
 }
 
-html[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="titanium"] {
     --ab-company-accent: #65768a;
     --ab-company-ink: #303b4b;
     --ab-company-glow: 101, 118, 138;
@@ -1644,7 +1644,7 @@ html[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype
 }
 
 /* ---- css/themes/workspace-premium-native-ct-v1.css ---- */
-[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="titanium"] {
     --ab-workspace-accent: #45566d;
     --ab-workspace-rgb: 69, 86, 109;
     --ab-workspace-soft: #eef2f7;
@@ -2573,7 +2573,7 @@ html[data-theme="titanium"] [data-page-route="Workspaces"] .layout-main-section:
 /* Approved Test design: shared form tabs and Section Breaks for the six production themes.
  * Reuse the existing theme palette. Keep inputs, field definitions, child grids,
  * workflow buttons and the rest of Test's experimental form styles unchanged. */
-html[data-theme="titanium"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="titanium"] {
     --ab-form-border: #d9dfe7;
     --ab-form-radius: 8px;
     --ab-form-muted: #667085;
@@ -6189,4 +6189,11 @@ html[data-theme="titanium"] .form-grid .grid-row :is(.grid-static-col,.field-are
 html[data-theme="titanium"] #freeze.grid-form {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+/* Form Fast Engine: no layout transitions during native field construction.
+ * Do not modify report datatables, workspace cards or navbar animation. */
+html[data-theme="titanium"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
+    transition: none !important;
+    will-change: auto !important;
 }

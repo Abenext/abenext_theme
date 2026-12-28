@@ -21,7 +21,7 @@
 
 /* ---- css/themes/emerald-native-ct-v1.css ---- */
 /* Main Theme Variables - Dual Tone Palette (Red/Pink & Purple) */
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --emerald-red: #087657;
     --emerald-purple: #10a879;
 
@@ -40,7 +40,7 @@
 
 
 /* Typography & Global Theme Setup */
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+[data-theme="emerald"],
 [data-theme="emerald"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="emerald"] input:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="emerald"] button:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -52,7 +52,7 @@
 }
 
 
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --primary: var(--emerald-main);
     --dt-primary-color: var(--emerald-main);
     --blue-avatar-bg: var(--emerald-main);
@@ -785,7 +785,7 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --navbar-height: 72px;
 }
 
@@ -802,7 +802,7 @@
 }
 
 @media (max-width: 767px) {
-    [data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    [data-theme="emerald"] {
         --navbar-height: 62px;
     }
 
@@ -818,7 +818,7 @@
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --abenext-page-bg: #d9dfe62b;
 }
 
@@ -1117,7 +1117,7 @@
     text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
 }
 
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --abenext-box-hover-bg: #e7fbf2; --abenext-box-hover-ink: #087657; }
+[data-theme="emerald"] { --abenext-box-hover-bg: #e7fbf2; --abenext-box-hover-ink: #087657; }
 
 
 /* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
@@ -1162,7 +1162,7 @@
     stroke: currentColor !important;
 }
 
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --abenext-navbar-base-start: #087657;
     --abenext-navbar-base-end: #10a879;
     --abenext-navbar-line: #9de8cd;
@@ -1178,7 +1178,7 @@
 }
 
 
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --ab-nav-fx-pattern: radial-gradient(ellipse at 55% 115%, rgba(206,255,234,.23), transparent 72%), linear-gradient(164deg, transparent 34%, rgba(225,255,235,.11) 50%, transparent 68%);
     --ab-nav-fx-size: 290px 100%, 340px 100%;
     --ab-nav-fx-aura: rgba(137,255,208,.20);
@@ -1277,7 +1277,7 @@
 }
 
 /* ---- css/themes/form-status-badges-native-ct-v1.css ---- */
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --ab-status-unsaved-bg: #e6f8f0;
     --ab-status-unsaved-color: #087657;
     --ab-status-unsaved-border: #b7e8d3;
@@ -1341,7 +1341,7 @@
  */
 :root:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 154, 167, 193; }
 
-html[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="emerald"],
 body[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 77, 212, 163; }
 
 
@@ -1447,7 +1447,7 @@ body[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype=
     --ab-company-glow: 99, 117, 217;
 }
 
-html[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="emerald"] {
     --ab-company-accent: #10a879;
     --ab-company-ink: #087657;
     --ab-company-glow: 16, 168, 121;
@@ -1644,7 +1644,7 @@ html[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype=
 }
 
 /* ---- css/themes/workspace-premium-native-ct-v1.css ---- */
-[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="emerald"] {
     --ab-workspace-accent: #087657;
     --ab-workspace-rgb: 8, 118, 87;
     --ab-workspace-soft: #e8f8f1;
@@ -2573,7 +2573,7 @@ html[data-theme="emerald"] [data-page-route="Workspaces"] .layout-main-section:n
 /* Approved Test design: shared form tabs and Section Breaks for the six production themes.
  * Reuse the existing theme palette. Keep inputs, field definitions, child grids,
  * workflow buttons and the rest of Test's experimental form styles unchanged. */
-html[data-theme="emerald"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="emerald"] {
     --ab-form-border: #d9dfe7;
     --ab-form-radius: 8px;
     --ab-form-muted: #667085;
@@ -6189,4 +6189,11 @@ html[data-theme="emerald"] .form-grid .grid-row :is(.grid-static-col,.field-area
 html[data-theme="emerald"] #freeze.grid-form {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+/* Form Fast Engine: no layout transitions during native field construction.
+ * Do not modify report datatables, workspace cards or navbar animation. */
+html[data-theme="emerald"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
+    transition: none !important;
+    will-change: auto !important;
 }

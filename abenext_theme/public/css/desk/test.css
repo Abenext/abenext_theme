@@ -6,7 +6,7 @@
 
 /* ---- css/themes/amna-native-ct-v1.css ---- */
 /* Elastic: deep burgundy and crimson palette sampled from AMNA logo */
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --amna-red: #a30d26;
     --amna-purple: #641020;
 
@@ -25,7 +25,7 @@
 
 
 /* Typography & Global Theme Setup */
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+[data-theme="test"],
 [data-theme="test"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="test"] input:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="test"] button:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -37,7 +37,7 @@
 }
 
 
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --primary: var(--amna-main);
     --dt-primary-color: var(--amna-main);
     --blue-avatar-bg: var(--amna-main);
@@ -800,7 +800,7 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --navbar-height: 72px;
 }
 
@@ -817,7 +817,7 @@
 }
 
 @media (max-width: 767px) {
-    [data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    [data-theme="test"] {
         --navbar-height: 62px;
     }
 
@@ -833,7 +833,7 @@
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --abenext-page-bg: #d9dfe62b;
 }
 
@@ -1132,7 +1132,7 @@
     text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
 }
 
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --abenext-box-hover-bg: #fff0f3; --abenext-box-hover-ink: #a30d26; }
+[data-theme="test"] { --abenext-box-hover-bg: #fff0f3; --abenext-box-hover-ink: #a30d26; }
 
 
 /* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
@@ -1177,7 +1177,7 @@
     stroke: currentColor !important;
 }
 
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --abenext-navbar-base-start: #320710;
     --abenext-navbar-base-end: #a3102b;
     --abenext-navbar-line: #f0a4b3;
@@ -1193,7 +1193,7 @@
 }
 
 
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --ab-nav-fx-pattern: repeating-linear-gradient(135deg, transparent 0 82px, rgba(255,228,235,.12) 85px 87px, transparent 92px 178px), radial-gradient(ellipse at 22% 80%, rgba(255,220,230,.14), transparent 68%);
     --ab-nav-fx-size: 350px 100%, 320px 100%;
     --ab-nav-fx-aura: rgba(255,128,162,.17);
@@ -1292,7 +1292,7 @@
 }
 
 /* ---- css/themes/form-status-badges-native-ct-v1.css ---- */
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --ab-status-unsaved-bg: #ffedf0;
     --ab-status-unsaved-color: #a30d26;
     --ab-status-unsaved-border: #efb7c2;
@@ -1356,7 +1356,7 @@
  */
 :root:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 154, 167, 193; }
 
-html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="test"],
 body[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 230, 90, 120; }
 
 
@@ -1462,7 +1462,7 @@ body[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
     --ab-company-glow: 99, 117, 217;
 }
 
-html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="test"] {
     --ab-company-accent: #a30d26;
     --ab-company-ink: #641020;
     --ab-company-glow: 195, 39, 75;
@@ -1659,7 +1659,7 @@ html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
 }
 
 /* ---- css/themes/workspace-premium-native-ct-v1.css ---- */
-[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="test"] {
     --ab-workspace-accent: #a30d26;
     --ab-workspace-rgb: 163, 13, 38;
     --ab-workspace-soft: #fff0f3;
@@ -2473,7 +2473,7 @@ html[data-theme="test"] [data-page-route="Workspaces"] .layout-main-section:not(
  * Do not alter DocType field definitions, column order, visibility, validation,
  * document permissions, workflows, or grid event handlers.
  */
-html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="test"] {
     --ab-test-accent: #a30d26;
     --ab-test-accent-dark: #781024;
     --ab-test-soft: #fff1f3;
@@ -2689,7 +2689,7 @@ html[data-theme="test"] .std-form-layout :is(button, a, [tabindex]):focus-visibl
  * Do not change the six production themes or introduce fake fields/buttons.
  * Frappe keeps ownership of layout columns, control visibility, validation,
  * popovers, grid editing, workflow actions and document data. */
-html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="test"] {
     --ab-test-header: #fbedf1;
     --ab-test-grid-head: #f9e9ee;
     --ab-test-border: #dfe3e9;
@@ -2971,7 +2971,7 @@ html[data-theme="test"] .page-container:has(.std-form-layout) .page-head .page-a
 /* Test form preview v4 - compact forms and semantic section icons.
  * Image 2 visual styling, Test theme only. Native Frappe v15 form, tab,
  * section and grid markup remains intact; no DocType or data changes. */
-html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="test"] {
     --ab-test-preview-build: v4;
     --ab-test-accent: #a30d26;
     --ab-test-header: #f9e6ec;
@@ -3596,7 +3596,7 @@ html[data-theme="test"] #alert-container .desk-alert.ab-test-save-success .alert
  * Loaded after V4; retains its semantic heading icons and native save alerts.
  * No DocType metadata, field order, document values, click handlers, or permissions
  * are changed. The six production themes do not match these selectors. */
-html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="test"],
 html[data-theme="test"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     --ab-test-preview-build: v5;
     --navbar-height: 56px;
@@ -4040,7 +4040,7 @@ html[data-theme="test"] .page-container:has(.std-form-layout) .form-timeline .ti
 /* Test Desk V6. Opt-in via the existing Test theme only.
  * Native records, list columns, report row heights, permissions, action handlers,
  * dashboard queries, workspace editor and save behavior are not replaced. */
-html[data-theme="test"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="test"],
 html[data-theme="test"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     --ab-test-preview-build: v6;
     --ab-v6-row: 32px;
@@ -8993,4 +8993,11 @@ html[data-theme="test"] .form-grid .grid-row :is(.grid-static-col,.field-area,.f
 html[data-theme="test"] #freeze.grid-form {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+/* Form Fast Engine: no layout transitions during native field construction.
+ * Do not modify report datatables, workspace cards or navbar animation. */
+html[data-theme="test"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
+    transition: none !important;
+    will-change: auto !important;
 }

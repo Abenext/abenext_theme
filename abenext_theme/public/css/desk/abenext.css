@@ -4,7 +4,7 @@
 
 /* ---- css/themes/abenext-native-ct-v1.css ---- */
 /* Main Theme Variables - Dual Tone Palette (Red/Pink & Purple) */
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --abenext-red: #243c79;
     --abenext-purple: #6955d8;
 
@@ -23,7 +23,7 @@
 
 
 /* Typography & Global Theme Setup */
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+[data-theme="abenext"],
 [data-theme="abenext"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="abenext"] input:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="abenext"] button:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -35,7 +35,7 @@
 }
 
 
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --primary: var(--abenext-main);
     --dt-primary-color: var(--abenext-main);
     --blue-avatar-bg: var(--abenext-main);
@@ -785,7 +785,7 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --navbar-height: 72px;
 }
 
@@ -802,7 +802,7 @@
 }
 
 @media (max-width: 767px) {
-    [data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    [data-theme="abenext"] {
         --navbar-height: 62px;
     }
 
@@ -818,7 +818,7 @@
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --abenext-page-bg: #d9dfe62b;
 }
 
@@ -1117,7 +1117,7 @@
     text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
 }
 
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --abenext-box-hover-bg: #eef0ff; --abenext-box-hover-ink: #3f4d9c; }
+[data-theme="abenext"] { --abenext-box-hover-bg: #eef0ff; --abenext-box-hover-ink: #3f4d9c; }
 
 
 /* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
@@ -1162,7 +1162,7 @@
     stroke: currentColor !important;
 }
 
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --abenext-navbar-base-start: #243c79;
     --abenext-navbar-base-end: #6955d8;
     --abenext-navbar-line: #bfc8ff;
@@ -1178,7 +1178,7 @@
 }
 
 
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --ab-nav-fx-pattern: radial-gradient(circle, rgba(239,241,255,.24) 1px, transparent 1.9px), linear-gradient(150deg, transparent 43%, rgba(223,230,255,.10) 44%, transparent 45%);
     --ab-nav-fx-size: 40px 40px, 180px 100%;
     --ab-nav-fx-aura: rgba(172,171,255,.22);
@@ -1277,7 +1277,7 @@
 }
 
 /* ---- css/themes/form-status-badges-native-ct-v1.css ---- */
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --ab-status-unsaved-bg: #edf0ff;
     --ab-status-unsaved-color: #384a9f;
     --ab-status-unsaved-border: #cbd3fd;
@@ -1341,7 +1341,7 @@
  */
 :root:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 154, 167, 193; }
 
-html[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="abenext"],
 body[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 138, 143, 242; }
 
 
@@ -1447,7 +1447,7 @@ body[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype=
     --ab-company-glow: 99, 117, 217;
 }
 
-html[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="abenext"] {
     --ab-company-accent: #6955d8;
     --ab-company-ink: #243c79;
     --ab-company-glow: 105, 85, 216;
@@ -1644,7 +1644,7 @@ html[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype=
 }
 
 /* ---- css/themes/workspace-premium-native-ct-v1.css ---- */
-[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="abenext"] {
     --ab-workspace-accent: #5546c4;
     --ab-workspace-rgb: 84, 70, 196;
     --ab-workspace-soft: #f0edff;
@@ -2573,7 +2573,7 @@ html[data-theme="abenext"] [data-page-route="Workspaces"] .layout-main-section:n
 /* Approved Test design: shared form tabs and Section Breaks for the six production themes.
  * Reuse the existing theme palette. Keep inputs, field definitions, child grids,
  * workflow buttons and the rest of Test's experimental form styles unchanged. */
-html[data-theme="abenext"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="abenext"] {
     --ab-form-border: #d9dfe7;
     --ab-form-radius: 8px;
     --ab-form-muted: #667085;
@@ -6189,4 +6189,11 @@ html[data-theme="abenext"] .form-grid .grid-row :is(.grid-static-col,.field-area
 html[data-theme="abenext"] #freeze.grid-form {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+/* Form Fast Engine: no layout transitions during native field construction.
+ * Do not modify report datatables, workspace cards or navbar animation. */
+html[data-theme="abenext"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
+    transition: none !important;
+    will-change: auto !important;
 }

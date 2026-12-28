@@ -351,6 +351,8 @@
     const sectionSelector=".std-form-layout .form-section:not(.form-grid *, .grid-form *)";
     const alertSelector="#alert-container .desk-alert";
     let pending=false;
+    let sectionJob=null;
+    let sectionGeneration=0;
     const supported=new Set(["water","abenext","amna","royal","emerald","titanium","channeltek","test"]);
     const enabled=()=>supported.has(root.dataset.theme);
     const translated=text=>typeof window.__==="function"?window.__(text):text;
@@ -393,16 +395,33 @@
             alert.classList.add("ab-test-save-success");
         });
     }
-    function refresh(){
+    function cancelSections(){
+        sectionGeneration++;
+        if(sectionJob!==null){
+            if(typeof window.cancelIdleCallback==="function" && typeof window.requestIdleCallback==="function")window.cancelIdleCallback(sectionJob);
+            else window.clearTimeout(sectionJob);
+        }
+        sectionJob=null;
         pending=false;
-        if(!enabled())return;
-        refreshSections();
-        refreshAlerts();
     }
     function schedule(){
-        if(!enabled()||pending||gridOpen())return;
+        const route=window.frappe?.get_route?.();
+        if(!enabled()||!Array.isArray(route)||route[0]!=="Form"||gridOpen())return;
+        if(pending)return;
         pending=true;
-        window.setTimeout(refresh,100);
+        const generation=sectionGeneration;
+        const run=()=>{
+            if(generation!==sectionGeneration)return;
+            pending=false;
+            sectionJob=null;
+            if(!enabled()||gridOpen())return;
+            refreshSections();
+            refreshAlerts();
+        };
+        // Decorative work yields to Frappe's initial field rendering and input.
+        sectionJob=typeof window.requestIdleCallback==="function" && typeof window.cancelIdleCallback==="function"
+            ?window.requestIdleCallback(run,{timeout:750})
+            :window.setTimeout(run,150);
     }
     let alertObserver=null,alertTarget=null;
     function bindAlerts(){
@@ -422,7 +441,7 @@
     function start(){
         if(!enabled())return;
         if(window.jQuery)window.jQuery(document).on("form-load.abeSectionDesign form-refresh.abeSectionDesign",onRefresh);
-        window.frappe?.router?.on?.("change",onRefresh);
+        window.frappe?.router?.on?.("change",()=>{cancelSections();onRefresh();});
         onRefresh();
     }
     if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});

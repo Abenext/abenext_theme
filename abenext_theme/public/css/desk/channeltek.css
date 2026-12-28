@@ -36,7 +36,7 @@
 
 /* ---- css/themes/channeltek-native-ct-v1.css ---- */
 /* ChannelTek: logo-inspired burnt orange and warm cream palette. */
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --channeltek-red: #b84a08;
     --channeltek-purple: #c6530a;
 
@@ -55,7 +55,7 @@
 
 
 /* Typography & Global Theme Setup */
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+[data-theme="channeltek"],
 [data-theme="channeltek"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="channeltek"] input:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="channeltek"] button:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -67,7 +67,7 @@
 }
 
 
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --primary: var(--channeltek-main);
     --dt-primary-color: var(--channeltek-main);
     --blue-avatar-bg: var(--channeltek-main);
@@ -780,7 +780,7 @@
 
 
 /* New theme only: keep orange accents readable on light surfaces. */
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --channeltek-main:#b84a08;
     --channeltek-second:#c6530a;
     --ab-workspace-accent:#b84a08;
@@ -801,7 +801,7 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --navbar-height: 72px;
 }
 
@@ -818,7 +818,7 @@
 }
 
 @media (max-width: 767px) {
-    [data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    [data-theme="channeltek"] {
         --navbar-height: 62px;
     }
 
@@ -834,7 +834,7 @@
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --abenext-page-bg: #d9dfe62b;
 }
 
@@ -1276,7 +1276,7 @@
 }
 
 
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --abenext-box-hover-bg:#fff1e3;
     --abenext-box-hover-ink:#b84a08;
     --abenext-navbar-base-start:#8d3109;
@@ -1335,7 +1335,7 @@
 }
 
 
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --ab-status-unsaved-bg:#fff1e3;
     --ab-status-unsaved-color:#b84a08;
     --ab-status-unsaved-border:#efc4a0;
@@ -1445,7 +1445,7 @@
 }
 
 
-html[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="channeltek"],
 body[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 247, 148, 29; }
 
 /* ---- css/themes/company-splash-native-ct-v1.css ---- */
@@ -1652,7 +1652,7 @@ body[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldty
 }
 
 
-html[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="channeltek"] {
     --ab-company-accent:#f7941d;
     --ab-company-ink:#8d3109;
     --ab-company-glow:247,148,29;
@@ -2577,7 +2577,7 @@ html[data-theme="channeltek"] [data-page-route="Workspaces"] .layout-main-sectio
 }
 
 
-[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="channeltek"] {
     --ab-workspace-accent:#b84a08;
     --ab-workspace-rgb:184, 74, 8;
     --ab-workspace-soft:#fff1e3;
@@ -2588,7 +2588,7 @@ html[data-theme="channeltek"] [data-page-route="Workspaces"] .layout-main-sectio
 /* Approved Test design: shared form tabs and Section Breaks for the six production themes.
  * Reuse the existing theme palette. Keep inputs, field definitions, child grids,
  * workflow buttons and the rest of Test's experimental form styles unchanged. */
-html[data-theme="channeltek"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="channeltek"] {
     --ab-form-border: #d9dfe7;
     --ab-form-radius: 8px;
     --ab-form-muted: #667085;
@@ -6204,4 +6204,11 @@ html[data-theme="channeltek"] .form-grid .grid-row :is(.grid-static-col,.field-a
 html[data-theme="channeltek"] #freeze.grid-form {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+/* Form Fast Engine: no layout transitions during native field construction.
+ * Do not modify report datatables, workspace cards or navbar animation. */
+html[data-theme="channeltek"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
+    transition: none !important;
+    will-change: auto !important;
 }

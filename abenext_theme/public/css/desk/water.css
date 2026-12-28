@@ -2,7 +2,7 @@
 
 /* ---- css/themes/water-native-ct-v1.css ---- */
 /* Main Theme Variables - Dual Tone Palette (Red/Pink & Purple) */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --water-red: #007ca8;
     --water-purple: #24b9df;
 
@@ -21,7 +21,7 @@
 
 
 /* Typography & Global Theme Setup */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+[data-theme="water"],
 [data-theme="water"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="water"] input:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="water"] button:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -33,7 +33,7 @@
 }
 
 
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --primary: var(--water-main);
     --dt-primary-color: var(--water-main);
     --blue-avatar-bg: var(--water-main);
@@ -785,7 +785,7 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --navbar-height: 72px;
 }
 
@@ -802,7 +802,7 @@
 }
 
 @media (max-width: 767px) {
-    [data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    [data-theme="water"] {
         --navbar-height: 62px;
     }
 
@@ -818,7 +818,7 @@
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --abenext-page-bg: #d9dfe62b;
 }
 
@@ -1119,7 +1119,7 @@
 
 
 /* Six independent hover palettes, matched to navbar theme accents. */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --abenext-box-hover-bg: #e7f9ff; --abenext-box-hover-ink: #0085b0; }
+[data-theme="water"] { --abenext-box-hover-bg: #e7f9ff; --abenext-box-hover-ink: #0085b0; }
 
 
 /* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
@@ -1168,7 +1168,7 @@
 
 /* Navbar cleanup: remove pronounced texture / diagonal ribbons and use
  * a simple smooth two-color gradient. Keep each theme's brand identity. */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --abenext-navbar-base-start: #007ca8;
     --abenext-navbar-base-end: #24b9df;
     --abenext-navbar-line: #9eeafa;
@@ -1187,7 +1187,7 @@
 /* Premium AI navbar motion: restrained ambient mesh / ribbons / aurora.
    Each theme has a distinct texture while preserving its clean base gradient
    and the existing two-pixel light brand line. No images or JS required. */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --ab-nav-fx-pattern: radial-gradient(ellipse at 50% 105%, rgba(235,255,255,.22), transparent 72%), repeating-linear-gradient(174deg, transparent 0 43px, rgba(255,255,255,.075) 45px 47px, transparent 49px 94px);
     --ab-nav-fx-size: 250px 115%, 360px 100%;
     --ab-nav-fx-aura: rgba(146,244,255,.19);
@@ -1293,7 +1293,7 @@
  * restrict theme colors to the unsaved (orange) pill and do not change
  * semantic red/cancelled or green/submitted status colors.
  */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --ab-status-unsaved-bg: #e3f7ff;
     --ab-status-unsaved-color: #087aa0;
     --ab-status-unsaved-border: #b8e7f7;
@@ -1357,7 +1357,7 @@
  */
 :root:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 154, 167, 193; }
 
-html[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="water"],
 body[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 67, 191, 229; }
 
 
@@ -1463,7 +1463,7 @@ body[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
     --ab-company-glow: 99, 117, 217;
 }
 
-html[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="water"] {
     --ab-company-accent: #078fbf;
     --ab-company-ink: #125474;
     --ab-company-glow: 36, 185, 223;
@@ -1665,7 +1665,7 @@ html[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="T
  * Frappe Workspace only: does not restyle List, Form or Report pages.
  * Do not change Frappe's widget overflow or edit-mode popover behavior.
  */
-[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="water"] {
     --ab-workspace-accent: #007ca8;
     --ab-workspace-rgb: 0, 124, 168;
     --ab-workspace-soft: #e6f8ff;
@@ -2594,7 +2594,7 @@ html[data-theme="water"] [data-page-route="Workspaces"] .layout-main-section:not
 /* Approved Test design: shared form tabs and Section Breaks for the six production themes.
  * Reuse the existing theme palette. Keep inputs, field definitions, child grids,
  * workflow buttons and the rest of Test's experimental form styles unchanged. */
-html[data-theme="water"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="water"] {
     --ab-form-border: #d9dfe7;
     --ab-form-radius: 8px;
     --ab-form-muted: #667085;
@@ -6210,4 +6210,11 @@ html[data-theme="water"] .form-grid .grid-row :is(.grid-static-col,.field-area,.
 html[data-theme="water"] #freeze.grid-form {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+/* Form Fast Engine: no layout transitions during native field construction.
+ * Do not modify report datatables, workspace cards or navbar animation. */
+html[data-theme="water"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
+    transition: none !important;
+    will-change: auto !important;
 }

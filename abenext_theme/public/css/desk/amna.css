@@ -6,7 +6,7 @@
 
 /* ---- css/themes/amna-native-ct-v1.css ---- */
 /* Elastic: deep burgundy and crimson palette sampled from AMNA logo */
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --amna-red: #a30d26;
     --amna-purple: #641020;
 
@@ -25,7 +25,7 @@
 
 
 /* Typography & Global Theme Setup */
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+[data-theme="amna"],
 [data-theme="amna"] body:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="amna"] input:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 [data-theme="amna"] button:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
@@ -37,7 +37,7 @@
 }
 
 
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --primary: var(--amna-main);
     --dt-primary-color: var(--amna-main);
     --blue-avatar-bg: var(--amna-main);
@@ -800,7 +800,7 @@
 /* Consistent, compact navigation across the six Abenext desk themes.
    Keep the Frappe --navbar-height token in sync with visual height so sticky
    page headings and other navbar-offset elements remain correctly aligned. */
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --navbar-height: 72px;
 }
 
@@ -817,7 +817,7 @@
 }
 
 @media (max-width: 767px) {
-    [data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+    [data-theme="amna"] {
         --navbar-height: 62px;
     }
 
@@ -833,7 +833,7 @@
 
 /* Unified desk page background for all six themes.
    Eight-digit hex is intentional: #D9DFE6 with 0x2B alpha (~17%). */
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --abenext-page-bg: #d9dfe62b;
 }
 
@@ -1132,7 +1132,7 @@
     text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
 }
 
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --abenext-box-hover-bg: #fff0f3; --abenext-box-hover-ink: #a30d26; }
+[data-theme="amna"] { --abenext-box-hover-bg: #fff0f3; --abenext-box-hover-ink: #a30d26; }
 
 
 /* Sidebar filter dropdowns: preserve white at rest, theme tint on hover.
@@ -1177,7 +1177,7 @@
     stroke: currentColor !important;
 }
 
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --abenext-navbar-base-start: #320710;
     --abenext-navbar-base-end: #a3102b;
     --abenext-navbar-line: #f0a4b3;
@@ -1193,7 +1193,7 @@
 }
 
 
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --ab-nav-fx-pattern: repeating-linear-gradient(135deg, transparent 0 82px, rgba(255,228,235,.12) 85px 87px, transparent 92px 178px), radial-gradient(ellipse at 22% 80%, rgba(255,220,230,.14), transparent 68%);
     --ab-nav-fx-size: 350px 100%, 320px 100%;
     --ab-nav-fx-aura: rgba(255,128,162,.17);
@@ -1292,7 +1292,7 @@
 }
 
 /* ---- css/themes/form-status-badges-native-ct-v1.css ---- */
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --ab-status-unsaved-bg: #ffedf0;
     --ab-status-unsaved-color: #a30d26;
     --ab-status-unsaved-border: #efb7c2;
@@ -1356,7 +1356,7 @@
  */
 :root:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 154, 167, 193; }
 
-html[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
+html[data-theme="amna"],
 body[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) { --ab-splash-rgb: 230, 90, 120; }
 
 
@@ -1462,7 +1462,7 @@ body[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
     --ab-company-glow: 99, 117, 217;
 }
 
-html[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="amna"] {
     --ab-company-accent: #a30d26;
     --ab-company-ink: #641020;
     --ab-company-glow: 195, 39, 75;
@@ -1659,7 +1659,7 @@ html[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Ta
 }
 
 /* ---- css/themes/workspace-premium-native-ct-v1.css ---- */
-[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+[data-theme="amna"] {
     --ab-workspace-accent: #a30d26;
     --ab-workspace-rgb: 163, 13, 38;
     --ab-workspace-soft: #fff0f3;
@@ -2588,7 +2588,7 @@ html[data-theme="amna"] [data-page-route="Workspaces"] .layout-main-section:not(
 /* Approved Test design: shared form tabs and Section Breaks for the six production themes.
  * Reuse the existing theme palette. Keep inputs, field definitions, child grids,
  * workflow buttons and the rest of Test's experimental form styles unchanged. */
-html[data-theme="amna"]:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
+html[data-theme="amna"] {
     --ab-form-border: #d9dfe7;
     --ab-form-radius: 8px;
     --ab-form-muted: #667085;
@@ -6202,4 +6202,11 @@ html[data-theme="amna"] .form-grid .grid-row :is(.grid-static-col,.field-area,.f
 html[data-theme="amna"] #freeze.grid-form {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+}
+
+/* Form Fast Engine: no layout transitions during native field construction.
+ * Do not modify report datatables, workspace cards or navbar animation. */
+html[data-theme="amna"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
+    transition: none !important;
+    will-change: auto !important;
 }
