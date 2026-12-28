@@ -6173,3 +6173,20 @@ html[data-theme][data-theme="titanium"] :is(.grid-field,[data-fieldtype="Table"]
     color: #fff; background: var(--ab-fast-accent,#243c79);
 }
 #abe-fast-game-menu { text-decoration: none; }
+
+/* CT responsiveness: only the native child-row editor and its freeze overlay.
+ * Keep layout, colors, opacity, z-index, pointer events and validation intact.
+ * No changes to report datatable, workspace, form fields outside the grid.
+ */
+html[data-theme="titanium"] #freeze.grid-form,
+html[data-theme="titanium"] .form-grid .form-in-grid,
+html[data-theme="titanium"] .form-grid .form-in-grid :is(.form-control,.btn,.like-disabled-input),
+html[data-theme="titanium"] .form-grid .grid-row :is(.grid-static-col,.field-area,.form-control) {
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+}
+html[data-theme="titanium"] #freeze.grid-form {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}

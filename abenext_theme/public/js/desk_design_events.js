@@ -354,7 +354,12 @@
     const supported=new Set(["water","abenext","amna","royal","emerald","titanium","channeltek","test"]);
     const enabled=()=>supported.has(root.dataset.theme);
     const translated=text=>typeof window.__==="function"?window.__(text):text;
+    // A row editor uses Frappe's own freeze overlay. Do not decorate the
+    // parent form while the editor is open. The existing icons stay in place.
+    const sectionCache=new WeakMap();
+    const gridOpen=()=>!!document.querySelector("#freeze.grid-form");
     function refreshSections() {
+        if(gridOpen())return;
         const route=window.frappe?.get_route?.();
         const wrapper=window.cur_frm?.wrapper;
         const scope=wrapper?.[0] || wrapper;
@@ -362,10 +367,13 @@
         scope.querySelectorAll(sectionSelector).forEach(section=>{
             const heading=section.querySelector(":scope > .section-head");
             if(!heading)return;
+            const key=(heading.textContent||"")+"\u0000"+(section.dataset.fieldname||"");
+            if(sectionCache.get(section)===key && section.dataset.abTestSectionIcon)return;
             const label=heading.cloneNode(true);
             label.querySelectorAll(".collapse-indicator, svg, button").forEach(node=>node.remove());
             const icon=classify(label.textContent,section.dataset.fieldname,groups);
             if(section.dataset.abTestSectionIcon!==icon)section.dataset.abTestSectionIcon=icon;
+            sectionCache.set(section,key);
         });
     }
     function refreshAlerts() {
@@ -392,7 +400,7 @@
         refreshAlerts();
     }
     function schedule(){
-        if(!enabled()||pending)return;
+        if(!enabled()||pending||gridOpen())return;
         pending=true;
         window.setTimeout(refresh,100);
     }
