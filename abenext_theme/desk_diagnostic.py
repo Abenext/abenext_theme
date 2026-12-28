@@ -49,7 +49,7 @@ def apply_desk_comparison(context):
 
 
 NATIVE_THEMES = {"light", "dark", "automatic"}
-SWITCHER_PATH = "/assets/abenext_theme/js/abenext_theme_switcher_v6.js"
+SWITCHER_PATH = "/assets/abenext_theme/js/abenext_theme_switcher_v7.js"
 
 
 def apply_native_desk_assets(context):

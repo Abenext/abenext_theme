@@ -1,11 +1,16 @@
-# Abenext Fast Desk (v1)
+# Abenext Fast Desk (one stylesheet per theme)
  
 Default for the eight custom themes. The full Frappe Light/Dark/Automatic
 choices remain native. No migrations or new database fields.
 
-- One shared static CSS with the eight theme palettes. All native form and child
-  table CSS/JS is untouched; the application no longer loads the 48 Classic
-  styles or the workspace/sidebar/section observers by default.
+- Eight independent source files under `abenext_theme/public/css/desk/`.
+  Only the saved custom theme's one stylesheet is added by `desk_engines.py`.
+  Frappe Light/Dark/Automatic add no Abenext CSS. No CSS imports.
+  All native form and child table CSS/JS is untouched; the application no
+  longer loads the 48 Classic styles or workspace/sidebar/section observers
+  by default. Edit the existing theme file, not a new overlay stylesheet.
+- Switching to or from a custom theme requires a confirmed Desk reload.
+  Unsaved documents are protected by the existing dirty-form guard.
 - Two small JS files: theme switcher and Game Zone link. The game is still
   prepared inside its own page, and saved scores and profiles are unchanged.
 - Native splash, forms, filters, lists, dialogs and sidebar structure. Gradient

@@ -9,13 +9,12 @@ app_license = "MIT"
 # ------------------
 
 # include js, css files in header of desk.html
-# Default: native-grid Fast Engine. Classic Desk assets are retained in
-# desk_engines.py and may be selected per site or for an explicit comparison.
-app_include_css = [
-    "/assets/abenext_theme/css/themes/fast-desk-v1.css",
-]
+# Default: one independent stylesheet per selected theme. Classic Desk
+# assets are retained in desk_engines.py for explicit rollback.
+app_include_css = []
+# desk_engines selects exactly one independent stylesheet for the saved theme.
 app_include_js = [
-    "/assets/abenext_theme/js/abenext_theme_switcher_v6.js",
+    "/assets/abenext_theme/js/abenext_theme_switcher_v7.js",
     "/assets/abenext_theme/js/game_launcher_v7.js",
 ]
 
@@ -37,7 +36,7 @@ after_request = ["abenext_theme.login_response.include_login_assets"]
 
 # Opt-in native/CSS-only Desk comparison; no effect on normal requests.
 update_website_context = [
-    "abenext_theme.desk_engines.apply_classic_desk",
+    "abenext_theme.desk_engines.apply_selected_desk",
     "abenext_theme.desk_diagnostic.apply_desk_comparison",
     "abenext_theme.desk_diagnostic.apply_native_desk_assets",
 ]

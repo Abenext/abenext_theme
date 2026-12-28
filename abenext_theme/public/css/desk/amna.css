@@ -1,0 +1,88 @@
+/* Abenext amna: independent lightweight Desk theme.
+ * Native Frappe forms and child tables; no imports or animated effects.
+ * Edit this file for amna design changes. Only the selected theme loads.
+ */
+html[data-theme="amna"] { --ab-fast-accent: #5d0c1b; --ab-fast-secondary: #a30d26; --ab-fast-soft: #fff1f3; }
+
+html[data-theme="amna"] {
+    --navbar-height: 72px;
+}
+html[data-theme="amna"] header.navbar {
+    height: var(--navbar-height);
+    min-height: var(--navbar-height);
+    background: linear-gradient(115deg,var(--ab-fast-accent),var(--ab-fast-secondary));
+    border-bottom: 0;
+}
+html[data-theme="amna"] header.navbar .navbar-home img {
+    max-height: 58px;
+    width: auto;
+}
+html[data-theme="amna"] header.navbar #navbar-breadcrumbs {
+    --text-color: #fff;
+    --text-muted: #fff;
+    --icon-stroke: #fff;
+}
+html[data-theme="amna"] header.navbar #navbar-breadcrumbs > li > a,
+html[data-theme="amna"] header.navbar #navbar-breadcrumbs > li > a::before,
+html[data-theme="amna"] header.navbar #navbar-breadcrumbs > li::before,
+html[data-theme="amna"] header.navbar #navbar-breadcrumbs > li::after {
+    color: #fff;
+}
+html[data-theme="amna"] header.navbar .navbar-nav > .nav-item > .nav-link {
+    color: #fff;
+    --icon-stroke: #fff;
+}
+html[data-theme="amna"] header.navbar .vertical-bar {
+    border-color: rgba(255,255,255,.4);
+}
+html[data-theme="amna"] .page-head .page-actions > .btn-primary,
+html[data-theme="amna"] .page-head .page-actions .primary-action.btn-primary {
+    background-color: var(--ab-fast-accent);
+    border-color: var(--ab-fast-accent);
+    color: white;
+}
+html[data-theme="amna"] .page-head .page-actions > .btn-primary:hover,
+html[data-theme="amna"] .page-head .page-actions .primary-action.btn-primary:hover {
+    background-color: var(--ab-fast-secondary);
+}
+html[data-theme="amna"] [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item .sidebar-item-label {
+    font-weight: 700;
+}
+html[data-theme="amna"] [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected {
+    background-color: var(--ab-fast-soft);
+    --text-color: var(--ab-fast-accent);
+    --text-muted: var(--ab-fast-accent);
+    --icon-stroke: var(--ab-fast-accent);
+    color: var(--ab-fast-accent);
+}
+html[data-theme="amna"] [data-page-route="Workspaces"] .desk-sidebar .standard-sidebar-item.selected .sidebar-item-label {
+    color: var(--ab-fast-accent);
+}
+html[data-theme="amna"] [data-page-route="Workspaces"] .widget.number-widget-box .widget-num {
+    color: var(--ab-fast-accent);
+}
+html[data-theme="amna"] [data-page-route="Workspaces"] .widget .widget-title {
+    color: var(--ab-fast-accent);
+}
+html[data-theme="amna"] [data-page-route="Workspaces"] .widget {
+    border-color: var(--ab-fast-soft);
+}
+@media (max-width: 767px) {
+    html[data-theme="amna"] { --navbar-height: 62px; }
+    html[data-theme="amna"] header.navbar .navbar-home img { max-height: 49px; }
+}
+#abe-fast-game-slot { display: flex; align-items: center; flex: 0 0 auto; list-style: none; }
+#abe-fast-game-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; color: white; border-radius: 6px;
+}
+#abe-fast-game-link svg { flex: 0 0 24px; width: 24px; height: 24px; }
+#abe-fast-game-link:hover { color: white; background: rgba(255,255,255,.13); }
+#abe-fast-game-link:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+#abe-fast-game-slot.abe-fast-floating {
+    position: fixed; left: 14px; bottom: 16px; z-index: 1040;
+}
+#abe-fast-game-slot.abe-fast-floating #abe-fast-game-link {
+    color: #fff; background: var(--ab-fast-accent,#243c79);
+}
+#abe-fast-game-menu { text-decoration: none; }

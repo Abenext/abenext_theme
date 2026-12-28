@@ -1,14 +1,13 @@
-"""Request-local selection of the previous Desk design for rollback or comparison.
+"""Select only the saved theme stylesheet, or an explicit Classic rollback.
 
-Fast Desk is the default in hooks.py. No user setting or document is written.
-Native Frappe themes always take precedence over Classic mode.
+Desk-only, request-local asset lists. No database reads or user setting writes.
+Native Frappe themes keep their native CSS.
 """
 from urllib.parse import urlsplit
 
 import frappe
 
-FAST_CSS = "/assets/abenext_theme/css/themes/fast-desk-v1.css"
-FAST_SWITCHER = "/assets/abenext_theme/js/abenext_theme_switcher_v6.js"
+FAST_SWITCHER = "/assets/abenext_theme/js/abenext_theme_switcher_v7.js"
 FAST_GAME = "/assets/abenext_theme/js/game_launcher_v7.js"
 
 CLASSIC_CSS = [
@@ -73,7 +72,17 @@ CLASSIC_JS = [
     "/assets/abenext_theme/js/game_launcher_v6.js"
 ]
 
-CUSTOM_THEMES = {"water", "abenext", "amna", "royal", "emerald", "titanium", "channeltek", "test"}
+THEME_CSS = {
+    "water": "/assets/abenext_theme/css/desk/water.css",
+    "abenext": "/assets/abenext_theme/css/desk/abenext.css",
+    "amna": "/assets/abenext_theme/css/desk/amna.css",
+    "royal": "/assets/abenext_theme/css/desk/royal.css",
+    "emerald": "/assets/abenext_theme/css/desk/emerald.css",
+    "titanium": "/assets/abenext_theme/css/desk/titanium.css",
+    "channeltek": "/assets/abenext_theme/css/desk/channeltek.css",
+    "test": "/assets/abenext_theme/css/desk/test.css",
+}
+CUSTOM_THEMES = frozenset(THEME_CSS)
 
 
 def _path(value):
@@ -99,32 +108,41 @@ def _replace_assets(values, markers, replacement):
     return result
 
 
-def _classic_context(context, request, user, configured_engine):
+def _selected_context(context, request, user, configured_engine):
     if request is None or request.method != "GET" or not user or user == "Guest":
         return None
     if request.path != "/app" and not request.path.startswith("/app/"):
         return None
-    if str(context.get("desk_theme") or "").lower() not in CUSTOM_THEMES:
-        return None
-    requested = request.args.get("abenext_engine")
-    mode = requested if requested in ("fast", "classic") else configured_engine
-    if mode != "classic":
+    theme = str(context.get("desk_theme") or "").lower()
+    if theme not in THEME_CSS:
         return None
     scripts = context.get("include_js")
     styles = context.get("include_css")
     if not isinstance(scripts, (list, tuple)) or not isinstance(styles, (list, tuple)):
         return None
-    if not any(_path(v) == FAST_CSS for v in styles) or not any(_path(v) == FAST_SWITCHER for v in scripts):
+    if not any(_path(v) == FAST_SWITCHER for v in scripts):
         return None
+    requested = request.args.get("abenext_engine")
+    mode = requested if requested in ("fast", "classic") else configured_engine
+    # Remove only our previous managed stylesheet paths, never core/other app CSS.
+    managed = set(THEME_CSS.values()) | set(CLASSIC_CSS) | {
+        "/assets/abenext_theme/css/themes/fast-desk-v1.css"
+    }
+    base_styles = [v for v in styles if _path(v) not in managed]
+    if mode == "classic":
+        return {
+            "no_cache": 1,
+            "include_css": base_styles + CLASSIC_CSS,
+            "include_js": _replace_assets(scripts, {FAST_SWITCHER, FAST_GAME}, CLASSIC_JS),
+        }
     return {
         "no_cache": 1,
-        "include_css": _replace_assets(styles, {FAST_CSS}, CLASSIC_CSS),
-        "include_js": _replace_assets(scripts, {FAST_SWITCHER, FAST_GAME}, CLASSIC_JS),
+        "include_css": base_styles + [THEME_CSS[theme]],
     }
 
 
-def apply_classic_desk(context):
+def apply_selected_desk(context):
     request = getattr(frappe.local, "request", None)
-    return _classic_context(
+    return _selected_context(
         context, request, frappe.session.user, frappe.conf.get("abenext_desk_engine", "fast")
     )
