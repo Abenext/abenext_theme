@@ -15,11 +15,9 @@ checkout. Their source history is available in Git at commit
 assets are unaffected.
 
 - Default / `/app?abenext_engine=fast`: full consolidated CSS for the selected
-  theme and the lightweight design-event runtime (company splash, filter/group
-  popup headers, workspace and section icons). Custom theme animations remain
-  reduced by the existing Fast Mode policy. The workspace observer is scoped to
-  the visible workspace; section icons run on Frappe form events. No global
-  theme MutationObserver in the default runtime.
+  theme and the filter/group popup decorator only. Company splash, workspace
+  icon classification and form section icon processing have been removed.
+  Fast Mode is retained. No observers or timers in the design-event runtime.
 - `/app?abenext_engine=lite`: previous minimal static gradient-navbar design,
   one shared small stylesheet, without the additional visual helpers.
 - `/app?abenext_engine=classic`: same single full stylesheet; on Test theme,

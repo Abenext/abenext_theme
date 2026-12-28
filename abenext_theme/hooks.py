@@ -18,8 +18,8 @@ app_include_js = [
     "/assets/abenext_theme/js/game_launcher_v7.js",
 ]
 
-# Add the user's active Company display name/logo to the serialized desk boot.
-boot_session = "abenext_theme.boot.set_splash_company"
+# Preserve game profile and login branding metadata.
+boot_session = "abenext_theme.boot.set_desk_metadata"
 # Optional: Override the whitelisted method to ensure the theme saves correctly to the User DocType
 override_whitelisted_methods = {
     "frappe.core.doctype.user.user.switch_theme": "abenext_theme.utils.switch_theme"
