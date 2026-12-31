@@ -8161,7 +8161,7 @@ html body .desk-sidebar .standard-sidebar-item .item-anchor:not(:where(.grid-fie
 html body .desk-sidebar .standard-sidebar-item .sidebar-item-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html body .desk-sidebar .standard-sidebar-item.selected .item-anchor .sidebar-item-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     letter-spacing: -0.012em !important;
 }
 
@@ -8171,7 +8171,7 @@ html body .desk-sidebar .standard-sidebar-item.selected .item-anchor .sidebar-it
 html[data-theme="test"] [data-page-route="Workspaces"]
 .layout-main.layout-main.layout-main .desk-sidebar:not(:has(.show-control)) :is(.standard-sidebar-item,.standard-sidebar-item.selected,.ab-test-favorite-link,.ab-test-favorite-link.selected,.ab-nav-result,.ab-nav-result.selected)
 :is(.sidebar-item-label,.ab-test-favorite-label,.ab-nav-result-label):not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    font-weight: 800 !important;
+    font-weight: 700 !important;
     letter-spacing: -0.012em !important;
 }
 
@@ -8746,7 +8746,7 @@ html[data-theme="test"] [data-page-route="Workspaces"] .desk-sidebar .sidebar-it
     --icon-stroke: var(--ab-workspace-accent);
 }
 html[data-theme="test"][data-theme] body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label {
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     letter-spacing: 0 !important;
     font-size: 14px;
 }
