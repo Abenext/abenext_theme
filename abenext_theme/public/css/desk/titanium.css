@@ -2421,7 +2421,8 @@ html[data-theme="titanium"] .navbar:not(:where(.grid-field,.grid-field *,[data-f
     background-size: 240% 100%, 420px 100% !important;
     background-repeat: no-repeat, repeat-x !important;
     background-position: 100% 50%, 0px 50%;
-    animation: ab-identity-titanium 14s ease-in-out infinite alternate !important;
+    /* 20 steps a second: about half the processor time of full-rate motion */
+    animation: ab-identity-titanium 14s steps(280) infinite alternate !important;
 }
 
 @keyframes ab-identity-titanium {
@@ -5414,12 +5415,6 @@ html body .desk-sidebar .standard-sidebar-item.selected .item-anchor .sidebar-it
 /* Preserve the original palette and functional controls. Only decorative
  * effects are reduced; previews, notifications, games and native loading
  * indicators are not disabled. Premium restores the original CSS. */
-html[data-theme][data-ab-performance="fast"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::before,
-html[data-theme][data-ab-performance="fast"] .navbar:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *))::after {
-    animation: none !important;
-    will-change: auto !important;
-}
-
 html[data-theme]:is([data-ab-performance="fast"],[data-ab-performance="balanced"]) .page-head.drop-shadow:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -5539,4 +5534,95 @@ html[data-theme="titanium"] #freeze.grid-form {
 html[data-theme="titanium"] .std-form-layout :is(.form-section,.form-column,.frappe-control,.control-input,.control-value,.form-control,.like-disabled-input) {
     transition: none !important;
     will-change: auto !important;
+}
+
+/* ---- Child Table design v2 ---- */
+/* Colours only: Frappe keeps its row heights, widths, validation and keyboard
+ * behaviour. Plain class selectors on purpose; see "Selectors that slow down
+ * the Desk" in docs/fast-desk.md. */
+html[data-theme="titanium"] :is(.form-grid,.form-in-grid) {
+    --ab-ct-accent: #45566d;
+    --ab-ct-ink: #323e4e;
+    --ab-ct-head: #e7e9ec;
+    --ab-ct-line: #dadde2;
+    --ab-ct-tint: #f1f2f4;
+    --ab-ct-zebra: #fafafb;
+    --ab-ct-ring: #c7ccd3;
+    --primary: var(--ab-ct-accent);
+    --checkbox-color: var(--ab-ct-accent);
+    --checkbox-gradient: linear-gradient(180deg,var(--ab-ct-accent),var(--ab-ct-accent));
+}
+html[data-theme="titanium"] .form-grid {
+    --table-border-color: #e6e9ef;
+    border-color: var(--ab-ct-line);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(20,33,49,.06);
+}
+html[data-theme="titanium"] .form-grid.error {
+    border-color: var(--error-border);
+}
+html[data-theme="titanium"] .form-grid .grid-heading-row {
+    background-color: var(--ab-ct-head);
+    border-bottom-color: var(--ab-ct-line);
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+    color: var(--ab-ct-ink);
+    font-weight: 600;
+}
+html[data-theme="titanium"] .form-grid .grid-heading-row .col {
+    border-right-color: var(--ab-ct-line);
+}
+html[data-theme="titanium"] .form-grid .grid-heading-row .filter-row {
+    font-weight: 400;
+}
+html[data-theme="titanium"] .form-grid .grid-heading-row .filter-row .col {
+    border-right-color: var(--table-border-color);
+}
+html[data-theme="titanium"] .form-grid .grid-heading-row .filter-row .form-control {
+    background-color: #fff;
+    border: 1px solid var(--table-border-color);
+}
+html[data-theme="titanium"] .form-grid .grid-heading-row .filter-row .form-control:focus {
+    border-color: var(--ab-ct-accent);
+}
+html[data-theme="titanium"] .form-grid .grid-body {
+    border-bottom-left-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+html[data-theme="titanium"] .form-grid .grid-body .grid-row:nth-child(even) > .data-row:not(.highlight) {
+    background-color: var(--ab-ct-zebra);
+}
+html[data-theme="titanium"] .form-grid .grid-body .grid-row > .data-row:not(.highlight):hover {
+    background-color: var(--ab-ct-tint);
+}
+html[data-theme="titanium"] .form-grid .grid-body .grid-row > .data-row.editable-row:not(.highlight) {
+    background-color: #fff;
+    box-shadow: inset 3px 0 0 var(--ab-ct-accent);
+}
+html[data-theme="titanium"] .form-grid .grid-body .row-index {
+    color: var(--ab-ct-ink);
+    font-weight: 500;
+}
+html[data-theme="titanium"] .form-grid .grid-body .editable-row .form-control:focus {
+    box-shadow: inset 0 0 0 2px var(--ab-ct-accent);
+}
+html[data-theme="titanium"] .form-grid .grid-body .has-error .form-control:focus {
+    box-shadow: inset 0 0 0 2px var(--error-border);
+}
+html[data-theme="titanium"] .form-grid .btn-open-row:hover {
+    color: var(--ab-ct-accent);
+    --icon-stroke: var(--ab-ct-accent);
+}
+html[data-theme="titanium"] .form-in-grid .grid-form-heading {
+    background-color: var(--ab-ct-head);
+    border-radius: 9px;
+    color: var(--ab-ct-ink);
+}
+html[data-theme="titanium"] .form-in-grid .grid-form-heading .panel-title {
+    color: var(--ab-ct-ink);
+    font-weight: 600;
+}
+html[data-theme="titanium"] .form-in-grid .grid-form-body .form-control:focus {
+    border-color: var(--ab-ct-accent);
+    box-shadow: 0 0 0 2px var(--ab-ct-ring);
 }

@@ -5,8 +5,9 @@ styles. Each includes the applicable previous detailed CSS sections, in the
 original cascade order, consolidated from the 48-file Classic configuration
 at commit `9407e5bc9115cfc04b8780ff6fd5df9d5572613c`. Theme-exclusive selectors
 for other palettes and clearly unreachable Child Table overrides were pruned;
-remote font imports removed. The native Child Table palette and exclusion
-guards are retained. Explicit switcher preview selectors are retained.
+remote font imports removed. The Child Table keeps Frappe's native layout and
+behaviour, with the theme's colours from the "Child Table design v2" section at
+the end of each file. Explicit switcher preview selectors are retained.
 
 **Edit the existing theme file for visual changes.** Do not introduce another
 global override stylesheet for each design revision. The old CSS overlays and superseded scripts are removed from the current
@@ -17,7 +18,8 @@ assets are unaffected.
 - Default / `/app?abenext_engine=fast`: full consolidated CSS for the selected
   theme and the filter/group popup decorator only. Company splash, workspace
   icon classification and form section icon processing have been removed.
-  Fast Mode is retained. No observers or timers in the design-event runtime.
+  Fast Mode is retained. The navbar animation runs in Fast Mode at 20 steps a
+  second; it follows the "reduce motion" setting of the computer. No observers or timers in the design-event runtime.
 - `/app?abenext_engine=lite`: previous minimal static gradient-navbar design,
   one shared small stylesheet, without the additional visual helpers.
 - `/app?abenext_engine=classic`: same single full stylesheet; on Test theme,
