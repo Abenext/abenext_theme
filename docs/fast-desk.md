@@ -73,7 +73,8 @@ The theme's Desk CSS and JS URLs carry a version made from the file itself,
 because Bench lets browsers keep `/assets` files for a year.
 
 `desk_design_events.js` also skips Frappe's per-value HTML parse for values that
-hold only plain tags. All other values still go through Frappe's own check.
+hold only plain tags. All other values still go through Frappe's own check. It
+also fetches a report's definition while the pointer rests on a link to it.
 
 ## Repository cleanup
 

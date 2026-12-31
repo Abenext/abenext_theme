@@ -5541,7 +5541,7 @@ html[data-theme="titanium"] .std-form-layout :is(.form-section,.form-column,.fra
 /* Colours only: Frappe keeps its row heights, widths, validation and keyboard
  * behaviour. Plain class selectors on purpose; see "Selectors that slow down
  * the Desk" in docs/fast-desk.md. */
-html[data-theme="titanium"] :is(.grid-field,.form-grid,.form-in-grid) {
+html[data-theme="titanium"] :is(.grid-field,.form-grid,.form-in-grid,[data-page-route="query-report"]) {
     --ab-ct-accent: #45566d;
     --ab-ct-ink: #323e4e;
     --ab-ct-head: #e7e9ec;
@@ -5726,4 +5726,107 @@ html[data-theme="titanium"] .grid-field .grid-footer .btn {
 html[data-theme="titanium"] .grid-field .grid-footer .current-page-number {
     border: 1px solid var(--ab-ct-field-line);
     border-radius: 6px;
+}
+/* ---- Query report page ---- */
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form {
+    padding: 10px 6px;
+    background-color: #fff;
+    border-bottom: 1px solid var(--ab-ct-line);
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control .form-control:not(textarea),
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .multiselect-list > .form-control {
+    height: 32px !important;
+    display: flex;
+    align-items: center;
+    background-color: var(--ab-ct-field) !important;
+    border: 1px solid var(--ab-ct-field-line) !important;
+    border-radius: 8px !important;
+    color: #293548;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control .form-control:hover {
+    border-color: var(--ab-ct-button-line) !important;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control .form-control:focus {
+    background-color: #fff !important;
+    border-color: var(--ab-ct-accent) !important;
+    box-shadow: 0 0 0 2px var(--ab-ct-ring) !important;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control .form-control::placeholder {
+    color: #6b7482;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .checkbox label {
+    align-items: center;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .report-wrapper {
+    padding: 0 8px 8px;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable {
+    --dt-border-color: #e6e9ef;
+    --dt-header-cell-bg: var(--ab-ct-head);
+    --dt-selection-highlight-color: var(--ab-ct-tint);
+    font-variant-numeric: tabular-nums;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-header,
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-header .dt-row-header {
+    background-color: var(--ab-ct-head);
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-header .dt-cell--header .dt-cell__content {
+    background-color: var(--ab-ct-head);
+    color: var(--ab-ct-ink);
+    font-weight: 600;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-header .dt-cell--header {
+    background-color: var(--ab-ct-head);
+    border-color: var(--ab-ct-line);
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-row-filter,
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-row-filter .dt-cell {
+    background-color: #fff;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-row-filter .dt-filter.dt-input {
+    background-color: #fff;
+    border: 1px solid #d9dee6;
+    border-radius: 7px;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-row-filter .dt-filter.dt-input:focus {
+    border-color: var(--ab-ct-accent);
+    box-shadow: 0 0 0 2px var(--ab-ct-ring);
+    outline: none;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-scrollable .dt-row:hover .dt-cell,
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-scrollable .dt-row:hover .dt-cell__content {
+    background-color: var(--ab-ct-tint);
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-cell--focus .dt-cell__content {
+    border-color: var(--ab-ct-accent);
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-scrollable .dt-cell__content a {
+    color: var(--ab-ct-accent);
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-footer .dt-cell__content,
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-row-totalRow .dt-cell__content {
+    background-color: var(--ab-ct-head);
+    color: var(--ab-ct-ink);
+    font-weight: 700;
+}
+/* Row numbers: room for four digits instead of "1...". */
+html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-scrollable .dt-cell--col-0 .dt-cell__content {
+    padding-inline: 4px;
+    font-size: 12px;
+    letter-spacing: 0;
+    text-align: center;
+    text-overflow: clip;
+    color: #6b7482;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .report-summary {
+    background-color: var(--ab-ct-field);
+    border: 1px solid var(--ab-ct-line);
+    border-radius: 10px;
+}
+/* A status label without text is not a status. */
+html[data-theme="titanium"] .page-head .indicator-pill:empty {
+    display: none !important;
+}
+html[data-theme="titanium"] .desk-sidebar .item-anchor > .sidebar-item-label {
+    align-self: center;
 }

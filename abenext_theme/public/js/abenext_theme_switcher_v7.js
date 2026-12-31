@@ -48,6 +48,8 @@ async function applyInPlace(theme) {
         if(el)el.style.display=isNative(theme)?"none":"";
     }
     if(frappe.boot)frappe.boot.desk_theme=savedName(theme);
+    // Report tables measure the page once; ask them to measure it again.
+    window.dispatchEvent(new Event("resize"));
 }
 const isNative = theme => native.has(String(theme || "").toLowerCase());
 const savedName = theme => isNative(theme) ? theme.charAt(0).toUpperCase()+theme.slice(1) : theme;

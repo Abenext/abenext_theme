@@ -86,3 +86,35 @@
     check.abPlainValues = true;
     dom.remove_script_and_style = check;
 })();
+
+/* Opening a report takes four or five requests, one after another. The first two
+ * (the Report and its DocType) are the same for every filter, so fetch them
+ * while the pointer rests on a report link. Frappe keeps both and skips the
+ * requests when the report opens. Nothing is run and no report data is read. */
+(() => {
+    "use strict";
+    if (!/^\/app(?:\/|$)/.test(location.pathname) || !window.frappe) return;
+    const done = new Set();
+    let timer = 0, waiting = null;
+    function fetchReport(name) {
+        if (done.has(name) || !frappe.model?.with_doc || navigator.connection?.saveData) return;
+        done.add(name);
+        const forget = () => done.delete(name);
+        Promise.resolve(frappe.model.with_doc("Report", name)).then(() => {
+            const type = frappe.get_doc("Report", name)?.ref_doctype;
+            if (type) return frappe.model.with_doctype(type);
+            forget();
+        }).catch(forget);
+    }
+    document.addEventListener("pointerover", (event) => {
+        const link = event.target.closest?.('a[href*="/query-report/"]');
+        if (link === waiting) return;
+        clearTimeout(timer);
+        waiting = link || null;
+        if (!link) return;
+        timer = setTimeout(() => {
+            const part = new URL(link.href, location.href).pathname.split("/query-report/")[1];
+            try { if (part) fetchReport(decodeURIComponent(part.split("/")[0])); } catch (_) { /* not a report address */ }
+        }, 90);
+    }, {passive: true});
+})();
