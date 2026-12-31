@@ -5561,7 +5561,7 @@ html[data-theme="water"] .std-form-layout :is(.form-section,.form-column,.frappe
 /* Colours only: Frappe keeps its row heights, widths, validation and keyboard
  * behaviour. Plain class selectors on purpose; see "Selectors that slow down
  * the Desk" in docs/fast-desk.md. */
-html[data-theme="water"] :is(.form-grid,.form-in-grid) {
+html[data-theme="water"] :is(.grid-field,.form-grid,.form-in-grid) {
     --ab-ct-accent: #007ca8;
     --ab-ct-ink: #005979;
     --ab-ct-head: #deeef4;
@@ -5569,6 +5569,9 @@ html[data-theme="water"] :is(.form-grid,.form-in-grid) {
     --ab-ct-tint: #ecf5f8;
     --ab-ct-zebra: #f8fbfd;
     --ab-ct-ring: #b2d8e5;
+    --ab-ct-field: #edf6f9;
+    --ab-ct-field-line: #b8dae7;
+    --ab-ct-button-line: #94c8da;
     --primary: var(--ab-ct-accent);
     --checkbox-color: var(--ab-ct-accent);
     --checkbox-gradient: linear-gradient(180deg,var(--ab-ct-accent),var(--ab-ct-accent));
@@ -5643,7 +5646,76 @@ html[data-theme="water"] .form-in-grid .grid-form-heading .panel-title {
     color: var(--ab-ct-ink);
     font-weight: 600;
 }
+/* Row popup fields: same look as the fields of the main form. */
+html[data-theme="water"] .form-in-grid .grid-form-body .form-control {
+    background-color: var(--ab-ct-field);
+    border: 1px solid var(--ab-ct-field-line);
+    border-radius: 8px;
+    color: #293548;
+}
+html[data-theme="water"] .form-in-grid .grid-form-body :is(input,select).form-control {
+    height: 32px;
+}
+html[data-theme="water"] .form-in-grid .grid-form-body .form-control:hover {
+    border-color: var(--ab-ct-button-line);
+}
 html[data-theme="water"] .form-in-grid .grid-form-body .form-control:focus {
+    background-color: #fff;
     border-color: var(--ab-ct-accent);
     box-shadow: 0 0 0 2px var(--ab-ct-ring);
+}
+html[data-theme="water"] .form-in-grid .grid-form-body .has-error .form-control {
+    border-color: var(--error-border);
+}
+html[data-theme="water"] .form-in-grid .grid-form-body :is(.like-disabled-input,.form-control:disabled,.form-control[readonly]) {
+    background-color: #f4f5f7;
+    min-height: 32px;
+    border: 1px solid #e3e6eb;
+    border-radius: 8px;
+    color: #596272;
+}
+html[data-theme="water"] .form-in-grid .grid-form-body .link-btn {
+    background-color: transparent;
+    top: 3px;
+}
+html[data-theme="water"] .form-in-grid .grid-form-body .section-head {
+    color: var(--ab-ct-accent);
+    font-weight: 600;
+    --icon-stroke: var(--ab-ct-accent);
+}
+/* Buttons of the popup and of the bar below the table. Delete stays red. */
+html[data-theme="water"] :is(.form-in-grid .row-actions .btn-secondary,.form-in-grid .grid-form-body .btn-default,.grid-field .grid-footer .btn-secondary) {
+    background-color: #fff;
+    border: 1px solid var(--ab-ct-button-line);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(20,33,49,.06);
+    color: var(--ab-ct-ink);
+    font-weight: 500;
+    --icon-stroke: var(--ab-ct-ink);
+}
+html[data-theme="water"] :is(.form-in-grid .row-actions .btn-secondary,.form-in-grid .grid-form-body .btn-default,.grid-field .grid-footer .btn-secondary):is(:hover,:focus-visible) {
+    background-color: var(--ab-ct-accent);
+    border-color: var(--ab-ct-accent);
+    color: #fff;
+    --icon-stroke: #fff;
+}
+html[data-theme="water"] .grid-field .grid-footer .grid-add-row {
+    background-color: var(--ab-ct-accent);
+    border-color: var(--ab-ct-accent);
+    color: #fff;
+}
+html[data-theme="water"] .grid-field .grid-footer .grid-add-row:is(:hover,:focus-visible) {
+    background-color: var(--ab-ct-ink);
+    border-color: var(--ab-ct-ink);
+}
+html[data-theme="water"] :is(.form-in-grid .row-actions,.grid-field .grid-footer) .btn-danger {
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+html[data-theme="water"] .grid-field .grid-footer .btn {
+    padding: 4px 10px;
+}
+html[data-theme="water"] .grid-field .grid-footer .current-page-number {
+    border: 1px solid var(--ab-ct-field-line);
+    border-radius: 6px;
 }
