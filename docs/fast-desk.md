@@ -49,8 +49,11 @@ Do not put these in a Desk stylesheet. `test_desk_engines.py` fails if they retu
 - `[class*="..."]`. Every class change anywhere in the Desk triggers it. Name
   the classes.
 
-The Desk stylesheet URL carries a version made from the file itself, because
-Bench lets browsers keep `/assets` files for a year.
+The theme's Desk CSS and JS URLs carry a version made from the file itself,
+because Bench lets browsers keep `/assets` files for a year.
+
+`desk_design_events.js` also skips Frappe's per-value HTML parse for values that
+hold only plain tags. All other values still go through Frappe's own check.
 
 ## Repository cleanup
 

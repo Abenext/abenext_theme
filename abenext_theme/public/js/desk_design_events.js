@@ -68,3 +68,21 @@
     $(document).off("inserted.bs.popover.abFilterPremium shown.bs.popover.abFilterPremium")
         .on("inserted.bs.popover.abFilterPremium shown.bs.popover.abFilterPremium", decorate);
 })();
+
+/* Frappe runs a full HTML parse on every formatted grid and list value to look
+ * for script, style and similar tags. Skip it when every "<" in the value starts
+ * one of the plain tags below: such a value holds nothing to remove, and Frappe
+ * returns it unchanged. Anything else still goes through Frappe's own check. */
+(() => {
+    "use strict";
+    const dom = window.frappe?.dom;
+    const original = dom?.remove_script_and_style;
+    if (typeof original !== "function" || original.abPlainValues) return;
+    const needsCheck = /<(?!\/?(?:div|span|a|b|i|p|br|strong|em|small)[\s>])/i;
+    const check = function (txt) {
+        if (typeof txt === "string" && !needsCheck.test(txt)) return txt;
+        return original.apply(this, arguments);
+    };
+    check.abPlainValues = true;
+    dom.remove_script_and_style = check;
+})();

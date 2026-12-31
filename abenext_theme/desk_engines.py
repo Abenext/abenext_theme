@@ -82,7 +82,7 @@ def _selected_context(context, request, user, configured_engine):
 
 def _versioned(url):
     """Add the file's own version. Bench serves /assets with a one-year browser
-    cache, so an unversioned URL keeps showing users the previous stylesheet."""
+    cache, so an unversioned URL keeps giving users the previous file."""
     prefix = "/assets/abenext_theme/"
     if not isinstance(url, str) or not url.startswith(prefix) or "?" in url:
         return url
@@ -99,5 +99,6 @@ def apply_selected_desk(context):
         context, request, frappe.session.user, frappe.conf.get("abenext_desk_engine", "fast")
     )
     if selected:
-        selected["include_css"] = [_versioned(url) for url in selected["include_css"]]
+        for key in ("include_css", "include_js"):
+            selected[key] = [_versioned(url) for url in selected[key]]
     return selected
