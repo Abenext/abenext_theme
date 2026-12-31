@@ -1,10 +1,12 @@
 """Regression tests for the one-file consolidated Desk design."""
+import re
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 
 from abenext_theme.desk_engines import (
     CLASSIC_JS, THEME_CSS, FAST_SWITCHER, FAST_GAME,
-    DESIGN_EVENTS, LITE_CSS, _selected_context,
+    DESIGN_EVENTS, LITE_CSS, _selected_context, _versioned,
 )
 from abenext_theme.desk_diagnostic import _comparison_context
 
@@ -76,6 +78,27 @@ class TestDeskEngines(unittest.TestCase):
         self.assertEqual(result["include_css"], self.context["include_css"])
         self.assertEqual(result["include_js"], ["desk.bundle.js", "/assets/other/script.js"])
         self.assertEqual(result["boot"]["desk_theme"], "Light")
+
+    def test_stylesheet_url_changes_with_the_file(self):
+        url = _versioned(THEME_CSS["abenext"])
+        self.assertRegex(url, r"^/assets/abenext_theme/css/desk/abenext\.css\?v=[0-9a-f]+$")
+        self.assertEqual(_versioned(url), url)
+        self.assertEqual(_versioned("/assets/other/style.css"), "/assets/other/style.css")
+        self.assertEqual(_versioned("desk.bundle.css"), "desk.bundle.css")
+
+    def test_no_page_wide_has_or_class_substring_selectors(self):
+        """These made the browser re-check the whole Desk on every small change.
+        See "Selectors that slow down the Desk" in docs/fast-desk.md."""
+        slow = re.compile(
+            r"\.page-container:has\(|\.layout-main:has\(|\.layout-main-section(?:\.[\w-]+)*:has\("
+            r"|:has\(\s*\.(?:frappe-list|report-view|std-form-layout)\b|\[class[*^$]="
+        )
+        public = Path(__file__).parent / "public"
+        for theme, url in THEME_CSS.items():
+            css = (public / url.split("/assets/abenext_theme/")[1]).read_text(encoding="utf-8")
+            css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+            with self.subTest(theme=theme):
+                self.assertEqual(slow.findall(css), [])
 
 
 if __name__ == "__main__":

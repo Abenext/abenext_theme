@@ -37,6 +37,21 @@ reduces asset requests, not necessarily CSS rendering cost. Visual comparison
 and performance profiling on a real Frappe Desk are required before broad
 production deployment.
 
+## Selectors that slow down the Desk
+
+Do not put these in a Desk stylesheet. `test_desk_engines.py` fails if they return.
+
+- `:has()` on a page-level element (`.page-container`, `.layout-main`,
+  `.layout-main-section`). The browser re-checks the whole page, and every
+  hidden page still in memory, after each small change. Use the route that
+  Frappe already writes: `[data-page-route^="List/"]` on the page, or
+  `[data-route^="Form/"]` on the body.
+- `[class*="..."]`. Every class change anywhere in the Desk triggers it. Name
+  the classes.
+
+The Desk stylesheet URL carries a version made from the file itself, because
+Bench lets browsers keep `/assets` files for a year.
+
 ## Repository cleanup
 
 The eight files in `public/css/desk/` are the only maintained full Desk

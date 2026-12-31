@@ -3,6 +3,7 @@
 Desk-only, request-local asset lists. No database reads or user setting writes.
 Native Frappe themes keep their native CSS.
 """
+import os
 from urllib.parse import urlsplit
 
 import frappe
@@ -79,8 +80,24 @@ def _selected_context(context, request, user, configured_engine):
     }
 
 
+def _versioned(url):
+    """Add the file's own version. Bench serves /assets with a one-year browser
+    cache, so an unversioned URL keeps showing users the previous stylesheet."""
+    prefix = "/assets/abenext_theme/"
+    if not isinstance(url, str) or not url.startswith(prefix) or "?" in url:
+        return url
+    try:
+        stat = os.stat(os.path.join(os.path.dirname(__file__), "public", url[len(prefix):]))
+    except OSError:
+        return url
+    return f"{url}?v={int(stat.st_mtime):x}{stat.st_size:x}"
+
+
 def apply_selected_desk(context):
     request = getattr(frappe.local, "request", None)
-    return _selected_context(
+    selected = _selected_context(
         context, request, frappe.session.user, frappe.conf.get("abenext_desk_engine", "fast")
     )
+    if selected:
+        selected["include_css"] = [_versioned(url) for url in selected["include_css"]]
+    return selected
