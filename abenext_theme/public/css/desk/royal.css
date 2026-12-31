@@ -5407,7 +5407,7 @@ html body .desk-sidebar .standard-sidebar-item .item-anchor:not(:where(.grid-fie
 html body .desk-sidebar .standard-sidebar-item .sidebar-item-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)),
 html body .desk-sidebar .standard-sidebar-item.selected .item-anchor .sidebar-item-label:not(:where(.grid-field,.grid-field *,[data-fieldtype="Table"],[data-fieldtype="Table"] *,.form-grid-container,.form-grid-container *,.form-in-grid,.form-in-grid *)) {
-    font-weight: 700 !important;
+    font-weight: 650 !important;
     letter-spacing: -0.012em !important;
 }
 
@@ -5982,7 +5982,7 @@ html[data-theme="royal"] [data-page-route="Workspaces"] .desk-sidebar .sidebar-i
     --icon-stroke: var(--ab-workspace-accent);
 }
 html[data-theme="royal"][data-theme] body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label {
-    font-weight: 700 !important;
+    font-weight: 650 !important;
     letter-spacing: 0 !important;
     font-size: 14px;
 }
@@ -6091,4 +6091,8 @@ html[data-theme="royal"] .tree .tree-link > span:not(.node-parent,.node-leaf) > 
 html[data-theme="royal"] .tree .tree-hover {
     background-color: rgba(var(--ab-workspace-rgb), .05);
     border-radius: 9px;
+}
+/* Frappe's "Inter" has no 650 file; InterVariable (also Frappe's) has every weight. */
+html[data-theme="royal"][data-theme] body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label {
+    font-family: InterVariable, Inter, sans-serif !important;
 }
