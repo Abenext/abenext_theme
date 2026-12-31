@@ -26,6 +26,8 @@ header.navbar .abe-notice:hover{box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .abe-poster{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:min(400px,56dvh);padding:44px 28px 40px;box-sizing:border-box;color:#fff;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.2),transparent 60%),linear-gradient(150deg,var(--abe-accent,#5546c4),var(--abe-deep,#1c2558))}
 .abe-poster svg.abe-art{position:absolute;inset:0;width:100%;height:100%}
 .abe-poster>:not(.abe-art){position:relative}
+.abe-moon{padding-top:190px}
+.abe-moon small{display:none}
 .abe-poster small{font-size:15px;font-weight:700;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase}
 .abe-poster strong{font-size:clamp(34px,8vw,54px);line-height:1.08;font-weight:800;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .abe-poster strong.abe-year{font-size:clamp(96px,26vw,164px);line-height:.95;letter-spacing:-.03em;color:#ffe08a}
@@ -107,9 +109,9 @@ const make1=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className
 // A picture made from the words, for a notice that has none of its own.
 function poster(n) {
     const words=n.notification.replace(/\s+/g," "),year=/new year/i.test(words)&&(words.match(/\b20\d\d\b/)||[])[0],moon=/\b(eid|ramadan|ramzan|ramazan)\b/i.test(words);
-    const p=make1("div","abe-poster"),colours=["#ffd54a","#ff7a90","#7fe3ff","#a6f5a0","#ffffff"];let art="";
+    const p=make1("div",moon&&!year?"abe-poster abe-moon":"abe-poster"),colours=["#ffd54a","#ff7a90","#7fe3ff","#a6f5a0","#ffffff"];let art="";
     if(year)[[88,82,46],[512,70,54],[300,42,34],[60,250,34],[548,240,40],[170,330,30],[440,338,34]].forEach(([x,y,z],k)=>{let rays="";for(let i=0;i<14;i++){const a=i*Math.PI/7,c=Math.cos(a),d=Math.sin(a);rays+=`<path d="M${(x+c*z*.35).toFixed(1)} ${(y+d*z*.35).toFixed(1)}L${(x+c*z*.86).toFixed(1)} ${(y+d*z*.86).toFixed(1)}"/><circle cx="${(x+c*z).toFixed(1)}" cy="${(y+d*z).toFixed(1)}" r="2.6" fill="${colours[k%5]}" stroke="none"/>`;}art+=`<g class="abe-spark" style="animation-delay:${(k*.37).toFixed(2)}s" stroke="${colours[k%5]}" stroke-width="2.4" stroke-linecap="round">${rays}</g>`;});
-    else if(moon)art='<path d="M470 60a62 62 0 1 0 58 92 50 50 0 1 1-58-92Z" fill="#ffe08a"/>'+[[90,80],[150,140],[380,60],[60,220],[250,46]].map(([x,y])=>`<path d="M${x} ${y-10}l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffe08a"/>`).join("");
+    else if(moon)art='<path transform="translate(-182 -26)" d="M470 60a62 62 0 1 0 58 92 50 50 0 1 1-58-92Z" fill="#ffe08a"/>'+[[90,80],[150,132],[420,56],[60,300],[500,140],[545,320]].map(([x,y])=>`<path d="M${x} ${y-10}l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffe08a"/>`).join("");
     else art='<g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="26"><circle cx="300" cy="200" r="150"/><circle cx="300" cy="200" r="230"/><circle cx="300" cy="200" r="310"/></g>';
     p.innerHTML='<svg class="abe-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+art+"</svg>";
     if(year)p.append(make1("small","","Happy New Year"),make1("strong","abe-year",year));
