@@ -5627,9 +5627,37 @@ html[data-theme="channeltek"] .form-grid .grid-body .editable-row .form-control:
 html[data-theme="channeltek"] .form-grid .grid-body .has-error .form-control:focus {
     box-shadow: inset 0 0 0 2px var(--error-border);
 }
-html[data-theme="channeltek"] .form-grid .btn-open-row:hover {
+/* Column settings (gear) and row edit (pencil): small theme buttons. */
+html[data-theme="channeltek"] .form-grid .grid-heading-row .grid-static-col.d-flex > a,
+html[data-theme="channeltek"] .form-grid .btn-open-row > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    max-width: 100%;
+    height: 24px;
+    margin: -2px 0;
+    border: 1px solid var(--ab-ct-field-line);
+    border-radius: 7px;
+    background-color: #fff;
     color: var(--ab-ct-accent);
     --icon-stroke: var(--ab-ct-accent);
+}
+html[data-theme="channeltek"] .form-grid .btn-open-row > a {
+    background-color: var(--ab-ct-tint);
+}
+html[data-theme="channeltek"] .form-grid .btn-open-row > a > svg {
+    margin: 0;
+}
+html[data-theme="channeltek"] .form-grid .grid-heading-row .grid-static-col.d-flex > a > svg {
+    filter: none !important; /* Frappe fades the gear with an inline style */
+}
+html[data-theme="channeltek"] .form-grid .grid-heading-row .grid-static-col.d-flex:hover > a,
+html[data-theme="channeltek"] .form-grid .btn-open-row:hover > a {
+    background-color: var(--ab-ct-accent);
+    border-color: var(--ab-ct-accent);
+    color: #fff;
+    --icon-stroke: #fff;
 }
 html[data-theme="channeltek"] .form-in-grid .grid-form-heading {
     background-color: var(--ab-ct-head);
