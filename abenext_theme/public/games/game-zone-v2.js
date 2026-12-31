@@ -355,16 +355,17 @@ function drawCar(){ctx.fillStyle="#172a26";ctx.fillRect(0,0,720,480);ctx.fillSty
 function drawBrick(){ctx.fillStyle="#111b30";ctx.fillRect(0,0,720,480);for(const b of state.blocks)if(b.live)round(b.x,b.y,76,20,5,["#8f7aef","#599dcc","#4fba98","#e9b85f","#dd8c79","#c470b3"][Math.floor((b.y-40)/25)]);round(state.x-58,432,116,12,6,accentColor());ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(state.bx,state.by,8,0,Math.PI*2);ctx.fill();ctx.fillStyle="#c4cee1";ctx.font="16px system-ui";ctx.fillText("Lives: "+state.lives,18,467);}
 // Full-width playfield: keep logical simulation coordinates and pointer mapping
 // consistent while the displayed canvas fills both viewport axes.
+function boardWindow(){const area=$("play-area");return state?.w?{x:0,w:state.w}:N.boardView(current,area.clientWidth,area.clientHeight);}
 function fitBoard(){
  const area=$("play-area");if($("arena").hidden||!area.clientWidth||!area.clientHeight)return;
  const w=Math.max(1,area.clientWidth-4),h=Math.max(1,area.clientHeight-4);
- const ratio=(state?.w||720)/480,width=Math.max(1,Math.min(w,h*ratio)),height=Math.max(1,width/ratio),dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(5000000/(width*height)));
+ const ratio=boardWindow().w/480,width=Math.max(1,Math.min(w,h*ratio)),height=Math.max(1,width/ratio),dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1),Math.sqrt(5000000/(width*height)));
  canvas.style.width=width+"px";canvas.style.height=height+"px";
  const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
  if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
 }
 function draw(){syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();if(!ctx||!state)return;
- ctx.setTransform(canvas.width/(state.w||720),0,0,canvas.height/480,0,0);
+ const view=boardWindow(),scale=canvas.width/view.w;ctx.setTransform(scale,0,0,canvas.height/480,-view.x*scale,0);
  ctx.save();try{S.draw(current,selectedSkin(current),ctx,state);}finally{ctx.restore();}
 }
 function resizeBoard(){if(!$("arena").hidden){clearFruitBlade();fitBoard();if(phase!=="running")draw();}}
@@ -377,7 +378,7 @@ window.addEventListener("keydown",e=>{if($("install-dialog").open||$("zone-menu"
 window.addEventListener("keyup",e=>{const key=e.key.length===1?e.key.toLowerCase():e.key,d=keymap[key];if(d)delete keys[d];});
 all("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(_){}move(d);});for(const ev of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(ev,()=>{delete keys[d];});b.addEventListener("click",e=>{if(e.detail===0&&phase==="running"){move(d);if(["hockey","brick","galaxy","snow"].includes(current))window.setTimeout(()=>{delete keys[d];},150);}});});
 // Mouse, touch and pen controls for all canvas games.
-function boardPoint(e){const r=canvas.getBoundingClientRect();const w=state?.w||720;return {x:Math.max(0,Math.min(w,(e.clientX-r.left)*w/Math.max(1,r.width))),y:Math.max(0,Math.min(480,(e.clientY-r.top)*480/Math.max(1,r.height)))};}
+function boardPoint(e){const r=canvas.getBoundingClientRect();const v=boardWindow();return {x:Math.max(v.x,Math.min(v.x+v.w,v.x+(e.clientX-r.left)*v.w/Math.max(1,r.width))),y:Math.max(0,Math.min(480,(e.clientY-r.top)*480/Math.max(1,r.height)))};}
 function fruitPointer(p,cut=false){
  if(current!=="fruit"||phase!=="running"||state.over||$("game-menu").open||$("game-help-dialog").open)return;
  const from=cut?{x:p.x-3,y:p.y}:drag;
@@ -545,7 +546,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v37")){const cache=await caches.open("abe-game-zone-v37");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v38")){const cache=await caches.open("abe-game-zone-v38");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";window.dispatchEvent(new CustomEvent("abe-game-offline-ready",{detail:{ready:true}}));
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);window.dispatchEvent(new CustomEvent("abe-game-offline-ready",{detail:{ready:false}}));}finally{preparing=false;$("prepare").disabled=false;}

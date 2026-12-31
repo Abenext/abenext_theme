@@ -1076,3 +1076,6 @@ html[data-appearance][data-theme] .top.zone-compact-header .zone-menu :is(button
 @media(max-height:480px) and (orientation:landscape){
  .top.zone-compact-header .zone-menu .game-menu-panel{max-height:calc(100dvh - 100px)}
 }
+/* A drag on the board must not mark the overlay's text; the featured card stays inside a phone's screen. */
+.arena .cover{user-select:none;-webkit-user-select:none}
+.featured-showcase{min-width:0;max-width:100%;box-sizing:border-box}

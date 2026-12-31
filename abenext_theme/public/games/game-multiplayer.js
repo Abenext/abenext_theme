@@ -107,10 +107,15 @@ function controls(){
  }
 }
 
+const boardWindow=()=>N.boardView(current?.game,window.innerWidth,window.innerHeight);
+const boardX=(e,r)=>{const v=boardWindow();return v.x+(e.clientX-r.left)*v.w/r.width;};
+window.addEventListener("resize",()=>paintBoard(),{passive:true});
 function paintBoard(){
  if(!current||!lobbyVisible())return;
  ctx.save();try{
-  ctx.setTransform(canvas.width/720,0,0,canvas.height/480,0,0);
+  const view=boardWindow(),wide=Math.round(view.w*2);
+  if(canvas.width!==wide){canvas.width=wide;canvas.style.aspectRatio=view.w+"/480";}
+  ctx.setTransform(canvas.width/view.w,0,0,canvas.height/480,-view.x*canvas.width/view.w,0);
   const skin=S.normal(current.game,$("room-style").value);
   if(actionGame()){
    const age=performance.now()-snapshotAt;
@@ -266,18 +271,18 @@ $("room-leave").addEventListener("click",async()=>{
 function inputAt(e){
  if(e.isPrimary===false||!actionActive()||!lobbyVisible()||busy||!navigator.onLine)return false;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;
- liveInput=L.command(current.game,current.seat,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);
+ liveInput=L.command(current.game,current.seat,boardX(e,r),(e.clientY-r.top)*480/r.height);
  for(const el of document.querySelectorAll("[data-room-lane]"))el.setAttribute("aria-pressed",String(liveInput?.lane===Number(el.dataset.roomLane)));
  return true;
 }
-function aimPoolRoom(e){if(current?.game!=="pool"||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return false;const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;const a=P.aimAngle(current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);if(a===null)return false;poolAngle=a;paintBoard();return true;}
+function aimPoolRoom(e){if(current?.game!=="pool"||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return false;const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;const a=P.aimAngle(current.board,boardX(e,r),(e.clientY-r.top)*480/r.height);if(a===null)return false;poolAngle=a;paintBoard();return true;}
 $("room-pool-power").addEventListener("input",()=>{if(current?.game==="pool"&&turn()){poolPower=Number($("room-pool-power").value);syncPoolRoom();paintBoard();}});
 $("room-pool-shoot").addEventListener("click",()=>{if(current?.game==="pool"&&!$("room-help-dialog").open)play({type:"shot",angle:poolAngle,power:poolPower});});
 $("room-pool-cue").addEventListener("change",()=>{if(current?.game==="pool"&&!poolAnim&&!busy){P.saveCue(R.owner(),$("room-pool-cue").value);syncPoolRoom();paintBoard();}});
 canvas.addEventListener("pointermove",e=>{
  if(current?.game==="pool"){if(e.pointerType==="mouse"||poolDrag===e.pointerId)aimPoolRoom(e);return;}
  if(current?.game==="ludo"){
-  const r=canvas.getBoundingClientRect();const a=turn()&&!busy&&navigator.onLine&&lobbyVisible()&&r.width&&r.height&&!$("room-help-dialog").open?N.hit("ludo",current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height):null;
+  const r=canvas.getBoundingClientRect();const a=turn()&&!busy&&navigator.onLine&&lobbyVisible()&&r.width&&r.height&&!$("room-help-dialog").open?N.hit("ludo",current.board,boardX(e,r),(e.clientY-r.top)*480/r.height):null;
   canvas.style.cursor=a?"pointer":"default";return;
  }
  if(inputAt(e))e.preventDefault();
@@ -285,7 +290,7 @@ canvas.addEventListener("pointermove",e=>{
 canvas.addEventListener("click",e=>{
  if(current?.game!=="ludo"||e.button!==0||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
- const a=N.hit("ludo",current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);
+ const a=N.hit("ludo",current.board,boardX(e,r),(e.clientY-r.top)*480/r.height);
  if(a){e.preventDefault();play(a);}
 });
 for(const button of document.querySelectorAll("[data-room-lane]"))button.addEventListener("click",()=>{if(actionActive()&&current.game==="car"){liveInput={lane:Number(button.dataset.roomLane)};controls();canvas.focus({preventScroll:true});}});
@@ -302,7 +307,7 @@ canvas.addEventListener("pointerdown",e=>{
  if(inputAt(e)){canvas.focus({preventScroll:true});try{canvas.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();return;}
  if(!turn()||busy||!navigator.onLine)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
- const x=(e.clientX-r.left)*720/r.width,y=(e.clientY-r.top)*480/r.height;
+ const x=boardX(e,r),y=(e.clientY-r.top)*480/r.height;
  if(current.game==="chess"){
   const a=N.onlineChessClick(current.board,current.seat,selected,x,y,$("room-promotion").value);selected=a.selected;paintBoard();e.preventDefault();if(a.action)play(a.action);return;
  }
