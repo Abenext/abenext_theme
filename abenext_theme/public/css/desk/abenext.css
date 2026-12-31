@@ -6102,3 +6102,46 @@ html[data-theme="abenext"][data-theme] body .desk-sidebar .standard-sidebar-item
 html[data-theme="abenext"] [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .shortcut-widget-box .widget-head > .widget-label {
     padding-inline-start: 5px;
 }
+/* ---- Attachments in the form's side panel: a red cross, names light up under the pointer ---- */
+html[data-theme="abenext"] .form-sidebar .attachment-row .data-pill {
+    align-items: center;
+    min-height: 30px;
+    border-radius: 8px;
+}
+html[data-theme="abenext"] .form-sidebar .attachment-row a.ellipsis {
+    color: #3b4658;
+    transition: color .12s;
+}
+html[data-theme="abenext"] .form-sidebar .attachment-row a.ellipsis:is(:hover,:focus-visible),
+html[data-theme="abenext"] .form-sidebar .attachment-row a.ellipsis:is(:hover,:focus-visible) span {
+    color: var(--ab-workspace-accent) !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+html[data-theme="abenext"] .form-sidebar .attachment-row .remove-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-inline-start: 4px;
+    border-radius: 6px;
+}
+/* Frappe's cross has its black written into the drawing, so ours is drawn over it. */
+html[data-theme="abenext"] .form-sidebar .attachment-row .remove-btn svg {
+    display: none;
+}
+html[data-theme="abenext"] .form-sidebar .attachment-row .remove-btn::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(45deg,transparent calc(50% - 1.5px),#e02424 calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.5px)),linear-gradient(-45deg,transparent calc(50% - 1.5px),#e02424 calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.5px));
+}
+html[data-theme="abenext"] .form-sidebar .attachment-row .remove-btn:hover {
+    background-color: #e02424;
+}
+html[data-theme="abenext"] .form-sidebar .attachment-row .remove-btn:hover::before {
+    filter: brightness(0) invert(1);
+}

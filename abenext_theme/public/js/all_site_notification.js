@@ -43,7 +43,9 @@ header.navbar .abe-notice:hover{box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .abe-view :is(button):focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
 @keyframes abe-notice-travel{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--abe-notice-move,0px))}}
 @keyframes abe-notice-hold{from,to{transform:none}}
-.abe-notice-small :is(.abe-notice-window,.abe-notice-count){visibility:hidden;flex:0 0 0;width:0}
+@media(min-width:992px){header.navbar .abe-notice-tight .abe-notice+.navbar-collapse .search-bar{width:190px}}
+header.navbar .abe-notice.abe-notice-small{flex:0 0 40px;min-width:40px;padding:0 4px}
+.abe-notice-small :is(.abe-notice-window,.abe-notice-count){display:none}
 @media(max-width:991px){header.navbar .abe-notice{flex:0 0 auto;margin:0 4px;padding:0 4px}.abe-notice-window,.abe-notice-count{display:none}}
 @media(prefers-reduced-motion:reduce){.abe-spark{animation:none}.abe-notice-text{animation:none!important;width:auto;overflow:hidden;text-overflow:ellipsis}}`;
 let notices=[],index=0,button,text,count,box,view,shown=0,last=0,busy=false;
@@ -90,6 +92,10 @@ function show() {
     button.title=n.notification;
     button.setAttribute("aria-label",__("Notice")+": "+n.notification);
     // Too little room beside a long title: only the icon, which still opens the list.
+    // First the search box gives way, then the words.
+    const row=button.parentElement;
+    button.classList.remove("abe-notice-small");row.classList.remove("abe-notice-tight");
+    if(button.clientWidth<260)row.classList.add("abe-notice-tight");
     button.classList.toggle("abe-notice-small",button.clientWidth<150);
     paint(button);
     const move=Math.max(0,text.offsetWidth-box.clientWidth);

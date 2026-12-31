@@ -12,15 +12,16 @@ class TestAllSiteNotificationExpiry(TestCase):
         db = patch.object(notices.frappe, "db", new=MagicMock()).start()
         self.addCleanup(patch.stopall)
         db.has_column.return_value = False
-        get_all.return_value = [{"notification": "Test", "date": "2026-12-25"}]
-        self.assertEqual(notices._local_feed(), [{"notification": "Test", "date": "2026-12-25"}])
-        args = get_all.call_args.kwargs
+        get_all.side_effect = [[{"name": "N1", "notification": "Test", "date": "2026-12-25"}], [{"attached_to_name": "N1", "file_url": "/files/a.pdf"}, {"attached_to_name": "N1", "file_url": "/files/b.png"}]]
+        self.assertEqual(notices._local_feed(), [{"notification": "Test", "date": "2026-12-25", "image": "https://abenext.com/files/b.png"}])
+        self.assertEqual(get_all.call_args.kwargs["filters"]["is_private"], 0)
+        args = get_all.call_args_list[0].kwargs
         self.assertEqual(args["filters"], {"status": "Active", "date": ["<=", "2026-12-26"]})
         self.assertEqual(args["or_filters"], [
             ["end_date", "is", "not set"],
             ["end_date", ">=", "2026-12-26"],
         ])
-        self.assertEqual(args["fields"], ["notification", "date"])
+        self.assertEqual(args["fields"], ["name", "notification", "date"])
         self.assertEqual(args["limit_page_length"], notices.MAX_NOTICES)
 
     def test_only_a_public_picture_of_the_publisher_passes(self):

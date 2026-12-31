@@ -68,8 +68,8 @@ def _clean_rows(rows):
 
 def _local_feed():
     day = today()
-    # The picture field arrives with the DocType; until then the words are enough.
-    fields = ["notification", "date"] + (["image"] if frappe.db.has_column(DOCTYPE, "image") else [])
+    # The Image field arrives with the DocType; before that an attached picture is used.
+    fields = ["name", "notification", "date"] + (["image"] if frappe.db.has_column(DOCTYPE, "image") else [])
     rows = frappe.get_all(
         DOCTYPE,
         filters={"status": "Active", "date": ["<=", day]},
@@ -78,7 +78,19 @@ def _local_feed():
         order_by="date desc, modified desc, name desc",
         limit_page_length=MAX_NOTICES,
     )
+    missing = [row["name"] for row in rows if not row.get("image")]
+    if missing:
+        attached = _attached_pictures(missing)
+        for row in rows:
+            row["image"] = row.get("image") or attached.get(row["name"])
     return _clean_rows(rows)
+
+
+def _attached_pictures(names):
+    """The newest public picture in each notice's Attachments. Private files are never used."""
+    files = frappe.get_all("File", filters={"attached_to_doctype": DOCTYPE, "attached_to_name": ["in", names], "is_private": 0},
+                           fields=["attached_to_name", "file_url"], order_by="creation asc", limit_page_length=0)
+    return {f["attached_to_name"]: f["file_url"] for f in files if IMAGE.fullmatch(f["file_url"] or "")}
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])

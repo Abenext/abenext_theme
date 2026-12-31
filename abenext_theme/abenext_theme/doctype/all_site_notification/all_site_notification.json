@@ -24,7 +24,7 @@
       "fieldname": "image",
       "label": "Image",
       "fieldtype": "Attach Image",
-      "description": "Optional. Opens when a user clicks the notice. Upload it as a public file (not private): PNG, JPG, WEBP or GIF. Without an image, a card is made from the text."
+      "description": "Optional. Opens when a user clicks the notice, on every connected site, so it becomes a public file. PNG, JPG, WEBP or GIF. Without an image, a card is made from the text."
     },
     {
       "fieldname": "date",
@@ -70,5 +70,6 @@
   "sort_order": "DESC",
   "actions": [],
   "links": [],
-  "states": []
+  "states": [],
+  "make_attachments_public": 1
 }
