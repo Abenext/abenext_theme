@@ -27,7 +27,8 @@ assets are unaffected.
   explicitly. These scripts still have legacy observers and may cost speed.
 - Frappe Light/Dark/Automatic: no Abenext Desk CSS. Native theme choices and
   saved user preferences unchanged.
-- Theme Studio: see below. All Site Notifications remains paused. Game Zone
+- Theme Studio: see below. All Site Notification is back since 0.1.2 as
+  one light navbar item (`all_site_notification.js`), in every theme. Game Zone
   stays on-demand. Native grid and form logic untouched.
 
 Site-level defaults use `bench --site YOUR_SITE set-config abenext_desk_engine fast`
@@ -79,8 +80,8 @@ also fetches a report's definition while the pointer rests on a link to it.
 ## Repository cleanup
 
 The eight files in `public/css/desk/` are the only maintained full Desk
-stylesheets. The single Lite fallback, current login assets, the paused All Site
-Notification assets and Classic Test scripts remain.
+stylesheets. The single Lite fallback, current login assets, the All Site
+Notification script and Classic Test scripts remain.
 Obsolete generated CSS overlays, old JavaScript versions and the unused
 standalone legacy login/theme examples have been removed. No business DocTypes, user theme preferences or offline game cache are removed.
 Rebuild and clear the Desk cache after pulling the cleanup commit.

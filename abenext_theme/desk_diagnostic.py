@@ -3,7 +3,7 @@ from urllib.parse import urlsplit
 
 import frappe
 
-from abenext_theme.desk_engines import _versioned
+from abenext_theme.desk_engines import NOTICE, _versioned
 
 
 def _is_theme_asset(value):
@@ -76,5 +76,5 @@ def apply_native_desk_assets(context):
         "include_js": [
             _versioned(path) for path in scripts
             if not _is_theme_asset(path) or urlsplit(path).path == SWITCHER_PATH
-        ],
+        ] + [_versioned(NOTICE)],
     }

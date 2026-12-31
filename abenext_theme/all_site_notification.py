@@ -16,6 +16,7 @@ CENTRAL_URL = "https://abenext.com/api/method/abenext_theme.all_site_notificatio
 PUBLISHER_CONFIG = "abenext_notification_publisher"
 CACHE_KEY = "abenext:all-site-notification:v1"
 MAX_NOTICES = 10
+CACHE_SECONDS = 300  # one request to the publisher per site in five minutes
 MAX_TEXT = 500
 MAX_BYTES = 65536
 
@@ -120,7 +121,7 @@ def _remote_feed():
                 result = _download()
             except (requests.RequestException, ValueError, TypeError, AttributeError):
                 result = _unavailable()
-            cache.set_value(CACHE_KEY, result, expires_in_sec=30 if result["available"] and result["notices"] else 60)
+            cache.set_value(CACHE_KEY, result, expires_in_sec=CACHE_SECONDS)
             return result
     except Exception:
         # Notification availability must never interfere with normal Desk use.

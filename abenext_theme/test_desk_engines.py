@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 from abenext_theme.desk_engines import (
     CLASSIC_JS, THEME_CSS, FAST_SWITCHER, FAST_GAME,
-    DESIGN_EVENTS, STUDIO, LITE_CSS, _selected_context, _versioned, switch_assets,
+    DESIGN_EVENTS, STUDIO, NOTICE, LITE_CSS, _selected_context, _versioned, switch_assets,
 )
 from abenext_theme.desk_diagnostic import _comparison_context
 
@@ -33,7 +33,7 @@ class TestDeskEngines(unittest.TestCase):
             self.context["desk_theme"] = theme
             result = self.select()
             self.assertEqual(result["include_css"], self.context["include_css"] + [stylesheet])
-            self.assertEqual(result["include_js"], self.context["include_js"] + [DESIGN_EVENTS, STUDIO])
+            self.assertEqual(result["include_js"], self.context["include_js"] + [DESIGN_EVENTS, STUDIO, NOTICE])
 
     def test_old_stack_is_never_loaded(self):
         original = self.context["include_css"][:]
@@ -47,16 +47,16 @@ class TestDeskEngines(unittest.TestCase):
         self.assertEqual(self.select("classic")["include_css"], original + [THEME_CSS["abenext"]])
 
     def test_classic_runtime_only_on_test(self):
-        self.assertEqual(self.select("classic")["include_js"], self.context["include_js"] + [DESIGN_EVENTS, STUDIO])
+        self.assertEqual(self.select("classic")["include_js"], self.context["include_js"] + [DESIGN_EVENTS, STUDIO, NOTICE])
         self.context["desk_theme"] = "test"
         result = self.select("classic")
         self.assertEqual(result["include_css"], self.context["include_css"] + [THEME_CSS["test"]])
-        self.assertEqual(result["include_js"], self.context["include_js"] + [DESIGN_EVENTS, STUDIO] + CLASSIC_JS)
+        self.assertEqual(result["include_js"], self.context["include_js"] + [DESIGN_EVENTS, STUDIO] + CLASSIC_JS + [NOTICE])
 
     def test_lite_override(self):
         result = self.select("classic", abenext_engine="lite")
         self.assertEqual(result["include_css"], self.context["include_css"] + [LITE_CSS])
-        self.assertEqual(result["include_js"], self.context["include_js"])
+        self.assertEqual(result["include_js"], self.context["include_js"] + [NOTICE])
 
     def test_request_local_and_no_duplicates(self):
         result = self.select()

@@ -89,9 +89,9 @@ frappe.ui.ThemeSwitcher = class AbenextThemeSwitcher extends frappe.ui.ThemeSwit
     render() {
         super.render();
         if(this.abeStudioButton)return;
-        this.abeStudioButton=$(`<button type="button" class="btn btn-default btn-sm">${__("Change colours and sizes")}</button>`)
+        this.abeStudioButton=$(`<button type="button" class="btn btn-primary btn-sm">${__("Change colours and sizes")}</button>`)
             .on("click",()=>{this.hide();window.abeStudio?.open();});
-        $('<div class="text-center" style="margin-top:18px"></div>').append(this.abeStudioButton).appendTo(this.dialog.$body);
+        $('<div class="text-right" style="margin-bottom:14px"></div>').append(this.abeStudioButton).prependTo(this.dialog.$body);
         this.select_current();
     }
     select_current() {
