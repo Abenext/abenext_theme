@@ -5,7 +5,9 @@ channel for confidential or individual notices. No ERP cookies, tokens, user
 IDs, or transaction data are forwarded to the central site.
 """
 import json
+import re
 from datetime import date
+from urllib.parse import quote
 
 import frappe
 import requests
@@ -19,6 +21,8 @@ MAX_NOTICES = 10
 CACHE_SECONDS = 300  # one request to the publisher per site in five minutes
 MAX_TEXT = 500
 MAX_BYTES = 65536
+IMAGE_HOST = "https://abenext.com"
+IMAGE = re.compile(r"/files/[^\"'<>\\?#\r\n]{1,180}\.(?:png|jpe?g|webp|gif)", re.I)
 
 
 def is_publisher():
@@ -51,17 +55,26 @@ def _clean_rows(rows):
         day = str(day)
         if len(day) != 10 or date.fromisoformat(day).isoformat() != day:
             raise ValueError("Invalid notification date")
-        clean.append({"notification": notification.strip(), "date": day})
+        item = {"notification": notification.strip(), "date": day}
+        # Only a public file of the publisher; anything else is left out, the words stay.
+        image = row.get("image")
+        if isinstance(image, str):
+            path = image[len(IMAGE_HOST):] if image.startswith(IMAGE_HOST + "/") else image
+            if IMAGE.fullmatch(path) and ".." not in path:
+                item["image"] = IMAGE_HOST + quote(path, safe="/%")
+        clean.append(item)
     return clean
 
 
 def _local_feed():
     day = today()
+    # The picture field arrives with the DocType; until then the words are enough.
+    fields = ["notification", "date"] + (["image"] if frappe.db.has_column(DOCTYPE, "image") else [])
     rows = frappe.get_all(
         DOCTYPE,
         filters={"status": "Active", "date": ["<=", day]},
         or_filters=[["end_date", "is", "not set"], ["end_date", ">=", day]],
-        fields=["notification", "date"],
+        fields=fields,
         order_by="date desc, modified desc, name desc",
         limit_page_length=MAX_NOTICES,
     )
