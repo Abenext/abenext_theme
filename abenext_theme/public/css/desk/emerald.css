@@ -6069,7 +6069,10 @@ html[data-theme="emerald"] [data-page-route="Workspaces"] .layout-main-section:n
     justify-content: center;
 }
 html[data-theme="emerald"] [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .widget.shortcut-widget-box:not(.edit-mode)::after {
-    inset-block-start: calc(50% - 8px) !important;
+    inset-block-start: calc(50% - 10px) !important;
+    inset-inline-start: 9px !important;
+    width: 20px !important;
+    height: 20px !important;
 }
 html[data-theme="emerald"] .tree :is(.tree-node,.tree-children) {
     clear: both;
@@ -6095,4 +6098,7 @@ html[data-theme="emerald"] .tree .tree-hover {
 /* Frappe's "Inter" has no 650 file; InterVariable (also Frappe's) has every weight. */
 html[data-theme="emerald"][data-theme] body .desk-sidebar .standard-sidebar-item .item-anchor .sidebar-item-label {
     font-family: InterVariable, Inter, sans-serif !important;
+}
+html[data-theme="emerald"] [data-page-route="Workspaces"] .layout-main-section:not(.edit-mode) .shortcut-widget-box .widget-head > .widget-label {
+    padding-inline-start: 5px;
 }
