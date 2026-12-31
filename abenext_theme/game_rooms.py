@@ -15,7 +15,7 @@ from abenext_theme import game_room_rules as rules
 from abenext_theme import game_live as live
 
 DT = "Abenext Game Room"
-ONLINE_GAMES = ("tic", "ludo", "chess", "pool") + live.GAMES
+ONLINE_GAMES = ("tic", "ludo", "chess", "pool") + live.GAMES + rules.more.GAMES
 FIELDS = ("name", "game", "player_one", "player_two", "status", "board_json", "revision", "expires_at", "creation")
 
 
@@ -57,7 +57,7 @@ def _view(room, user):
     other = room.player_two if seat == 1 else room.player_one
     return {"code": room.name, "game": room.game, "seat": seat,
             "status": status, "revision": int(room.revision or 0),
-            "board": json.loads(room.board_json),
+            "board": rules.more.public(room.game, json.loads(room.board_json), seat),
             "opponent": _display_name(other), "you": _display_name(user),
             "profile": profile_key(user), "server_time": time.time()}
 
@@ -87,6 +87,8 @@ def _record(room, board):
             score = 500 if outcome == "won" else 50 if outcome == "draw" else 0
         if room.game == "pool":
             score = rules.pool.points(board, seat)
+        if room.game in rules.more.GAMES:
+            score = rules.more.points(room.game, board, seat)
         if room.game == "ludo":
             score = sum(max(0, p+1) for p in board["tokens"][seat-1]) + (100 if outcome == "won" else 0)
         key = hashlib.sha256(("room:" + room.name + ":" + str(seat)).encode()).hexdigest()
@@ -98,6 +100,16 @@ def _record(room, board):
         doc.creation = doc.modified = stamp
         doc.docstatus = 0
         doc.db_insert(ignore_if_duplicate=True)
+
+
+def _insert(doc, user):
+    """Save without the Select check: a server updated without bench migrate still
+    has the old list of games in its DocType. Callers have checked every value.
+    """
+    doc.owner = doc.modified_by = user
+    doc.creation = doc.modified = now_datetime()
+    doc.docstatus = 0
+    doc.db_insert()
 
 
 def _room_gate():
@@ -139,7 +151,7 @@ def _create_room(game, user, opponent=None):
                           "player_two": opponent, "status": "Playing" if opponent else "Waiting",
                           "board_json": json.dumps(board), "revision": 1 if opponent else 0,
                           "expires_at": now+timedelta(hours=12)})
-    doc.insert(ignore_permissions=True, set_name=code)
+    _insert(doc, user)
     return _room(code)
 
 
@@ -208,7 +220,7 @@ def leave(code):
         board["winner"] = 3-seat
         if room.game in live.GAMES:
             live.finish(board, 3-seat, "resignation")
-        if room.game in ("chess", "pool"):
+        if room.game in ("chess", "pool") + rules.more.GAMES:
             board["reason"] = "resignation"
         if room.game == "ludo":
             board["phase"] = "over"

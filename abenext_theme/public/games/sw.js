@@ -1,8 +1,8 @@
 /* Scope and cache allowlist: game assets only, never ERP pages or API data. */
 "use strict";
-const CACHE="abe-game-zone-v39";
+const CACHE="abe-game-zone-v40";
 const PREFIX="abe-game-zone-";
-const FILES=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-adventure.js","game-new.js","game-pool.js","game-styles.js","game-records.js","game-audio.js","game-help.js","game-zone-v2.js","game-live.js","game-multiplayer.js","game-social.js","game-experience.js","game-install.js","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
+const FILES=["index.html","play.html","game-zone-v2.css","game-engine.js","game-extra.js","game-graphic.js","game-arcade-v9.js","chess-lib.js","game-adventure.js","game-new.js","game-more.js","game-pool.js","game-styles.js","game-records.js","game-audio.js","game-help.js","game-zone-v2.js","game-live.js","game-multiplayer.js","game-social.js","game-experience.js","game-install.js","manifest.json","icon-192.png","icon-512.png","icon-180.png"];
 const urls=FILES.map(name=>new URL(name,self.registration.scope).href);
 const types=FILES.map(f=>f.endsWith(".html")?"text/html":f.endsWith(".css")?"text/css":f.endsWith(".json")?"json":f.endsWith(".png")?"image/png":"javascript");
 self.addEventListener("install",event=>event.waitUntil((async()=>{

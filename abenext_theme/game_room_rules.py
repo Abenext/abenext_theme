@@ -1,4 +1,7 @@
 """Server-authoritative board rules. Pure functions, independent of ERP data."""
+import secrets
+
+from abenext_theme import game_more_rules as more
 from abenext_theme import game_pool_rules as pool
 
 SAFE = {0, 8, 13, 21, 26, 34, 39, 47}
@@ -60,6 +63,8 @@ def _chess_apply(b, seat, action):
 
 
 def initial(game):
+    if game in more.GAMES:
+        return more.initial(game, secrets.randbelow)
     if game == "pool":
         return pool.initial()
     if game == "chess":
@@ -101,6 +106,8 @@ def apply(game, b, seat, action, roll):
         raise ValueError("Not your turn")
     if not isinstance(action, dict):
         raise ValueError("Invalid action")
+    if game in more.GAMES:
+        return more.apply(game, b, seat, action, secrets.randbelow)
     if game == "pool":
         return pool.apply(b, seat, action)
     if game == "chess":

@@ -450,7 +450,7 @@ function chessTurnView(side,seat,phase,last="",check=false,result=""){
 }
 // On a tall, narrow screen show the board itself and leave out the side panels:
 // the page repeats their text above the board. Ludo keeps the side with the dice.
-const boardViews={chess:{x:129,w:462},ludo:{x:138,w:582},tic:{x:180,w:360}},fullView={x:0,w:W};
+const boardViews={...root.AbeMore.views,chess:{x:129,w:462},ludo:{x:138,w:582},tic:{x:180,w:360}},fullView={x:0,w:W};
 function boardView(id,width,height){return width>0&&height>0&&width<700&&width<height*1.1&&Object.hasOwn(boardViews,id)?boardViews[id]:fullView;}
 root.AbeNewGames=Object.freeze({boardView,chessTurnView,catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets,ludoHomeOpen,ludoHomeStatus,ludoDestination});
 })(typeof window!=="undefined"?window:globalThis);

@@ -1079,3 +1079,13 @@ html[data-appearance][data-theme] .top.zone-compact-header .zone-menu :is(button
 /* A drag on the board must not mark the overlay's text; the featured card stays inside a phone's screen. */
 .arena .cover{user-select:none;-webkit-user-select:none}
 .featured-showcase{min-width:0;max-width:100%;box-sizing:border-box}
+/* Carrom, Cricket, Connect 4, Pakki Paanch: one bar above the board, like Pool */
+#arena[data-more]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);gap:6px}
+#arena[data-more] .arena-toolbar{grid-row:1;grid-column:1/-1}
+#arena[data-more] .controls{grid-row:2;grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0;margin:0}
+#arena[data-more] .play-area{grid-row:3;grid-column:1/-1;min-height:0;overflow:hidden;background:#111c28}
+#arena[data-more] #game-status{display:none}
+#arena[data-more] .controls>.actions{flex:0 0 auto}
+#more-panel{flex:1 1 420px;min-width:0}
+#room-more-panel{width:min(100%,900px);max-width:900px;margin:8px auto}
+#room-match:fullscreen:is([data-game="carrom"],[data-game="cricket"],[data-game="four"],[data-game="paanch"]) #room-board{width:min(100%,calc(max(180px,100dvh - 230px)*1.5))}
