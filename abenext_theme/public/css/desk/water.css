@@ -2410,6 +2410,7 @@ html[data-theme="water"] .navbar:not(:where(.grid-field,.grid-field *,[data-fiel
     background-repeat: repeat-x, repeat-x !important;
     background-position: 0px 50%, 0px 50%;
     /* 20 steps a second: about half the processor time of full-rate motion */
+    --abe-nav-time: 18s;
     animation: ab-identity-water 18s steps(360) infinite !important;
 }
 

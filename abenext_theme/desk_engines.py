@@ -11,6 +11,7 @@ import frappe
 FAST_SWITCHER = "/assets/abenext_theme/js/abenext_theme_switcher_v7.js"
 FAST_GAME = "/assets/abenext_theme/js/game_launcher_v7.js"
 DESIGN_EVENTS = "/assets/abenext_theme/js/desk_design_events.js"
+STUDIO = "/assets/abenext_theme/js/theme_studio.js"
 LITE_CSS = "/assets/abenext_theme/css/themes/fast-desk-v1.css"
 
 # Explicit Classic mode restores Test-only interactive preferences and sidebar
@@ -62,7 +63,7 @@ def _selected_context(context, request, user, configured_engine):
 
     # One Abenext stylesheet per Desk. Remove stale paths from older
     # checkouts as well, while leaving Frappe and other apps untouched.
-    managed_js = set(CLASSIC_JS) | {DESIGN_EVENTS}
+    managed_js = set(CLASSIC_JS) | {DESIGN_EVENTS, STUDIO}
     base_styles = [
         v for v in styles
         if not _path(v).startswith("/assets/abenext_theme/css/")
@@ -70,7 +71,7 @@ def _selected_context(context, request, user, configured_engine):
     base_scripts = [v for v in scripts if _path(v) not in managed_js]
     selected_css = LITE_CSS if mode == "lite" else THEME_CSS[theme]
     if mode != "lite":
-        base_scripts.append(DESIGN_EVENTS)
+        base_scripts.extend([DESIGN_EVENTS, STUDIO])
         if mode == "classic" and theme == "test":
             base_scripts.extend(CLASSIC_JS)
     return {
@@ -114,5 +115,5 @@ def switch_assets():
         return {}
     return {
         "css": {theme: _versioned(url) for theme, url in THEME_CSS.items()},
-        "js": [_versioned(DESIGN_EVENTS), _versioned(FAST_GAME)],
+        "js": [_versioned(DESIGN_EVENTS), _versioned(STUDIO), _versioned(FAST_GAME)],
     }

@@ -2412,6 +2412,7 @@ html[data-theme="royal"] .navbar:not(:where(.grid-field,.grid-field *,[data-fiel
     background-repeat: no-repeat, repeat-x !important;
     background-position: 100% 50%, 0px 50%;
     /* 20 steps a second: about half the processor time of full-rate motion */
+    --abe-nav-time: 17s;
     animation: ab-identity-royal 17s steps(340) infinite alternate !important;
 }
 

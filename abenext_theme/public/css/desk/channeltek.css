@@ -2442,6 +2442,7 @@ html[data-theme="channeltek"] .navbar:not(:where(.grid-field,.grid-field *,[data
     background-repeat:repeat-x!important;
     background-position:0px 50%;
     /* 20 steps a second: about half the processor time of full-rate motion */
+    --abe-nav-time: 16s;
     animation:ab-identity-channeltek 16s steps(320) infinite!important;
 }
 

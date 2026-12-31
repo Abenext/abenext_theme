@@ -2422,6 +2422,7 @@ html[data-theme="titanium"] .navbar:not(:where(.grid-field,.grid-field *,[data-f
     background-repeat: no-repeat, repeat-x !important;
     background-position: 100% 50%, 0px 50%;
     /* 20 steps a second: about half the processor time of full-rate motion */
+    --abe-nav-time: 14s;
     animation: ab-identity-titanium 14s steps(280) infinite alternate !important;
 }
 

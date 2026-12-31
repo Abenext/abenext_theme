@@ -27,7 +27,7 @@ assets are unaffected.
   explicitly. These scripts still have legacy observers and may cost speed.
 - Frappe Light/Dark/Automatic: no Abenext Desk CSS. Native theme choices and
   saved user preferences unchanged.
-- Theme Studio is removed. All Site Notifications remains paused. Game Zone
+- Theme Studio: see below. All Site Notifications remains paused. Game Zone
   stays on-demand. Native grid and form logic untouched.
 
 Site-level defaults use `bench --site YOUR_SITE set-config abenext_desk_engine fast`
@@ -39,6 +39,23 @@ The full files are significantly larger than the Lite fallback. Consolidation
 reduces asset requests, not necessarily CSS rendering cost. Visual comparison
 and performance profiling on a real Frappe Desk are required before broad
 production deployment.
+
+## Theme Studio (0.1.0)
+
+A new, small Theme Studio replaces the one removed on 28 December 2026. Users
+open it from the user menu or from the Switch Theme dialog. It opens beside the
+real page, which is the preview.
+
+- Settings belong to one user and one theme, and follow the user to any
+  computer. They are stored in Frappe's user defaults (`abenext_theme_studio`).
+  There is no DocType and no migration.
+- `theme_studio.py` checks every value. `theme_studio.js` writes one `<style>`
+  from the saved settings, without observers or timers.
+  `theme_studio_editor.js`, the panel, loads only when it is opened.
+- `hooks.py` gained `extend_bootinfo`, and Frappe caches hooks: clear the site
+  cache once after this update.
+- A new colour in a theme file should use the theme's variables, or Theme Studio
+  cannot change it.
 
 ## Selectors that slow down the Desk
 
@@ -67,7 +84,7 @@ Obsolete generated CSS overlays, old JavaScript versions and the unused
 standalone legacy login/theme examples have been removed. No business DocTypes, user theme preferences or offline game cache are removed.
 Rebuild and clear the Desk cache after pulling the cleanup commit.
 
-## Retiring Theme Studio on existing sites
+## Retiring the first Theme Studio on existing sites
 
 The Theme Studio source page, runtime and dedicated CSS have been removed.
 Studio-only selector branches have been removed from the eight consolidated

@@ -35,14 +35,15 @@ function preload(theme) {
     document.head.append(link);
 }
 async function applyInPlace(theme) {
+    window.abeStudio?.hide?.();
     const old=[...document.querySelectorAll(`link[rel="stylesheet"][href*="${cssPath}"]`)];
     if(!isNative(theme))await loadCss(assets.css[theme]);
     root.setAttribute("data-theme-mode",theme);
     frappe.ui.set_theme?.();
     old.forEach(link=>link.remove());
     if(!isNative(theme))assets.js.forEach(loadScript);
-    // The Game Zone link belongs to the Abenext themes only.
-    for(const id of ["abe-fast-game-slot","abe-fast-game-menu"]) {
+    // Game Zone and Theme Studio belong to the Abenext themes only.
+    for(const id of ["abe-fast-game-slot","abe-fast-game-menu","abe-studio-menu"]) {
         const el=document.getElementById(id);
         if(el)el.style.display=isNative(theme)?"none":"";
     }
@@ -62,7 +63,7 @@ frappe.ui.ThemeSwitcher = class AbenextThemeSwitcher extends frappe.ui.ThemeSwit
             { name: "royal", label: __("Royal") },
             { name: "emerald", label: __("Emerald") },
             { name: "titanium", label: __("Titanium") },
-            { name: "channeltek", label: __("ChannelTek") },
+            { name: "channeltek", label: __("Amber") },
             { name: "test", label: __("Test") },
         ].map(theme=>({...theme,info:__("Abenext Theme")}));
         this.themes = [...standard,...custom.filter(theme=>!standard.some(item=>item.name===theme.name))];
@@ -83,7 +84,16 @@ frappe.ui.ThemeSwitcher = class AbenextThemeSwitcher extends frappe.ui.ThemeSwit
         html.on("pointerenter",()=>preload(theme.name));
         return html;
     }
+    render() {
+        super.render();
+        if(this.abeStudioButton)return;
+        this.abeStudioButton=$(`<button type="button" class="btn btn-default btn-sm">${__("Change colours and sizes")}</button>`)
+            .on("click",()=>{this.hide();window.abeStudio?.open();});
+        $('<div class="text-center" style="margin-top:18px"></div>').append(this.abeStudioButton).appendTo(this.dialog.$body);
+        this.select_current();
+    }
     select_current() {
+        this.abeStudioButton?.toggle(!isNative(this.current_theme)&&!otherEngine());
         for(const item of this.themes||[])item.$html?.toggleClass("selected",item.name===this.current_theme);
     }
     toggle_theme(theme) {
