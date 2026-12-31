@@ -8899,9 +8899,9 @@ html[data-theme="test"] .form-sidebar .attachment-row .remove-btn svg {
 }
 html[data-theme="test"] .form-sidebar .attachment-row .remove-btn::before {
     content: "";
-    width: 14px;
-    height: 14px;
-    background: linear-gradient(45deg,transparent calc(50% - 1.5px),#e02424 calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.5px)),linear-gradient(-45deg,transparent calc(50% - 1.5px),#e02424 calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.5px));
+    width: 9px;
+    height: 9px;
+    background: linear-gradient(45deg,transparent calc(50% - 1.2px),#e02424 calc(50% - 0.9px) calc(50% + 0.9px),transparent calc(50% + 1.2px)),linear-gradient(-45deg,transparent calc(50% - 1.2px),#e02424 calc(50% - 0.9px) calc(50% + 0.9px),transparent calc(50% + 1.2px));
 }
 html[data-theme="test"] .form-sidebar .attachment-row .remove-btn:hover {
     background-color: #e02424;

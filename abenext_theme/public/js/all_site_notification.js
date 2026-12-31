@@ -22,7 +22,7 @@ header.navbar .abe-notice:hover{box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .abe-view{width:min(620px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;background:#fff;color:#16233a;overflow:auto;box-shadow:0 24px 80px rgba(0,0,0,.5)}
 .abe-view::backdrop{background:rgba(8,12,24,.72)}
 .abe-view-picture{position:relative;display:block;width:100%;background:#0c1330}
-.abe-view-picture img{display:block;width:100%;max-height:calc(100dvh - 190px);object-fit:contain}
+.abe-view-picture>img{display:block;width:100%;max-height:calc(100dvh - 190px);object-fit:contain}
 .abe-poster{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:min(400px,56dvh);padding:44px 28px 40px;box-sizing:border-box;color:#fff;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.2),transparent 60%),linear-gradient(150deg,var(--abe-accent,#5546c4),var(--abe-deep,#1c2558))}
 .abe-poster svg.abe-art{position:absolute;inset:0;width:100%;height:100%}
 .abe-poster>:not(.abe-art){position:relative}
@@ -32,6 +32,10 @@ header.navbar .abe-notice:hover{box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .abe-poster strong{font-size:clamp(34px,8vw,54px);line-height:1.08;font-weight:800;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .abe-poster strong.abe-year{font-size:clamp(96px,26vw,164px);line-height:.95;letter-spacing:-.03em;color:#ffe08a}
 .abe-poster em{margin-top:14px;font-style:normal;font-weight:800;letter-spacing:.24em;font-size:13px;opacity:.9}
+.abe-scene{gap:2px;min-height:0;padding:26px 28px 30px}
+.abe-scene strong.abe-year{font-size:clamp(52px,13vw,76px);line-height:1}
+.abe-scene img{display:block;max-width:78%;max-height:min(340px,42dvh);margin-top:16px;border-radius:12px;object-fit:contain;filter:drop-shadow(0 12px 26px rgba(0,0,0,.45));animation:abe-arrive .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes abe-arrive{from{transform:scale(.7);opacity:0}}
 .abe-spark{animation:abe-spark 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes abe-spark{0%{transform:scale(.15);opacity:0}25%{opacity:1}70%{transform:scale(1);opacity:.95}100%{transform:scale(1.08);opacity:0}}
 .abe-view-words{padding:18px 22px 6px;font-size:17px;font-weight:600;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -39,7 +43,8 @@ header.navbar .abe-notice:hover{box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .abe-view-foot time{flex:1}
 .abe-view-foot button{min-width:40px;height:38px;padding:0 14px;border:1px solid #d5dbe5;border-radius:10px;background:#fff;color:#16233a;font-size:14px;font-weight:700;cursor:pointer}
 .abe-view-foot button:hover{border-color:var(--abe-accent,#5546c4);color:var(--abe-accent,#5546c4)}
-.abe-view-close{position:sticky;z-index:2;top:12px;float:right;margin:12px 12px -50px 0;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.abe-view-close{position:sticky;z-index:2;top:12px;float:right;margin:12px 12px -42px 0;width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.abe-view:focus{outline:0}
 .abe-view :is(button):focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
 @keyframes abe-notice-travel{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--abe-notice-move,0px))}}
 @keyframes abe-notice-hold{from,to{transform:none}}
@@ -47,7 +52,7 @@ header.navbar .abe-notice:hover{box-shadow:0 4px 16px rgba(0,0,0,.3)}
 header.navbar .abe-notice.abe-notice-small{flex:0 0 40px;min-width:40px;padding:0 4px}
 .abe-notice-small :is(.abe-notice-window,.abe-notice-count){display:none}
 @media(max-width:991px){header.navbar .abe-notice{flex:0 0 auto;margin:0 4px;padding:0 4px}.abe-notice-window,.abe-notice-count{display:none}}
-@media(prefers-reduced-motion:reduce){.abe-spark{animation:none}.abe-notice-text{animation:none!important;width:auto;overflow:hidden;text-overflow:ellipsis}}`;
+@media(prefers-reduced-motion:reduce){.abe-spark,.abe-scene img{animation:none}.abe-notice-text{animation:none!important;width:auto;overflow:hidden;text-overflow:ellipsis}}`;
 let notices=[],index=0,button,text,count,box,view,shown=0,last=0,busy=false;
 
 function clean(value) {
@@ -112,11 +117,24 @@ function paint(el) {
     el.style.setProperty("--abe-ink","color-mix(in srgb,"+accent+" 45%,#0b1220)");
 }
 const make1=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e;};
+const yearOf=words=>/new year/i.test(words)&&(words.match(/\b20\d\d\b/)||[])[0];
+const COLOURS=["#ffd54a","#ff7a90","#7fe3ff","#a6f5a0","#ffffff"];
+function bursts(places) {
+    return places.map(([x,y,z],k)=>{let rays="";for(let i=0;i<14;i++){const a=i*Math.PI/7,c=Math.cos(a),d=Math.sin(a);rays+=`<path d="M${(x+c*z*.35).toFixed(1)} ${(y+d*z*.35).toFixed(1)}L${(x+c*z*.86).toFixed(1)} ${(y+d*z*.86).toFixed(1)}"/><circle cx="${(x+c*z).toFixed(1)}" cy="${(y+d*z).toFixed(1)}" r="2.6" fill="${COLOURS[k%5]}" stroke="none"/>`;}return `<g class="abe-spark" style="animation-delay:${(k*.37).toFixed(2)}s" stroke="${COLOURS[k%5]}" stroke-width="2.4" stroke-linecap="round">${rays}</g>`;}).join("");
+}
+// A greeting with a picture: the picture stands in the middle of the fireworks.
+function scene(n,img) {
+    const p=make1("div","abe-poster abe-scene"),year=yearOf(n.notification);
+    p.innerHTML='<svg class="abe-art" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+bursts([[112,84,50],[488,76,54],[96,250,44],[506,236,48],[104,430,50],[498,416,46]])+"</svg>";
+    if(year)p.append(make1("small","","Happy New Year"),make1("strong","abe-year",year));
+    p.append(img);
+    return p;
+}
 // A picture made from the words, for a notice that has none of its own.
 function poster(n) {
-    const words=n.notification.replace(/\s+/g," "),year=/new year/i.test(words)&&(words.match(/\b20\d\d\b/)||[])[0],moon=/\b(eid|ramadan|ramzan|ramazan)\b/i.test(words);
-    const p=make1("div",moon&&!year?"abe-poster abe-moon":"abe-poster"),colours=["#ffd54a","#ff7a90","#7fe3ff","#a6f5a0","#ffffff"];let art="";
-    if(year)[[88,82,46],[512,70,54],[300,42,34],[60,250,34],[548,240,40],[170,330,30],[440,338,34]].forEach(([x,y,z],k)=>{let rays="";for(let i=0;i<14;i++){const a=i*Math.PI/7,c=Math.cos(a),d=Math.sin(a);rays+=`<path d="M${(x+c*z*.35).toFixed(1)} ${(y+d*z*.35).toFixed(1)}L${(x+c*z*.86).toFixed(1)} ${(y+d*z*.86).toFixed(1)}"/><circle cx="${(x+c*z).toFixed(1)}" cy="${(y+d*z).toFixed(1)}" r="2.6" fill="${colours[k%5]}" stroke="none"/>`;}art+=`<g class="abe-spark" style="animation-delay:${(k*.37).toFixed(2)}s" stroke="${colours[k%5]}" stroke-width="2.4" stroke-linecap="round">${rays}</g>`;});
+    const words=n.notification.replace(/\s+/g," "),year=yearOf(words),moon=/\b(eid|ramadan|ramzan|ramazan)\b/i.test(words);
+    const p=make1("div",moon&&!year?"abe-poster abe-moon":"abe-poster");let art="";
+    if(year)art=bursts([[88,82,46],[512,70,54],[300,42,34],[60,250,34],[548,240,40],[170,330,30],[440,338,34]]);
     else if(moon)art='<path transform="translate(-182 -26)" d="M470 60a62 62 0 1 0 58 92 50 50 0 1 1-58-92Z" fill="#ffe08a"/>'+[[90,80],[150,132],[420,56],[60,300],[500,140],[545,320]].map(([x,y])=>`<path d="M${x} ${y-10}l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ffe08a"/>`).join("");
     else art='<g fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="26"><circle cx="300" cy="200" r="150"/><circle cx="300" cy="200" r="230"/><circle cx="300" cy="200" r="310"/></g>';
     p.innerHTML='<svg class="abe-art" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+art+"</svg>";
@@ -129,7 +147,7 @@ function fill() {
     const n=notices[shown=(shown+notices.length)%notices.length];if(!n)return view.close();
     const close=make1("button","abe-view-close","×"),picture=make1("div","abe-view-picture"),foot=make1("div","abe-view-foot"),time=make1("time","",frappe.datetime?.str_to_user?.(n.date)||n.date);
     close.type="button";close.setAttribute("aria-label",__("Close"));close.onclick=()=>view.close();time.dateTime=n.date;
-    if(n.image){const img=new Image();img.alt=n.notification;img.referrerPolicy="no-referrer";img.onerror=()=>picture.replaceChildren(poster(n));img.src=n.image;picture.append(img);}
+    if(n.image){const img=new Image();img.alt=n.notification;img.referrerPolicy="no-referrer";img.onerror=()=>picture.replaceChildren(poster(n));img.src=n.image;picture.append(/\b(new year|eid|mubarak|happy|congratulations|ramadan|ramzan)\b/i.test(n.notification)?scene(n,img):img);}
     else picture.append(poster(n));
     foot.append(time);
     if(notices.length>1)for(const [t,d,l] of [["‹",-1,__("Previous")],["›",1,__("Next")]]){const b=make1("button","",t);b.type="button";b.setAttribute("aria-label",l);b.onclick=()=>{shown+=d;fill();view.querySelectorAll(".abe-view-foot button")[d>0?1:0]?.focus();};foot.append(b);}
@@ -139,7 +157,7 @@ function open() {
     if(!notices.length)return;
     if(!view){view=make1("dialog","abe-view");view.setAttribute("aria-label",__("Notices"));view.addEventListener("click",e=>{if(e.target===view)view.close();});document.body.append(view);}
     shown=index;paint(view);fill();
-    if(!view.open)view.showModal();
+    if(!view.open){view.tabIndex=-1;view.showModal();view.focus();}
 }
 async function refresh() {
     if(busy||document.hidden||!navigator.onLine||Date.now()-last<EVERY)return;
