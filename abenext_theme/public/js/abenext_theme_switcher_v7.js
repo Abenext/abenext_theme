@@ -10,6 +10,8 @@ const bars = {light:"#fff",dark:"#171717",automatic:"linear-gradient(90deg,#fff 
 const root = document.documentElement;
 const cssPath = "/assets/abenext_theme/css/desk/";
 let assets = null;
+// Lite or Classic, also when chosen for this page only through the address.
+const otherEngine = () => !!document.querySelector('link[href*="/css/themes/fast-desk-v1.css"],script[src*="/js/test_desk_v8.js"]');
 function loadCss(url) {
     return new Promise((resolve,reject)=>{
         const link=document.createElement("link");
@@ -88,7 +90,7 @@ frappe.ui.ThemeSwitcher = class AbenextThemeSwitcher extends frappe.ui.ThemeSwit
         theme=String(theme||"").toLowerCase();
         this.select_current();
         if(this.abeSwitchPending||theme===this.current_theme||(!isNative(theme)&&!Object.prototype.hasOwnProperty.call(colors,theme)))return;
-        if((!isNative(theme)&&!assets?.css?.[theme])||/[?&]abenext_(?:engine|test)=/.test(location.search)) {
+        if((!isNative(theme)&&!assets?.css?.[theme])||otherEngine()) {
             if(!isNative(theme)||!isNative(this.current_theme))return this.toggle_with_reload(theme);
         }
         const previous=this.current_theme;
