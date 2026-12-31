@@ -102,3 +102,17 @@ def apply_selected_desk(context):
         for key in ("include_css", "include_js"):
             selected[key] = [_versioned(url) for url in selected[key]]
     return selected
+
+
+@frappe.whitelist()
+def switch_assets():
+    """Files the theme picker needs to change the theme without reloading the Desk.
+
+    Asked for when the picker opens, so the versions are always current. Lite and
+    Classic load other files; there the picker reloads the Desk as before."""
+    if frappe.conf.get("abenext_desk_engine", "fast") != "fast":
+        return {}
+    return {
+        "css": {theme: _versioned(url) for theme, url in THEME_CSS.items()},
+        "js": [_versioned(DESIGN_EVENTS), _versioned(FAST_GAME)],
+    }

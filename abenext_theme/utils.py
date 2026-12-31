@@ -14,7 +14,8 @@ def switch_theme(theme):
     theme = native.get(key, key)
     user = frappe.session.user
     frappe.db.set_value("User", user, "desk_theme", theme)
-    # The next Desk render must see this preference, not a cached bootinfo.
-    frappe.clear_cache(user=user)
+    # Frappe reads this field again for every Desk load, so clearing the user's
+    # whole cache is not needed; it only made the next page load slow.
+    frappe.clear_document_cache("User", user)
     frappe.local.response.message = theme
     return theme

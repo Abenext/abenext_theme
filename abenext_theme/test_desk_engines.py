@@ -3,10 +3,11 @@ import re
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from abenext_theme.desk_engines import (
     CLASSIC_JS, THEME_CSS, FAST_SWITCHER, FAST_GAME,
-    DESIGN_EVENTS, LITE_CSS, _selected_context, _versioned,
+    DESIGN_EVENTS, LITE_CSS, _selected_context, _versioned, switch_assets,
 )
 from abenext_theme.desk_diagnostic import _comparison_context
 
@@ -85,6 +86,18 @@ class TestDeskEngines(unittest.TestCase):
         self.assertEqual(_versioned(url), url)
         self.assertEqual(_versioned("/assets/other/style.css"), "/assets/other/style.css")
         self.assertEqual(_versioned("desk.bundle.css"), "desk.bundle.css")
+
+    def test_switcher_gets_every_theme_and_versioned_files(self):
+        # The plain function, without Frappe's request wrapper.
+        plain = getattr(switch_assets, "__wrapped__", switch_assets)
+        with patch("abenext_theme.desk_engines.frappe") as fake:
+            fake.conf = {}
+            result = plain()
+            self.assertEqual(set(result["css"]), set(THEME_CSS))
+            for url in [*result["css"].values(), *result["js"]]:
+                self.assertIn("?v=", url)
+            fake.conf = {"abenext_desk_engine": "lite"}
+            self.assertEqual(plain(), {})
 
     def test_no_page_wide_has_or_class_substring_selectors(self):
         """These made the browser re-check the whole Desk on every small change.

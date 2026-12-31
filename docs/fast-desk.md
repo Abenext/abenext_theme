@@ -32,7 +32,8 @@ assets are unaffected.
 
 Site-level defaults use `bench --site YOUR_SITE set-config abenext_desk_engine fast`
 (or `lite` or `classic`). A query override is request-local. Save any unsaved
-form before changing a theme (custom switches reload the Desk).
+form before changing a theme in Lite or Classic mode, where the Desk reloads. In
+the default Fast mode the theme changes in place, without a reload.
 
 The full files are significantly larger than the Lite fallback. Consolidation
 reduces asset requests, not necessarily CSS rendering cost. Visual comparison
