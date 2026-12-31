@@ -294,6 +294,15 @@ function finish(win=false){
  overlay(title,("Score: "+state.score+". ")+(current==="fruit"&&state.reason?state.reason+" ":current==="hockey"?"Final goals: "+state.playerGoals+" : "+state.cpuGoals+". ":isAdventure(current)?"Coins: "+state.coinsCollected+". "+(state.reason||"")+" ":"")+(next?"Level "+stageLevel+" unlocked.":""),next?"Next Level":"Play Again");
  status(title);syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();A.cue(win?"win":state.draw?"draw":"lose");
 }
+// Chess, Ludo, Tic-Tac-Toe and Pool stand still between moves: draw them again only
+// when something visible changed. Whatever is moving still gets every frame.
+const stillGames=new Set(["chess","ludo","tic","pool"]);let boardKey="";
+function needsFrame(){
+ if(!stillGames.has(current)||state.anim||state.shot||state.over){boardKey="";return true;}
+ const root=document.documentElement,key=JSON.stringify([current,current==="chess"?state.game.fen():0,state,selectedSkin(current),canvas.width,canvas.height,$("game-menu").open,$("game-help-dialog").open,root.dataset.theme,root.dataset.appearance],(k,v)=>k==="wait"||k==="acc"?undefined:v);
+ if(key===boardKey)return false;
+ boardKey=key;return true;
+}
 function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;activeSeconds+=dt;const before=scoreNow();
  if(current==="snake"){acc+=dt;const interval=Math.max(.055,.145-state.score*.00018);while(acc>=interval&&!state.over){acc-=interval;E.snakeStep(state);}}
  else if(current==="brick"){E.brickStep(state,dt/2,keys);E.brickStep(state,dt/2,keys);}
@@ -328,7 +337,7 @@ function tick(now){raf=0;if(phase!=="running")return;const dt=last?Math.min(.05,
  }
  else if(["tic","chess"].includes(current))N[current+"Step"](state,dt);
  if(["snake","car"].includes(current))state.level=Math.min(10,1+Math.floor(state.score/(current==="snake"?50:100)));
- if(!["car","snow","fruit","hockey","pool"].includes(current)&&scoreNow()>before)A.cue("score");draw();stats();if(state.over){finish(!!state.won);return;}startLoop();
+ if(!["car","snow","fruit","hockey","pool"].includes(current)&&scoreNow()>before)A.cue("score");if(needsFrame()){const key=boardKey;draw();boardKey=key;}stats();if(state.over){finish(!!state.won);return;}startLoop();
 }
 function round(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill();}
 function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
@@ -364,7 +373,8 @@ function fitBoard(){
  const pw=Math.max(1,Math.round(width*dpr)),ph=Math.max(1,Math.round(height*dpr));
  if(canvas.width!==pw)canvas.width=pw;if(canvas.height!==ph)canvas.height=ph;
 }
-function draw(){syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();if(!ctx||!state)return;
+// Any draw outside the loop (pause, style, resize) makes the loop draw once more.
+function draw(){boardKey="";syncLudoPanel();syncChessPanel();syncFruitPanel();syncHockeyPanel();syncAdventurePanel();syncPoolPanel();if(!ctx||!state)return;
  const view=boardWindow(),scale=canvas.width/view.w;ctx.setTransform(scale,0,0,canvas.height/480,-view.x*scale,0);
  ctx.save();try{S.draw(current,selectedSkin(current),ctx,state);}finally{ctx.restore();}
 }
@@ -546,7 +556,7 @@ async function prepare(){if(preparing)return;preparing=true;$("prepare").disable
  if(navigator.onLine||!reg)reg=await navigator.serviceWorker.register(new URL("sw.js",scope),{scope:scope.href,updateViaCache:"none"});
  if(navigator.onLine&&reg.update)await reg.update().catch(()=>{});
  let ready=false;
- for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v38")){const cache=await caches.open("abe-game-zone-v38");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<80;i++){if(reg.active?.state==="activated"&&await caches.has("abe-game-zone-v39")){const cache=await caches.open("abe-game-zone-v39");const hits=await Promise.all(files.map(f=>cache.match(new URL(f,scope).href)));if(hits.every(Boolean)){ready=true;break;}}await new Promise(r=>setTimeout(r,250));}
  if(!ready)throw Error("Game cache incomplete; the service worker may be blocked or out of date.");
  $("offline-ready").textContent="Ready for offline play";window.dispatchEvent(new CustomEvent("abe-game-offline-ready",{detail:{ready:true}}));
  }catch(err){$("offline-ready").textContent="Offline access not confirmed. Check connection and retry.";$("offline-ready").title=String(err?.message||err);console.warn("Game Zone offline setup:",err);window.dispatchEvent(new CustomEvent("abe-game-offline-ready",{detail:{ready:false}}));}finally{preparing=false;$("prepare").disabled=false;}
@@ -592,7 +602,7 @@ function initBrandLogo(){
  }
 }
 // Redraw menu thumbnails after bundled PNG assets finish decoding.
-let artRefresh=0;window.addEventListener("abe-arcade-art-ready",()=>{clearTimeout(artRefresh);artRefresh=setTimeout(()=>{renderPreviews();if(state&&phase!=="running")draw();},80);});
+let artRefresh=0;window.addEventListener("abe-arcade-art-ready",()=>{boardKey="";clearTimeout(artRefresh);artRefresh=setTimeout(()=>{renderPreviews();if(state&&phase!=="running")draw();},80);});
 initBrandLogo();
 $("prepare").addEventListener("click",prepare);network();select("ludo");renderProfile();renderPreviews();prepare();R.sync().then(()=>{if(zonePage==="high-scores-panel")loadLeader();});
 })();
