@@ -75,7 +75,10 @@ because Bench lets browsers keep `/assets` files for a year.
 
 `desk_design_events.js` also skips Frappe's per-value HTML parse for values that
 hold only plain tags. All other values still go through Frappe's own check. It
-also fetches a report's definition while the pointer rests on a link to it.
+also asks for a report's definition, script and dimensions early, while the
+pointer rests on a link to it or when the address changes. For this it wraps
+`frappe.xcall` and `frappe.call` for those methods only; every answer is
+Frappe's own and a failure falls back to the normal request.
 
 ## Repository cleanup
 

@@ -87,34 +87,94 @@
     dom.remove_script_and_style = check;
 })();
 
-/* Opening a report takes four or five requests, one after another. The first two
- * (the Report and its DocType) are the same for every filter, so fetch them
- * while the pointer rests on a report link. Frappe keeps both and skips the
- * requests when the report opens. Nothing is run and no report data is read. */
+/* Opening a report takes four or five requests, one after another: the Report,
+ * its DocType, its script, sometimes the accounting dimensions, then the data.
+ * Ask for all but the last early: while the pointer rests on a report link, or
+ * at the latest when the address changes. Frappe then finds the answers ready.
+ * The answers are Frappe's own, used once, and any failure falls back to the
+ * normal request. The report itself is never run early. */
 (() => {
     "use strict";
-    if (!/^\/app(?:\/|$)/.test(location.pathname) || !window.frappe) return;
-    const done = new Set();
-    let timer = 0, waiting = null;
-    function fetchReport(name) {
-        if (done.has(name) || !frappe.model?.with_doc || navigator.connection?.saveData) return;
-        done.add(name);
-        const forget = () => done.delete(name);
+    if (!/^\/app(?:\/|$)/.test(location.pathname) || !window.frappe || typeof frappe.xcall !== "function" || typeof frappe.call !== "function") return;
+    const SCRIPT = "frappe.desk.query_report.get_script";
+    const DIMENSIONS = {
+        "erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions_for_user": "add_dimensions(",
+        "erpnext.accounts.doctype.accounting_dimension.accounting_dimension.get_dimensions": "add_dimensions(",
+        "erpnext.stock.doctype.inventory_dimension.inventory_dimension.get_inventory_dimensions": "add_inventory_dimensions(",
+    };
+    const KEEP = 60 * 1000, KEEP_DIMENSIONS = 10 * 60 * 1000;
+    const scripts = new Map(), answers = new Map(), asked = new Set();
+    const xcall = frappe.xcall, call = frappe.call;
+
+    function askScript(name) {
+        if (frappe.query_reports?.[name] || Date.now() - (scripts.get(name)?.at || 0) < KEEP) return;
+        const answer = xcall.call(frappe, SCRIPT, {report_name: name});
+        scripts.set(name, {at: Date.now(), answer});
+        answer.then((settings) => {
+            // Ask for dimensions that this report's script is going to need.
+            for (const [method, use] of Object.entries(DIMENSIONS)) {
+                if (known.has(method) && settings?.script?.includes(use) && !fresh(method)) call.call(frappe, {method, callback: (r) => remember(method, r)});
+            }
+        }).catch(() => scripts.delete(name));
+    }
+    // Which of the names above this ERPNext version uses is learned from its own first request.
+    const known = new Set();
+    const fresh = (method) => Date.now() - (answers.get(method)?.at || 0) < KEEP_DIMENSIONS;
+    function remember(method, r) {
+        if (r && !r.exc && r.message !== undefined) answers.set(method, {at: Date.now(), message: JSON.stringify(r.message)});
+    }
+
+    frappe.xcall = function (method, params) {
+        const name = method === SCRIPT ? params?.report_name : null;
+        const ready = name && scripts.get(name);
+        if (ready) {
+            scripts.delete(name);
+            if (Date.now() - ready.at < KEEP) return ready.answer.catch(() => xcall.apply(this, arguments));
+        }
+        return xcall.apply(this, arguments);
+    };
+    frappe.call = function (opts) {
+        const method = opts?.method;
+        if (arguments.length === 1 && typeof method === "string" && Object.hasOwn(DIMENSIONS, method) &&
+            typeof opts.callback === "function" && Object.keys(opts).length === 2) {
+            known.add(method);
+            if (fresh(method)) {
+                const r = {message: JSON.parse(answers.get(method).message)};
+                opts.callback(r);
+                return Promise.resolve(r);
+            }
+            const callback = opts.callback;
+            return call.call(this, {method, callback(r) { remember(method, r); return callback.apply(this, arguments); }});
+        }
+        return call.apply(this, arguments);
+    };
+    Object.assign(frappe.call, call);
+
+    function askDefinition(name) {
+        if (asked.has(name) || !frappe.model?.with_doc) return;
+        asked.add(name);
         Promise.resolve(frappe.model.with_doc("Report", name)).then(() => {
             const type = frappe.get_doc("Report", name)?.ref_doctype;
             if (type) return frappe.model.with_doctype(type);
-            forget();
-        }).catch(forget);
+        }).catch(() => asked.delete(name));
     }
+    let timer = 0, waiting = null;
     document.addEventListener("pointerover", (event) => {
         const link = event.target.closest?.('a[href*="/query-report/"]');
         if (link === waiting) return;
         clearTimeout(timer);
         waiting = link || null;
-        if (!link) return;
+        if (!link || navigator.connection?.saveData) return;
         timer = setTimeout(() => {
-            const part = new URL(link.href, location.href).pathname.split("/query-report/")[1];
-            try { if (part) fetchReport(decodeURIComponent(part.split("/")[0])); } catch (_) { /* not a report address */ }
+            try {
+                const name = decodeURIComponent(new URL(link.href, location.href).pathname.split("/query-report/")[1]?.split("/")[0] || "");
+                if (name) { askDefinition(name); askScript(name); }
+            } catch (_) { /* not a report address */ }
         }, 90);
     }, {passive: true});
+    // Opened another way, such as the search bar: at least ask side by side.
+    frappe.router?.on?.("change", () => {
+        const route = frappe.get_route?.() || [];
+        if (route[0] === "query-report" && route[1]) askScript(route[1]);
+    });
 })();

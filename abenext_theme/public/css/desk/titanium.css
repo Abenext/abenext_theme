@@ -5541,7 +5541,7 @@ html[data-theme="titanium"] .std-form-layout :is(.form-section,.form-column,.fra
 /* Colours only: Frappe keeps its row heights, widths, validation and keyboard
  * behaviour. Plain class selectors on purpose; see "Selectors that slow down
  * the Desk" in docs/fast-desk.md. */
-html[data-theme="titanium"] :is(.grid-field,.form-grid,.form-in-grid,[data-page-route="query-report"]) {
+html[data-theme="titanium"] :is(.grid-field,.form-grid,.form-in-grid,.report-view,[data-page-route="query-report"]) {
     --ab-ct-accent: #45566d;
     --ab-ct-ink: #323e4e;
     --ab-ct-head: #e7e9ec;
@@ -5754,8 +5754,29 @@ html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-
 html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control .form-control::placeholder {
     color: #6b7482;
 }
-html[data-theme="titanium"] [data-page-route="query-report"] .page-form .checkbox label {
+/* Checkboxes flow in one line each, side by side, instead of wide columns. */
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .form-group {
+    margin: 4px 0 !important;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control[data-fieldtype="Check"] {
+    flex: 0 0 auto;
+    display: flex;
     align-items: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 28px;
+    margin: 0 !important;
+    padding: 0 14px 0 8px;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control[data-fieldtype="Check"] .checkbox {
+    margin: 0;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control[data-fieldtype="Check"] label {
+    align-items: center;
+    margin: 0;
+}
+html[data-theme="titanium"] [data-page-route="query-report"] .page-form .frappe-control[data-fieldtype="Check"] .help-box:empty {
+    display: none;
 }
 html[data-theme="titanium"] [data-page-route="query-report"] .report-wrapper {
     padding: 0 8px 8px;
@@ -5765,6 +5786,7 @@ html[data-theme="titanium"] [data-page-route="query-report"] .datatable {
     --dt-header-cell-bg: var(--ab-ct-head);
     --dt-selection-highlight-color: var(--ab-ct-tint);
     font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
 }
 html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-header,
 html[data-theme="titanium"] [data-page-route="query-report"] .datatable .dt-header .dt-row-header {
@@ -5822,6 +5844,44 @@ html[data-theme="titanium"] [data-page-route="query-report"] .report-summary {
     background-color: var(--ab-ct-field);
     border: 1px solid var(--ab-ct-line);
     border-radius: 10px;
+}
+/* ---- Report view of a list ---- */
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable {
+    --ab-fr-stripe: var(--ab-ct-zebra);
+    --ab-fr-soft: var(--ab-ct-tint);
+    --dt-border-color: #e6e9ef;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable :is(.dt-row-header,.dt-cell--header,.dt-cell--header .dt-cell__content) {
+    background-color: var(--ab-ct-head) !important;
+    color: var(--ab-ct-ink) !important;
+}
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable :is(.dt-header,.dt-row-filter,.dt-row-filter .dt-cell) {
+    background-color: #fff !important;
+}
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable .dt-row-filter .dt-filter.dt-input {
+    background-color: #fff !important;
+    border: 1px solid #d9dee6 !important;
+    border-radius: 7px;
+}
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable .dt-row-filter .dt-filter.dt-input:focus {
+    border-color: var(--ab-ct-accent) !important;
+}
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable .dt-scrollable .dt-cell__content a {
+    color: var(--ab-ct-accent);
+}
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable .dt-scrollable .dt-cell__content input[type="checkbox"]:disabled {
+    margin: 0;
+    vertical-align: middle;
+}
+html[data-theme="titanium"] .report-view .datatable-wrapper .datatable .dt-scrollable .dt-cell__content--col-1 {
+    padding-inline: 4px;
+    line-height: 21px;
+    font-size: 12px;
+    text-align: center;
+    text-overflow: clip;
+    color: #6b7482;
 }
 /* A status label without text is not a status. */
 html[data-theme="titanium"] .page-head .indicator-pill:empty {
