@@ -13,13 +13,14 @@ const CSS=`
 #abe-studio .abe-st-sub{color:#596272;font-size:12px}
 #abe-studio .abe-st-body{flex:1;overflow:auto;padding:4px 16px 16px}
 #abe-studio h3{margin:18px 0 8px;font-size:13px;font-weight:600;color:inherit}
-#abe-studio .abe-st-swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#abe-studio .abe-st-row>span:last-child{white-space:nowrap}
+#abe-studio .abe-st-swatches{margin-bottom:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 #abe-studio .abe-st-swatch{height:36px;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 1px #d4d9e0;cursor:pointer;padding:0}
 #abe-studio .abe-st-swatch[aria-pressed=true]{box-shadow:0 0 0 2px #27313b}
 #abe-studio .abe-st-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;margin:0;font-weight:400}
 #abe-studio input[type=color]{width:52px;height:28px;padding:2px;border:1px solid #cfd5dd;border-radius:6px;background:#fff;cursor:pointer}
-#abe-studio input[type=range]{width:120px;accent-color:#27313b}
-#abe-studio output{display:inline-block;width:40px;text-align:right;font-variant-numeric:tabular-nums;color:#596272}
+#abe-studio input[type=range]{width:104px;vertical-align:middle;accent-color:#27313b}
+#abe-studio output{display:inline-block;width:52px;text-align:right;font-variant-numeric:tabular-nums;color:#596272}
 #abe-studio select{height:30px;border:1px solid #cfd5dd;border-radius:6px;background:#fff;color:inherit;padding:0 8px}
 #abe-studio .abe-st-note{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#fff6e0;color:#6b4a00;font-size:12px}
 #abe-studio footer{display:flex;gap:8px;padding:12px 16px;border-top:1px solid #e6e9ef}
@@ -53,7 +54,7 @@ function colour(key,label,fallback) {
 function range([key,label,min,max,normal]) {
     const input=el("input",{type:"range",min,max,step:1}),out=el("output");
     input.addEventListener("input",()=>set(key,Number(input.value)));
-    controls.push(()=>{input.value=draft[key]??normal;out.textContent=draft[key]===undefined?__("Default"):draft[key]+"px";out.style.width=draft[key]===undefined?"48px":"40px";});
+    controls.push(()=>{input.value=draft[key]??normal;out.textContent=draft[key]===undefined?__("Default"):draft[key]+"px";});
     return el("label",{className:"abe-st-row"},el("span",{textContent:__(label)}),el("span",{},input,out));
 }
 function choice(key,label,options) {
