@@ -402,7 +402,7 @@ function drawChess(c,s,k,seat=1,online=false){
  function player(color,x){
   const isMe=color===my,on=active===color,white=color==="w",hue=white?"#1853c4":"#bf3028",name=isMe?"YOU":online?"OPPONENT":"COMPUTER";
   if(on)glow(c,x+65,94,72,hue+"45");
-  rect(c,x,42,130,104,10,on?grad(c,x,42,x+130,146,[[0,hue],[1,"#18283e"]]):"#152131e8",on?"#ffe3a3":"#ffffff30");
+  rect(c,x,42,122,104,10,on?grad(c,x,42,x+122,146,[[0,hue],[1,"#18283e"]]):"#152131e8",on?"#ffe3a3":"#ffffff30");
   ellipse(c,x+20,63,10,10,white?"#fff6df":"#303039","#e7e1d7");
   txt(c,x+36,67,name,11,"#fff","left");
   txt(c,x+11,88,white?"WHITE":"BLACK",13,"#e9edf5","left");
@@ -410,13 +410,13 @@ function drawChess(c,s,k,seat=1,online=false){
   if(on&&g.in_check())txt(c,x+11,131,"IN CHECK",11,"#ffcfab","left");
   else if(on)txt(c,x+11,131,isMe?"YOUR MOVE":online?"THEIR MOVE":"THINKING…",10,"#fff","left");
  }
- player(my,10);player(my==="w"?"b":"w",580);
- txt(c,75,183,"HOW TO PLAY",11,"#e2e7ef");
- ["Select your piece","Choose a marked square","Protect your king"].forEach((v,i)=>txt(c,75,204+i*19,v,10,"#d4dce7"));
- txt(c,75,282,online?"ONLINE MATCH":"LEVEL "+s.level,11,"#d4dce7");
+ player(my,6);player(my==="w"?"b":"w",592);
+ txt(c,67,183,"HOW TO PLAY",11,"#e2e7ef");
+ ["Select your piece","Pick a marked spot","Protect your king"].forEach((v,i)=>txt(c,67,204+i*19,v,10,"#d4dce7"));
+ txt(c,67,282,online?"ONLINE MATCH":"LEVEL "+s.level,11,"#d4dce7");
  const label=s.over?(s.draw?"DRAW":s.won?"YOU WON":"YOU LOST"):active?active===my?"YOUR TURN":online?"OPPONENT TURN":"COMPUTER TURN":s.viewPhase==="paused"?"PAUSED":"READY";
- txt(c,645,180,label,11,active===my?"#bfd8ff":active?"#ffc7c0":"#d4dce7");
- if(s.lastMove){txt(c,645,210,"LAST MOVE",10,"#b5c4d6");txt(c,645,231,s.lastMove,16,"#fff");}
+ txt(c,653,180,label,11,active===my?"#bfd8ff":active?"#ffc7c0":"#d4dce7");
+ if(s.lastMove){txt(c,653,210,"LAST MOVE",10,"#b5c4d6");txt(c,653,231,s.lastMove,16,"#fff");}
 
 }
 function onlineChessClick(b,seat,selected,x,y,promotion="q"){
@@ -448,5 +448,9 @@ function chessTurnView(side,seat,phase,last="",check=false,result=""){
  const note=active?(mine?"Select a piece and a highlighted square.":result==="computer"?"Computer is thinking…":"Waiting for opponent's move.")+(last?" Last move: "+last+".":""):phase==="over"?(last?"Last move: "+last+".":"Match complete."):phase==="ready"?"White moves first.":phase==="paused"?"Board stays visible.":"";
  return {turn,title,note,white:active?turn==="white"?"TURN NOW":"WAITING":phase==="over"?"FINISHED":"READY",black:active?turn==="black"?"TURN NOW":"WAITING":phase==="over"?"FINISHED":"READY"};
 }
-root.AbeNewGames=Object.freeze({chessTurnView,catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets,ludoHomeOpen,ludoHomeStatus,ludoDestination});
+// On a tall, narrow screen show the board itself and leave out the side panels:
+// the page repeats their text above the board. Ludo keeps the side with the dice.
+const boardViews={...root.AbeMore.views,chess:{x:129,w:462},ludo:{x:138,w:582},tic:{x:180,w:360}},fullView={x:0,w:W};
+function boardView(id,width,height){return width>0&&height>0&&width<700&&width<height*1.1&&Object.hasOwn(boardViews,id)?boardViews[id]:fullView;}
+root.AbeNewGames=Object.freeze({boardView,chessTurnView,catalog,tic,ticClick,ticStep,ludo,ludoClick,ludoStep,ludoAction,ludoTransition,ludoHint,chess,chessClick,chessStep,runner,runnerClick,runnerStep,draw,drawOnline,onlineChessClick,chessSquare,hit,ticState,ticMove,ludoState,ludoRoll,ludoMove,ludoValid,ludoTargets,ludoHomeOpen,ludoHomeStatus,ludoDestination});
 })(typeof window!=="undefined"?window:globalThis);

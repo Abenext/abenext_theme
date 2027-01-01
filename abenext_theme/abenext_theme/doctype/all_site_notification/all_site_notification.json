@@ -6,6 +6,7 @@
   "engine": "InnoDB",
   "field_order": [
     "notification",
+    "image",
     "date",
     "end_date",
     "status"
@@ -18,6 +19,12 @@
       "reqd": 1,
       "in_list_view": 1,
       "description": "Public announcement for every connected site. Maximum 500 characters. Do not enter confidential, customer, employee or login information."
+    },
+    {
+      "fieldname": "image",
+      "label": "Image",
+      "fieldtype": "Attach Image",
+      "description": "Optional. Opens when a user clicks the notice, on every connected site, so it becomes a public file. PNG, JPG, WEBP or GIF. Without an image, a card is made from the text."
     },
     {
       "fieldname": "date",
@@ -63,5 +70,6 @@
   "sort_order": "DESC",
   "actions": [],
   "links": [],
-  "states": []
+  "states": [],
+  "make_attachments_public": 1
 }

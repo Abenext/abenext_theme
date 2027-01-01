@@ -5,7 +5,9 @@ channel for confidential or individual notices. No ERP cookies, tokens, user
 IDs, or transaction data are forwarded to the central site.
 """
 import json
+import re
 from datetime import date
+from urllib.parse import quote
 
 import frappe
 import requests
@@ -16,8 +18,11 @@ CENTRAL_URL = "https://abenext.com/api/method/abenext_theme.all_site_notificatio
 PUBLISHER_CONFIG = "abenext_notification_publisher"
 CACHE_KEY = "abenext:all-site-notification:v1"
 MAX_NOTICES = 10
+CACHE_SECONDS = 300  # one request to the publisher per site in five minutes
 MAX_TEXT = 500
 MAX_BYTES = 65536
+IMAGE_HOST = "https://abenext.com"
+IMAGE = re.compile(r"/files/[^\"'<>\\?#\r\n]{1,180}\.(?:png|jpe?g|webp|gif)", re.I)
 
 
 def is_publisher():
@@ -50,21 +55,42 @@ def _clean_rows(rows):
         day = str(day)
         if len(day) != 10 or date.fromisoformat(day).isoformat() != day:
             raise ValueError("Invalid notification date")
-        clean.append({"notification": notification.strip(), "date": day})
+        item = {"notification": notification.strip(), "date": day}
+        # Only a public file of the publisher; anything else is left out, the words stay.
+        image = row.get("image")
+        if isinstance(image, str):
+            path = image[len(IMAGE_HOST):] if image.startswith(IMAGE_HOST + "/") else image
+            if IMAGE.fullmatch(path) and ".." not in path:
+                item["image"] = IMAGE_HOST + quote(path, safe="/%")
+        clean.append(item)
     return clean
 
 
 def _local_feed():
     day = today()
+    # The Image field arrives with the DocType; before that an attached picture is used.
+    fields = ["name", "notification", "date"] + (["image"] if frappe.db.has_column(DOCTYPE, "image") else [])
     rows = frappe.get_all(
         DOCTYPE,
         filters={"status": "Active", "date": ["<=", day]},
         or_filters=[["end_date", "is", "not set"], ["end_date", ">=", day]],
-        fields=["notification", "date"],
+        fields=fields,
         order_by="date desc, modified desc, name desc",
         limit_page_length=MAX_NOTICES,
     )
+    missing = [row["name"] for row in rows if not row.get("image")]
+    if missing:
+        attached = _attached_pictures(missing)
+        for row in rows:
+            row["image"] = row.get("image") or attached.get(row["name"])
     return _clean_rows(rows)
+
+
+def _attached_pictures(names):
+    """The newest public picture in each notice's Attachments. Private files are never used."""
+    files = frappe.get_all("File", filters={"attached_to_doctype": DOCTYPE, "attached_to_name": ["in", names], "is_private": 0},
+                           fields=["attached_to_name", "file_url"], order_by="creation asc", limit_page_length=0)
+    return {f["attached_to_name"]: f["file_url"] for f in files if IMAGE.fullmatch(f["file_url"] or "")}
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
@@ -120,7 +146,7 @@ def _remote_feed():
                 result = _download()
             except (requests.RequestException, ValueError, TypeError, AttributeError):
                 result = _unavailable()
-            cache.set_value(CACHE_KEY, result, expires_in_sec=30 if result["available"] and result["notices"] else 60)
+            cache.set_value(CACHE_KEY, result, expires_in_sec=CACHE_SECONDS)
             return result
     except Exception:
         # Notification availability must never interfere with normal Desk use.

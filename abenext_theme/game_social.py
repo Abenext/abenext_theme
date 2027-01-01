@@ -152,7 +152,7 @@ def challenge(profile_id, target, game):
     code = secrets.token_hex(12).upper()
     doc = frappe.get_doc({"doctype": INVITE, "name": code, "sender": user, "recipient": other,
                           "game": game, "status": "Pending", "expires_at": now+timedelta(minutes=INVITE_MINUTES)})
-    doc.insert(ignore_permissions=True, set_name=code)
+    rooms._insert(doc, user)
     return _snapshot(user)
 
 

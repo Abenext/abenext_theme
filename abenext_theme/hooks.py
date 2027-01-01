@@ -20,6 +20,8 @@ app_include_js = [
 
 # Preserve game profile and login branding metadata.
 boot_session = "abenext_theme.boot.set_desk_metadata"
+# Runs on every Desk load: the user's own Theme Studio settings.
+extend_bootinfo = ["abenext_theme.theme_studio.extend_boot"]
 # Optional: Override the whitelisted method to ensure the theme saves correctly to the User DocType
 override_whitelisted_methods = {
     "frappe.core.doctype.user.user.switch_theme": "abenext_theme.utils.switch_theme"

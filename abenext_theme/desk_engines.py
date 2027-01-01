@@ -3,6 +3,7 @@
 Desk-only, request-local asset lists. No database reads or user setting writes.
 Native Frappe themes keep their native CSS.
 """
+import os
 from urllib.parse import urlsplit
 
 import frappe
@@ -10,6 +11,8 @@ import frappe
 FAST_SWITCHER = "/assets/abenext_theme/js/abenext_theme_switcher_v7.js"
 FAST_GAME = "/assets/abenext_theme/js/game_launcher_v7.js"
 DESIGN_EVENTS = "/assets/abenext_theme/js/desk_design_events.js"
+STUDIO = "/assets/abenext_theme/js/theme_studio.js"
+NOTICE = "/assets/abenext_theme/js/all_site_notification.js"
 LITE_CSS = "/assets/abenext_theme/css/themes/fast-desk-v1.css"
 
 # Explicit Classic mode restores Test-only interactive preferences and sidebar
@@ -61,7 +64,7 @@ def _selected_context(context, request, user, configured_engine):
 
     # One Abenext stylesheet per Desk. Remove stale paths from older
     # checkouts as well, while leaving Frappe and other apps untouched.
-    managed_js = set(CLASSIC_JS) | {DESIGN_EVENTS}
+    managed_js = set(CLASSIC_JS) | {DESIGN_EVENTS, STUDIO, NOTICE}
     base_styles = [
         v for v in styles
         if not _path(v).startswith("/assets/abenext_theme/css/")
@@ -69,9 +72,10 @@ def _selected_context(context, request, user, configured_engine):
     base_scripts = [v for v in scripts if _path(v) not in managed_js]
     selected_css = LITE_CSS if mode == "lite" else THEME_CSS[theme]
     if mode != "lite":
-        base_scripts.append(DESIGN_EVENTS)
+        base_scripts.extend([DESIGN_EVENTS, STUDIO])
         if mode == "classic" and theme == "test":
             base_scripts.extend(CLASSIC_JS)
+    base_scripts.append(NOTICE)
     return {
         "no_cache": 1,
         "include_css": base_styles + [selected_css],
@@ -79,8 +83,39 @@ def _selected_context(context, request, user, configured_engine):
     }
 
 
+def _versioned(url):
+    """Add the file's own version. Bench serves /assets with a one-year browser
+    cache, so an unversioned URL keeps giving users the previous file."""
+    prefix = "/assets/abenext_theme/"
+    if not isinstance(url, str) or not url.startswith(prefix) or "?" in url:
+        return url
+    try:
+        stat = os.stat(os.path.join(os.path.dirname(__file__), "public", url[len(prefix):]))
+    except OSError:
+        return url
+    return f"{url}?v={int(stat.st_mtime):x}{stat.st_size:x}"
+
+
 def apply_selected_desk(context):
     request = getattr(frappe.local, "request", None)
-    return _selected_context(
+    selected = _selected_context(
         context, request, frappe.session.user, frappe.conf.get("abenext_desk_engine", "fast")
     )
+    if selected:
+        for key in ("include_css", "include_js"):
+            selected[key] = [_versioned(url) for url in selected[key]]
+    return selected
+
+
+@frappe.whitelist()
+def switch_assets():
+    """Files the theme picker needs to change the theme without reloading the Desk.
+
+    Asked for when the picker opens, so the versions are always current. Lite and
+    Classic load other files; there the picker reloads the Desk as before."""
+    if frappe.conf.get("abenext_desk_engine", "fast") != "fast":
+        return {}
+    return {
+        "css": {theme: _versioned(url) for theme, url in THEME_CSS.items()},
+        "js": [_versioned(DESIGN_EVENTS), _versioned(STUDIO), _versioned(FAST_GAME)],
+    }

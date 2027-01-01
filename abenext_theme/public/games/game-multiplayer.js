@@ -3,14 +3,16 @@
 "use strict";
 const $=id=>document.getElementById(id),N=window.AbeNewGames,S=window.AbeGameStyles,R=window.AbeGameRecords,L=window.AbeLiveGames;
 const api="/api/method/abenext_theme.game_rooms.",profileApi="/api/method/abenext_theme.game_zone.profile";
-const A=window.AbeArcadeAudio,P=window.AbePool;
-const names={tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",car:"Car Racing",hockey:"Air Hockey",pool:"8 Ball Pool"};
+const A=window.AbeArcadeAudio,P=window.AbePool,M=window.AbeMore,O=M.online;
+const names={tic:"Tic-Tac-Toe",ludo:"Ludo",chess:"Chess",car:"Car Racing",hockey:"Air Hockey",pool:"8 Ball Pool",...M.names};
+// Carrom, Cricket, Connect 4 and Pakki Paanch share one path: moreUi is what this player is doing, moreAnim the last move being shown.
+let moreUi=null,moreAnim=null,moreAt=0;
 let current=null,csrf="",owner=null,epoch=0,timer=0,busy=false,polling=false,finalized=null,selected=null,rooms=[],listedProfile=null,listBusy=false,listRequest=0;
 let liveInput=null,previous=null,snapshotAt=0,serverAt=0,animation=0,lastFrame=0,pollDelay=0,ludoAnim=null,ludoAt=0,ludoLast="";
 let poolAnim=null,poolAngle=0,poolPower=72,poolAt=0,poolDrag=null;
 const canvas=$("room-board"),ctx=canvas.getContext("2d");
 const live=()=>!!current&&["Waiting","Playing"].includes(current.status);
-const turn=()=>!!current&&!ludoAnim&&!poolAnim&&current.status==="Playing"&&current.board.turn===current.seat;
+const turn=()=>!!current&&!ludoAnim&&!poolAnim&&!moreAnim&&current.status==="Playing"&&current.board.turn===current.seat;
 const validCode=s=>/^[A-F0-9]{12}$/.test(s);
 const validProfile=s=>typeof s==="string"&&/^[a-f0-9]{64}$/.test(s);
 const actionGame=()=>!!current&&L.isLive(current.game);
@@ -18,7 +20,7 @@ const actionActive=()=>actionGame()&&current.status==="Playing";
 const lobbyVisible=()=>!$("online-lobby").hidden&&$("arena").hidden;
 function say(s){for(const id of ["room-status","room-live-status"])if($(id).textContent!==s)$(id).textContent=s;}
 function cancelPoll(){if(timer)clearTimeout(timer);timer=0;}
-function schedule(){cancelPoll();if(live()&&!ludoAnim&&!poolAnim&&lobbyVisible()&&!document.hidden&&navigator.onLine)timer=setTimeout(refresh,pollDelay||(actionActive()?250:current?.game==="ludo"?850:2000));}
+function schedule(){cancelPoll();if(live()&&!ludoAnim&&!poolAnim&&!moreAnim&&lobbyVisible()&&!document.hidden&&navigator.onLine)timer=setTimeout(refresh,pollDelay||(actionActive()?250:current?.game==="ludo"?850:2000));}
 async function request(url,params={},post=false){
  if(!navigator.onLine)throw Error("You are offline. Reconnect to play with a friend.");
  const ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),10000);
@@ -60,7 +62,17 @@ function syncChessRoom(){
   if($(id).textContent!==value)$(id).textContent=value;
  }
 }
+const moreGame=()=>!!current&&M.has(current.game);
+const moreLive=()=>moreGame()&&turn()&&!busy&&navigator.onLine&&!!moreUi&&O.live(current.game,moreUi);
+const moving=()=>actionActive()||!!ludoAnim||!!poolAnim||!!moreAnim||moreLive();
+function syncMoreRoom(){
+ const panel=$("room-more-panel"),shown=moreGame();panel.hidden=!shown;if(!shown)return;
+ const v=M.panel(current.game,moreAnim?.board||current.board,current.seat,{online:true,anim:moreAnim,busy,phase:chessRoomPhase()});
+ if(panel.dataset.turn!==v.turn)panel.dataset.turn=v.turn;
+ for(const [id,t] of [["room-more-title",v.title],["room-more-note",v.note],["room-more-you",v.me],["room-more-cpu",v.other]])if($(id).textContent!==t)$(id).textContent=t;
+}
 function syncPoolRoom(){
+ syncMoreRoom();
  const panel=$("room-pool-panel"),shown=current?.game==="pool";panel.hidden=!shown;if(!shown)return;
  const cue=P.cuePreference(R.owner());if($("room-pool-cue").value!==cue)$("room-pool-cue").value=cue;
  $("room-pool-cue").disabled=!!poolAnim||busy;
@@ -107,24 +119,37 @@ function controls(){
  }
 }
 
+const boardWindow=()=>N.boardView(current?.game,window.innerWidth,window.innerHeight);
+const boardX=(e,r)=>{const v=boardWindow();return v.x+(e.clientX-r.left)*v.w/r.width;};
+window.addEventListener("resize",()=>paintBoard(),{passive:true});
 function paintBoard(){
  if(!current||!lobbyVisible())return;
  ctx.save();try{
-  ctx.setTransform(canvas.width/720,0,0,canvas.height/480,0,0);
+  const view=boardWindow(),wide=Math.round(view.w*2);
+  if(canvas.width!==wide){canvas.width=wide;canvas.style.aspectRatio=view.w+"/480";}
+  ctx.setTransform(canvas.width/view.w,0,0,canvas.height/480,-view.x*canvas.width/view.w,0);
   const skin=S.normal(current.game,$("room-style").value);
   if(actionGame()){
    const age=performance.now()-snapshotAt;
    let b=L.interpolate(current.game,previous,current.board,Math.min(1,Math.max(0,age/180)));
    if(actionActive()&&(!navigator.onLine||age>2200))b={...b,phase:"paused"};
    L.draw(current.game,ctx,b,current.seat,skin,serverAt+Math.max(0,age)/1000);
-  }else if(current.game==="pool")P.draw(ctx,poolAnim?.board||current.board,skin,{seat:current.seat,online:true,active:current.status==="Playing"||!!poolAnim,aim:turn()&&!busy?poolAngle:null,power:poolPower,cueStyle:P.cuePreference(R.owner()),moving:!!poolAnim});
+  }else if(moreGame())M.draw(ctx,current.game,current.board,{seat:current.seat,ui:moreUi,anim:moreAnim,view,skin,rival:"OPPONENT",active:current.status==="Playing"&&!busy});
+  else if(current.game==="pool")P.draw(ctx,poolAnim?.board||current.board,skin,{seat:current.seat,online:true,active:current.status==="Playing"||!!poolAnim,aim:turn()&&!busy?poolAngle:null,power:poolPower,cueStyle:P.cuePreference(R.owner()),moving:!!poolAnim});
   else N.drawOnline(current.game,ctx,current.board,current.seat,selected,skin,ludoAnim,current.game==="chess"?chessRoomPhase():"running");
  }finally{ctx.restore();}
 }
 function stopAnimation(){if(animation)window.cancelAnimationFrame(animation);animation=0;}
 function animate(t){
- animation=0;if((!actionActive()&&!ludoAnim&&!poolAnim)||!lobbyVisible()||document.hidden)return;
- if(poolAnim){
+ animation=0;if(!moving()||!lobbyVisible()||document.hidden)return;
+ if(moreAnim||moreLive()){
+  const dt=Math.min(.05,Math.max(0,(t-moreAt)/1000));moreAt=t;
+  if(moreAnim){
+   const a=moreAnim,q=M.moveAnim(current.game,a,dt);for(const c of q.cues)A.cue(c);
+   if(q.done){moreAnim=null;O.done(current.game,moreUi);if(a.end)A.cue(a.end);if(current.status==="Finished")A.cue(current.board.winner===current.seat?"win":current.board.winner===0?"draw":"lose");paint();schedule();return;}
+  }else{const q=O.tick(current.game,current.board,current.seat,moreUi,dt);for(const c of q.cues||[])A.cue(c);if(q.action)play(q.action);}
+  paintBoard();
+ }else if(poolAnim){
   const q=poolAnim;q.acc+=Math.min(.05,Math.max(0,(t-poolAt)/1000));poolAt=t;
   let done=false;while(q.acc>=1/120&&!done){q.acc-=1/120;const hits=q.shot.hits,pots=q.shot.pots.length;done=P.physics(q.board,q.shot);if(q.shot.hits!==hits)A.cue("pool-hit");if(q.shot.pots.length!==pots)A.cue("pool-pocket");}
   if(done){poolAnim=null;if(current?.status==="Finished")A.cue(current.board.winner===current.seat?"win":current.board.winner===0?"draw":"lose");paint();schedule();return;}
@@ -136,19 +161,21 @@ function animate(t){
  }else if(t-lastFrame>=33){lastFrame=t;paintBoard();}
  animation=window.requestAnimationFrame(animate);
 }
-function startAnimation(){if((actionActive()||ludoAnim||poolAnim)&&lobbyVisible()&&!animation&&!document.hidden)animation=window.requestAnimationFrame(animate);else if((!actionActive()&&!ludoAnim&&!poolAnim)||!lobbyVisible()||document.hidden)stopAnimation();}
+function startAnimation(){if(moving()&&lobbyVisible()&&!animation&&!document.hidden){moreAt=performance.now();animation=window.requestAnimationFrame(animate);}else if(!moving()||!lobbyVisible()||document.hidden)stopAnimation();}
 function paint(){
  if(!current){$("room-match").hidden=true;controls();return;}
  const b=current.board;
  $("room-match").hidden=false;$("room-code").textContent=current.code;
  $("room-code-input").value=current.code;$("room-title").textContent=names[current.game]+" • "+(current.opponent||"Waiting for friend");
- const seat=current.game==="pool"?(b.groups[current.seat-1]||"Open table"):current.game==="tic"?(current.seat===1?"X":"O"):current.game==="chess"?(current.seat===1?"White":"Black"):(current.seat===1?"Blue":"Red");
+ const seat=moreGame()?({carrom:["White","Black"],cricket:["Bats first","Bats second"],four:["Yellow","Red"],paanch:["Blue","Orange"]})[current.game][current.seat-1]:current.game==="pool"?(b.groups[current.seat-1]||"Open table"):current.game==="tic"?(current.seat===1?"X":"O"):current.game==="chess"?(current.seat===1?"White":"Black"):(current.seat===1?"Blue":"Red");
  $("room-seat").textContent=(current.you||"You")+" • "+seat;
  setupStyle();paintBoard();startAnimation();
  if(!navigator.onLine)say("Offline. Reconnect to resume your match.");
  else if(current.status==="Waiting")say("Waiting for another ERP user. Share this room code.");
  else if(ludoAnim)say(N.ludoHint(b,current.seat,ludoAnim,true));
  else if(poolAnim)say("Shot replay — wait for the balls to stop.");
+ else if(moreAnim)say("Showing the last move.");
+ else if(current.status==="Playing"&&moreGame()){const v=M.panel(current.game,b,current.seat,{online:true,phase:"running",busy});say(v.title+". "+v.note+".");}
  else if(current.status==="Playing"&&current.game==="pool")say(turn()?"Your turn — aim and shoot.":"Opponent’s turn.");
  else if(actionActive())say(L.status(b));
  else if(current.status==="Playing"&&current.game==="ludo")say(N.ludoHint(b,current.seat,null,true));
@@ -173,16 +200,19 @@ function accept(result){
   }
  }else{previous=null;liveInput=null;}
  const same=current?.code===result.code,old=same?current:null;
+ moreAnim=null;if(!M.has(result.game))moreUi=null;else if(!same||!moreUi)moreUi=O.ui(result.game);
+ if(old&&M.has(result.game)&&old.status==="Playing"&&result.revision===old.revision+1&&lobbyVisible()&&!document.hidden){moreAnim=M.transition(result.game,old.board,result.board);if(moreAnim?.start)A.cue(moreAnim.start);}
+ if(!moreAnim&&moreUi&&(!old||result.revision!==old.revision))O.done(result.game,moreUi);
  poolAnim=null;poolDrag=null;if(!same){poolAngle=0;poolPower=72;}
  if(old&&result.game==="pool"&&old.status==="Playing"&&result.revision===old.revision+1&&result.board.shots===old.board.shots+1&&lobbyVisible()&&!document.hidden){const board=P.copy(old.board),shot=P.begin(board,result.board.last_shot);if(shot){poolAnim={board,shot,acc:0};poolAt=performance.now();A.cue("pool-shot");}}
  if(!same||result.game!=="ludo"){ludoAnim=null;ludoLast="";}
  else if(result.revision>old.revision){ludoAnim=null;if(old.status==="Playing"&&result.revision===old.revision+1&&lobbyVisible()&&!document.hidden){ludoAnim=N.ludoTransition(old.board,result.board);if(ludoAnim){ludoAt=performance.now();ludoLast=ludoAnim.label;A.ludoFrame(ludoAnim);}}else ludoLast="Board synchronized."; }
  if(lobbyVisible()&&result.status==="Playing"&&(!old||old.status!=="Playing"))A.cue("start");
- if(lobbyVisible()&&!ludoAnim&&!poolAnim&&result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
+ if(lobbyVisible()&&!ludoAnim&&!poolAnim&&!moreAnim&&result.status==="Finished"&&(!old||old.status!=="Finished"))A.cue(result.board.winner===0?"draw":result.board.winner===result.seat?"win":"lose");
  else if(lobbyVisible()&&old&&result.status==="Playing"&&result.revision>old.revision){
   if(result.game==="hockey"&&result.board.points.join(",")!==old.board.points.join(","))A.cue("score");
   else if(result.game==="car"&&result.board.players[result.seat-1].hits>old.board.players[result.seat-1].hits)A.cue("miss");
-  else if(!L.isLive(result.game)&&result.game!=="ludo")A.cue("action");
+  else if(!L.isLive(result.game)&&result.game!=="ludo"&&!M.has(result.game))A.cue("action");
  }
  current=result;A.activity("online",lobbyVisible()&&current.status==="Playing"&&(!L.isLive(current.game)||current.board.phase==="playing")&&navigator.onLine,current.game);paint();schedule();
 }
@@ -221,7 +251,7 @@ async function enter(mode,roomCode=null){
  finally{if(mark===epoch){busy=false;controls();schedule();}}
 }
 async function refresh(){
- if(busy||polling||ludoAnim||poolAnim||!current||!lobbyVisible()||document.hidden||!navigator.onLine){schedule();return;}
+ if(busy||polling||ludoAnim||poolAnim||moreAnim||!current||!lobbyVisible()||document.hidden||!navigator.onLine){schedule();return;}
  const mark=epoch,code=current.code;polling=true;
  try{
   const result=actionActive()?await request(api+"live_tick",{code,profile_id:owner,controls:JSON.stringify(liveInput||L.neutral(current.game,current.seat))},true):await request(api+"state",{code});
@@ -233,11 +263,11 @@ async function play(action){
  if(!current||busy||!turn()||!lobbyVisible()||!navigator.onLine)return;
  const mark=epoch;busy=true;cancelPoll();controls();
  try{const result=await request(api+"action",{code:current.code,revision:String(current.revision),move:JSON.stringify(action)},true);if(mark===epoch)accept(result);}
- catch(e){if(mark===epoch)say(e.message||"Move not accepted. Board will refresh.");}
- finally{if(mark===epoch){busy=false;controls();schedule();}}
+ catch(e){if(mark===epoch){if(moreUi&&current)O.rest(current.game,moreUi);say(e.message||"Move not accepted. Board will refresh.");}}
+ finally{if(mark===epoch){busy=false;controls();if(moreGame()){paintBoard();startAnimation();}schedule();}}
 }
 function reset(){
- A.activity("online",false);epoch++;cancelPoll();stopAnimation();current=null;selected=null;csrf="";owner=null;busy=false;liveInput=null;previous=null;pollDelay=0;ludoAnim=null;ludoLast="";poolAnim=null;poolDrag=null;
+ A.activity("online",false);epoch++;cancelPoll();stopAnimation();current=null;selected=null;csrf="";owner=null;busy=false;liveInput=null;previous=null;pollDelay=0;ludoAnim=null;ludoLast="";poolAnim=null;poolDrag=null;moreAnim=null;moreUi=null;
  if(document.fullscreenElement===$("room-match"))document.exitFullscreen?.().catch(()=>{});
  paint();
 }
@@ -266,18 +296,31 @@ $("room-leave").addEventListener("click",async()=>{
 function inputAt(e){
  if(e.isPrimary===false||!actionActive()||!lobbyVisible()||busy||!navigator.onLine)return false;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;
- liveInput=L.command(current.game,current.seat,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);
+ liveInput=L.command(current.game,current.seat,boardX(e,r),(e.clientY-r.top)*480/r.height);
  for(const el of document.querySelectorAll("[data-room-lane]"))el.setAttribute("aria-pressed",String(liveInput?.lane===Number(el.dataset.roomLane)));
  return true;
 }
-function aimPoolRoom(e){if(current?.game!=="pool"||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return false;const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;const a=P.aimAngle(current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);if(a===null)return false;poolAngle=a;paintBoard();return true;}
+function aimPoolRoom(e){if(current?.game!=="pool"||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return false;const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return false;const a=P.aimAngle(current.board,boardX(e,r),(e.clientY-r.top)*480/r.height);if(a===null)return false;poolAngle=a;paintBoard();return true;}
 $("room-pool-power").addEventListener("input",()=>{if(current?.game==="pool"&&turn()){poolPower=Number($("room-pool-power").value);syncPoolRoom();paintBoard();}});
 $("room-pool-shoot").addEventListener("click",()=>{if(current?.game==="pool"&&!$("room-help-dialog").open)play({type:"shot",angle:poolAngle,power:poolPower});});
 $("room-pool-cue").addEventListener("change",()=>{if(current?.game==="pool"&&!poolAnim&&!busy){P.saveCue(R.owner(),$("room-pool-cue").value);syncPoolRoom();paintBoard();}});
+let moreHeld=null;
+function morePointer(e,kind){
+ if(!moreGame())return false;
+ if(kind==="move"&&(e.isPrimary===false||(e.pointerType!=="mouse"&&moreHeld!==e.pointerId)))return true;
+ if(!turn()||busy||!navigator.onLine||!lobbyVisible()||!moreUi||$("room-help-dialog").open)return true;
+ const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return true;
+ const y=Math.max(0,Math.min(480,(e.clientY-r.top)*480/r.height)),q=O.input(current.game,current.board,current.seat,moreUi,kind,boardX(e,r),y,boardWindow());
+ if(q.action)play(q.action);else if(q.changed){paintBoard();startAnimation();}
+ return true;
+}
+canvas.addEventListener("pointerup",e=>{if(moreGame()&&moreHeld===e.pointerId){moreHeld=null;morePointer(e,"up");}});
+for(const ev of ["pointercancel","lostpointercapture"])canvas.addEventListener(ev,e=>{if(moreGame()&&moreHeld===e.pointerId){moreHeld=null;morePointer(e,"cancel");}});
 canvas.addEventListener("pointermove",e=>{
+ if(morePointer(e,"move"))return;
  if(current?.game==="pool"){if(e.pointerType==="mouse"||poolDrag===e.pointerId)aimPoolRoom(e);return;}
  if(current?.game==="ludo"){
-  const r=canvas.getBoundingClientRect();const a=turn()&&!busy&&navigator.onLine&&lobbyVisible()&&r.width&&r.height&&!$("room-help-dialog").open?N.hit("ludo",current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height):null;
+  const r=canvas.getBoundingClientRect();const a=turn()&&!busy&&navigator.onLine&&lobbyVisible()&&r.width&&r.height&&!$("room-help-dialog").open?N.hit("ludo",current.board,boardX(e,r),(e.clientY-r.top)*480/r.height):null;
   canvas.style.cursor=a?"pointer":"default";return;
  }
  if(inputAt(e))e.preventDefault();
@@ -285,12 +328,13 @@ canvas.addEventListener("pointermove",e=>{
 canvas.addEventListener("click",e=>{
  if(current?.game!=="ludo"||e.button!==0||!turn()||busy||!navigator.onLine||!lobbyVisible()||$("room-help-dialog").open)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
- const a=N.hit("ludo",current.board,(e.clientX-r.left)*720/r.width,(e.clientY-r.top)*480/r.height);
+ const a=N.hit("ludo",current.board,boardX(e,r),(e.clientY-r.top)*480/r.height);
  if(a){e.preventDefault();play(a);}
 });
 for(const button of document.querySelectorAll("[data-room-lane]"))button.addEventListener("click",()=>{if(actionActive()&&current.game==="car"){liveInput={lane:Number(button.dataset.roomLane)};controls();canvas.focus({preventScroll:true});}});
 for(const ev of ["pointerup","pointercancel","lostpointercapture"])canvas.addEventListener(ev,e=>{if(poolDrag===e.pointerId)poolDrag=null;});
 canvas.addEventListener("pointerdown",e=>{
+ if(moreGame()){if(e.button>0||e.isPrimary===false)return;e.preventDefault();canvas.focus({preventScroll:true});moreHeld=e.pointerId;try{canvas.setPointerCapture(e.pointerId);}catch(_){}morePointer(e,"down");return;}
  if(current?.game==="ludo"||e.isPrimary===false||$("room-help-dialog").open)return;
  if(current?.game==="pool"){
   if(e.button===0&&aimPoolRoom(e)){
@@ -302,13 +346,15 @@ canvas.addEventListener("pointerdown",e=>{
  if(inputAt(e)){canvas.focus({preventScroll:true});try{canvas.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();return;}
  if(!turn()||busy||!navigator.onLine)return;
  const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;
- const x=(e.clientX-r.left)*720/r.width,y=(e.clientY-r.top)*480/r.height;
+ const x=boardX(e,r),y=(e.clientY-r.top)*480/r.height;
  if(current.game==="chess"){
   const a=N.onlineChessClick(current.board,current.seat,selected,x,y,$("room-promotion").value);selected=a.selected;paintBoard();e.preventDefault();if(a.action)play(a.action);return;
  }
  const a=N.hit(current.game,current.board,x,y);if(a){e.preventDefault();play(a);}
 });
 canvas.addEventListener("keydown",e=>{if($("room-help-dialog").open)return;
+ if(moreGame()){if(turn()&&!busy&&moreUi){const q=O.key(current.game,current.board,moreUi,e.key);if(q.changed){e.preventDefault();paintBoard();startAnimation();}}return;}
+
  if(actionActive()&&navigator.onLine&&["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){
   e.preventDefault();const dx=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0,dy=e.key==="ArrowUp"?-1:e.key==="ArrowDown"?1:0;
   if(current.game==="car"){liveInput={lane:Math.max(0,Math.min(2,(liveInput?.lane??1)+dx))};controls();}
@@ -319,8 +365,8 @@ window.addEventListener("online",async()=>{controls();refreshRooms(true);if(curr
 window.addEventListener("offline",()=>{A.activity("online",false);cancelPoll();controls();say("Offline. Single-player games remain available.");});
 window.addEventListener("abe-game-profile-changing",e=>{clearRooms();if(owner&&e.detail?.to===owner)return;reset();say("ERP account changed. Create or resume a room again.");});
 window.addEventListener("abe-game-records",()=>{const s=R.snapshot();if(!s.linked)return;if(owner&&R.owner()!==owner){reset();clearRooms();say("ERP account changed. Create or resume a room again.");}if(listedProfile!==R.owner()&&!listBusy)refreshRooms(true);});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){A.activity("online",false);cancelPoll();stopAnimation();ludoAnim=null;poolAnim=null;poolDrag=null;}else if(current&&lobbyVisible()){startAnimation();refresh();}});
-window.addEventListener("abe-zone-section",e=>{if(e.detail?.section!=="online-lobby"){A.activity("online",false);cancelPoll();stopAnimation();ludoAnim=null;poolAnim=null;poolDrag=null;return;}refreshRooms(true);if(current){paint();if(live())refresh();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){A.activity("online",false);cancelPoll();stopAnimation();ludoAnim=null;poolAnim=null;poolDrag=null;moreAnim=null;if(moreUi&&current)O.rest(current.game,moreUi);}else if(current&&lobbyVisible()){startAnimation();refresh();}});
+window.addEventListener("abe-zone-section",e=>{if(e.detail?.section!=="online-lobby"){A.activity("online",false);cancelPoll();stopAnimation();ludoAnim=null;poolAnim=null;poolDrag=null;moreAnim=null;if(moreUi&&current)O.rest(current.game,moreUi);return;}refreshRooms(true);if(current){paint();if(live())refresh();}});
 window.addEventListener("pagehide",()=>{A.activity("online",false);cancelPoll();stopAnimation();});
 window.addEventListener("pageshow",()=>{if(current&&!document.hidden){startAnimation();refresh();}});
 controls();if(!navigator.onLine)say("Offline. Connect to ERP to play with another user.");else if(R.snapshot().linked)refreshRooms(true);
